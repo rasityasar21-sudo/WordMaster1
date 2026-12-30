@@ -24,6 +24,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/languages.json
+    - assets/data/content_manifest.json
     - assets/data/monetization.json
     - assets/data/content/en_tr_a1_starter.json
     - assets/data/grammar/en_tr_a1_present_simple.json
