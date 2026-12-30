@@ -753,7 +753,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Future<void> _openVocabularyLibrary(List<StudyWord> words) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => VocabularyLibraryScreen(words: words),
+        builder: (_) => VocabularyLibraryScreen(
+          words: words,
+          repository: _activeRepository,
+        ),
       ),
     );
   }
