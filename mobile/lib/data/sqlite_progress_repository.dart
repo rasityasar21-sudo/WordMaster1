@@ -383,7 +383,7 @@ class SqliteProgressRepository implements ProgressRepository {
           await nextDelegate.completeActivity(
             activity: activity,
             activityId: activityId,
-            completedAt: DateTime.parse(completedAt).toLocal(),
+            completedAt: _dateFromPayload(payload, completedAt),
           );
           break;
         default:
