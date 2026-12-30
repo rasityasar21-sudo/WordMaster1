@@ -1,0 +1,267 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
+
+import '../learning_engine.dart';
+import '../progress_repository.dart';
+import 'progress_sync_event.dart';
+
+/// SQLite-backed progress repository. Snapshot and corresponding event are
+/// committed in the same SQLite transaction.
+class SqliteProgressRepository implements ProgressRepository {
+  SqliteProgressRepository._(this._database, this._deviceId, this._delegate);
+
+  final Database _database;
+  final String _deviceId;
+  InMemoryProgressRepository _delegate;
+
+  static Future<SqliteProgressRepository> open({String? databasePath}) async {
+    final path = databasePath ??
+        p.join(await getDatabasesPath(), 'wordmaster_progress.db');
+    final database = await openDatabase(
+      path,
+      version: 1,
+      onCreate: (db, version) async {
+        await db.execute('''
+          CREATE TABLE progress_snapshot (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            snapshot_json TEXT NOT NULL
+          )
+        ''');
+        await db.execute('''
+          CREATE TABLE progress_events (
+            id TEXT PRIMARY KEY,
+            event_json TEXT NOT NULL,
+            uploaded_at TEXT
+          )
+        ''');
+        await db.execute('''
+          CREATE TABLE app_metadata (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+          )
+        ''');
+      },
+    );
+    return createWithDatabase(database);
+  }
+
+  static Future<SqliteProgressRepository> createWithDatabase(
+    Database database,
+  ) async {
+    final metadata = await database.query(
+      'app_metadata',
+      where: 'key = ?',
+      whereArgs: ['installation_id'],
+      limit: 1,
+    );
+    var deviceId = metadata.isEmpty ? null : metadata.first['value'] as String;
+    if (deviceId == null || deviceId.isEmpty) {
+      deviceId = _newId();
+      await database.insert(
+        'app_metadata',
+        {'key': 'installation_id', 'value': deviceId},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+
+    final rows = await database.query(
+      'progress_snapshot',
+      where: 'id = 1',
+      limit: 1,
+    );
+    LearnerProgress? initial;
+    if (rows.isNotEmpty) {
+      initial = LearnerProgress.fromJson(
+        jsonDecode(rows.first['snapshot_json'] as String)
+            as Map<String, dynamic>,
+      );
+    }
+    return SqliteProgressRepository._(
+      database,
+      deviceId,
+      InMemoryProgressRepository(initial: initial),
+    );
+  }
+
+  static String _newId() {
+    final random = Random.secure();
+    return List<int>.generate(16, (_) => random.nextInt(256))
+        .map((value) => value.toRadixString(16).padLeft(2, '0'))
+        .join();
+  }
+
+  Future<void> _commit(LearnerProgress progress, String type,
+      Map<String, Object?> payload) async {
+    final event = ProgressSyncEvent(
+      id: _newId(),
+      deviceId: _deviceId,
+      type: type,
+      occurredAt: DateTime.now().toUtc(),
+      payload: payload,
+    );
+    await _database.transaction((txn) async {
+      await txn.insert(
+        'progress_snapshot',
+        {'id': 1, 'snapshot_json': jsonEncode(progress.toJson())},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await txn.insert(
+        'progress_events',
+        {'id': event.id, 'event_json': jsonEncode(event.toJson())},
+        conflictAlgorithm: ConflictAlgorithm.abort,
+      );
+    });
+  }
+
+  Future<List<ProgressSyncEvent>> loadPendingEvents() async {
+    final rows = await _database.query(
+      'progress_events',
+      where: 'uploaded_at IS NULL',
+      orderBy: 'rowid ASC',
+    );
+    return List.unmodifiable(rows.map((row) =>
+        ProgressSyncEvent.fromJson(
+          jsonDecode(row['event_json'] as String) as Map<String, dynamic>,
+        )));
+  }
+
+  Future<void> markEventsUploaded(
+    Iterable<String> eventIds, {
+    DateTime? uploadedAt,
+  }) async {
+    final ids = eventIds.toSet().toList();
+    if (ids.isEmpty) return;
+    final timestamp = (uploadedAt ?? DateTime.now()).toUtc().toIso8601String();
+    await _database.transaction((txn) async {
+      for (final id in ids) {
+        await txn.update(
+          'progress_events',
+          {'uploaded_at': timestamp},
+          where: 'id = ?',
+          whereArgs: [id],
+        );
+      }
+    });
+  }
+
+  Future<int> get pendingEventCount async {
+    final rows = await _database.rawQuery(
+      'SELECT COUNT(*) AS count FROM progress_events WHERE uploaded_at IS NULL',
+    );
+    return Sqflite.firstIntValue(rows) ?? 0;
+  }
+
+  @override
+  Future<LearnerProgress> load() => _delegate.load();
+
+  @override
+  Future<void> saveWordReview(WordReviewState state) async {
+    final before = await _delegate.load();
+    try {
+      await _delegate.saveWordReview(state);
+      final next = await _delegate.load();
+      await _commit(next, 'word_review_saved', {
+        'wordId': state.wordId,
+        'repetitions': state.repetitions,
+        'intervalDays': state.intervalDays,
+        'easeFactor': state.easeFactor,
+        'dueAt': state.dueAt.toUtc().toIso8601String(),
+        'lastReviewedAt': state.lastReviewedAt?.toUtc().toIso8601String(),
+        'correctCount': state.correctCount,
+        'againCount': state.againCount,
+      });
+    } catch (_) {
+      _delegate = InMemoryProgressRepository(initial: before);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<LearnerProgress> recordStudyDuration({
+    required String sessionId,
+    required Duration duration,
+    required DateTime completedAt,
+  }) async {
+    final before = await _delegate.load();
+    try {
+      final result = await _delegate.recordStudyDuration(
+        sessionId: sessionId, duration: duration, completedAt: completedAt,
+      );
+      if (!before.recordedStudySessionIds.contains(sessionId) &&
+          result.recordedStudySessionIds.contains(sessionId)) {
+        await _commit(result, 'study_duration_recorded', {
+          'sessionId': sessionId,
+          'seconds': duration.inSeconds.clamp(0, 86400),
+          'completedAt': completedAt.toUtc().toIso8601String(),
+        });
+      }
+      return result;
+    } catch (_) {
+      _delegate = InMemoryProgressRepository(initial: before);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<LearnerProgress> recordLearningResult({
+    required String sessionId,
+    required LearningActivityType activity,
+    required int itemsCompleted,
+    required int correctAnswers,
+    required DateTime completedAt,
+  }) async {
+    final before = await _delegate.load();
+    try {
+      final result = await _delegate.recordLearningResult(
+        sessionId: sessionId, activity: activity,
+        itemsCompleted: itemsCompleted, correctAnswers: correctAnswers,
+        completedAt: completedAt,
+      );
+      if (!before.recordedLearningSessionIds.contains(sessionId) &&
+          result.recordedLearningSessionIds.contains(sessionId)) {
+        await _commit(result, 'learning_result_recorded', {
+          'sessionId': sessionId,
+          'activity': activity.name,
+          'itemsCompleted': itemsCompleted,
+          'correctAnswers': correctAnswers,
+          'completedAt': completedAt.toUtc().toIso8601String(),
+        });
+      }
+      return result;
+    } catch (_) {
+      _delegate = InMemoryProgressRepository(initial: before);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<ActivityCompletion> completeActivity({
+    required LearningActivityType activity,
+    required String activityId,
+    required DateTime completedAt,
+  }) async {
+    final before = await _delegate.load();
+    try {
+      final result = await _delegate.completeActivity(
+        activity: activity, activityId: activityId, completedAt: completedAt,
+      );
+      if (result.xpAwarded > 0) {
+        await _commit(result.progress, 'activity_completed', {
+          'activity': activity.name,
+          'activityId': activityId,
+          'xpAwarded': result.xpAwarded,
+          'completedAt': completedAt.toUtc().toIso8601String(),
+        });
+      }
+      return result;
+    } catch (_) {
+      _delegate = InMemoryProgressRepository(initial: before);
+      rethrow;
+    }
+  }
+
+  Future<void> close() => _database.close();
+}
