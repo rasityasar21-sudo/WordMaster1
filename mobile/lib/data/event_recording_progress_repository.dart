@@ -68,7 +68,7 @@ class EventRecordingProgressRepository implements ProgressRepository {
       'repetitions': state.repetitions,
       'intervalDays': state.intervalDays,
       'easeFactor': state.easeFactor,
-      'dueAt': state.dueAt.toUtc().toIso8601String(),
+      'dueAt': state.dueAt?.toUtc().toIso8601String(),
       'lastReviewedAt': state.lastReviewedAt?.toUtc().toIso8601String(),
       'correctCount': state.correctCount,
       'againCount': state.againCount,
