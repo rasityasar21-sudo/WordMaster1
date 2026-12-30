@@ -258,6 +258,59 @@ void main() {
     });
   });
 
+
+  group('WordLearningHistoryPlanner', () {
+    final now = DateTime.utc(2026, 12, 30, 12);
+
+    test('returns reviewed words newest first and excludes unseen words', () {
+      final history = WordLearningHistoryPlanner.latest(
+        states: [
+          WordReviewState(
+            wordId: 'older',
+            lastReviewedAt: now.subtract(const Duration(days: 2)),
+          ),
+          const WordReviewState(wordId: 'unseen'),
+          WordReviewState(
+            wordId: 'newest',
+            lastReviewedAt: now,
+          ),
+        ],
+      );
+
+      expect(history.map((state) => state.wordId), ['newest', 'older']);
+    });
+
+    test('uses stable IDs for equal timestamps and respects limit', () {
+      final history = WordLearningHistoryPlanner.latest(
+        states: [
+          WordReviewState(wordId: 'z', lastReviewedAt: now),
+          WordReviewState(wordId: 'a', lastReviewedAt: now),
+          WordReviewState(
+            wordId: 'older',
+            lastReviewedAt: now.subtract(const Duration(days: 1)),
+          ),
+        ],
+        limit: 2,
+      );
+
+      expect(history.map((state) => state.wordId), ['a', 'z']);
+      expect(
+        () => history.add(const WordReviewState(wordId: 'x')),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('returns empty for a non-positive limit', () {
+      expect(
+        WordLearningHistoryPlanner.latest(
+          states: const [],
+          limit: 0,
+        ),
+        isEmpty,
+      );
+    });
+  });
+
   group('DailyStudyPlan', () {
     test('keeps new learning modest when there is a large review backlog', () {
       final plan = DailyStudyPlan.build(
