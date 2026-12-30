@@ -58,9 +58,13 @@ void main() {
 
   testWidgets('home shows progress toward the saved daily study goal',
       (tester) async {
+    final today = DateTime.now();
+    final todayKey = '${today.year.toString().padLeft(4, '0')}-'
+        '${today.month.toString().padLeft(2, '0')}-'
+        '${today.day.toString().padLeft(2, '0')}';
     final progressRepository = InMemoryProgressRepository(
       initial: LearnerProgress(
-        dailyStudySeconds: {'2026-12-30': 600},
+        dailyStudySeconds: {todayKey: 600},
       ),
     );
     final settingsRepository = InMemoryUserSettingsRepository(
