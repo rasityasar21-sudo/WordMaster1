@@ -12,13 +12,23 @@ if (!Number.isInteger(count) || count < 10 || count > 100) {
 const apiKey = Deno.env.get("OPENAI_API_KEY");
 if (!apiKey) throw new Error("Set OPENAI_API_KEY in the local environment.");
 const model = Deno.env.get("OPENAI_MODEL") ?? "gpt-4.1-mini";
+let excluded = new Set<string>();
+if (excludePath) {
+  const existing = JSON.parse(await Deno.readTextFile(excludePath));
+  if (!Array.isArray(existing.words)) {
+    throw new Error("Exclude file must be a content pack with a words array.");
+  }
+  excluded = new Set(existing.words
+    .filter((item: Record<string, unknown>) => typeof item.word === "string")
+    .map((item: Record<string, unknown>) => (item.word as string).trim().toLowerCase()));
+}
 const categories = [
   "people_family", "home", "food_drink", "daily_actions", "education",
   "communication", "time", "colors", "feelings", "descriptions", "transport",
   "places", "weather", "body_health", "clothing", "shopping", "work",
   "technology", "nature",
 ];
-const prompt = `Create exactly ${count} useful English vocabulary entries for CEFR ${level}, with Turkish explanations. Prioritize high-frequency words appropriate to ${level}; avoid trivial A1 words in higher levels. Return only JSON object {"words":[...]}. Each item must contain: word, meaning, partOfSpeech, category, example, translation. Use category IDs only from: ${categories.join(", ")}. For nouns add countability ("countable" or "uncountable") and pluralForm for countable nouns. For verbs add verbForms with thirdPersonSingular, pastSimple and pastParticiple. Examples must be natural, grammatical and suitable for ${level}; Turkish translations must accurately translate the example. Do not repeat headwords. Do not add markdown or commentary.`;
+const prompt = `Create exactly ${count} useful English vocabulary entries for CEFR ${level}, with Turkish explanations. Prioritize high-frequency words appropriate to ${level}; avoid trivial A1 words in higher levels. Return only JSON object {"words":[...]}. Each item must contain: word, meaning, partOfSpeech, category, example, translation. Use category IDs only from: ${categories.join(", ")}. For nouns add countability ("countable" or "uncountable") and pluralForm for countable nouns. For verbs add verbForms with thirdPersonSingular, pastSimple and pastParticiple. Examples must be natural, grammatical and suitable for ${level}; Turkish translations must accurately translate the example. Do not repeat headwords. Do not use any of these existing headwords: ${[...excluded].join(", ") || "none supplied"}. Do not add markdown or commentary.`;
 const response = await fetch("https://api.openai.com/v1/chat/completions", {
   method: "POST",
   headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
