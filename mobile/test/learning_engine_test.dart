@@ -519,6 +519,74 @@ void main() {
   });
 
 
+  group('GrammarTopicSchedulePlanner', () {
+    test('schedules weak topics sooner and marks overdue topics', () {
+      final now = DateTime(2026, 12, 30, 12);
+      final schedules = GrammarTopicSchedulePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'strong', attempts: 10, correct: 9),
+          GrammarTopicPerformance(topicId: 'weak', attempts: 10, correct: 4),
+          GrammarTopicPerformance(topicId: 'medium', attempts: 10, correct: 6),
+        ],
+        lastPracticedAt: {
+          'strong': DateTime(2026, 12, 29),
+          'weak': DateTime(2026, 12, 28),
+          'medium': DateTime(2026, 12, 28),
+        },
+        now: now,
+      );
+
+      expect(schedules.first.topicId, 'weak');
+      expect(schedules.first.intervalDays, 1);
+      expect(schedules.first.isDue, isTrue);
+      expect(schedules.first.nextReviewAt, DateTime(2026, 12, 29));
+      expect(schedules.last.topicId, 'strong');
+      expect(schedules.last.intervalDays, 14);
+      expect(schedules.last.isDue, isFalse);
+    });
+
+    test('new topics are due immediately and weak evidence is ignored', () {
+      final now = DateTime(2026, 12, 30);
+      final schedules = GrammarTopicSchedulePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'new-topic', attempts: 5, correct: 3),
+          GrammarTopicPerformance(topicId: 'few', attempts: 4, correct: 0),
+        ],
+        lastPracticedAt: const {},
+        now: now,
+      );
+
+      expect(schedules, hasLength(1));
+      expect(schedules.single.isDue, isTrue);
+      expect(schedules.single.nextReviewAt, now);
+    });
+
+    test('uses deterministic ordering and respects limit', () {
+      final schedules = GrammarTopicSchedulePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'z', attempts: 10, correct: 5),
+          GrammarTopicPerformance(topicId: 'a', attempts: 10, correct: 5),
+          GrammarTopicPerformance(topicId: 'b', attempts: 10, correct: 5),
+        ],
+        lastPracticedAt: const {},
+        now: DateTime(2026, 12, 30),
+        limit: 2,
+      );
+
+      expect(schedules.map((item) => item.topicId), ['a', 'b']);
+      expect(() => schedules.add(
+            const GrammarTopicSchedule(
+              topicId: 'extra',
+              accuracy: 0.5,
+              attempts: 10,
+              nextReviewAt: DateTime(2026, 12, 30),
+              intervalDays: 3,
+              isDue: true,
+            ),
+          ), throwsUnsupportedError);
+    });
+  });
+
   group('GrammarTopicPlanner', () {
     test('prioritizes topics with the lowest measured accuracy', () {
       final recommendations = GrammarTopicPlanner.prioritize(
