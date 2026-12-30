@@ -647,6 +647,9 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       studiedSeconds: progress.studySecondsFor(DateTime.now()),
       dueReviewCount: dueCount,
       unseenWordCount: unseenWords.length,
+      recallRate: WordRecallAnalytics.fromStates(
+        progress.reviewStates.values,
+      ).recallRate,
     );
     if (plan.newWords == 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1071,6 +1074,9 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                               progress.studySecondsFor(DateTime.now()),
                           dueReviewCount: dueCount,
                           unseenWordCount: unseenCount,
+                          recallRate: WordRecallAnalytics.fromStates(
+                            progress.reviewStates.values,
+                          ).recallRate,
                         );
                   return Column(
                     children: [
