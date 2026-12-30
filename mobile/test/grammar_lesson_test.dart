@@ -45,6 +45,7 @@ void main() {
       (tester) async {
     final lessons = await const GrammarContentRepository().loadLessons();
     final repository = InMemoryProgressRepository();
+    final studyDay = DateTime.now();
 
     await tester.pumpWidget(
       MaterialApp(
@@ -69,5 +70,9 @@ void main() {
     expect(find.text('Dersi tamamladın!'), findsOneWidget);
     expect(find.text('4 / 4 doğru cevap'), findsOneWidget);
     expect(find.text('+25 XP  •  Toplam 25 XP'), findsOneWidget);
+    final stats = (await repository.load()).statsFor(studyDay);
+    expect(stats.grammarQuestionsAnswered, 4);
+    expect(stats.grammarCorrectAnswers, 4);
+    expect(stats.grammarAccuracy, 1.0);
   });
 }
