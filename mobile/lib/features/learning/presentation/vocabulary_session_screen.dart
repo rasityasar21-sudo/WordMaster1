@@ -58,6 +58,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
   int _totalXp = 0;
   int _currentStreak = 0;
   final Map<String, WordReviewState> _reviewStates = {};
+  final List<_VocabularySessionItem> _againItems = [];
   final StudySessionClock _studyClock = StudySessionClock();
   late final String _studySessionId;
   late final List<_VocabularySessionItem> _sessionItems;
@@ -140,6 +141,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
 
         if (rating == ReviewRating.again) {
           _againCount++;
+          _againItems.add(item);
         } else {
           _knownCount++;
         }
@@ -195,6 +197,28 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
     }
   }
 
+  Future<void> _startAgainReview() async {
+    if (_againItems.isEmpty) return;
+    final missedIds = _againItems.map((item) => item.reviewId).toSet();
+    final missedWordIds = _againItems.map((item) => item.word.id).toSet();
+    final missedWords = widget.words
+        .where((word) => missedWordIds.contains(word.id))
+        .toList(growable: false);
+
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: missedWords,
+          reviewIds: missedIds,
+          repository: widget.repository,
+          // Reuse the activity ID so a retry cannot award the lesson XP twice.
+          activityId: widget.activityId,
+          activityType: LearningActivityType.vocabularyReview,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
@@ -237,11 +261,11 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Çalışma tamamlandı')),
-        body: Center(
-          child: Padding(
+        body: SafeArea(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Icon(Icons.emoji_events_rounded, size: 64),
                 const SizedBox(height: 18),
@@ -266,6 +290,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 const SizedBox(height: 6),
                 Text(
                   'Doğru yanıt oranı: ${(_knownCount / _sessionItems.length * 100).round()}%',
+                  textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 18),
@@ -304,6 +329,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 Text(
                   'Çalışma süresi: ${_studyClock.elapsed.inMinutes} dk '
                   '${_studyClock.elapsed.inSeconds.remainder(60)} sn',
+                  textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 if (_alreadyRewarded)
@@ -314,10 +340,84 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                       textAlign: TextAlign.center,
                     ),
                   ),
-                const SizedBox(height: 22),
-                FilledButton(
+                if (_againItems.isNotEmpty) ...[
+                  const SizedBox(height: 26),
+                  Row(
+                    children: [
+                      const Icon(Icons.replay_circle_filled_outlined),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Yeniden çalışılacak anlamlar',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      Chip(label: Text('${_againItems.length}')),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Bu anlamları tekrar işaretledin. İstersen yalnızca bunları yeniden çalışabilirsin.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 10),
+                  for (final missed in _againItems)
+                    Card(
+                      elevation: 0,
+                      margin: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
+                        title: Text(
+                          missed.word.word,
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                        subtitle: Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: Text(
+                            '${missed.meaning}\n${missed.translation}',
+                          ),
+                        ),
+                        leading: const Icon(Icons.refresh_rounded),
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    onPressed: _startAgainReview,
+                    icon: const Icon(Icons.replay_rounded),
+                    label: const Text('Yanlışları yeniden çalış'),
+                  ),
+                ] else ...[
+                  const SizedBox(height: 18),
+                  Card(
+                    elevation: 0,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.check_circle_outline),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Harika! Yeniden çalışman gereken bir anlam kalmadı.',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                OutlinedButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Ana ekrana dön'),
+                  child: const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Text('Ana ekrana dön'),
+                  ),
                 ),
               ],
             ),
