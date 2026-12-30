@@ -2,7 +2,7 @@
 
 ## Status
 
-The local profile registry foundation is implemented in `mobile/lib/data/local_profile_registry.dart` with tests in `mobile/test/local_profile_registry_test.dart`. It can create/reopen guest profiles, create/reopen account profiles, list and activate profiles, and derive opaque per-profile database filenames. Registry mutations are serialized; a partial unique index enforces one guest profile, and authenticated user IDs are unique. The registry is not yet wired into app startup or the learning repository; multi-account switching is therefore not available in the UI. Existing progress migration is deliberately not automated until preservation and ownership checks are implemented.
+The local profile registry foundation is implemented in `mobile/lib/data/local_profile_registry.dart` with tests in `mobile/test/local_profile_registry_test.dart`. It can create/reopen guest profiles, create/reopen account profiles, list and activate profiles, and derive opaque per-profile database filenames. Registry mutations are serialized; a partial unique index enforces one guest profile, and authenticated user IDs are unique. A non-destructive file migrator is now implemented in `mobile/lib/data/legacy_progress_database_migrator.dart`, with coverage in `mobile/test/legacy_progress_database_migrator_test.dart`. It copies the legacy database and its WAL sidecar into a guest-profile destination, leaves the source untouched, writes a completion marker, and can recover an interrupted copy. It is intentionally not wired into app startup yet: the old database may already be bound to a Supabase account, so ownership must be identified before choosing the destination profile. Multi-account switching is not available in the UI.
 
 ## Problem
 
@@ -44,7 +44,7 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 
 ## Implementation sequence
 
-1. Add a profile registry and migration from the current single SQLite filename to a stable default guest profile. Preserve the existing database byte-for-byte during migration.
+1. Identify the legacy database's account binding, then run the tested non-destructive migration into the matching profile; unbound legacy data goes to guest only after explicit ownership rules are applied.
 2. Add a profile-aware database factory and repository lifecycle tests.
 3. Add account-to-profile association and mismatch tests.
 4. Add explicit UI for guest linking, account switching, and sign-out destination.
