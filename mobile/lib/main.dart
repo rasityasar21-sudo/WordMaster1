@@ -811,6 +811,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         .map(progress.studySecondsFor)
         .fold<int>(0, (total, seconds) => total + seconds) ~/ 60;
     final grammarAccuracy = todayStats.grammarAccuracy;
+    final recallAnalytics =
+        WordRecallAnalytics.fromStates(progress.reviewStates.values);
     return Card(
       elevation: 0,
       child: Padding(
@@ -914,6 +916,40 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               ],
+            ),
+            const SizedBox(height: 18),
+            const Text(
+              'Kelime hatırlama analizi',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Öz değerlendirme',
+                    value: recallAnalytics.recallRate == null
+                        ? '—'
+                        : '${(recallAnalytics.recallRate! * 100).round()}%',
+                    icon: Icons.psychology_outlined,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Ek tekrar gereken',
+                    value: '${recallAnalytics.wordsNeedingPractice}',
+                    icon: Icons.replay_outlined,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              recallAnalytics.totalRatings == 0
+                  ? 'Kelime tekrarlarını tamamladıkça hatırlama verilerin burada oluşacak.'
+                  : '${recallAnalytics.wordsTracked} kelimede ${recallAnalytics.totalRatings} değerlendirme. Bu oran kendi cevaplarına dayanır; bilimsel bir hafıza testi değildir.',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 18),
             Row(
