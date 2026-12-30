@@ -67,7 +67,7 @@ class LearningStatisticsScreen extends StatelessWidget {
                     icon: Icons.menu_book_outlined,
                   ),
                   _MetricRow(
-                    label: 'Bilinen kelime',
+                    label: 'Doğru kelime yanıtı',
                     value: '${summary.vocabularyKnown}',
                     icon: Icons.check_circle_outline,
                   ),
