@@ -747,6 +747,399 @@
       "translation": "Spordan, özellikle futboldan hoşlanırım.",
       "partOfSpeech": "adverb",
       "category": "descriptions"
+    },
+    {
+      "id": "en-a2-067",
+      "word": "arrangement",
+      "meaning": "düzenleme; ayarlama",
+      "example": "We made an arrangement to meet after class.",
+      "translation": "Dersten sonra buluşmak için bir düzenleme yaptık.",
+      "partOfSpeech": "noun",
+      "category": "daily_actions",
+      "countability": "countable",
+      "pluralForm": "arrangements"
+    },
+    {
+      "id": "en-a2-068",
+      "word": "attention",
+      "meaning": "dikkat",
+      "example": "Please pay attention to the instructions.",
+      "translation": "Lütfen talimatlara dikkat et.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "uncountable"
+    },
+    {
+      "id": "en-a2-069",
+      "word": "behave",
+      "meaning": "davranmak",
+      "example": "The children behave well in class.",
+      "translation": "Çocuklar sınıfta iyi davranır.",
+      "partOfSpeech": "verb",
+      "category": "people_family",
+      "verbForms": {
+        "thirdPersonSingular": "behaves",
+        "pastSimple": "behaved",
+        "pastParticiple": "behaved"
+      }
+    },
+    {
+      "id": "en-a2-070",
+      "word": "benefit",
+      "meaning": "fayda; yarar",
+      "example": "Regular exercise has many benefits.",
+      "translation": "Düzenli egzersizin birçok faydası vardır.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "benefits"
+    },
+    {
+      "id": "en-a2-071",
+      "word": "brave",
+      "meaning": "cesur",
+      "example": "The brave firefighter helped the family.",
+      "translation": "Cesur itfaiyeci aileye yardım etti.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
+    },
+    {
+      "id": "en-a2-072",
+      "word": "celebrate",
+      "meaning": "kutlamak",
+      "example": "We celebrate my birthday with our family.",
+      "translation": "Doğum günümü ailemizle kutlarız.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "celebrates",
+        "pastSimple": "celebrated",
+        "pastParticiple": "celebrated"
+      }
+    },
+    {
+      "id": "en-a2-073",
+      "word": "choice",
+      "meaning": "seçim; tercih",
+      "example": "You have a choice between tea and coffee.",
+      "translation": "Çay ve kahve arasında seçim yapabilirsin.",
+      "partOfSpeech": "noun",
+      "category": "daily_actions",
+      "countability": "countable",
+      "pluralForm": "choices"
+    },
+    {
+      "id": "en-a2-074",
+      "word": "climate",
+      "meaning": "iklim",
+      "example": "The climate is warm in this part of the country.",
+      "translation": "Ülkenin bu bölgesinde iklim sıcaktır.",
+      "partOfSpeech": "noun",
+      "category": "weather",
+      "countability": "countable",
+      "pluralForm": "climates"
+    },
+    {
+      "id": "en-a2-075",
+      "word": "community",
+      "meaning": "topluluk; toplum",
+      "example": "Our community has a small library.",
+      "translation": "Topluluğumuzun küçük bir kütüphanesi var.",
+      "partOfSpeech": "noun",
+      "category": "people_family",
+      "countability": "countable",
+      "pluralForm": "communities"
+    },
+    {
+      "id": "en-a2-076",
+      "word": "complain",
+      "meaning": "şikâyet etmek",
+      "example": "Customers sometimes complain about slow service.",
+      "translation": "Müşteriler bazen yavaş hizmetten şikâyet eder.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "complains",
+        "pastSimple": "complained",
+        "pastParticiple": "complained"
+      }
+    },
+    {
+      "id": "en-a2-077",
+      "word": "convenient",
+      "meaning": "uygun; elverişli",
+      "example": "Online shopping is convenient for busy people.",
+      "translation": "Çevrim içi alışveriş meşgul insanlar için uygundur.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-078",
+      "word": "crowded",
+      "meaning": "kalabalık",
+      "example": "The bus is usually crowded in the morning.",
+      "translation": "Otobüs sabahları genellikle kalabalıktır.",
+      "partOfSpeech": "adjective",
+      "category": "places"
+    },
+    {
+      "id": "en-a2-079",
+      "word": "customer",
+      "meaning": "müşteri",
+      "example": "The customer asked for a different size.",
+      "translation": "Müşteri farklı bir beden istedi.",
+      "partOfSpeech": "noun",
+      "category": "shopping",
+      "countability": "countable",
+      "pluralForm": "customers"
+    },
+    {
+      "id": "en-a2-080",
+      "word": "deliver",
+      "meaning": "teslim etmek; ulaştırmak",
+      "example": "They deliver food to our office.",
+      "translation": "Ofisimize yemek teslim ediyorlar.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "delivers",
+        "pastSimple": "delivered",
+        "pastParticiple": "delivered"
+      }
+    },
+    {
+      "id": "en-a2-081",
+      "word": "develop",
+      "meaning": "geliştirmek; gelişmek",
+      "example": "Children develop new skills at school.",
+      "translation": "Çocuklar okulda yeni beceriler geliştirir.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "develops",
+        "pastSimple": "developed",
+        "pastParticiple": "developed"
+      }
+    },
+    {
+      "id": "en-a2-082",
+      "word": "difference",
+      "meaning": "fark; farklılık",
+      "example": "There is a big difference between the two pictures.",
+      "translation": "İki resim arasında büyük bir fark var.",
+      "partOfSpeech": "noun",
+      "category": "descriptions",
+      "countability": "countable",
+      "pluralForm": "differences"
+    },
+    {
+      "id": "en-a2-083",
+      "word": "disappear",
+      "meaning": "kaybolmak; ortadan kaybolmak",
+      "example": "The sun disappeared behind the clouds.",
+      "translation": "Güneş bulutların arkasında kayboldu.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "disappears",
+        "pastSimple": "disappeared",
+        "pastParticiple": "disappeared"
+      }
+    },
+    {
+      "id": "en-a2-084",
+      "word": "environment",
+      "meaning": "çevre; ortam",
+      "example": "We should keep the environment clean.",
+      "translation": "Çevreyi temiz tutmalıyız.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "environments"
+    },
+    {
+      "id": "en-a2-085",
+      "word": "equipment",
+      "meaning": "ekipman; donanım",
+      "example": "The gym has new exercise equipment.",
+      "translation": "Spor salonunda yeni egzersiz ekipmanları var.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "uncountable"
+    },
+    {
+      "id": "en-a2-086",
+      "word": "experience",
+      "meaning": "deneyim; tecrübe",
+      "example": "Working with this team was a good experience.",
+      "translation": "Bu takımla çalışmak iyi bir deneyimdi.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "experiences"
+    },
+    {
+      "id": "en-a2-087",
+      "word": "familiar",
+      "meaning": "tanıdık; aşina",
+      "example": "This place looks familiar to me.",
+      "translation": "Burası bana tanıdık geliyor.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-088",
+      "word": "improve",
+      "meaning": "geliştirmek; iyileştirmek",
+      "example": "Reading can improve your English.",
+      "translation": "Okumak İngilizceni geliştirebilir.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "improves",
+        "pastSimple": "improved",
+        "pastParticiple": "improved"
+      }
+    },
+    {
+      "id": "en-a2-089",
+      "word": "include",
+      "meaning": "içermek; dâhil etmek",
+      "example": "The price includes breakfast.",
+      "translation": "Fiyata kahvaltı dâhildir.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "includes",
+        "pastSimple": "included",
+        "pastParticiple": "included"
+      }
+    },
+    {
+      "id": "en-a2-090",
+      "word": "increase",
+      "meaning": "artmak; artırmak",
+      "example": "The number of visitors increases every year.",
+      "translation": "Ziyaretçi sayısı her yıl artar.",
+      "partOfSpeech": "verb",
+      "category": "descriptions",
+      "verbForms": {
+        "thirdPersonSingular": "increases",
+        "pastSimple": "increased",
+        "pastParticiple": "increased"
+      }
+    },
+    {
+      "id": "en-a2-091",
+      "word": "instead",
+      "meaning": "yerine",
+      "example": "Let's walk instead of taking the bus.",
+      "translation": "Otobüse binmek yerine yürüyelim.",
+      "partOfSpeech": "adverb",
+      "category": "communication"
+    },
+    {
+      "id": "en-a2-092",
+      "word": "introduce",
+      "meaning": "tanıtmak; tanıştırmak",
+      "example": "Let me introduce my friend to you.",
+      "translation": "Sana arkadaşımı tanıştırayım.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "introduces",
+        "pastSimple": "introduced",
+        "pastParticiple": "introduced"
+      }
+    },
+    {
+      "id": "en-a2-093",
+      "word": "local",
+      "meaning": "yerel; yöresel",
+      "example": "We buy vegetables from the local market.",
+      "translation": "Sebzeleri yerel pazardan alırız.",
+      "partOfSpeech": "adjective",
+      "category": "places"
+    },
+    {
+      "id": "en-a2-094",
+      "word": "necessary",
+      "meaning": "gerekli; zorunlu",
+      "example": "It is necessary to bring your student card.",
+      "translation": "Öğrenci kartını getirmen gerekiyor.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-095",
+      "word": "notice",
+      "meaning": "fark etmek; duyuru",
+      "example": "Did you notice the new sign?",
+      "translation": "Yeni tabelayı fark ettin mi?",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "notices",
+        "pastSimple": "noticed",
+        "pastParticiple": "noticed"
+      }
+    },
+    {
+      "id": "en-a2-096",
+      "word": "opportunity",
+      "meaning": "fırsat; imkân",
+      "example": "This course is a good opportunity to practise English.",
+      "translation": "Bu kurs İngilizce pratik yapmak için iyi bir fırsat.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "opportunities"
+    },
+    {
+      "id": "en-a2-097",
+      "word": "organize",
+      "meaning": "düzenlemek; organize etmek",
+      "example": "We need to organize the school trip.",
+      "translation": "Okul gezisini düzenlememiz gerekiyor.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "organizes",
+        "pastSimple": "organized",
+        "pastParticiple": "organized"
+      }
+    },
+    {
+      "id": "en-a2-098",
+      "word": "patient",
+      "meaning": "sabırlı",
+      "example": "Please be patient; the bus will arrive soon.",
+      "translation": "Lütfen sabırlı ol; otobüs yakında gelecek.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
+    },
+    {
+      "id": "en-a2-099",
+      "word": "perhaps",
+      "meaning": "belki",
+      "example": "Perhaps we can meet after school.",
+      "translation": "Belki okuldan sonra buluşabiliriz.",
+      "partOfSpeech": "adverb",
+      "category": "communication"
+    },
+    {
+      "id": "en-a2-100",
+      "word": "protect",
+      "meaning": "korumak",
+      "example": "Trees help protect the environment.",
+      "translation": "Ağaçlar çevreyi korumaya yardımcı olur.",
+      "partOfSpeech": "verb",
+      "category": "nature",
+      "verbForms": {
+        "thirdPersonSingular": "protects",
+        "pastSimple": "protected",
+        "pastParticiple": "protected"
+      }
     }
   ]
 }
