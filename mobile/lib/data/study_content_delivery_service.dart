@@ -42,7 +42,12 @@ abstract interface class StudyContentPackCache {
 }
 
 class SharedPreferencesStudyContentPackCache implements StudyContentPackCache {
+  SharedPreferencesStudyContentPackCache({this.maxEntries = 30})
+      : assert(maxEntries > 0);
+
   static const _prefix = 'wordmaster.content-pack-cache.';
+  static const _indexKey = '${_prefix}index';
+  final int maxEntries;
 
   @override
   Future<Map<String, dynamic>?> read(String contentId) async {
@@ -50,18 +55,57 @@ class SharedPreferencesStudyContentPackCache implements StudyContentPackCache {
     final key = _prefix + contentId;
     final encoded = preferences.getString(key);
     if (encoded == null) return null;
-    final decoded = jsonDecode(encoded);
-    if (decoded is! Map) {
-      await preferences.remove(key);
+    try {
+      final decoded = jsonDecode(encoded);
+      if (decoded is! Map ||
+          decoded['payload'] is! Map ||
+          decoded['cachedAt'] is! int) {
+        await _remove(preferences, contentId);
+        return null;
+      }
+      await _touch(preferences, contentId);
+      return Map<String, dynamic>.from(decoded['payload'] as Map);
+    } catch (_) {
+      await _remove(preferences, contentId);
       return null;
     }
-    return Map<String, dynamic>.from(decoded);
   }
 
   @override
   Future<void> write(String contentId, Map<String, dynamic> payload) async {
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(_prefix + contentId, jsonEncode(payload));
+    final now = DateTime.now().millisecondsSinceEpoch;
+    await preferences.setString(
+      _prefix + contentId,
+      jsonEncode({'cachedAt': now, 'payload': payload}),
+    );
+    await _touch(preferences, contentId);
+    final keys = _readIndex(preferences);
+    while (keys.length > maxEntries) {
+      final oldest = keys.removeAt(0);
+      await preferences.remove(_prefix + oldest);
+    }
+    await preferences.setStringList(_indexKey, keys);
+  }
+
+  List<String> _readIndex(SharedPreferences preferences) {
+    final keys = preferences.getStringList(_indexKey) ?? <String>[];
+    return keys.where((key) => key.isNotEmpty).toList();
+  }
+
+  Future<void> _touch(SharedPreferences preferences, String contentId) async {
+    final keys = _readIndex(preferences)..remove(contentId);
+    keys.add(contentId);
+    await preferences.setStringList(_indexKey, keys);
+  }
+
+  Future<void> _remove(
+    SharedPreferences preferences,
+    String contentId,
+  ) async {
+    await preferences.remove(_prefix + contentId);
+    final keys = _readIndex(preferences)..remove(contentId);
+    await preferences.setStringList(_indexKey, keys);
   }
 }
 
