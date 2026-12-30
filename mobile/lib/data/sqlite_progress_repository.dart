@@ -232,10 +232,13 @@ class SqliteProgressRepository implements ProgressRepository {
     final days = progress.completedActivityKeys
         .map((key) {
           if (key.length < 10) return null;
-          return DateTime.tryParse(key.substring(key.length - 10));
+          final parsed = DateTime.tryParse(key.substring(key.length - 10));
+          return parsed == null
+              ? null
+              : DateTime.utc(parsed.year, parsed.month, parsed.day);
         })
         .whereType<DateTime>()
-        .map((date) => DateTime(date.year, date.month, date.day))
+        .map((date) => DateTime.utc(date.year, date.month, date.day))
         .toSet()
         .toList()
       ..sort();
@@ -251,7 +254,7 @@ class SqliteProgressRepository implements ProgressRepository {
     final latestDay = days.last;
     final existingLastDay = progress.lastStudyDate == null
         ? null
-        : DateTime(
+        : DateTime.utc(
             progress.lastStudyDate!.year,
             progress.lastStudyDate!.month,
             progress.lastStudyDate!.day,
