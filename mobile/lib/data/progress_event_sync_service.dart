@@ -2,8 +2,13 @@ import 'sqlite_progress_repository.dart';
 import 'cloud_progress_event_repository.dart';
 
 class EventSyncResult {
-  const EventSyncResult({required this.uploadedCount});
+  const EventSyncResult({
+    required this.uploadedCount,
+    required this.downloadedCount,
+  });
+
   final int uploadedCount;
+  final int downloadedCount;
 }
 
 class ProgressEventSyncService {
@@ -14,7 +19,11 @@ class ProgressEventSyncService {
   })  : _local = localRepository,
         _cloud = cloudRepository {
     if (batchSize < 1 || batchSize > 500) {
-      throw ArgumentError.value(batchSize, 'batchSize', 'Must be between 1 and 500.');
+      throw ArgumentError.value(
+        batchSize,
+        'batchSize',
+        'Must be between 1 and 500.',
+      );
     }
   }
 
@@ -22,13 +31,12 @@ class ProgressEventSyncService {
   final CloudProgressEventRepository _cloud;
   final int batchSize;
 
-  /// Upload bounded batches and acknowledge each only after server success.
-  /// A failed batch remains pending; already acknowledged batches stay complete.
+  /// Upload local events, then download and apply the complete cloud event
+  /// history. Event IDs are retained locally so repeated syncs are idempotent.
   Future<EventSyncResult> syncPendingEvents() async {
     final pending = await _local.loadPendingEvents();
-    if (pending.isEmpty) return const EventSyncResult(uploadedCount: 0);
-
     var uploadedCount = 0;
+
     for (var start = 0; start < pending.length; start += batchSize) {
       final end = (start + batchSize < pending.length)
           ? start + batchSize
@@ -38,6 +46,12 @@ class ProgressEventSyncService {
       await _local.markEventsUploaded(batch.map((event) => event.id));
       uploadedCount += batch.length;
     }
-    return EventSyncResult(uploadedCount: uploadedCount);
+
+    final cloudEvents = await _cloud.loadEvents();
+    final downloadedCount = await _local.mergeRemoteEvents(cloudEvents);
+    return EventSyncResult(
+      uploadedCount: uploadedCount,
+      downloadedCount: downloadedCount,
+    );
   }
 }
