@@ -501,7 +501,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
     final dailyTargetSeconds = widget.dailyGoal * 60;
     final dailyGoalProgress = dailyTargetSeconds == 0
         ? 0.0
-        : (todayStudySeconds / dailyTargetSeconds).clamp(0.0, 1.0);
+        : (todayStudySeconds / dailyTargetSeconds).clamp(0.0, 1.0).toDouble();
     final studiedMinutes = todayStudySeconds ~/ 60;
     final remainingMinutes = ((dailyTargetSeconds - todayStudySeconds).clamp(0, dailyTargetSeconds) / 60).ceil();
     return Card(
