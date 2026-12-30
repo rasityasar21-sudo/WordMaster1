@@ -75,9 +75,11 @@ void main() {
   test('copies legacy database and WAL while preserving the source', () async {
     final source = File(p.join(tempDirectory.path, 'old.db'));
     final sourceWal = File('${source.path}-wal');
+    final sourceJournal = File('${source.path}-journal');
     final destination = p.join(tempDirectory.path, 'profiles', 'guest.db');
     await source.writeAsBytes([1, 2, 3, 4]);
     await sourceWal.writeAsBytes([5, 6, 7]);
+    await sourceJournal.writeAsBytes([8, 9]);
 
     final migrated = await migrator.migrate(
       legacyDatabasePath: source.path,
@@ -87,8 +89,10 @@ void main() {
     expect(migrated, isTrue);
     expect(await File(destination).readAsBytes(), [1, 2, 3, 4]);
     expect(await File('$destination-wal').readAsBytes(), [5, 6, 7]);
+    expect(await File('$destination-journal').readAsBytes(), [8, 9]);
     expect(await source.readAsBytes(), [1, 2, 3, 4]);
     expect(await sourceWal.readAsBytes(), [5, 6, 7]);
+    expect(await sourceJournal.readAsBytes(), [8, 9]);
     expect(await File('$destination.legacy_migrated').exists(), isTrue);
   });
 
