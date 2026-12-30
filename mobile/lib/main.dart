@@ -480,10 +480,11 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         throw StateError('Misafir ilerlemesini aktarmak için önce hesabına giriş yap.');
       }
       final profiles = await session.registry.listProfiles();
-      final guestProfile = profiles.where((profile) => profile.isGuest).firstOrNull;
-      if (guestProfile == null) {
+      final guestProfiles = profiles.where((profile) => profile.isGuest).toList();
+      if (guestProfiles.isEmpty) {
         throw StateError('Bu cihazda aktarılabilecek misafir profili bulunamadı.');
       }
+      final guestProfile = guestProfiles.first;
       final guestRepository = await SqliteProgressRepository.open(
         databasePath: session.registry.progressDatabasePathFor(guestProfile),
       );
