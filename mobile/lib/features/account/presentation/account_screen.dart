@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../data/auth_repository.dart';
+import '../../../data/sqlite_progress_repository.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({
@@ -90,12 +91,14 @@ class _AccountScreenState extends State<AccountScreen> {
             ? 'Gönderilmeyi bekleyen yeni kayıt yok.'
             : '$count öğrenme kaydı güvenli şekilde eşitlendi.';
       });
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
         _isSyncing = false;
         _isError = true;
-        _message = 'Senkronizasyon tamamlanamadı. Kayıtlar bu cihazda korunuyor; tekrar deneyebilirsin.';
+        _message = error is ProgressAccountMismatchException
+            ? error.toString()
+            : 'Senkronizasyon tamamlanamadı. Kayıtlar bu cihazda korunuyor; tekrar deneyebilirsin.';
       });
     }
   }
