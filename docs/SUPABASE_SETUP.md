@@ -19,7 +19,7 @@ The migration creates:
 - `user_learning_settings`: private learning preferences.
 - `user_progress_events`: append-only, user-scoped event history with unique `(user_id, event_id)` keys.
 
-Row Level Security is enabled on all three tables. Policies scope reads and writes to the authenticated user's own UUID. The app must use the publishable key; authorization is enforced by the user's session and RLS, not by hiding a client key.
+Row Level Security is enabled on all four tables. Policies scope reads and writes to the authenticated user's own UUID. The app must use the publishable key; authorization is enforced by the user's session and RLS, not by hiding a client key.
 
 ## 3. Configure a local build
 
