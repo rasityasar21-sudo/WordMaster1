@@ -244,6 +244,29 @@ class WordPracticePlanner {
   }
 }
 
+
+/// Returns the most recently reviewed words for a compact learning-history view.
+/// Words without a review timestamp are excluded; ties use a stable word ID.
+class WordLearningHistoryPlanner {
+  const WordLearningHistoryPlanner._();
+
+  static List<WordReviewState> latest({
+    required Iterable<WordReviewState> states,
+    int limit = 10,
+  }) {
+    if (limit <= 0) return const [];
+    final reviewed = states
+        .where((state) => state.lastReviewedAt != null)
+        .toList()
+      ..sort((a, b) {
+        final timeOrder = b.lastReviewedAt!.compareTo(a.lastReviewedAt!);
+        if (timeOrder != 0) return timeOrder;
+        return a.wordId.compareTo(b.wordId);
+      });
+    return List.unmodifiable(reviewed.take(limit));
+  }
+}
+
 /// A transparent daily workload suggestion. It is a heuristic, not a
 /// prediction of learning ability; learners can still choose any activity.
 class DailyStudyPlan {
