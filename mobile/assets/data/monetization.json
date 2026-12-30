@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "product_configuration_draft",
+  "currency": null,
+  "prices": null,
+  "plans": [
+    {
+      "id": "free",
+      "name": "WordMaster Free",
+      "billing": "none",
+      "features": {
+        "reviewedStarterContent": true,
+        "dailyPractice": true,
+        "basicQuizzes": true,
+        "basicProgress": true,
+        "advancedStudyPlans": false,
+        "detailedReports": false,
+        "aiTutor": false
+      }
+    },
+    {
+      "id": "premium",
+      "name": "WordMaster Premium",
+      "billing": "subscription",
+      "features": {
+        "reviewedStarterContent": true,
+        "dailyPractice": true,
+        "basicQuizzes": true,
+        "basicProgress": true,
+        "advancedStudyPlans": true,
+        "detailedReports": true,
+        "aiTutor": true
+      }
+    }
+  ],
+  "implementationNote": "This file describes proposed product entitlements only. It does not activate billing or grant Premium access. Production entitlements must be verified by a trusted backend using valid store purchase records."
+}
