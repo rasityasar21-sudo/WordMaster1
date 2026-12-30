@@ -375,7 +375,7 @@ class _ChoiceCard extends StatelessWidget {
   }
 }
 
-class LearningHomeScreen extends StatelessWidget {
+class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
     super.key,
     required this.language,
@@ -389,6 +389,21 @@ class LearningHomeScreen extends StatelessWidget {
   final int dailyGoal;
   final ProgressRepository repository;
 
+  @override
+  State<LearningHomeScreen> createState() => _LearningHomeScreenState();
+}
+
+class _LearningHomeScreenState extends State<LearningHomeScreen> {
+  late Future<List<StudyWord>> _wordsFuture;
+  late Future<LearnerProgress> _progressFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _wordsFuture = _loadWords();
+    _progressFuture = widget.repository.load();
+  }
+
   Future<List<StudyWord>> _loadWords() async {
     final source = await rootBundle
         .loadString('assets/data/content/en_tr_a1_starter.json');
@@ -399,12 +414,90 @@ class LearningHomeScreen extends StatelessWidget {
         .toList(growable: false);
   }
 
+  Future<void> _openVocabularySession(List<StudyWord> words) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: words,
+          repository: widget.repository,
+          activityId: 'en_tr_a1_starter',
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _progressFuture = widget.repository.load());
+  }
+
+  Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot) {
+    if (snapshot.connectionState != ConnectionState.done || !snapshot.hasData) {
+      return const Card(
+        elevation: 0,
+        child: Padding(
+          padding: EdgeInsets.all(18),
+          child: LinearProgressIndicator(),
+        ),
+      );
+    }
+
+    final progress = snapshot.data!;
+    final level = LearnerLevel.fromTotalXp(progress.totalXp);
+    return Card(
+      elevation: 0,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Seviye ${level.level}',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                Text(
+                  '${progress.totalXp} XP',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            LinearProgressIndicator(value: level.progress),
+            const SizedBox(height: 7),
+            Text(
+              '${level.xpIntoLevel} / ${level.xpForNextLevel} XP • sonraki seviye',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const Divider(height: 24),
+            Row(
+              children: [
+                const Icon(Icons.local_fire_department_outlined),
+                const SizedBox(width: 7),
+                Text('Çalışma serisi: ${progress.currentStreak} gün'),
+                const Spacer(),
+                const Icon(Icons.replay_circle_filled_outlined),
+                const SizedBox(width: 6),
+                Text('Tekrar: ${progress.dueReviewCount}'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('WordMaster')),
       body: FutureBuilder<List<StudyWord>>(
-        future: _loadWords(),
+        future: _wordsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
@@ -426,13 +519,19 @@ class LearningHomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                '${language.nativeName} • $level • Günde $dailyGoal dakika',
+                '${widget.language.nativeName} • ${widget.level} • Günde ${widget.dailyGoal} dakika',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
+              FutureBuilder<LearnerProgress>(
+                future: _progressFuture,
+                builder: (context, progressSnapshot) =>
+                    _progressCard(progressSnapshot),
+              ),
+              const SizedBox(height: 12),
               Card(
                 elevation: 0,
                 child: Padding(
@@ -453,17 +552,7 @@ class LearningHomeScreen extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton.icon(
-                          onPressed: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => VocabularySessionScreen(
-                                  words: words,
-                                  repository: repository,
-                                  activityId: 'en_tr_a1_starter',
-                                ),
-                              ),
-                            );
-                          },
+                          onPressed: () => _openVocabularySession(words),
                           icon: const Icon(Icons.play_arrow_rounded),
                           label: const Text('Kelime çalışmasına başla'),
                         ),
