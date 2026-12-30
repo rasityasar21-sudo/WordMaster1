@@ -108,7 +108,7 @@ void main() {
     final next = await switchFuture;
     expect(switched, isTrue);
     expect(session.activeProfile.authUserId, 'account-b');
-    expect(next, same(session.progressRepository));
+    expect(identical(next, session.progressRepository), isTrue);
   });
 
   test('same-profile switch does not reopen or close the repository', () async {
@@ -116,7 +116,7 @@ void main() {
       authUserId: null,
       accountDisplayName: 'Guest',
     );
-    expect(result, same(repository));
-    expect(session.progressRepository, same(repository));
+    expect(identical(result, repository), isTrue);
+    expect(identical(session.progressRepository, repository), isTrue);
   });
 }
