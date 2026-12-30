@@ -12,6 +12,9 @@ create table if not exists public.user_progress_events (
   primary key (user_id, event_id)
 );
 
+create index if not exists user_progress_events_received_at_idx
+  on public.user_progress_events (user_id, received_at, event_id);
+
 alter table public.user_progress_events enable row level security;
 
 drop policy if exists "Users can read their own progress events"
