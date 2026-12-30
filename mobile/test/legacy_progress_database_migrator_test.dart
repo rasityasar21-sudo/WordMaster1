@@ -54,6 +54,23 @@ void main() {
     expect(await destination.readAsBytes(), [9]);
   });
 
+  test('recovers an interrupted copy from the untouched source', () async {
+    final source = File(p.join(tempDirectory.path, 'old.db'));
+    final destination = File(p.join(tempDirectory.path, 'guest.db'));
+    await source.writeAsBytes([1, 2, 3]);
+    await destination.writeAsBytes([8, 8]);
+    // No completion marker simulates a process interrupted before commit.
+    final migrated = await migrator.migrate(
+      legacyDatabasePath: source.path,
+      guestDatabasePath: destination.path,
+    );
+
+    expect(migrated, isTrue);
+    expect(await destination.readAsBytes(), [1, 2, 3]);
+    expect(await source.readAsBytes(), [1, 2, 3]);
+    expect(await File('${destination.path}.legacy_migrated').exists(), isTrue);
+  });
+
   test('returns false when there is no legacy database', () async {
     final migrated = await migrator.migrate(
       legacyDatabasePath: p.join(tempDirectory.path, 'missing.db'),
