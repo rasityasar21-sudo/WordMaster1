@@ -8,7 +8,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Hangi dili öğrenmek istiyorsun?'), findsOneWidget);
-    expect(find.text('İngilizce'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
     expect(find.text('Devam et'), findsOneWidget);
   });
 
@@ -17,7 +17,7 @@ void main() {
     await tester.pumpWidget(const WordMasterApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('İngilizce'));
+    await tester.tap(find.text('English'));
     await tester.tap(find.text('Devam et'));
     await tester.pumpAndSettle();
 
