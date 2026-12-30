@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
 import '../learning_engine.dart';
 import 'legacy_progress_database_migrator.dart';
 import 'local_profile_registry.dart';
@@ -38,7 +39,7 @@ class ProfiledProgressStartup {
     );
     final migrator = const LegacyProgressDatabaseMigrator();
     final legacyDatabaseExists = await File(oldDatabasePath).exists();
-    LocalLearningProfile? legacyOwnerProfile;
+    late final LocalLearningProfile legacyOwnerProfile;
 
     if (legacyDatabaseExists) {
       final legacyOwnerId = await migrator.readBoundAccountId(
