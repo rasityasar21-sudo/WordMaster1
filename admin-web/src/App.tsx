@@ -124,11 +124,16 @@ export default function App() {
       try { parsed = JSON.parse(payload) } catch { throw new Error('JSON biçimi geçersiz.') }
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('İçerik paketi JSON nesnesi olmalı.')
       if ((parsed as Record<string, unknown>).contentId !== selected.content_id) throw new Error('contentId, seçili paket kimliğiyle eşleşmeli.')
+      const nextPayload = {
+        ...(parsed as Record<string, unknown>),
+        status: 'draft',
+        reviewRequiredBeforePublication: true,
+      }
       const { error } = await client.rpc('create_learning_content_pack_draft', {
         p_content_id: selected.content_id, p_version: selected.version + 1,
         p_learning_language: selected.learning_language,
         p_explanation_language: selected.explanation_language,
-        p_cefr_level: selected.cefr_level, p_payload: parsed,
+        p_cefr_level: selected.cefr_level, p_payload: nextPayload,
       })
       if (error) throw error
       setMessage('Yeni sürüm taslağı oluşturuldu. Önceki sürüm değişmeden korundu.')
