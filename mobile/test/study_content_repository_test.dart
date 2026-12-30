@@ -54,7 +54,7 @@ void main() {
     final words = await repository.loadStarterWords();
     final categories = words.map((word) => word.category).toSet();
 
-    expect(words.length, 146);
+    expect(words.length, 169);
     expect(categories, containsAll([
       'transport',
       'places',
@@ -82,7 +82,7 @@ void main() {
 
     expect(foodWords, isNotEmpty);
     expect(foodWords.every((word) => word.category == 'food_drink'), isTrue);
-    expect(words.length, 146);
+    expect(words.length, 169);
     expect(words.first.category, 'food_drink');
   });
 
@@ -123,7 +123,7 @@ void main() {
     final pack = jsonDecode(source) as Map<String, dynamic>;
     final audit = repository.auditContentPack(pack);
 
-    expect(audit.wordCount, 146);
+    expect(audit.wordCount, 169);
     expect(audit.issues, hasLength(2), reason: 'The vocabulary entries should pass the schema audit; only editorial approval is pending.');
     expect(audit.isPublishable, isFalse);
     expect(audit.issues, contains('Content pack must have approved status.'));
