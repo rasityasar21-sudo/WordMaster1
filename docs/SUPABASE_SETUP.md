@@ -8,12 +8,16 @@ Create a project in the Supabase dashboard. Keep the project URL and publishable
 
 ## 2. Apply the database migration
 
-Run the SQL in `supabase/migrations/202612300001_initial_user_data.sql` in the project's SQL Editor, or apply it with the Supabase CLI.
+Run both SQL migrations in order in the project's SQL Editor, or apply them with the Supabase CLI:
+
+1. `supabase/migrations/202612300001_initial_user_data.sql`
+2. `supabase/migrations/202612300002_progress_events.sql`
 
 The migration creates:
 - `user_profiles`: minimal user profile row.
 - `user_progress_snapshots`: private progress JSON snapshot.
 - `user_learning_settings`: private learning preferences.
+- `user_progress_events`: append-only, user-scoped learning event inbox with unique `(user_id, event_id)` keys.
 
 Row Level Security is enabled on all three tables. Policies scope reads and writes to the authenticated user's own UUID. The app must use the publishable key; authorization is enforced by the user's session and RLS, not by hiding a client key.
 
@@ -35,7 +39,9 @@ Do not replace the publishable key with a service-role or secret key. Do not com
 - `AuthRepository` and `SupabaseAuthRepository` provide sign-up, sign-in, sign-out and auth-state access.
 - The home screen exposes an account page when Supabase is configured. It supports email/password sign-up and sign-in, plus sign-out.
 - `CloudProgressRepository` reads and writes only the current authenticated user's progress snapshot.
-- Cloud persistence is not yet automatically connected to the local progress repository. Conflict resolution, background sync, password reset, email confirmation UX, and deep-link handling remain future work.
+- The account screen now offers a manual event sync action for signed-in users. Pending SQLite events are uploaded with an idempotent upsert; local rows are marked uploaded only after Supabase accepts the request.
+- Event sync requires both SQL migrations to be applied to the configured Supabase project. It is manual, not background or automatic yet.
+- Snapshot sync/conflict resolution, retry scheduling, password reset, email confirmation UX, and deep-link handling remain future work.
 - The SQL migration has been committed but has not been applied to a live Supabase project in this repository workflow.
 
 ## Security checklist before public release
