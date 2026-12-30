@@ -194,12 +194,12 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                           value: '$_knownCount',
                           icon: Icons.check_circle_outline,
                         ),
-                        _ResultMetric(
+                        ResultMetric(
                           label: 'Tekrar',
                           value: '$_againCount',
                           icon: Icons.replay_rounded,
                         ),
-                        _ResultMetric(
+                        ResultMetric(
                           label: 'Kazanılan XP',
                           value: '+$_earnedXp',
                           icon: Icons.bolt_rounded,
