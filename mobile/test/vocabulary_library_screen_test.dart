@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/vocabulary/presentation/vocabulary_library_screen.dart';
+import 'package:wordmaster/learning_engine.dart';
 import 'package:wordmaster/models/study_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
@@ -115,4 +116,33 @@ void main() {
     expect(find.text('house'), findsOneWidget);
     expect(find.text('apple'), findsNothing);
   });
+
+  testWidgets('library shows saved review history for a word', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        correctCount: 3,
+        againCount: 1,
+        lastReviewedAt: DateTime(2026, 12, 29),
+        dueAt: DateTime(2026, 12, 30),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('4 değerlendirme'), findsOneWidget);
+    expect(find.textContaining('1 tekrar yanıtı'), findsOneWidget);
+    expect(find.textContaining('1 anlam tekrar bekliyor'), findsOneWidget);
+    expect(find.text('Henüz çalışılmadı'), findsOneWidget);
+  });
+
 }
