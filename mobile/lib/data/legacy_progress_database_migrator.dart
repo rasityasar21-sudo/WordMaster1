@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
 
 /// Copies the pre-profile SQLite progress database into the guest profile.
 ///
@@ -9,6 +10,38 @@ import 'package:path/path.dart' as p;
 /// transactions remain visible when the destination is opened.
 class LegacyProgressDatabaseMigrator {
   const LegacyProgressDatabaseMigrator();
+
+  /// Reads the old database's account owner without changing its contents.
+  /// A null result means the database is unbound (or does not exist).
+  Future<String?> readBoundAccountId({
+    required String legacyDatabasePath,
+  }) async {
+    if (!await File(legacyDatabasePath).exists()) return null;
+    final database = await openDatabase(
+      legacyDatabasePath,
+      readOnly: true,
+      singleInstance: false,
+    );
+    try {
+      final tables = await database.rawQuery(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
+        ['app_metadata'],
+      );
+      if (tables.isEmpty) return null;
+      final rows = await database.query(
+        'app_metadata',
+        columns: ['value'],
+        where: 'key = ?',
+        whereArgs: ['sync_account_id'],
+        limit: 1,
+      );
+      if (rows.isEmpty) return null;
+      final value = rows.single['value'] as String?;
+      return value == null || value.isEmpty ? null : value;
+    } finally {
+      await database.close();
+    }
+  }
 
   Future<bool> migrate({
     required String legacyDatabasePath,
