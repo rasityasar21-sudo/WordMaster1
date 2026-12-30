@@ -834,22 +834,15 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     final grammarAccuracy = todayStats.grammarAccuracy;
     final recallAnalytics =
         WordRecallAnalytics.fromStates(progress.reviewStates.values);
-    final difficultWords = words.where((word) {
-      final state = progress.reviewStates[word.id];
-      if (state == null) return false;
-      final attempts = state.correctCount + state.againCount;
-      return attempts >= 3 && state.againCount >= 2;
-    }).toList()
-      ..sort((a, b) {
-        final aScore = WordDifficultyAssessment.fromState(
-          progress.reviewStates[a.id]!,
-        ).score;
-        final bScore = WordDifficultyAssessment.fromState(
-          progress.reviewStates[b.id]!,
-        ).score;
-        return bScore.compareTo(aScore);
-      });
-    final priorityWords = difficultWords.take(5).toList(growable: false);
+    final priorityStates = WordPracticePlanner.select(
+      states: progress.reviewStates.values,
+      limit: 5,
+    );
+    final wordsById = {for (final word in words) word.id: word};
+    final priorityWords = priorityStates
+        .map((state) => wordsById[state.wordId])
+        .whereType<StudyWord>()
+        .toList(growable: false);
     return Card(
       elevation: 0,
       child: Padding(
