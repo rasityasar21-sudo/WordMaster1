@@ -27,6 +27,7 @@ import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
+import 'features/vocabulary/presentation/vocabulary_library_screen.dart';
 
 export 'models/study_content.dart';
 export 'features/learning/presentation/vocabulary_session_screen.dart';
@@ -749,6 +750,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     await _runAutomaticSync();
   }
 
+  Future<void> _openVocabularyLibrary(List<StudyWord> words) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularyLibraryScreen(words: words),
+      ),
+    );
+  }
+
   Future<void> _openGrammarLesson() async {
     try {
       final lessons = await const GrammarContentRepository().loadLessons();
@@ -1456,6 +1465,42 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           onPressed: () => _openVocabularySession(words),
                           icon: const Icon(Icons.play_arrow_rounded),
                           label: const Text('Önerilen yeni kelimeleri öğren'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.search_rounded),
+                          SizedBox(width: 9),
+                          Text(
+                            'Kelime kütüphanesi',
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      const Text('Kelimeleri ara, kategorilere göre filtrele ve farklı anlamlarını incele.'),
+                      const SizedBox(height: 14),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => _openVocabularyLibrary(words),
+                          icon: const Icon(Icons.manage_search),
+                          label: const Text('Kelimeleri keşfet'),
                         ),
                       ),
                     ],
