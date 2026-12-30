@@ -34,6 +34,13 @@ class SqliteProgressRepository implements ProgressRepository {
   final Database _database;
   final String _deviceId;
   InMemoryProgressRepository _delegate;
+  Future<void> _writeQueue = Future<void>.value();
+
+  Future<T> _serializeWrite<T>(Future<T> Function() operation) {
+    final result = _writeQueue.then((_) => operation());
+    _writeQueue = result.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return result;
+  }
 
   static Future<SqliteProgressRepository> open({
     String? databasePath,
@@ -307,6 +314,7 @@ class SqliteProgressRepository implements ProgressRepository {
   /// Applies previously unseen events from other devices without creating
   /// duplicate outbound events. Snapshot and imported event IDs commit together.
   Future<int> mergeRemoteEvents(Iterable<ProgressSyncEvent> remoteEvents) async {
+    return _serializeWrite(() async {
     final knownEvents = await loadKnownEvents();
     final incoming = <ProgressSyncEvent>[];
     for (final event in remoteEvents) {
@@ -442,6 +450,8 @@ class SqliteProgressRepository implements ProgressRepository {
     });
     _delegate = nextDelegate;
     return incoming.length;
+  
+    });
   }
 
   Future<int> get pendingEventCount async {
@@ -456,6 +466,7 @@ class SqliteProgressRepository implements ProgressRepository {
 
   @override
   Future<void> saveWordReview(WordReviewState state) async {
+    return _serializeWrite(() async {
     final before = await _delegate.load();
     try {
       await _delegate.saveWordReview(state);
@@ -474,6 +485,8 @@ class SqliteProgressRepository implements ProgressRepository {
       _delegate = InMemoryProgressRepository(initial: before);
       rethrow;
     }
+  
+    });
   }
 
   @override
@@ -482,6 +495,7 @@ class SqliteProgressRepository implements ProgressRepository {
     required Duration duration,
     required DateTime completedAt,
   }) async {
+    return _serializeWrite(() async {
     final before = await _delegate.load();
     try {
       final result = await _delegate.recordStudyDuration(
@@ -501,6 +515,8 @@ class SqliteProgressRepository implements ProgressRepository {
       _delegate = InMemoryProgressRepository(initial: before);
       rethrow;
     }
+  
+    });
   }
 
   @override
@@ -511,6 +527,7 @@ class SqliteProgressRepository implements ProgressRepository {
     required int correctAnswers,
     required DateTime completedAt,
   }) async {
+    return _serializeWrite(() async {
     final before = await _delegate.load();
     try {
       final result = await _delegate.recordLearningResult(
@@ -534,6 +551,8 @@ class SqliteProgressRepository implements ProgressRepository {
       _delegate = InMemoryProgressRepository(initial: before);
       rethrow;
     }
+  
+    });
   }
 
   @override
@@ -542,6 +561,7 @@ class SqliteProgressRepository implements ProgressRepository {
     required String activityId,
     required DateTime completedAt,
   }) async {
+    return _serializeWrite(() async {
     final before = await _delegate.load();
     try {
       final result = await _delegate.completeActivity(
@@ -561,6 +581,8 @@ class SqliteProgressRepository implements ProgressRepository {
       _delegate = InMemoryProgressRepository(initial: before);
       rethrow;
     }
+  
+    });
   }
 
   Future<void> close() => _database.close();
