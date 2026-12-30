@@ -53,6 +53,96 @@ void main() {
     });
   });
 
+
+  group('ReviewQueuePlanner', () {
+    final now = DateTime.utc(2026, 12, 30, 12);
+
+    test('excludes future reviews and prioritizes overdue cards', () {
+      final states = [
+        WordReviewState(
+          wordId: 'future',
+          dueAt: now.add(const Duration(hours: 1)),
+        ),
+        WordReviewState(
+          wordId: 'recently-overdue',
+          dueAt: now.subtract(const Duration(hours: 1)),
+        ),
+        WordReviewState(
+          wordId: 'long-overdue',
+          dueAt: now.subtract(const Duration(days: 3)),
+        ),
+      ];
+
+      final queue = ReviewQueuePlanner.selectDue(states: states, now: now);
+
+      expect(queue.map((state) => state.wordId),
+          ['long-overdue', 'recently-overdue']);
+    });
+
+    test('prioritizes difficult cards when due times are equal', () {
+      final dueAt = now.subtract(const Duration(days: 1));
+      final states = [
+        WordReviewState(wordId: 'easy', dueAt: dueAt, easeFactor: 2.8),
+        WordReviewState(
+          wordId: 'difficult',
+          dueAt: dueAt,
+          easeFactor: 1.7,
+          againCount: 3,
+        ),
+        WordReviewState(
+          wordId: 'somewhat-difficult',
+          dueAt: dueAt,
+          easeFactor: 2.1,
+          againCount: 1,
+        ),
+      ];
+
+      final queue = ReviewQueuePlanner.selectDue(states: states, now: now);
+
+      expect(queue.map((state) => state.wordId),
+          ['difficult', 'somewhat-difficult', 'easy']);
+    });
+
+    test('applies a maximum queue size and handles invalid limits', () {
+      final states = List.generate(
+        5,
+        (index) => WordReviewState(
+          wordId: 'word-$index',
+          dueAt: now.subtract(Duration(days: index + 1)),
+        ),
+      );
+
+      expect(
+        ReviewQueuePlanner.selectDue(
+          states: states,
+          now: now,
+          limit: 2,
+        ),
+        hasLength(2),
+      );
+      expect(
+        ReviewQueuePlanner.selectDue(
+          states: states,
+          now: now,
+          limit: 0,
+        ),
+        isEmpty,
+      );
+    });
+
+    test('uses stable word ID ordering for exact ties', () {
+      final dueAt = now.subtract(const Duration(days: 1));
+      final states = [
+        WordReviewState(wordId: 'zebra', dueAt: dueAt),
+        WordReviewState(wordId: 'apple', dueAt: dueAt),
+      ];
+
+      final queue = ReviewQueuePlanner.selectDue(states: states, now: now);
+
+      expect(queue.map((state) => state.wordId), ['apple', 'zebra']);
+    });
+  });
+
   group('LearnerLevel', () {
     test('starts at level one with a bounded progress value', () {
       final level = LearnerLevel.fromTotalXp(0);
