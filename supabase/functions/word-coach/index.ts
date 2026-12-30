@@ -105,6 +105,7 @@ Deno.serve(async (request: Request) => {
         "Authorization": "Bearer " + openAiKey,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(25_000),
       body: JSON.stringify({
         model,
         temperature: 0.25,
@@ -120,8 +121,7 @@ Deno.serve(async (request: Request) => {
     });
 
     if (!aiResponse.ok) {
-      const details = await aiResponse.text();
-      console.error("AI provider error", aiResponse.status, details.slice(0, 500));
+      console.error("AI provider request failed with status", aiResponse.status);
       return jsonResponse({ error: "AI yanıtı şu anda oluşturulamıyor. Daha sonra tekrar dene." }, 502);
     }
 
