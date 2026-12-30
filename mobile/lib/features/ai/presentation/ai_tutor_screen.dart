@@ -168,3 +168,103 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
     );
   }
 }
+
+
+/// Shown when the app has not been connected to a Supabase AI environment.
+class AiTutorSetupScreen extends StatelessWidget {
+  const AiTutorSetupScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('AI İngilizce koçu')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Icon(Icons.auto_awesome_rounded,
+              size: 42, color: theme.colorScheme.primary),
+          const SizedBox(height: 12),
+          Text('AI koçu uygulamaya eklendi',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+              )),
+          const SizedBox(height: 8),
+          const Text(
+            'Gerçek AI yanıtlarını güvenli şekilde açmak için sunucu bağlantısı '
+            'henüz yapılandırılmalı. Bu ekran sahte yanıt üretmez.',
+          ),
+          const SizedBox(height: 20),
+          const _AiSetupStep(
+            number: '1',
+            title: 'Supabase projesi',
+            detail: 'WordMaster için bir Supabase projesi ve uygulama anahtarları gerekir.',
+          ),
+          const _AiSetupStep(
+            number: '2',
+            title: 'Sunucu AI anahtarı',
+            detail: 'OpenAI anahtarı yalnızca Supabase sunucu secret alanında tutulmalıdır; mobil uygulamaya eklenmemelidir.',
+          ),
+          const _AiSetupStep(
+            number: '3',
+            title: 'AI fonksiyonu ve veritabanı',
+            detail: 'word-coach Edge Function ve kota migration’ı dağıtılmalı, ardından uygulama Supabase ayarlarıyla derlenmelidir.',
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+            label: const Text('Öğrenmeye dön'),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Kurulum tamamlandığında bu bölüm kelime açıklaması, örnek cümle ve mini alıştırma modlarını kullanır.',
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AiSetupStep extends StatelessWidget {
+  const _AiSetupStep({
+    required this.number,
+    required this.title,
+    required this.detail,
+  });
+
+  final String number;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            radius: 16,
+            child: Text(number),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                )),
+                const SizedBox(height: 3),
+                Text(detail),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
