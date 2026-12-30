@@ -171,12 +171,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     if (_step == 2) {
-      if (_selectedCode != 'en' || _selectedLevel != 'A1') {
+      if (_selectedCode != 'en' || !const {'A1', 'A2'}.contains(_selectedLevel)) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'İlk örnek ders şu an İngilizce A1 için hazır. '
-              'Diğer dil ve seviyelerin içerikleri hazırlanıyor.',
+              'Şu anda İngilizce A1 ve A2 kelime paketleri kullanılabilir. '
+              'Diğer seviyeler içerikleri tamamlandığında açılacak.',
             ),
           ),
         );
@@ -538,12 +538,25 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   late Future<List<StudyWord>> _wordsFuture;
   late Future<LearnerProgress> _progressFuture;
 
+  Future<List<StudyWord>> _loadSelectedVocabularyPack() async {
+    final contentRepository = const StudyContentRepository();
+    final packs = await contentRepository.loadContentPacks(
+      learningLanguage: widget.language.code,
+      explanationLanguage: 'tr',
+      level: widget.level,
+    );
+    if (packs.isEmpty) {
+      throw StateError('Seçilen seviye için içerik paketi bulunamadı.');
+    }
+    return contentRepository.loadWordsForPack(packs.first);
+  }
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _activeRepository = widget.profileSession?.progressRepository ?? widget.repository;
-    _wordsFuture = const StudyContentRepository().loadStarterWords();
+    _wordsFuture = _loadSelectedVocabularyPack();
     _progressFuture = _activeRepository.load();
 
     final auth = widget.authRepository;
@@ -671,7 +684,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         builder: (_) => VocabularySessionScreen(
           words: selectedWords,
           repository: _activeRepository,
-          activityId: 'en_tr_a1_new_${DateTime.now().year}_${DateTime.now().month}_${DateTime.now().day}',
+          activityId: 'en_tr_${widget.level.toLowerCase()}_new_${DateTime.now().year}_${DateTime.now().month}_${DateTime.now().day}',
         ),
       ),
     );
