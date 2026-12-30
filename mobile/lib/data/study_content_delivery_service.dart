@@ -46,7 +46,7 @@ class SharedPreferencesStudyContentPackCache implements StudyContentPackCache {
       : assert(maxEntries > 0);
 
   static const _prefix = 'wordmaster.content-pack-cache.';
-  static const _indexKey = '${_prefix}index';
+  static const _indexKey = 'wordmaster.content-pack-cache.index';
   final int maxEntries;
 
   @override
