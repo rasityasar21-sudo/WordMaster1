@@ -70,6 +70,30 @@ void main() {
       expect(afterGap.progress.longestStreak, 1);
     });
 
+    test('backdated completion does not reduce the current streak', () async {
+      final repository = InMemoryProgressRepository();
+
+      await repository.completeActivity(
+        activity: LearningActivityType.vocabularyLesson,
+        activityId: 'lesson-1',
+        completedAt: DateTime(2026, 12, 29, 9),
+      );
+      await repository.completeActivity(
+        activity: LearningActivityType.vocabularyLesson,
+        activityId: 'lesson-2',
+        completedAt: DateTime(2026, 12, 30, 9),
+      );
+      final backdated = await repository.completeActivity(
+        activity: LearningActivityType.grammarLesson,
+        activityId: 'grammar-1',
+        completedAt: DateTime(2026, 12, 28, 9),
+      );
+
+      expect(backdated.progress.currentStreak, 2);
+      expect(backdated.progress.longestStreak, 2);
+      expect(backdated.progress.lastStudyDate, DateTime(2026, 12, 30));
+    });
+
     test('persists review state in repository snapshot', () async {
       final repository = InMemoryProgressRepository();
       final reviewed = const WordReviewState(wordId: 'apple')
