@@ -590,13 +590,13 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       MaterialPageRoute<void>(
         builder: (_) => VocabularySessionScreen(
           words: words,
-          repository: widget.repository,
+          repository: _activeRepository,
           activityId: 'en_tr_a1_starter',
         ),
       ),
     );
     if (!mounted) return;
-    setState(() => _progressFuture = widget.repository.load());
+    setState(() => _progressFuture = _activeRepository.load());
     await _runAutomaticSync();
   }
 
@@ -631,14 +631,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       MaterialPageRoute<void>(
         builder: (_) => VocabularySessionScreen(
           words: dueWords,
-          repository: widget.repository,
+          repository: _activeRepository,
           activityId: 'due_words_${now.year}_${now.month}_${now.day}',
           activityType: LearningActivityType.vocabularyReview,
         ),
       ),
     );
     if (!mounted) return;
-    setState(() => _progressFuture = widget.repository.load());
+    setState(() => _progressFuture = _activeRepository.load());
   }
 
   Future<void> _openGrammarLesson() async {
@@ -655,12 +655,12 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         MaterialPageRoute<void>(
           builder: (_) => GrammarLessonScreen(
             lesson: lessons.first,
-            repository: widget.repository,
+            repository: _activeRepository,
           ),
         ),
       );
       if (!mounted) return;
-      setState(() => _progressFuture = widget.repository.load());
+      setState(() => _progressFuture = _activeRepository.load());
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -683,7 +683,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {
-                    setState(() => _progressFuture = widget.repository.load());
+                    setState(() => _progressFuture = _activeRepository.load());
                   },
                   child: const Text('Yeniden dene'),
                 ),
