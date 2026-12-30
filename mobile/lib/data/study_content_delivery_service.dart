@@ -68,8 +68,13 @@ class StudyContentDeliveryService {
       try {
         final payload = await remote.loadPublishedPack(descriptor.contentId);
         if (payload != null) {
+          final matchesDescriptor =
+              payload['contentId'] == descriptor.contentId &&
+              payload['learningLanguage'] == descriptor.learningLanguage &&
+              payload['explanationLanguage'] == descriptor.explanationLanguage &&
+              payload['level'] == descriptor.level;
           final audit = _bundledRepository.auditContentPack(payload);
-          if (audit.isPublishable) {
+          if (matchesDescriptor && audit.isPublishable) {
             final rawWords = payload['words'] as List<dynamic>;
             final words = rawWords
                 .map((item) => StudyWord.fromJson(
