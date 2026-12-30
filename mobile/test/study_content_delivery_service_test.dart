@@ -3,6 +3,18 @@ import 'package:wordmaster/data/study_content_delivery_service.dart';
 import 'package:wordmaster/data/study_content_repository.dart';
 import 'package:wordmaster/models/study_content.dart';
 
+class _MemoryPackCache implements StudyContentPackCache {
+  final values = <String, Map<String, dynamic>>{};
+
+  @override
+  Future<Map<String, dynamic>?> read(String contentId) async => values[contentId];
+
+  @override
+  Future<void> write(String contentId, Map<String, dynamic> payload) async {
+    values[contentId] = Map<String, dynamic>.from(payload);
+  }
+}
+
 class _FakeRemoteSource implements RemoteStudyContentSource {
   _FakeRemoteSource(this.response);
 
@@ -53,6 +65,45 @@ void main() {
     final result = await delivery.loadPack(descriptor);
     expect(result.origin, StudyContentOrigin.remote);
     expect(result.words.single.word, 'journey');
+  });
+
+  test('uses a previously validated cached pack when offline', () async {
+    final cache = _MemoryPackCache();
+    final validPayload = <String, dynamic>{
+      'contentId': descriptor.contentId,
+      'learningLanguage': 'en',
+      'explanationLanguage': 'tr',
+      'level': 'A1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'cached-1',
+          'word': 'journey',
+          'meaning': 'yolculuk',
+          'example': 'The journey was long.',
+          'translation': 'Yolculuk uzundu.',
+          'partOfSpeech': 'noun',
+        },
+      ],
+    };
+    final online = StudyContentDeliveryService(
+      bundledRepository: repository,
+      remoteSource: _FakeRemoteSource((_) async => validPayload),
+      cache: cache,
+    );
+    final first = await online.loadPack(descriptor);
+    expect(first.origin, StudyContentOrigin.remote);
+    expect(cache.values, contains(descriptor.contentId));
+
+    final offline = StudyContentDeliveryService(
+      bundledRepository: repository,
+      remoteSource: _FakeRemoteSource((_) async => throw Exception('offline')),
+      cache: cache,
+    );
+    final second = await offline.loadPack(descriptor);
+    expect(second.origin, StudyContentOrigin.cache);
+    expect(second.words.single.word, 'journey');
   });
 
   test('rejects a remote pack with mismatched descriptor metadata', () async {
