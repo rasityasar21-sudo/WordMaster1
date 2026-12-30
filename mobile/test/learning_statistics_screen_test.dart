@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/features/progress/presentation/learning_statistics_screen.dart';
 import 'package:wordmaster/progress_repository.dart';
@@ -36,7 +37,7 @@ void main() {
     );
 
     expect(find.text('B1 seviyesi • Son 7 gün'), findsOneWidget);
-    expect(find.text('25 dk'), findsOneWidget);
+    expect(find.text('25 dk'), findsNWidgets(2));
     expect(find.text('8'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
