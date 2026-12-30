@@ -1750,6 +1750,298 @@
       "category": "nature",
       "countability": "countable",
       "pluralForm": "rivers"
+    },
+    {
+      "id": "en-a1-147",
+      "word": "bird",
+      "meaning": "kuş",
+      "example": "A bird is in the tree.",
+      "translation": "Ağaçta bir kuş var.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "birds"
+    },
+    {
+      "id": "en-a1-148",
+      "word": "cat",
+      "meaning": "kedi",
+      "example": "The cat is under the table.",
+      "translation": "Kedi masanın altında.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "cats"
+    },
+    {
+      "id": "en-a1-149",
+      "word": "dog",
+      "meaning": "köpek",
+      "example": "My dog likes to play.",
+      "translation": "Köpeğim oynamayı sever.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "dogs"
+    },
+    {
+      "id": "en-a1-150",
+      "word": "horse",
+      "meaning": "at",
+      "example": "The horse runs fast.",
+      "translation": "At hızlı koşar.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "horses"
+    },
+    {
+      "id": "en-a1-151",
+      "word": "sea",
+      "meaning": "deniz",
+      "example": "The sea is blue.",
+      "translation": "Deniz mavidir.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "seas"
+    },
+    {
+      "id": "en-a1-152",
+      "word": "mountain",
+      "meaning": "dağ",
+      "example": "That mountain is very high.",
+      "translation": "Şu dağ çok yüksek.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "mountains"
+    },
+    {
+      "id": "en-a1-153",
+      "word": "town",
+      "meaning": "kasaba",
+      "example": "I live in a small town.",
+      "translation": "Küçük bir kasabada yaşıyorum.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "towns"
+    },
+    {
+      "id": "en-a1-154",
+      "word": "city",
+      "meaning": "şehir",
+      "example": "Bursa is a city in Türkiye.",
+      "translation": "Bursa Türkiye'de bir şehirdir.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "cities"
+    },
+    {
+      "id": "en-a1-155",
+      "word": "country",
+      "meaning": "ülke",
+      "example": "Türkiye is my country.",
+      "translation": "Türkiye benim ülkem.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "countries"
+    },
+    {
+      "id": "en-a1-156",
+      "word": "map",
+      "meaning": "harita",
+      "example": "Look at the map.",
+      "translation": "Haritaya bak.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "maps"
+    },
+    {
+      "id": "en-a1-157",
+      "word": "sell",
+      "meaning": "satmak",
+      "example": "They sell fresh fruit.",
+      "translation": "Taze meyve satarlar.",
+      "partOfSpeech": "verb",
+      "category": "shopping",
+      "verbForms": {
+        "thirdPersonSingular": "sells",
+        "pastSimple": "sold",
+        "pastParticiple": "sold"
+      }
+    },
+    {
+      "id": "en-a1-158",
+      "word": "need",
+      "meaning": "ihtiyaç duymak; gerek duymak",
+      "example": "I need a new notebook.",
+      "translation": "Yeni bir deftere ihtiyacım var.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "needs",
+        "pastSimple": "needed",
+        "pastParticiple": "needed"
+      }
+    },
+    {
+      "id": "en-a1-159",
+      "word": "want",
+      "meaning": "istemek",
+      "example": "I want a glass of water.",
+      "translation": "Bir bardak su istiyorum.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "wants",
+        "pastSimple": "wanted",
+        "pastParticiple": "wanted"
+      }
+    },
+    {
+      "id": "en-a1-160",
+      "word": "like",
+      "meaning": "sevmek; hoşlanmak",
+      "example": "I like this song.",
+      "translation": "Bu şarkıyı seviyorum.",
+      "partOfSpeech": "verb",
+      "category": "feelings",
+      "verbForms": {
+        "thirdPersonSingular": "likes",
+        "pastSimple": "liked",
+        "pastParticiple": "liked"
+      }
+    },
+    {
+      "id": "en-a1-161",
+      "word": "love",
+      "meaning": "çok sevmek",
+      "example": "They love their family.",
+      "translation": "Ailelerini çok severler.",
+      "partOfSpeech": "verb",
+      "category": "feelings",
+      "verbForms": {
+        "thirdPersonSingular": "loves",
+        "pastSimple": "loved",
+        "pastParticiple": "loved"
+      }
+    },
+    {
+      "id": "en-a1-162",
+      "word": "live",
+      "meaning": "yaşamak; ikamet etmek",
+      "example": "We live in Bursa.",
+      "translation": "Bursa'da yaşıyoruz.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "lives",
+        "pastSimple": "lived",
+        "pastParticiple": "lived"
+      }
+    },
+    {
+      "id": "en-a1-163",
+      "word": "make",
+      "meaning": "yapmak; üretmek",
+      "example": "I make breakfast every morning.",
+      "translation": "Her sabah kahvaltı hazırlarım.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "makes",
+        "pastSimple": "made",
+        "pastParticiple": "made"
+      }
+    },
+    {
+      "id": "en-a1-164",
+      "word": "take",
+      "meaning": "almak; götürmek",
+      "example": "Take your book to school.",
+      "translation": "Kitabını okula götür.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "takes",
+        "pastSimple": "took",
+        "pastParticiple": "taken"
+      }
+    },
+    {
+      "id": "en-a1-165",
+      "word": "give",
+      "meaning": "vermek",
+      "example": "Please give me the pen.",
+      "translation": "Lütfen bana kalemi ver.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "gives",
+        "pastSimple": "gave",
+        "pastParticiple": "given"
+      }
+    },
+    {
+      "id": "en-a1-166",
+      "word": "get",
+      "meaning": "almak; edinmek",
+      "example": "I get a message from my friend.",
+      "translation": "Arkadaşımdan bir mesaj alırım.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "gets",
+        "pastSimple": "got",
+        "pastParticiple": "got"
+      }
+    },
+    {
+      "id": "en-a1-167",
+      "word": "see",
+      "meaning": "görmek",
+      "example": "I can see the sea.",
+      "translation": "Denizi görebiliyorum.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "sees",
+        "pastSimple": "saw",
+        "pastParticiple": "seen"
+      }
+    },
+    {
+      "id": "en-a1-168",
+      "word": "watch",
+      "meaning": "izlemek",
+      "example": "We watch a film together.",
+      "translation": "Birlikte film izleriz.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "watches",
+        "pastSimple": "watched",
+        "pastParticiple": "watched"
+      }
+    },
+    {
+      "id": "en-a1-169",
+      "word": "hear",
+      "meaning": "duymak; işitmek",
+      "example": "I can hear music.",
+      "translation": "Müzik duyabiliyorum.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "hears",
+        "pastSimple": "heard",
+        "pastParticiple": "heard"
+      }
     }
   ],
   "editorialSource": "Original WordMaster-authored learning content; not copied from a third-party word list.",
