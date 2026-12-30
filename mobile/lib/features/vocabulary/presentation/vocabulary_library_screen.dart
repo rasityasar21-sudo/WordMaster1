@@ -232,6 +232,84 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     }).toList(growable: false);
   }
 
+  Widget _buildWordProgressDetails(StudyWord word, BuildContext sheetContext) {
+    final states = _historyFor(word);
+    if (states.isEmpty) {
+      return const Padding(
+        padding: EdgeInsets.only(top: 20),
+        child: Text('Bu kelime için henüz tekrar kaydı bulunmuyor. İlk çalışmandan sonra ilerleme bilgileri burada görünecek.'),
+      );
+    }
+    final attempts = states.fold<int>(
+      0,
+      (sum, state) => sum + state.correctCount + state.againCount,
+    );
+    final again = states.fold<int>(0, (sum, state) => sum + state.againCount);
+    final lastReviewed = states
+        .map((state) => state.lastReviewedAt)
+        .whereType<DateTime>()
+        .toList()
+      ..sort((a, b) => b.compareTo(a));
+    final dueStates = states.where((state) => state.isDueAt(DateTime.now())).length;
+    final levelNames = {
+      WordDifficultyLevel.newWord: 'Yeni',
+      WordDifficultyLevel.easy: 'Rahat',
+      WordDifficultyLevel.medium: 'Orta',
+      WordDifficultyLevel.hard: 'Ek pratik önerilir',
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Divider(),
+          Text('Öğrenme performansı',
+              style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 18,
+            runSpacing: 10,
+            children: [
+              _SummaryMetric(label: 'Değerlendirme', value: '$attempts'),
+              _SummaryMetric(label: 'Tekrar yanıtı', value: '$again'),
+              _SummaryMetric(label: 'Bekleyen anlam', value: '$dueStates'),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            lastReviewed.isEmpty
+                ? 'Son çalışma tarihi kaydedilmemiş.'
+                : 'Son çalışma: ${lastReviewed.first.day.toString().padLeft(2, '0')}.${lastReviewed.first.month.toString().padLeft(2, '0')}.${lastReviewed.first.year}',
+          ),
+          const SizedBox(height: 12),
+          ...states.map((state) {
+            final assessment = WordDifficultyAssessment.fromState(state);
+            final label = levelNames[assessment.level] ?? 'Bilinmiyor';
+            return ListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(
+                word.senses.where((sense) => sense.id == state.wordId)
+                    .map((sense) => sense.meaning)
+                    .firstOrNull ?? word.meaning,
+              ),
+              subtitle: Text('$label • ${assessment.score}/100 pratik önceliği'),
+              trailing: state.isDueAt(DateTime.now())
+                  ? const Icon(Icons.event_available_rounded)
+                  : const Icon(Icons.check_circle_outline_rounded),
+            );
+          }),
+          const Text(
+            'Pratik önceliği, kayıtlı öz değerlendirmelerden türetilen yardımcı bir göstergedir; seviye veya yeterlilik puanı değildir.',
+            style: TextStyle(fontSize: 12),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showDetails(StudyWord word) {
     showModalBottomSheet<void>(
       context: context,
@@ -270,6 +348,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                       number: entry.$1 + 1,
                     ),
                   )),
+                _buildWordProgressDetails(word, context),
               ],
             ),
           ),
