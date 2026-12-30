@@ -84,7 +84,7 @@ void main() {
       reason: 'B1 must not repeat A1 or A2 headwords.',
     );
     expect(words.firstWhere((word) => word.word == 'achieve').verbForms['pastSimple'], 'achieved');
-    expect(words.firstWhere((word) => word.word == 'opportunity').pluralForm, 'opportunities');
+    expect(words.firstWhere((word) => word.word == 'approach').pluralForm, 'approaches');
   });
 
   test('B1 vocabulary passes structural audit and remains unpublished pending review', () async {
