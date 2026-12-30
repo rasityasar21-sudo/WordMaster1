@@ -29,6 +29,9 @@ void main() {
   test('uses a valid approved remote pack', () async {
     final remote = _FakeRemoteSource((id) async => {
       'contentId': id,
+      'learningLanguage': 'en',
+      'explanationLanguage': 'tr',
+      'level': 'A1',
       'status': 'approved',
       'reviewRequiredBeforePublication': false,
       'words': [
@@ -50,6 +53,48 @@ void main() {
     final result = await delivery.loadPack(descriptor);
     expect(result.origin, StudyContentOrigin.remote);
     expect(result.words.single.word, 'journey');
+  });
+
+  test('rejects a remote pack with mismatched descriptor metadata', () async {
+    final mismatches = [
+      {'contentId': 'different-pack'},
+      {'learningLanguage': 'de'},
+      {'explanationLanguage': 'en'},
+      {'level': 'B2'},
+    ];
+
+    for (final mismatch in mismatches) {
+      final remote = _FakeRemoteSource((id) async => {
+        'contentId': id,
+        'learningLanguage': 'en',
+        'explanationLanguage': 'tr',
+        'level': 'A1',
+        ...mismatch,
+        'status': 'approved',
+        'reviewRequiredBeforePublication': false,
+        'words': [
+          {
+            'id': 'remote-1',
+            'word': 'journey',
+            'meaning': 'yolculuk',
+            'example': 'The journey was long.',
+            'translation': 'Yolculuk uzundu.',
+            'partOfSpeech': 'noun',
+          },
+        ],
+      });
+      final delivery = StudyContentDeliveryService(
+        bundledRepository: repository,
+        remoteSource: remote,
+      );
+
+      final result = await delivery.loadPack(descriptor);
+      expect(
+        result.origin,
+        StudyContentOrigin.bundled,
+        reason: 'Mismatched metadata must not cross language or level boundaries.',
+      );
+    }
   });
 
   test('falls back to bundled pack when remote is unavailable', () async {
