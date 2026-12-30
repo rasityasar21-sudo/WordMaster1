@@ -2,7 +2,7 @@
 
 ## Status
 
-The local profile registry is implemented in `mobile/lib/data/local_profile_registry.dart`. A profile-aware startup factory in `mobile/lib/data/profiled_progress_startup.dart` is now used by `mobile/lib/main.dart`. It reads the legacy database owner, migrates the database and WAL into that owner's isolated profile, and retains unbound legacy/SharedPreferences progress in the guest profile. Startup tests cover unbound legacy data, account-bound legacy data, and the SharedPreferences-only path. Account profiles are bound to their authenticated UUID before sync. Sync now asserts an existing binding and cannot silently claim a guest profile. The migrator refuses to overwrite an unrelated existing profile database and recovers only copies marked as started. Multi-account switching and explicit guest-to-account linking are not yet available in the UI.
+The local profile registry is implemented in `mobile/lib/data/local_profile_registry.dart`. A profile-aware startup factory in `mobile/lib/data/profiled_progress_startup.dart` is now used by `mobile/lib/main.dart`. It reads the legacy database owner, migrates the database and WAL into that owner's isolated profile, and retains unbound legacy/SharedPreferences progress in the guest profile. Startup tests cover unbound legacy data, account-bound legacy data, and the SharedPreferences-only path. Account profiles are bound to their authenticated UUID before sync. Sync now asserts an existing binding and cannot silently claim a guest profile. The migrator refuses to overwrite an unrelated existing profile database and recovers only copies marked as started. `ActiveProfileSession` serializes repository operations and profile changes. The app switches to the authenticated account profile on sign-in and back to the guest profile on sign-out; it waits for an active sync operation before closing the previous database. Users can change accounts by signing out and signing in with another account. Guest-to-account progress linking is intentionally not implemented; guest progress remains separate.
 
 ## Problem
 
@@ -26,8 +26,8 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 2. **Sign in from guest:** show a clear confirmation before associating guest progress with the authenticated account. Do not silently upload guest data.
 3. **Existing account on this device:** reopen that account's existing local profile; do not merge it with the currently active profile.
 4. **New account on this device:** create a fresh profile with an empty progress snapshot. Keep the guest profile intact.
-5. **Sign out:** switch to an explicit guest profile or a signed-out landing state. Never relabel the old account's database as guest data.
-6. **Switch account:** require an explicit user action and switch profile context before any sync can run.
+5. **Sign out:** automatically switch to the guest profile. Never relabel the old account's database as guest data.
+6. **Switch account:** sign out, then sign in with the other account. The auth-state handler switches the active local profile before syncing.
 7. **Delete local profile:** require confirmation and explain whether unsynced records will be permanently removed. Do not delete cloud data as a side effect.
 8. **Account deletion:** implement separately through a server-authorized flow; local deletion alone is not account deletion.
 
@@ -38,7 +38,7 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 - Before sync, the profile's associated user UUID must equal the current authenticated user UUID.
 - A profile may be associated with at most one Supabase user.
 - An account may have one local profile per installation; cloud event IDs remain unique per user.
-- Profile switching must close the previous repository and cancel/await in-flight sync before opening the next profile.
+- Profile switching is serialized with sync: the previous sync finishes before the previous repository is closed and the next profile is activated.
 - Never copy one profile's outbox, cloud cursor, or imported event IDs into another profile.
 - Guest-to-account linking is an explicit one-time association, not a blind snapshot overwrite. Existing cloud and guest events need a deterministic conflict/deduplication policy before enabling this flow.
 
@@ -46,10 +46,8 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 
 1. Complete profile-aware startup and account-safe legacy migration. (Implemented; CI verification pending.)
 2. Add explicit UI for guest-to-account linking with informed consent and a deterministic event merge policy.
-3. Add account switching and sign-out destination UI.
-4. Add sync cancellation/serialization across profile changes.
-5. Test two accounts and a guest profile on the same installation, including offline events and interrupted uploads.
-6. Only then enable multi-account switching in the UI.
+3. Add a dedicated account-switch action instead of requiring sign-out first.
+4. Test two accounts and a guest profile on the same installation, including offline events and interrupted uploads.
 
 ## Release gates
 
