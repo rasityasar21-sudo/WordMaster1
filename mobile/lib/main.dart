@@ -840,6 +840,16 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     final grammarAccuracy = todayStats.grammarAccuracy;
     final recallAnalytics =
         WordRecallAnalytics.fromStates(progress.reviewStates.values);
+    final lifetimeGrammarAttempts = progress.dailyLearningStats.values
+        .fold<int>(0, (total, stats) => total + stats.grammarQuestionsAnswered);
+    final lifetimeGrammarCorrect = progress.dailyLearningStats.values
+        .fold<int>(0, (total, stats) => total + stats.grammarCorrectAnswers);
+    final learningProfile = LearningProfileReport.build(
+      vocabularyAttempts: recallAnalytics.totalRatings,
+      vocabularyCorrect: recallAnalytics.correctRatings,
+      grammarAttempts: lifetimeGrammarAttempts,
+      grammarCorrect: lifetimeGrammarCorrect,
+    );
     final priorityStates = WordPracticePlanner.select(
       states: progress.reviewStates.values,
       limit: 5,
@@ -993,6 +1003,47 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
               recallAnalytics.totalRatings == 0
                   ? 'Kelime tekrarlarını tamamladıkça hatırlama verilerin burada oluşacak.'
                   : '${recallAnalytics.wordsTracked} kelimede ${recallAnalytics.totalRatings} değerlendirme. Bu oran kendi cevaplarına dayanır; bilimsel bir hafıza testi değildir.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 18),
+            const Text(
+              'Öğrenme alanların',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            ...learningProfile.metrics
+                .where((metric) =>
+                    metric.domain == LearningDomain.vocabulary ||
+                    metric.domain == LearningDomain.grammar)
+                .map((metric) {
+              final label = metric.domain == LearningDomain.vocabulary
+                  ? 'Kelime'
+                  : 'Gramer';
+              final accuracy = metric.accuracy;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    Text(
+                      accuracy == null
+                          ? 'Henüz yeterli veri yok'
+                          : '${(accuracy * 100).round()}%  •  ${metric.attempts} soru',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              );
+            }),
+            Text(
+              learningProfile.recommendedFocus == null
+                  ? 'Öncelik önerisi için en az 5 değerlendirme gereken alanlarda veri birikmeli.'
+                  : 'Şu an daha fazla pratik önerilen alan: ${learningProfile.recommendedFocus!.domain == LearningDomain.vocabulary ? 'Kelime' : 'Gramer'}.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             if (historyWords.isNotEmpty) ...[
