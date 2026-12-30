@@ -94,6 +94,47 @@ void main() {
       expect(backdated.progress.lastStudyDate, DateTime(2026, 12, 30));
     });
 
+
+    test('records active study duration for the selected local date', () async {
+      final repository = InMemoryProgressRepository();
+      final progress = await repository.recordStudyDuration(
+        sessionId: 'vocabulary-session-1',
+        duration: const Duration(minutes: 2, seconds: 30),
+        completedAt: DateTime(2026, 12, 30, 21),
+      );
+
+      expect(progress.studySecondsFor(DateTime(2026, 12, 30)), 150);
+      expect(progress.studySecondsFor(DateTime(2026, 12, 31)), 0);
+    });
+
+    test('does not count the same study session twice', () async {
+      final repository = InMemoryProgressRepository();
+      await repository.recordStudyDuration(
+        sessionId: 'grammar-session-1',
+        duration: const Duration(minutes: 3),
+        completedAt: DateTime(2026, 12, 30, 10),
+      );
+      final duplicate = await repository.recordStudyDuration(
+        sessionId: 'grammar-session-1',
+        duration: const Duration(minutes: 3),
+        completedAt: DateTime(2026, 12, 30, 10),
+      );
+
+      expect(duplicate.studySecondsFor(DateTime(2026, 12, 30)), 180);
+    });
+
+    test('round-trips daily study time through progress JSON', () {
+      const progress = LearnerProgress(
+        dailyStudySeconds: {'2026-12-30': 600},
+        recordedStudySessionIds: {'session-1'},
+      );
+
+      final restored = LearnerProgress.fromJson(progress.toJson());
+
+      expect(restored.studySecondsFor(DateTime(2026, 12, 30)), 600);
+      expect(restored.recordedStudySessionIds, contains('session-1'));
+    });
+
     test('persists review state in repository snapshot', () async {
       final repository = InMemoryProgressRepository();
       final reviewed = const WordReviewState(wordId: 'apple')
