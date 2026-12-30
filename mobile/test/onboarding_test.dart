@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/main.dart';
 import 'package:wordmaster/data/user_settings_repository.dart';
+import 'package:wordmaster/progress_repository.dart';
 
 void main() {
   testWidgets('onboarding starts with learning language selection',
@@ -53,6 +54,34 @@ void main() {
     expect(saved?.level, 'A1');
     expect(saved?.dailyGoalMinutes, 20);
     expect(find.text('Kelime çalışmasına başla'), findsOneWidget);
+  });
+
+  testWidgets('home shows progress toward the saved daily study goal',
+      (tester) async {
+    final progressRepository = InMemoryProgressRepository(
+      initial: LearnerProgress(
+        dailyStudySeconds: {'2026-12-30': 600},
+      ),
+    );
+    final settingsRepository = InMemoryUserSettingsRepository(
+      initial: const UserLearningSettings(
+        learningLanguageCode: 'en',
+        level: 'A1',
+        dailyGoalMinutes: 20,
+      ),
+    );
+
+    await tester.pumpWidget(
+      WordMasterApp(
+        progressRepository: progressRepository,
+        settingsRepository: settingsRepository,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Günlük çalışma hedefi'), findsOneWidget);
+    expect(find.text('10 / 20 dk'), findsOneWidget);
+    expect(find.text('Hedefe ulaşmak için 10 dakika daha çalış.'), findsOneWidget);
   });
 
   testWidgets('learner can reveal a word meaning and continue',
