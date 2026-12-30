@@ -3,6 +3,8 @@ class GrammarLesson {
     required this.id,
     required this.title,
     required this.level,
+    required this.status,
+    required this.reviewRequiredBeforePublication,
     required this.explanation,
     required this.examples,
     required this.questions,
@@ -11,6 +13,8 @@ class GrammarLesson {
   final String id;
   final String title;
   final String level;
+  final String status;
+  final bool reviewRequiredBeforePublication;
   final String explanation;
   final List<String> examples;
   final List<GrammarQuestion> questions;
@@ -20,6 +24,9 @@ class GrammarLesson {
       id: json['id'] as String,
       title: json['title'] as String,
       level: json['level'] as String,
+      status: json['status'] as String? ?? 'prototype_draft',
+      reviewRequiredBeforePublication:
+          json['reviewRequiredBeforePublication'] as bool? ?? true,
       explanation: json['explanation'] as String,
       examples: (json['examples'] as List<dynamic>).cast<String>(),
       questions: (json['questions'] as List<dynamic>)
