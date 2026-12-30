@@ -467,6 +467,83 @@ class GrammarPracticeRecommendation {
   final int priority;
 }
 
+class GrammarTopicSchedule {
+  const GrammarTopicSchedule({
+    required this.topicId,
+    required this.accuracy,
+    required this.attempts,
+    required this.nextReviewAt,
+    required this.intervalDays,
+    required this.isDue,
+  });
+
+  final String topicId;
+  final double accuracy;
+  final int attempts;
+  final DateTime nextReviewAt;
+  final int intervalDays;
+  final bool isDue;
+}
+
+/// A transparent heuristic schedule. It uses the last recorded practice date
+/// and measured accuracy; it is not a calibrated memory model.
+class GrammarTopicSchedulePlanner {
+  const GrammarTopicSchedulePlanner._();
+
+  static List<GrammarTopicSchedule> build({
+    required Iterable<GrammarTopicPerformance> topics,
+    required Map<String, DateTime> lastPracticedAt,
+    required DateTime now,
+    int minimumAttempts = 5,
+    int limit = 5,
+  }) {
+    if (limit <= 0) return const [];
+    final minimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    final schedules = <GrammarTopicSchedule>[];
+    for (final topic in topics) {
+      final id = topic.topicId.trim();
+      if (id.isEmpty ||
+          topic.attempts < minimum ||
+          topic.attempts <= 0 ||
+          topic.correct < 0 ||
+          topic.correct > topic.attempts) {
+        continue;
+      }
+      final accuracy = topic.accuracy;
+      if (accuracy == null) continue;
+      final intervalDays = accuracy < 0.5
+          ? 1
+          : accuracy < 0.7
+              ? 3
+              : accuracy < 0.85
+                  ? 7
+                  : 14;
+      final last = lastPracticedAt[id];
+      final dueAt = last == null
+          ? now
+          : DateTime(last.year, last.month, last.day)
+              .add(Duration(days: intervalDays));
+      schedules.add(GrammarTopicSchedule(
+        topicId: id,
+        accuracy: accuracy,
+        attempts: topic.attempts,
+        nextReviewAt: dueAt,
+        intervalDays: intervalDays,
+        isDue: !dueAt.isAfter(now),
+      ));
+    }
+    schedules.sort((a, b) {
+      if (a.isDue != b.isDue) return a.isDue ? -1 : 1;
+      final dueOrder = a.nextReviewAt.compareTo(b.nextReviewAt);
+      if (dueOrder != 0) return dueOrder;
+      final accuracyOrder = a.accuracy.compareTo(b.accuracy);
+      if (accuracyOrder != 0) return accuracyOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(schedules.take(limit));
+  }
+}
+
 /// Orders grammar topics by observed difficulty, ignoring topics with too
 /// little evidence. This is a practice aid, not a grade or ability diagnosis.
 class GrammarTopicPlanner {
