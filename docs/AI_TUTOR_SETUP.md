@@ -24,7 +24,7 @@ export OPENAI_MODEL="gpt-4.1-mini"
 ./scripts/deploy_word_coach.sh
 ```
 
-The script links the selected project, applies the checked-in migrations (including the daily AI quota migration), stores the OpenAI key as a Supabase server secret, and deploys `word-coach`. It stops if the project reference or OpenAI key is missing. Supabase CLI authentication is still required.
+The script links the selected project, applies the checked-in migrations (including the daily AI quota migration), writes the OpenAI key to a temporary permission-restricted environment file, uploads it as a Supabase server secret, removes the temporary file, and deploys `word-coach`. It stops if the project reference or OpenAI key is missing. Supabase CLI authentication is still required.
 
 ## Build the mobile app
 
