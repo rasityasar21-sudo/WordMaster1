@@ -230,6 +230,28 @@ void main() {
     await local.close();
   });
 
+  test('deduplicates concurrent submissions with the same session ID', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'duplicate-session.db'),
+    );
+
+    await Future.wait(List.generate(8, (_) {
+      return local.recordLearningResult(
+        sessionId: 'same-session',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 4,
+        correctAnswers: 3,
+        completedAt: DateTime.utc(2026, 12, 30),
+      );
+    }));
+
+    final progress = await local.load();
+    expect(progress.recordedLearningSessionIds, {'same-session'});
+    expect(progress.statsFor(DateTime(2026, 12, 30)).grammarQuestionsAnswered, 4);
+    expect(await local.pendingEventCount, 1);
+    await local.close();
+  });
+
   test('rejects a duplicate event ID with a different payload', () async {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'event-conflict.db'),
