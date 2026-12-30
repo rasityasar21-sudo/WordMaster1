@@ -45,7 +45,7 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 ## Implementation sequence
 
 1. Complete profile-aware startup and account-safe legacy migration. (Implemented; CI verification pending.)
-2. Add explicit UI for guest-to-account linking with informed consent and a deterministic event merge policy.
+2. Add explicit UI for guest-to-account linking with informed consent. A read-only event merge preview and conflict checks are implemented; transactional import and upload under the confirmed account remain release-gated.
 3. Add a dedicated account-switch action instead of requiring sign-out first.
 4. Test two accounts and a guest profile on the same installation, including offline events and interrupted uploads.
 
