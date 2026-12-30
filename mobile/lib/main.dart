@@ -5,6 +5,9 @@ import 'learning_engine.dart';
 import 'progress_repository.dart';
 import 'models/study_content.dart';
 import 'data/study_content_repository.dart';
+import 'data/grammar_content_repository.dart';
+import 'models/grammar_lesson.dart';
+import 'features/grammar/presentation/grammar_lesson_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
 
@@ -356,6 +359,34 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
     setState(() => _progressFuture = widget.repository.load());
   }
 
+  Future<void> _openGrammarLesson() async {
+    try {
+      final lessons = await const GrammarContentRepository().loadLessons();
+      if (!mounted) return;
+      if (lessons.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Henüz gramer dersi bulunmuyor.')),
+        );
+        return;
+      }
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => GrammarLessonScreen(
+            lesson: lessons.first,
+            repository: widget.repository,
+          ),
+        ),
+      );
+      if (!mounted) return;
+      setState(() => _progressFuture = widget.repository.load());
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Gramer dersi yüklenemedi.')),
+      );
+    }
+  }
+
   Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot, int dueCount) {
     if (snapshot.hasError) {
       return Card(
@@ -530,6 +561,42 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                           onPressed: () => _openVocabularySession(words),
                           icon: const Icon(Icons.play_arrow_rounded),
                           label: const Text('Kelime çalışmasına başla'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.menu_book_rounded),
+                          SizedBox(width: 9),
+                          Text(
+                            'Gramer çalışması',
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      const Text('A1 • Present Simple • Konu anlatımı ve 4 soru'),
+                      const SizedBox(height: 14),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: _openGrammarLesson,
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: const Text('Gramer dersine başla'),
                         ),
                       ),
                     ],
