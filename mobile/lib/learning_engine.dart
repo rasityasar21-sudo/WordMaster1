@@ -147,6 +147,69 @@ class WordReviewState {
 
 
 
+enum WordMasteryLevel {
+  newWord,
+  developing,
+  familiar,
+  mastered,
+  needsPractice,
+}
+
+/// A conservative, explainable mastery estimate derived from saved self-ratings.
+/// It is a progress indicator, not an objective test of language proficiency.
+class WordMasteryAssessment {
+  const WordMasteryAssessment({
+    required this.level,
+    required this.score,
+    required this.totalRatings,
+    required this.isReliable,
+  });
+
+  final WordMasteryLevel level;
+  /// Percentage of positive self-ratings, from 0 to 100.
+  final int score;
+  final int totalRatings;
+  /// At least three ratings are required before showing a confident label.
+  final bool isReliable;
+
+  factory WordMasteryAssessment.fromState(WordReviewState state) {
+    final correct = state.correctCount < 0 ? 0 : state.correctCount;
+    final again = state.againCount < 0 ? 0 : state.againCount;
+    final total = correct + again;
+    if (total == 0) {
+      return const WordMasteryAssessment(
+        level: WordMasteryLevel.newWord,
+        score: 0,
+        totalRatings: 0,
+        isReliable: false,
+      );
+    }
+
+    final score = ((correct / total) * 100).round().clamp(0, 100).toInt();
+    final reliable = total >= 3;
+    final lapseRate = again / total;
+    final level = !reliable
+        ? WordMasteryLevel.developing
+        : lapseRate >= 0.4
+            ? WordMasteryLevel.needsPractice
+            : total >= 8 &&
+                    correct >= 6 &&
+                    lapseRate <= 0.1 &&
+                    state.repetitions >= 5
+                ? WordMasteryLevel.mastered
+                : score >= 75
+                    ? WordMasteryLevel.familiar
+                    : WordMasteryLevel.developing;
+
+    return WordMasteryAssessment(
+      level: level,
+      score: score,
+      totalRatings: total,
+      isReliable: reliable,
+    );
+  }
+}
+
 enum WordDifficultyLevel { newWord, easy, medium, hard }
 
 /// Estimates practice difficulty from a learner's own review history.
