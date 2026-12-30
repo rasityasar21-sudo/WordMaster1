@@ -26,12 +26,41 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   String? _category;
   bool _showFavoritesOnly = false;
   Set<String> _favoriteIds = <String>{};
+  Map<String, WordReviewState> _reviewStates = <String, WordReviewState>{};
   static const _favoritesKey = 'wordmaster_vocabulary_favorites_v1';
 
   @override
   void initState() {
     super.initState();
     _loadFavorites();
+    _loadReviewHistory();
+  }
+
+  Future<void> _loadReviewHistory() async {
+    try {
+      final progress = await widget.repository.load();
+      if (!mounted) return;
+      setState(() => _reviewStates = progress.reviewStates);
+    } catch (_) {
+      // The catalogue remains usable if progress history is unavailable.
+    }
+  }
+
+  List<WordReviewState> _historyFor(StudyWord word) {
+    final ids = <String>{word.id, ...word.senses.map((sense) => sense.id)};
+    return ids.map((id) => _reviewStates[id]).whereType<WordReviewState>().toList();
+  }
+
+  String _historyLabel(StudyWord word) {
+    final states = _historyFor(word);
+    if (states.isEmpty) return 'Henüz çalışılmadı';
+    final attempts = states.fold<int>(0, (sum, state) => sum + state.correctCount + state.againCount);
+    final again = states.fold<int>(0, (sum, state) => sum + state.againCount);
+    final due = states.where((state) => state.isDueAt(DateTime.now())).length;
+    final reviewed = states.where((state) => state.lastReviewedAt != null).map((state) => state.lastReviewedAt!).toList()..sort((a, b) => b.compareTo(a));
+    final nextReview = states.map((state) => state.dueAt).whereType<DateTime>().toList()..sort();
+    final dueLabel = due > 0 ? '$due anlam tekrar bekliyor' : nextReview.isNotEmpty ? 'Sonraki tekrar: ${nextReview.first.day.toString().padLeft(2, '0')}.${nextReview.first.month.toString().padLeft(2, '0')}.${nextReview.first.year}' : 'Tekrar tarihi yok';
+    return '$attempts değerlendirme • $again tekrar yanıtı • $dueLabel';
   }
 
   Future<void> _loadFavorites() async {
@@ -253,10 +282,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                           onTap: () => _showDetails(word),
                           title: Text(word.word,
                               style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text(word.senses.isEmpty
-                              ? word.meaning
-                              : '${word.senses.length} ayrı anlam • ${word.senses.map((sense) => sense.meaning).join(' / ')}',
-                              maxLines: 2,
+                          subtitle: Text('${word.senses.isEmpty ? word.meaning : '${word.senses.length} ayrı anlam • ${word.senses.map((sense) => sense.meaning).join(' / ')}'}\n${_historyLabel(word)}',
+                              maxLines: 3,
                               overflow: TextOverflow.ellipsis),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
