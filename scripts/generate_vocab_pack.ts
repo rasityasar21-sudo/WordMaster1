@@ -1,6 +1,7 @@
 // Generate an app-compatible draft vocabulary pack in one batch.
+// Pass multiple existing pack paths after the count to prevent cross-level duplicates.
 // Keep OPENAI_API_KEY in the local/server environment; never commit it.
-const [levelArg = "A2", countArg = "50", excludePath] = Deno.args;
+const [levelArg = "A2", countArg = "50", ...excludePaths] = Deno.args;
 const level = levelArg.toUpperCase();
 const count = Number(countArg);
 if (!["A1", "A2", "B1", "B2", "C1", "C2"].includes(level)) {
@@ -13,14 +14,16 @@ const apiKey = Deno.env.get("OPENAI_API_KEY");
 if (!apiKey) throw new Error("Set OPENAI_API_KEY in the local environment.");
 const model = Deno.env.get("OPENAI_MODEL") ?? "gpt-4.1-mini";
 let excluded = new Set<string>();
-if (excludePath) {
+for (const excludePath of excludePaths) {
   const existing = JSON.parse(await Deno.readTextFile(excludePath));
   if (!Array.isArray(existing.words)) {
-    throw new Error("Exclude file must be a content pack with a words array.");
+    throw new Error(`Exclude file must be a content pack with a words array: ${excludePath}`);
   }
-  excluded = new Set(existing.words
-    .filter((item: Record<string, unknown>) => typeof item.word === "string")
-    .map((item: Record<string, unknown>) => (item.word as string).trim().toLowerCase()));
+  for (const item of existing.words) {
+    if (item && typeof item.word === "string" && item.word.trim()) {
+      excluded.add(item.word.trim().toLowerCase());
+    }
+  }
 }
 const categories = [
   "people_family", "home", "food_drink", "daily_actions", "education",
