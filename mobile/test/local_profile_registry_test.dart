@@ -88,6 +88,30 @@ void main() {
     )));
   });
 
+  test('concurrent guest creation resolves to one profile', () async {
+    final profiles = await Future.wait(
+      List.generate(10, (_) => registry.openOrCreateGuest()),
+    );
+
+    expect(profiles.map((profile) => profile.id).toSet().length, 1);
+    expect((await registry.listProfiles()).where((p) => p.isGuest).length, 1);
+  });
+
+  test('concurrent account opens resolve to one local profile', () async {
+    final profiles = await Future.wait(
+      List.generate(
+        10,
+        (_) => registry.openOrCreateAccount(
+          authUserId: 'same-auth-user',
+          displayName: 'Same account',
+        ),
+      ),
+    );
+
+    expect(profiles.map((profile) => profile.id).toSet().length, 1);
+    expect((await registry.listProfiles()).length, 1);
+  });
+
   test('rejects an empty authenticated user ID', () async {
     await expectLater(
       registry.openOrCreateAccount(authUserId: '  ', displayName: 'Invalid'),
