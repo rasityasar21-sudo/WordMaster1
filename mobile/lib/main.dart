@@ -215,7 +215,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             'C1': 'İleri',
                             'C2': 'Yetkin',
                           };
-                          return _ChoiceCard(
+                          return ChoiceCard(
                             selected: _selectedLevel == level,
                             title: level,
                             subtitle: descriptions[level]!,
@@ -226,7 +226,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         }),
                       if (_step == 2)
                         ..._dailyGoals.map((goal) {
-                          return _ChoiceCard(
+                          return ChoiceCard(
                             selected: _dailyGoal == goal,
                             title: '$goal dakika',
                             subtitle: goal == 5
