@@ -48,6 +48,8 @@ class StudyContentRepository {
     const supportedCategories = {
       'people_family', 'home', 'food_drink', 'daily_actions', 'education',
       'communication', 'time', 'colors', 'feelings', 'descriptions',
+      'transport', 'places', 'weather', 'body_health', 'clothing',
+      'shopping', 'work', 'technology', 'nature',
     };
     final ids = <String>{};
     final words = <String>{};
