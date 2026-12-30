@@ -39,7 +39,7 @@ Do not replace the publishable key with a service-role or secret key. Do not com
 - `AuthRepository` and `SupabaseAuthRepository` provide sign-up, sign-in, sign-out and auth-state access.
 - The home screen exposes an account page when Supabase is configured. It supports email/password sign-up and sign-in, plus sign-out.
 - `CloudProgressRepository` reads and writes only the current authenticated user's progress snapshot.
-- The account screen now offers a manual event sync action for signed-in users. Pending SQLite events are uploaded with an idempotent upsert; local rows are marked uploaded only after Supabase accepts the request.
+- The account screen now offers a manual event sync action for signed-in users. Pending SQLite events are uploaded in batches of up to 100 with an idempotent upsert; each batch is marked uploaded only after Supabase accepts it. If a later batch fails, earlier acknowledged batches stay complete and the remaining events stay pending.
 - Event sync requires both SQL migrations to be applied to the configured Supabase project. It is manual, not background or automatic yet.
 - Snapshot sync/conflict resolution, retry scheduling, password reset, email confirmation UX, and deep-link handling remain future work.
 - The SQL migration has been committed but has not been applied to a live Supabase project in this repository workflow.
