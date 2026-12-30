@@ -49,6 +49,46 @@ void main() {
     expect(book.senses.last.meaning, 'rezervasyon yapmak');
   });
 
+  test('filters vocabulary by category without changing source order', () async {
+    final words = await repository.loadStarterWords();
+    final foodWords = repository.filterWords(words, category: 'food_drink');
+
+    expect(foodWords, isNotEmpty);
+    expect(foodWords.every((word) => word.category == 'food_drink'), isTrue);
+    expect(words.length, 60);
+    expect(words.first.category, 'food_drink');
+  });
+
+  test('searches headwords, Turkish meanings, and structured senses', () async {
+    final words = await repository.loadStarterWords();
+
+    final headwordMatches = repository.filterWords(words, query: ' BOOK ');
+    final meaningMatches = repository.filterWords(words, query: 'rezervasyon');
+    final senseMatches = repository.filterWords(words, query: 'room');
+
+    expect(headwordMatches.map((word) => word.word), contains('book'));
+    expect(meaningMatches.map((word) => word.word), contains('book'));
+    expect(senseMatches.map((word) => word.word), contains('book'));
+  });
+
+  test('combines category and text filters and returns immutable results', () async {
+    final words = await repository.loadStarterWords();
+    final matches = repository.filterWords(
+      words,
+      query: 'book',
+      category: 'education',
+    );
+    final noMatches = repository.filterWords(
+      words,
+      query: 'book',
+      category: 'food_drink',
+    );
+
+    expect(matches.map((word) => word.word), contains('book'));
+    expect(noMatches, isEmpty);
+    expect(() => matches.add(words.first), throwsUnsupportedError);
+  });
+
   test('blocks draft packs from publication', () async {
     final source = await rootBundle.loadString(
       'assets/data/content/en_tr_a1_starter.json',
