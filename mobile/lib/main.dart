@@ -2,16 +2,23 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_engine.dart';
+import 'progress_repository.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const WordMasterApp());
+  final preferences = await SharedPreferences.getInstance();
+  final repository =
+      await SharedPreferencesProgressRepository.create(preferences);
+  runApp(WordMasterApp(progressRepository: repository));
 }
 
 class WordMasterApp extends StatelessWidget {
-  const WordMasterApp({super.key});
+  const WordMasterApp({super.key, this.progressRepository});
+
+  final ProgressRepository? progressRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +31,9 @@ class WordMasterApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: seed),
         scaffoldBackgroundColor: const Color(0xFFF5F7FC),
       ),
-      home: const OnboardingScreen(),
+      home: OnboardingScreen(
+        repository: progressRepository ?? InMemoryProgressRepository(),
+      ),
     );
   }
 }
@@ -84,7 +93,9 @@ class StudyWord {
 }
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, required this.repository});
+
+  final ProgressRepository repository;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -138,6 +149,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             language: language,
             level: _selectedLevel!,
             dailyGoal: _dailyGoal,
+            repository: widget.repository,
           ),
         ),
       );
@@ -369,11 +381,13 @@ class LearningHomeScreen extends StatelessWidget {
     required this.language,
     required this.level,
     required this.dailyGoal,
+    required this.repository,
   });
 
   final LearningLanguage language;
   final String level;
   final int dailyGoal;
+  final ProgressRepository repository;
 
   Future<List<StudyWord>> _loadWords() async {
     final source = await rootBundle
@@ -444,6 +458,8 @@ class LearningHomeScreen extends StatelessWidget {
                               MaterialPageRoute<void>(
                                 builder: (_) => VocabularySessionScreen(
                                   words: words,
+                                  repository: repository,
+                                  activityId: 'en_tr_a1_starter',
                                 ),
                               ),
                             );
@@ -471,9 +487,16 @@ class LearningHomeScreen extends StatelessWidget {
 }
 
 class VocabularySessionScreen extends StatefulWidget {
-  const VocabularySessionScreen({super.key, required this.words});
+  const VocabularySessionScreen({
+    super.key,
+    required this.words,
+    required this.repository,
+    required this.activityId,
+  });
 
   final List<StudyWord> words;
+  final ProgressRepository repository;
+  final String activityId;
 
   @override
   State<VocabularySessionScreen> createState() =>
@@ -487,13 +510,39 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   int _earnedXp = 0;
   bool _showMeaning = false;
   bool _finished = false;
+  bool _isSaving = false;
+  bool _isLoading = true;
+  bool _alreadyRewarded = false;
+  int _totalXp = 0;
+  int _currentStreak = 0;
   final Map<String, WordReviewState> _reviewStates = {};
 
-  void _answer(ReviewRating rating) {
+  @override
+  void initState() {
+    super.initState();
+    _loadProgress();
+  }
+
+  Future<void> _loadProgress() async {
+    final progress = await widget.repository.load();
+    if (!mounted) return;
+    setState(() {
+      _reviewStates.addAll(progress.reviewStates);
+      _totalXp = progress.totalXp;
+      _currentStreak = progress.currentStreak;
+      _isLoading = false;
+    });
+  }
+
+  Future<void> _answer(ReviewRating rating) async {
+    if (_isSaving || _isLoading) return;
+    setState(() => _isSaving = true);
     final word = widget.words[_index];
     final previous = _reviewStates[word.id] ??
         WordReviewState(wordId: word.id);
-    _reviewStates[word.id] = previous.review(rating, DateTime.now());
+    final nextReview = previous.review(rating, DateTime.now());
+    await widget.repository.saveWordReview(nextReview);
+    _reviewStates[word.id] = nextReview;
 
     if (rating == ReviewRating.again) {
       _againCount++;
@@ -502,20 +551,37 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
     }
 
     if (_index == widget.words.length - 1) {
+      final completion = await widget.repository.completeActivity(
+        activity: LearningActivityType.vocabularyLesson,
+        activityId: widget.activityId,
+        completedAt: DateTime.now(),
+      );
+      if (!mounted) return;
       setState(() {
-        _earnedXp = XpPolicy.pointsFor(LearningActivityType.vocabularyLesson);
+        _earnedXp = completion.xpAwarded;
+        _alreadyRewarded = completion.alreadyRewarded;
+        _totalXp = completion.progress.totalXp;
+        _currentStreak = completion.progress.currentStreak;
         _finished = true;
+        _isSaving = false;
       });
     } else {
+      if (!mounted) return;
       setState(() {
         _index++;
         _showMeaning = false;
+        _isSaving = false;
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Çalışma tamamlandı')),
@@ -564,6 +630,16 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 12),
+                Text('Toplam XP: $_totalXp  •  Günlük seri: $_currentStreak gün'),
+                if (_alreadyRewarded)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: Text(
+                      'Bu ders için bugünkü XP ödülünü daha önce aldın.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 const SizedBox(height: 22),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(),
@@ -666,7 +742,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
               )
             else ...[
               OutlinedButton.icon(
-                onPressed: () => _answer(ReviewRating.again),
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.again),
                 icon: const Icon(Icons.replay_rounded),
                 label: const Padding(
                   padding: EdgeInsets.all(11),
@@ -675,7 +751,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
               ),
               const SizedBox(height: 7),
               OutlinedButton(
-                onPressed: () => _answer(ReviewRating.hard),
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.hard),
                 child: const Padding(
                   padding: EdgeInsets.all(11),
                   child: Text('Zor hatırladım'),
@@ -683,7 +759,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
               ),
               const SizedBox(height: 7),
               FilledButton(
-                onPressed: () => _answer(ReviewRating.good),
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.good),
                 child: const Padding(
                   padding: EdgeInsets.all(11),
                   child: Text('Hatırladım'),
@@ -691,7 +767,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
               ),
               const SizedBox(height: 7),
               FilledButton.tonal(
-                onPressed: () => _answer(ReviewRating.easy),
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.easy),
                 child: const Padding(
                   padding: EdgeInsets.all(11),
                   child: Text('Çok kolaydı'),
