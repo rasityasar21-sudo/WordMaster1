@@ -29,6 +29,7 @@ import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
 import 'features/vocabulary/presentation/vocabulary_library_screen.dart';
 import 'features/ai/presentation/ai_tutor_screen.dart';
+import 'features/progress/presentation/learning_statistics_screen.dart';
 
 export 'models/study_content.dart';
 export 'features/learning/presentation/vocabulary_session_screen.dart';
@@ -1365,6 +1366,23 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     );
   }
 
+  Future<void> _openLearningStatistics() async {
+    final progress = await _activeRepository.load();
+    if (!mounted) return;
+    final summary = WeeklyLearningSummary.fromProgress(
+      progress,
+      endDate: DateTime.now(),
+    );
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningStatisticsScreen(
+          summary: summary,
+          level: widget.level,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1398,6 +1416,13 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: _openLearningStatistics,
+                icon: const Icon(Icons.insights_outlined),
+                label: const Text('Detaylı öğrenme raporu'),
+              ),
+              const SizedBox(height: 12),
               const SizedBox(height: 20),
               FutureBuilder<LearnerProgress>(
                 future: _progressFuture,
