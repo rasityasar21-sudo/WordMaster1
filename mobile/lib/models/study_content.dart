@@ -55,3 +55,38 @@ class StudyWord {
     );
   }
 }
+
+class StudyContentPackDescriptor {
+  const StudyContentPackDescriptor({
+    required this.contentId,
+    required this.learningLanguage,
+    required this.explanationLanguage,
+    required this.level,
+    required this.assetPath,
+    required this.status,
+  });
+
+  final String contentId;
+  final String learningLanguage;
+  final String explanationLanguage;
+  final String level;
+  final String assetPath;
+  final String status;
+
+  factory StudyContentPackDescriptor.fromJson(Map<String, dynamic> json) {
+    const supportedLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
+    final level = json['level'] as String;
+    if (!supportedLevels.contains(level)) {
+      throw FormatException('Unsupported CEFR level: $level');
+    }
+    return StudyContentPackDescriptor(
+      contentId: json['contentId'] as String,
+      learningLanguage: json['learningLanguage'] as String,
+      explanationLanguage: json['explanationLanguage'] as String,
+      level: level,
+      assetPath: json['assetPath'] as String,
+      status: json['status'] as String,
+    );
+  }
+}
+
