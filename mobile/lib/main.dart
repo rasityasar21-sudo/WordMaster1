@@ -652,8 +652,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     LearnerProgress progress,
   ) async {
     final now = DateTime.now();
+    final availableStates = words
+        .map((word) => progress.reviewStates[word.id])
+        .whereType<WordReviewState>()
+        .toList(growable: false);
+    final totalDueInCatalogue =
+        availableStates.where((state) => state.isDueAt(now)).length;
     final plannedStates = ReviewQueuePlanner.selectDue(
-      states: progress.reviewStates.values,
+      states: availableStates,
       now: now,
       limit: 20,
     );
@@ -669,9 +675,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       return;
     }
 
-    final remainingDue = plannedStates.length < progress.dueReviewCount
-        ? progress.dueReviewCount - plannedStates.length
-        : 0;
+    final remainingDue = totalDueInCatalogue - plannedStates.length;
     if (remainingDue > 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
