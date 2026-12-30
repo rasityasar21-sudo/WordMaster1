@@ -22,3 +22,4 @@ flutter:
     - assets/data/languages.json
     - assets/data/monetization.json
     - assets/data/content/en_tr_a1_starter.json
+    - assets/data/grammar/en_tr_a1_present_simple.json
