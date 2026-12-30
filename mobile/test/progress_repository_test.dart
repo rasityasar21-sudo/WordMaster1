@@ -135,6 +135,71 @@ void main() {
       expect(restored.recordedStudySessionIds, contains('session-1'));
     });
 
+
+    test('records daily vocabulary results once per session', () async {
+      final repository = InMemoryProgressRepository();
+      final first = await repository.recordLearningResult(
+        sessionId: 'vocab-session-1',
+        activity: LearningActivityType.vocabularyLesson,
+        itemsCompleted: 12,
+        correctAnswers: 9,
+        completedAt: DateTime(2026, 12, 30, 19),
+      );
+      final duplicate = await repository.recordLearningResult(
+        sessionId: 'vocab-session-1',
+        activity: LearningActivityType.vocabularyLesson,
+        itemsCompleted: 12,
+        correctAnswers: 9,
+        completedAt: DateTime(2026, 12, 30, 19),
+      );
+
+      expect(first.statsFor(DateTime(2026, 12, 30)).vocabularyWordsReviewed, 12);
+      expect(first.statsFor(DateTime(2026, 12, 30)).vocabularyKnown, 9);
+      expect(duplicate.statsFor(DateTime(2026, 12, 30)).vocabularyWordsReviewed, 12);
+    });
+
+    test('records grammar question accuracy for the day', () async {
+      final repository = InMemoryProgressRepository();
+      final progress = await repository.recordLearningResult(
+        sessionId: 'grammar-session-1',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 8,
+        correctAnswers: 6,
+        completedAt: DateTime(2026, 12, 30, 20),
+      );
+      final stats = progress.statsFor(DateTime(2026, 12, 30));
+
+      expect(stats.grammarQuestionsAnswered, 8);
+      expect(stats.grammarCorrectAnswers, 6);
+      expect(stats.grammarAccuracy, 0.75);
+      expect(stats.grammarLessonsCompleted, 1);
+    });
+
+    test('round-trips daily learning analytics through JSON', () {
+      const progress = LearnerProgress(
+        dailyLearningStats: {
+          '2026-12-30': DailyLearningStats(
+            vocabularyWordsReviewed: 15,
+            vocabularyKnown: 11,
+            grammarQuestionsAnswered: 4,
+            grammarCorrectAnswers: 3,
+            vocabularySessionsCompleted: 2,
+            grammarLessonsCompleted: 1,
+          ),
+        },
+        recordedLearningSessionIds: {'session-analytics-1'},
+      );
+
+      final restored = LearnerProgress.fromJson(progress.toJson());
+      final stats = restored.statsFor(DateTime(2026, 12, 30));
+
+      expect(stats.vocabularyWordsReviewed, 15);
+      expect(stats.vocabularyKnown, 11);
+      expect(stats.grammarAccuracy, 0.75);
+      expect(stats.vocabularySessionsCompleted, 2);
+      expect(restored.recordedLearningSessionIds, contains('session-analytics-1'));
+    });
+
     test('persists review state in repository snapshot', () async {
       final repository = InMemoryProgressRepository();
       final reviewed = const WordReviewState(wordId: 'apple')
