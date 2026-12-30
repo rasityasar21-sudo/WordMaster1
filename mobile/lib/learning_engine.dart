@@ -332,7 +332,8 @@ class DailyStudyPlan {
     final goal = dailyGoalMinutes < 0 ? 0 : dailyGoalMinutes;
     final studiedMinutes = (studiedSeconds < 0 ? 0 : studiedSeconds) ~/ 60;
     final remaining = (goal - studiedMinutes).clamp(0, goal).toInt();
-    final reviews = dueReviewCount.clamp(0, maxReviewWords).toInt();
+    final reviewLimit = maxReviewWords < 0 ? 0 : maxReviewWords;
+    final reviews = dueReviewCount.clamp(0, reviewLimit).toInt();
 
     if (remaining == 0 || unseenWordCount <= 0) {
       return DailyStudyPlan(
@@ -349,7 +350,11 @@ class DailyStudyPlan {
     }
     // When recent self-ratings show low recall, reduce new material rather
     // than increasing workload. Missing data leaves the default plan intact.
-    if (recallRate != null && recallRate.isFinite && recallRate < 0.5) {
+    if (recallRate != null &&
+        recallRate.isFinite &&
+        recallRate >= 0 &&
+        recallRate <= 1 &&
+        recallRate < 0.5) {
       suggestedNewWords = (suggestedNewWords / 2).ceil();
     }
     suggestedNewWords = suggestedNewWords.clamp(0, unseenWordCount).toInt();
