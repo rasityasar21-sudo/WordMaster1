@@ -484,7 +484,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   int _index = 0;
   int _knownCount = 0;
   int _againCount = 0;
-  int _xp = 0;
+  int _earnedXp = 0;
   bool _showMeaning = false;
   bool _finished = false;
   final Map<String, WordReviewState> _reviewStates = {};
@@ -497,19 +497,15 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
 
     if (rating == ReviewRating.again) {
       _againCount++;
-      _xp += 2;
     } else {
       _knownCount++;
-      _xp += switch (rating) {
-        ReviewRating.hard => 6,
-        ReviewRating.good => 10,
-        ReviewRating.easy => 12,
-        ReviewRating.again => 0,
-      };
     }
 
     if (_index == widget.words.length - 1) {
-      setState(() => _finished = true);
+      setState(() {
+        _earnedXp = XpPolicy.pointsFor(LearningActivityType.vocabularyLesson);
+        _finished = true;
+      });
     } else {
       setState(() {
         _index++;
@@ -560,8 +556,8 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                           icon: Icons.replay_rounded,
                         ),
                         _ResultMetric(
-                          label: 'XP',
-                          value: '+$_xp',
+                          label: 'Kazanılan XP',
+                          value: '+$_earnedXp',
                           icon: Icons.bolt_rounded,
                         ),
                       ],
