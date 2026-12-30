@@ -1,14 +1,7 @@
 import 'dart:math' as math;
 
-/// A learner's response quality after revealing a vocabulary card.
-enum ReviewRating {
-  again,
-  hard,
-  good,
-  easy,
-}
+enum ReviewRating { again, hard, good, easy }
 
-/// Scheduling state for one vocabulary item.
 class WordReviewState {
   const WordReviewState({
     required this.wordId,
@@ -33,31 +26,36 @@ class WordReviewState {
   bool isDueAt(DateTime date) => dueAt == null || !dueAt!.isAfter(date);
 
   WordReviewState review(ReviewRating rating, DateTime now) {
-    final nextEase = switch (rating) {
-      ReviewRating.again => math.max(1.3, easeFactor - 0.2),
-      ReviewRating.hard => math.max(1.3, easeFactor - 0.15),
+    final double nextEase = switch (rating) {
+      ReviewRating.again => math.max(1.3, easeFactor - 0.2).toDouble(),
+      ReviewRating.hard => math.max(1.3, easeFactor - 0.15).toDouble(),
       ReviewRating.good => easeFactor,
-      ReviewRating.easy => math.min(3.2, easeFactor + 0.15),
+      ReviewRating.easy => math.min(3.2, easeFactor + 0.15).toDouble(),
     };
 
-    final nextRepetitions = rating == ReviewRating.again
-        ? 0
-        : repetitions + 1;
+    final nextRepetitions =
+        rating == ReviewRating.again ? 0 : repetitions + 1;
 
-    final nextInterval = switch (rating) {
+    final int nextInterval = switch (rating) {
       ReviewRating.again => 0,
       ReviewRating.hard => repetitions == 0
           ? 1
-          : math.max(1, (math.max(1, intervalDays) * 1.2).round()),
+          : math.max(1, (math.max(1, intervalDays) * 1.2).round()).toInt(),
       ReviewRating.good => switch (repetitions) {
           0 => 1,
           1 => 3,
-          _ => math.max(1, (math.max(1, intervalDays) * nextEase).round()),
+          _ => math.max(
+              1,
+              (math.max(1, intervalDays) * nextEase).round(),
+            ).toInt(),
         },
       ReviewRating.easy => switch (repetitions) {
           0 => 2,
           1 => 5,
-          _ => math.max(2, (math.max(1, intervalDays) * nextEase * 1.3).round()),
+          _ => math.max(
+              2,
+              (math.max(1, intervalDays) * nextEase * 1.3).round(),
+            ).toInt(),
         },
     };
 
@@ -106,7 +104,6 @@ class WordReviewState {
   }
 }
 
-/// Small, deterministic gamification summary for a study session.
 class StudySessionResult {
   const StudySessionResult({
     required this.reviewedWords,
