@@ -437,6 +437,74 @@ class WordRecallAnalytics {
   }
 }
 
+class GrammarTopicPerformance {
+  const GrammarTopicPerformance({
+    required this.topicId,
+    required this.attempts,
+    required this.correct,
+  });
+
+  final String topicId;
+  final int attempts;
+  final int correct;
+
+  double? get accuracy => attempts <= 0
+      ? null
+      : correct.clamp(0, attempts) / attempts;
+}
+
+class GrammarPracticeRecommendation {
+  const GrammarPracticeRecommendation({
+    required this.topicId,
+    required this.accuracy,
+    required this.attempts,
+    required this.priority,
+  });
+
+  final String topicId;
+  final double accuracy;
+  final int attempts;
+  final int priority;
+}
+
+/// Orders grammar topics by observed difficulty, ignoring topics with too
+/// little evidence. This is a practice aid, not a grade or ability diagnosis.
+class GrammarTopicPlanner {
+  const GrammarTopicPlanner._();
+
+  static List<GrammarPracticeRecommendation> prioritize({
+    required Iterable<GrammarTopicPerformance> topics,
+    int minimumAttempts = 5,
+    int limit = 5,
+  }) {
+    if (limit <= 0) return const [];
+    final minimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    final candidates = <GrammarPracticeRecommendation>[];
+    for (final topic in topics) {
+      final id = topic.topicId.trim();
+      if (id.isEmpty || topic.attempts < minimum || topic.attempts <= 0) {
+        continue;
+      }
+      final accuracy = topic.accuracy;
+      if (accuracy == null) continue;
+      candidates.add(GrammarPracticeRecommendation(
+        topicId: id,
+        accuracy: accuracy,
+        attempts: topic.attempts,
+        priority: ((1 - accuracy) * 100).round(),
+      ));
+    }
+    candidates.sort((a, b) {
+      final priorityOrder = b.priority.compareTo(a.priority);
+      if (priorityOrder != 0) return priorityOrder;
+      final sampleOrder = b.attempts.compareTo(a.attempts);
+      if (sampleOrder != 0) return sampleOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(candidates.take(limit));
+  }
+}
+
 enum LearningDomain { vocabulary, grammar, listening, speaking, reading }
 
 class LearningDomainMetric {
