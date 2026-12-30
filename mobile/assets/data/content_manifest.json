@@ -8,6 +8,14 @@
       "level": "A1",
       "assetPath": "assets/data/content/en_tr_a1_starter.json",
       "status": "draft"
+    },
+    {
+      "contentId": "en-tr-a2-core-v1",
+      "learningLanguage": "en",
+      "explanationLanguage": "tr",
+      "level": "A2",
+      "assetPath": "assets/data/content/en_tr_a2_core.json",
+      "status": "draft"
     }
   ]
 }
