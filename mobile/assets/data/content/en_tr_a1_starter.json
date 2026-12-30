@@ -1,0 +1,22 @@
+{
+  "contentId": "en-tr-a1-starter-v1",
+  "learningLanguage": "en",
+  "explanationLanguage": "tr",
+  "level": "A1",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "words": [
+    {"id":"en-a1-001","word":"apple","meaning":"elma","example":"I eat an apple.","translation":"Bir elma yerim.","partOfSpeech":"noun"},
+    {"id":"en-a1-002","word":"book","meaning":"kitap","example":"This is my book.","translation":"Bu benim kitabım.","partOfSpeech":"noun"},
+    {"id":"en-a1-003","word":"water","meaning":"su","example":"I drink water every day.","translation":"Her gün su içerim.","partOfSpeech":"noun"},
+    {"id":"en-a1-004","word":"friend","meaning":"arkadaş","example":"She is my friend.","translation":"O benim arkadaşım.","partOfSpeech":"noun"},
+    {"id":"en-a1-005","word":"house","meaning":"ev","example":"Their house is big.","translation":"Onların evi büyük.","partOfSpeech":"noun"},
+    {"id":"en-a1-006","word":"learn","meaning":"öğrenmek","example":"I learn English at school.","translation":"Okulda İngilizce öğreniyorum.","partOfSpeech":"verb"},
+    {"id":"en-a1-007","word":"happy","meaning":"mutlu","example":"We are happy today.","translation":"Bugün mutluyuz.","partOfSpeech":"adjective"},
+    {"id":"en-a1-008","word":"small","meaning":"küçük","example":"The dog is small.","translation":"Köpek küçük.","partOfSpeech":"adjective"},
+    {"id":"en-a1-009","word":"morning","meaning":"sabah","example":"I study in the morning.","translation":"Sabahları ders çalışırım.","partOfSpeech":"noun"},
+    {"id":"en-a1-010","word":"usually","meaning":"genellikle","example":"I usually walk to school.","translation":"Genellikle okula yürüyerek giderim.","partOfSpeech":"adverb"},
+    {"id":"en-a1-011","word":"because","meaning":"çünkü","example":"I am tired because I worked.","translation":"Çalıştığım için yorgunum.","partOfSpeech":"conjunction"},
+    {"id":"en-a1-012","word":"important","meaning":"önemli","example":"Practice is important.","translation":"Pratik yapmak önemlidir.","partOfSpeech":"adjective"}
+  ]
+}
