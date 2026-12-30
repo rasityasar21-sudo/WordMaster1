@@ -31,6 +31,7 @@ class WordReviewState {
     required this.wordId,
     this.repetitions = 0,
     this.intervalDays = 0,
+    this.stabilityDays = 0,
     this.easeFactor = 2.5,
     this.dueAt,
     this.lastReviewedAt,
@@ -41,6 +42,8 @@ class WordReviewState {
   final String wordId;
   final int repetitions;
   final int intervalDays;
+  /// Last scheduled interval in days; zero means a legacy state without it.
+  final double stabilityDays;
   final double easeFactor;
   final DateTime? dueAt;
   final DateTime? lastReviewedAt;
@@ -50,43 +53,55 @@ class WordReviewState {
   bool isDueAt(DateTime date) => dueAt == null || !dueAt!.isAfter(date);
 
   WordReviewState review(ReviewRating rating, DateTime now) {
-    final double nextEase = switch (rating) {
-      ReviewRating.again => math.max(1.3, easeFactor - 0.2).toDouble(),
-      ReviewRating.hard => math.max(1.3, easeFactor - 0.15).toDouble(),
-      ReviewRating.good => easeFactor,
-      ReviewRating.easy => math.min(3.2, easeFactor + 0.15).toDouble(),
+    final safeEase = easeFactor.isFinite
+        ? easeFactor.clamp(1.3, 3.2).toDouble()
+        : 2.5;
+    final nextEase = switch (rating) {
+      ReviewRating.again => math.max(1.3, safeEase - 0.2).toDouble(),
+      ReviewRating.hard => math.max(1.3, safeEase - 0.15).toDouble(),
+      ReviewRating.good => safeEase,
+      ReviewRating.easy => math.min(3.2, safeEase + 0.15).toDouble(),
     };
 
     final nextRepetitions =
         rating == ReviewRating.again ? 0 : repetitions + 1;
+    final previousStability = stabilityDays.isFinite && stabilityDays > 0
+        ? stabilityDays
+        : math.max(1, intervalDays).toDouble();
+    final attempts = correctCount + againCount;
+    final lapseRate = attempts <= 0 ? 0.0 : againCount / attempts;
+    // A history of lapses shortens future intervals conservatively.
+    final retentionFactor = (1 - (lapseRate.clamp(0.0, 1.0) * 0.25))
+        .clamp(0.75, 1.0)
+        .toDouble();
 
-    final int nextInterval = switch (rating) {
-      ReviewRating.again => 0,
+    final double nextStability = switch (rating) {
+      ReviewRating.again => 0.5,
       ReviewRating.hard => repetitions == 0
           ? 1
-          : math.max(1, (math.max(1, intervalDays) * 1.2).round()).toInt(),
-      ReviewRating.good => switch (repetitions) {
-          0 => 1,
-          1 => 3,
-          _ => math.max(
-              1,
-              (math.max(1, intervalDays) * nextEase).round(),
-            ).toInt(),
-        },
-      ReviewRating.easy => switch (repetitions) {
-          0 => 2,
-          1 => 5,
-          _ => math.max(
-              2,
-              (math.max(1, intervalDays) * nextEase * 1.3).round(),
-            ).toInt(),
-        },
+          : (previousStability * 1.2 * retentionFactor)
+              .clamp(1.0, 3650.0)
+              .toDouble(),
+      ReviewRating.good => repetitions == 0
+          ? 1
+          : (previousStability * nextEase * retentionFactor)
+              .clamp(1.0, 3650.0)
+              .toDouble(),
+      ReviewRating.easy => repetitions == 0
+          ? 2
+          : (previousStability * nextEase * 1.3 * retentionFactor)
+              .clamp(2.0, 3650.0)
+              .toDouble(),
     };
+    final nextInterval = rating == ReviewRating.again
+        ? 0
+        : nextStability.round().clamp(1, 3650);
 
     return WordReviewState(
       wordId: wordId,
       repetitions: nextRepetitions,
       intervalDays: nextInterval,
+      stabilityDays: nextStability,
       easeFactor: nextEase,
       dueAt: now.add(
         rating == ReviewRating.again
@@ -103,6 +118,7 @@ class WordReviewState {
         'wordId': wordId,
         'repetitions': repetitions,
         'intervalDays': intervalDays,
+        'stabilityDays': stabilityDays,
         'easeFactor': easeFactor,
         'dueAt': dueAt?.toIso8601String(),
         'lastReviewedAt': lastReviewedAt?.toIso8601String(),
@@ -115,6 +131,7 @@ class WordReviewState {
       wordId: json['wordId'] as String,
       repetitions: json['repetitions'] as int? ?? 0,
       intervalDays: json['intervalDays'] as int? ?? 0,
+      stabilityDays: (json['stabilityDays'] as num?)?.toDouble() ?? 0,
       easeFactor: (json['easeFactor'] as num?)?.toDouble() ?? 2.5,
       dueAt: json['dueAt'] == null
           ? null
