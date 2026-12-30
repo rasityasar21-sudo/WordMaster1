@@ -209,6 +209,54 @@ void main() {
     });
   });
 
+
+  group('WordRecallAnalytics', () {
+    test('aggregates recall ratings without mixing them with XP', () {
+      final analytics = WordRecallAnalytics.fromStates([
+        const WordReviewState(
+          wordId: 'apple',
+          correctCount: 3,
+          againCount: 1,
+        ),
+        const WordReviewState(
+          wordId: 'book',
+          correctCount: 1,
+          againCount: 2,
+        ),
+        const WordReviewState(wordId: 'unused'),
+      ]);
+
+      expect(analytics.wordsTracked, 2);
+      expect(analytics.totalRatings, 7);
+      expect(analytics.correctRatings, 4);
+      expect(analytics.againRatings, 3);
+      expect(analytics.recallRate, closeTo(4 / 7, 0.0001));
+      expect(analytics.wordsNeedingPractice, 1);
+    });
+
+    test('does not flag a word from fewer than three ratings', () {
+      final analytics = WordRecallAnalytics.fromStates([
+        const WordReviewState(
+          wordId: 'new-word',
+          correctCount: 0,
+          againCount: 2,
+        ),
+      ]);
+
+      expect(analytics.wordsNeedingPractice, 0);
+      expect(analytics.recallRate, 0);
+    });
+
+    test('returns unavailable recall rate when there are no ratings', () {
+      final analytics = WordRecallAnalytics.fromStates(const []);
+
+      expect(analytics.wordsTracked, 0);
+      expect(analytics.totalRatings, 0);
+      expect(analytics.recallRate, isNull);
+      expect(analytics.wordsNeedingPractice, 0);
+    });
+  });
+
   group('LearnerLevel', () {
     test('starts at level one with a bounded progress value', () {
       final level = LearnerLevel.fromTotalXp(0);
