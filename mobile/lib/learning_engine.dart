@@ -169,11 +169,12 @@ class LearnerLevel {
   final int xpForNextLevel;
   final int totalXp;
 
-  double get progress =>
-      xpForNextLevel <= 0 ? 1 : (xpIntoLevel / xpForNextLevel).clamp(0, 1);
+  double get progress => xpForNextLevel <= 0
+      ? 1
+      : (xpIntoLevel / xpForNextLevel).clamp(0, 1).toDouble();
 
   static LearnerLevel fromTotalXp(int totalXp) {
-    final safeXp = math.max(0, totalXp);
+    final safeXp = totalXp < 0 ? 0 : totalXp;
     var levelIndex = 0;
     for (var i = 1; i < _thresholds.length; i++) {
       if (safeXp < _thresholds[i]) break;
