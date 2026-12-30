@@ -128,6 +128,49 @@ class WordReviewState {
   }
 }
 
+
+/// Deterministic planner for a manageable daily review queue.
+///
+/// Overdue cards come first. When cards are equally overdue, cards with more
+/// lapses and lower ease are prioritized, followed by the oldest review.
+/// The cap prevents a large backlog from overwhelming one study session.
+class ReviewQueuePlanner {
+  const ReviewQueuePlanner._();
+
+  static List<WordReviewState> selectDue({
+    required Iterable<WordReviewState> states,
+    required DateTime now,
+    int limit = 20,
+  }) {
+    if (limit <= 0) return const [];
+    final due = states.where((state) => state.isDueAt(now)).toList()
+      ..sort((a, b) {
+        final aDue = a.dueAt;
+        final bDue = b.dueAt;
+        if (aDue == null && bDue != null) return -1;
+        if (aDue != null && bDue == null) return 1;
+        if (aDue != null && bDue != null) {
+          final overdueOrder = aDue.compareTo(bDue);
+          if (overdueOrder != 0) return overdueOrder;
+        }
+        final lapseOrder = b.againCount.compareTo(a.againCount);
+        if (lapseOrder != 0) return lapseOrder;
+        final easeOrder = a.easeFactor.compareTo(b.easeFactor);
+        if (easeOrder != 0) return easeOrder;
+        final aLast = a.lastReviewedAt;
+        final bLast = b.lastReviewedAt;
+        if (aLast == null && bLast != null) return -1;
+        if (aLast != null && bLast == null) return 1;
+        if (aLast != null && bLast != null) {
+          final oldestOrder = aLast.compareTo(bLast);
+          if (oldestOrder != 0) return oldestOrder;
+        }
+        return a.wordId.compareTo(b.wordId);
+      });
+    return List.unmodifiable(due.take(limit));
+  }
+}
+
 class StudySessionResult {
   const StudySessionResult({
     required this.reviewedWords,
