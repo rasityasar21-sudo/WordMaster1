@@ -25,4 +25,34 @@ void main() {
     expect(find.text('A1'), findsOneWidget);
     expect(find.text('C2'), findsOneWidget);
   });
+
+  testWidgets('learner can reveal a word meaning and continue',
+      (tester) async {
+    await tester.pumpWidget(const WordMasterApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('English'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('A1'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Öğrenmeye başla'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Kelime çalışmasına başla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('apple'), findsOneWidget);
+    await tester.tap(find.text('Anlamı göster'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('elma'), findsOneWidget);
+    await tester.tap(find.text('Biliyorum'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('book'), findsOneWidget);
+  });
 }
