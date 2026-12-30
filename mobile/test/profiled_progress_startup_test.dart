@@ -23,11 +23,12 @@ void main() {
     await tempDirectory.delete(recursive: true);
   });
 
-  String get legacyPath => p.join(tempDirectory.path, 'wordmaster_progress.db');
-  String get registryPath => p.join(tempDirectory.path, 'wordmaster_profiles.db');
+  String legacyPath() => p.join(tempDirectory.path, 'wordmaster_progress.db');
+
+  String registryPath() => p.join(tempDirectory.path, 'wordmaster_profiles.db');
 
   Future<void> createLegacyProgress({String? accountId}) async {
-    final legacy = await SqliteProgressRepository.open(databasePath: legacyPath);
+    final legacy = await SqliteProgressRepository.open(databasePath: legacyPath());
     await legacy.recordLearningResult(
       sessionId: 'legacy-session',
       activity: LearningActivityType.grammarLesson,
@@ -45,8 +46,8 @@ void main() {
     final startup = await ProfiledProgressStartup.open(
       authUserId: 'account-b',
       accountDisplayName: 'Account B',
-      registryDatabasePath: registryPath,
-      legacyDatabasePath: legacyPath,
+      registryDatabasePath: registryPath(),
+      legacyDatabasePath: legacyPath(),
     );
 
     expect(startup.activeProfile.authUserId, 'account-b');
@@ -82,8 +83,8 @@ void main() {
     final startup = await ProfiledProgressStartup.open(
       authUserId: 'account-b',
       accountDisplayName: 'Account B',
-      registryDatabasePath: registryPath,
-      legacyDatabasePath: legacyPath,
+      registryDatabasePath: registryPath(),
+      legacyDatabasePath: legacyPath(),
     );
 
     expect(startup.activeProfile.authUserId, 'account-b');
@@ -125,8 +126,8 @@ void main() {
       authUserId: 'account-c',
       accountDisplayName: 'Account C',
       legacyProgress: await oldInMemory.load(),
-      registryDatabasePath: registryPath,
-      legacyDatabasePath: legacyPath,
+      registryDatabasePath: registryPath(),
+      legacyDatabasePath: legacyPath(),
     );
 
     expect(
