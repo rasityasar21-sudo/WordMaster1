@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/supabase_config.dart';
 import 'data/auth_repository.dart';
 import 'data/profiled_progress_startup.dart';
+import 'data/active_profile_session.dart';
 import 'data/sqlite_progress_repository.dart';
 import 'data/local_profile_registry.dart';
 import 'data/cloud_progress_event_repository.dart';
@@ -50,9 +51,14 @@ Future<void> main() async {
     accountDisplayName: 'WordMaster hesabı',
     legacyProgress: await localRepository.load(),
   );
+  final profileSession = ActiveProfileSession(
+    registry: startup.registry,
+    activeProfile: startup.activeProfile,
+    progressRepository: startup.progressRepository,
+  );
   runApp(WordMasterApp(
     progressRepository: startup.progressRepository,
-    profileRegistry: startup.registry,
+    profileSession: profileSession,
     settingsRepository: SharedPreferencesUserSettingsRepository(preferences),
     authRepository: authRepository,
   ));
@@ -62,13 +68,13 @@ class WordMasterApp extends StatelessWidget {
   const WordMasterApp({
     super.key,
     this.progressRepository,
-    this.profileRegistry,
+    this.profileSession,
     this.settingsRepository,
     this.authRepository,
   });
 
   final ProgressRepository? progressRepository;
-  final LocalProfileRegistry? profileRegistry;
+  final ActiveProfileSession? profileSession;
   final UserSettingsRepository? settingsRepository;
   final AuthRepository? authRepository;
 
@@ -87,6 +93,7 @@ class WordMasterApp extends StatelessWidget {
         repository: progressRepository ?? InMemoryProgressRepository(),
         settingsRepository: settingsRepository ?? InMemoryUserSettingsRepository(),
         authRepository: authRepository,
+        profileSession: profileSession,
       ),
     );
   }
@@ -98,11 +105,13 @@ class OnboardingScreen extends StatefulWidget {
     required this.repository,
     required this.settingsRepository,
     this.authRepository,
+    this.profileSession,
   });
 
   final ProgressRepository repository;
   final UserSettingsRepository settingsRepository;
   final AuthRepository? authRepository;
+  final ActiveProfileSession? profileSession;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -200,6 +209,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             dailyGoal: _dailyGoal,
             repository: widget.repository,
             authRepository: widget.authRepository,
+            profileSession: widget.profileSession,
           ),
         ),
       );
@@ -435,6 +445,7 @@ class LearningHomeScreen extends StatefulWidget {
     required this.dailyGoal,
     required this.repository,
     this.authRepository,
+    this.profileSession,
   });
 
   final LearningLanguage language;
@@ -442,6 +453,7 @@ class LearningHomeScreen extends StatefulWidget {
   final int dailyGoal;
   final ProgressRepository repository;
   final AuthRepository? authRepository;
+  final ActiveProfileSession? profileSession;
 
   @override
   State<LearningHomeScreen> createState() => _LearningHomeScreenState();
@@ -452,11 +464,21 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   StreamSubscription<AuthState>? _authSubscription;
   Timer? _syncRetryTimer;
   bool _automaticSyncInProgress = false;
+  late ProgressRepository _activeRepository;
+  bool _profileSwitchInProgress = false;
   Future<int> _syncPendingEvents() async {
-    final local = widget.repository;
+    final session = widget.profileSession;
+    if (session != null) {
+      return session.runExclusive(_syncWithRepository);
+    }
+    final local = _activeRepository;
     if (local is! SqliteProgressRepository) {
       throw StateError('SQLite progress storage is not available.');
     }
+    return _syncWithRepository(local);
+  }
+
+  Future<int> _syncWithRepository(SqliteProgressRepository local) async {
     final cloud = SupabaseCloudProgressEventRepository(
       Supabase.instance.client,
     );
@@ -475,13 +497,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _activeRepository = widget.profileSession?.progressRepository ?? widget.repository;
     _wordsFuture = const StudyContentRepository().loadStarterWords();
-    _progressFuture = widget.repository.load();
+    _progressFuture = _activeRepository.load();
 
     final auth = widget.authRepository;
     if (auth != null) {
       _authSubscription = auth.authStateChanges.listen((state) {
-        if (state.session != null) unawaited(_runAutomaticSync());
+        unawaited(_handleAuthStateChanged(state));
       });
       _syncRetryTimer = Timer.periodic(
         const Duration(minutes: 2),
@@ -490,6 +513,43 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         unawaited(_runAutomaticSync());
       });
+    }
+  }
+
+  Future<void> _handleAuthStateChanged(AuthState state) async {
+    final session = widget.profileSession;
+    if (session == null || _profileSwitchInProgress || !mounted) {
+      if (state.session != null) unawaited(_runAutomaticSync());
+      return;
+    }
+    final userId = state.session?.user.id;
+    if (session.activeProfile.authUserId == userId &&
+        session.activeProfile.isGuest == (userId == null)) {
+      if (userId != null) unawaited(_runAutomaticSync());
+      return;
+    }
+    _profileSwitchInProgress = true;
+    try {
+      final repository = await session.switchToUser(
+        authUserId: userId,
+        accountDisplayName: state.session?.user.email ?? 'WordMaster hesabı',
+      );
+      if (!mounted) return;
+      setState(() {
+        _activeRepository = repository;
+        _progressFuture = repository.load();
+      });
+      if (userId != null) await _runAutomaticSync();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Profil değiştirilemedi. Mevcut öğrenme verilerin korundu.'),
+          ),
+        );
+      }
+    } finally {
+      _profileSwitchInProgress = false;
     }
   }
 
@@ -511,6 +571,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Future<void> _runAutomaticSync() async {
     if (!mounted ||
         _automaticSyncInProgress ||
+        _profileSwitchInProgress ||
         widget.authRepository?.currentUser == null) {
       return;
     }
