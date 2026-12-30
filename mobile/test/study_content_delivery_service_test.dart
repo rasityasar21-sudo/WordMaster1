@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/data/study_content_delivery_service.dart';
 import 'package:wordmaster/data/study_content_repository.dart';
 import 'package:wordmaster/models/study_content.dart';
@@ -37,6 +38,19 @@ void main() {
     assetPath: 'assets/data/content/en_tr_a1_starter.json',
     status: 'draft',
   );
+
+  test('persistent cache evicts least recently used packs at its limit', () async {
+    SharedPreferences.setMockInitialValues({});
+    final cache = SharedPreferencesStudyContentPackCache(maxEntries: 2);
+    await cache.write('pack-a', {'value': 'A'});
+    await cache.write('pack-b', {'value': 'B'});
+    expect(await cache.read('pack-a'), {'value': 'A'});
+    await cache.write('pack-c', {'value': 'C'});
+
+    expect(await cache.read('pack-a'), {'value': 'A'});
+    expect(await cache.read('pack-b'), isNull);
+    expect(await cache.read('pack-c'), {'value': 'C'});
+  });
 
   test('uses a valid approved remote pack', () async {
     final remote = _FakeRemoteSource((id) async => {
