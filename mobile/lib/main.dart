@@ -428,6 +428,39 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
     setState(() => _progressFuture = widget.repository.load());
   }
 
+  Future<void> _openReviewSession(
+    List<StudyWord> words,
+    LearnerProgress progress,
+  ) async {
+    final now = DateTime.now();
+    final dueWords = words.where((word) {
+      final state = progress.reviewStates[word.id];
+      return state != null && state.isDueAt(now);
+    }).toList(growable: false);
+
+    if (dueWords.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Şu anda zamanı gelmiş kelime tekrarı yok.'),
+        ),
+      );
+      return;
+    }
+
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: dueWords,
+          repository: widget.repository,
+          activityId: 'due_words_${now.year}_${now.month}_${now.day}',
+          activityType: LearningActivityType.vocabularyReview,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _progressFuture = widget.repository.load());
+  }
+
   Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot) {
     if (snapshot.connectionState != ConnectionState.done || !snapshot.hasData) {
       return const Card(
@@ -528,8 +561,29 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
               const SizedBox(height: 20),
               FutureBuilder<LearnerProgress>(
                 future: _progressFuture,
-                builder: (context, progressSnapshot) =>
-                    _progressCard(progressSnapshot),
+                builder: (context, progressSnapshot) {
+                  final progress = progressSnapshot.data;
+                  final dueCount = progress?.reviewStates.values
+                          .where((state) => state.isDueAt(DateTime.now()))
+                          .length ??
+                      0;
+                  return Column(
+                    children: [
+                      _progressCard(progressSnapshot),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: progress == null || dueCount == 0
+                              ? null
+                              : () => _openReviewSession(words, progress),
+                          icon: const Icon(Icons.replay_circle_filled_outlined),
+                          label: Text('Zamanı gelen tekrarlar ($dueCount)'),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 12),
               Card(
@@ -581,11 +635,13 @@ class VocabularySessionScreen extends StatefulWidget {
     required this.words,
     required this.repository,
     required this.activityId,
+    this.activityType = LearningActivityType.vocabularyLesson,
   });
 
   final List<StudyWord> words;
   final ProgressRepository repository;
   final String activityId;
+  final LearningActivityType activityType;
 
   @override
   State<VocabularySessionScreen> createState() =>
@@ -650,7 +706,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
 
       if (_index == widget.words.length - 1) {
         final completion = await widget.repository.completeActivity(
-          activity: LearningActivityType.vocabularyLesson,
+          activity: widget.activityType,
           activityId: widget.activityId,
           completedAt: DateTime.now(),
         );
@@ -766,7 +822,11 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
     final word = widget.words[_index];
     final progress = (_index + 1) / widget.words.length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kelime çalışması')),
+      appBar: AppBar(
+        title: Text(widget.activityType == LearningActivityType.vocabularyReview
+            ? 'Kelime tekrarı'
+            : 'Kelime çalışması'),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(22),
         child: Column(
