@@ -292,11 +292,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
       (sum, state) => sum + state.correctCount + state.againCount,
     );
     final again = states.fold<int>(0, (sum, state) => sum + state.againCount);
-    final lastReviewed = states
-        .map((state) => state.lastReviewedAt)
-        .whereType<DateTime>()
-        .toList()
-      ..sort((a, b) => b.compareTo(a));
+    final lastReviewed = states.first.lastReviewedAt;
     final dueStates = states.where((state) => state.isDueAt(DateTime.now())).length;
     final levelNames = {
       WordDifficultyLevel.newWord: 'Yeni',
@@ -326,9 +322,9 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
           ),
           const SizedBox(height: 10),
           Text(
-            lastReviewed.isEmpty
+            lastReviewed == null
                 ? 'Son çalışma tarihi kaydedilmemiş.'
-                : 'Son çalışma: ${lastReviewed.first.day.toString().padLeft(2, '0')}.${lastReviewed.first.month.toString().padLeft(2, '0')}.${lastReviewed.first.year}',
+                : 'Son çalışma: ${_formatReviewDate(lastReviewed)}',
           ),
           const SizedBox(height: 12),
           ...states.map((state) {
@@ -344,9 +340,24 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                 'Sonraki tekrar: ${_formatReviewDate(state.dueAt)}',
               ),
               isThreeLine: true,
-              trailing: state.isDueAt(DateTime.now())
-                  ? const Icon(Icons.event_available_rounded)
-                  : const Icon(Icons.check_circle_outline_rounded),
+              trailing: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    state.isDueAt(DateTime.now())
+                        ? Icons.event_available_rounded
+                        : Icons.check_circle_outline_rounded,
+                    color: state.isDueAt(DateTime.now())
+                        ? Theme.of(sheetContext).colorScheme.primary
+                        : Theme.of(sheetContext).colorScheme.onSurfaceVariant,
+                  ),
+                  Text(
+                    state.isDueAt(DateTime.now()) ? 'Tekrar zamanı' : 'Planlandı',
+                    style: Theme.of(sheetContext).textTheme.labelSmall,
+                  ),
+                ],
+              ),
             );
           }),
           const Text(
