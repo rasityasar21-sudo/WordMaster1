@@ -252,8 +252,21 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${widget.words.length} kelime ve ${_sessionItems.length} anlamı gözden geçirdin.',
+                  '${_sessionItems.map((item) => item.word.id).toSet().length} kelime ve ${_sessionItems.length} anlamı gözden geçirdin.',
                   textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 14),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: _knownCount / _sessionItems.length,
+                    minHeight: 9,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Doğru yanıt oranı: ${(_knownCount / _sessionItems.length * 100).round()}%',
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 18),
                 Card(
@@ -283,7 +296,16 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text('Toplam XP: $_totalXp  •  Günlük seri: $_currentStreak gün'),
+                Text(
+                  'Toplam XP: $_totalXp  •  Günlük seri: $_currentStreak gün',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Çalışma süresi: ${_studyClock.elapsed.inMinutes} dk '
+                  '${_studyClock.elapsed.inSeconds.remainder(60)} sn',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 if (_alreadyRewarded)
                   const Padding(
                     padding: EdgeInsets.only(top: 8),
