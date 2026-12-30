@@ -670,7 +670,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                 icon: const Icon(Icons.replay_rounded),
                 label: const Padding(
                   padding: EdgeInsets.all(11),
-                  child: Text('Tekrar etmeliyim · +2 XP'),
+                  child: Text('Tekrar etmeliyim'),
                 ),
               ),
               const SizedBox(height: 7),
@@ -678,7 +678,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                 onPressed: () => _answer(ReviewRating.hard),
                 child: const Padding(
                   padding: EdgeInsets.all(11),
-                  child: Text('Zor hatırladım · +6 XP'),
+                  child: Text('Zor hatırladım'),
                 ),
               ),
               const SizedBox(height: 7),
@@ -686,7 +686,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                 onPressed: () => _answer(ReviewRating.good),
                 child: const Padding(
                   padding: EdgeInsets.all(11),
-                  child: Text('Biliyorum · +10 XP'),
+                  child: Text('Hatırladım'),
                 ),
               ),
               const SizedBox(height: 7),
@@ -694,7 +694,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                 onPressed: () => _answer(ReviewRating.easy),
                 child: const Padding(
                   padding: EdgeInsets.all(11),
-                  child: Text('Çok kolay · +12 XP'),
+                  child: Text('Çok kolaydı'),
                 ),
               ),
             ],
