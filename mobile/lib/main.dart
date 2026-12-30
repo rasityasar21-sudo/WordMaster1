@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'core/supabase_config.dart';
 
 import 'learning_engine.dart';
 import 'progress_repository.dart';
@@ -17,6 +20,13 @@ export 'features/learning/presentation/vocabulary_session_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final supabaseConfig = SupabaseConfig.fromEnvironment();
+  if (supabaseConfig.isConfigured) {
+    await Supabase.initialize(
+      url: supabaseConfig.url,
+      publishableKey: supabaseConfig.publishableKey,
+    );
+  }
   final preferences = await SharedPreferences.getInstance();
   final repository =
       await SharedPreferencesProgressRepository.create(preferences);
