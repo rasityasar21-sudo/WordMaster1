@@ -843,6 +843,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         .map((state) => wordsById[state.wordId])
         .whereType<StudyWord>()
         .toList(growable: false);
+    final recentHistory = WordLearningHistoryPlanner.latest(
+      states: progress.reviewStates.values,
+      limit: 5,
+    );
+    final historyWords = recentHistory
+        .map((state) => wordsById[state.wordId])
+        .whereType<StudyWord>()
+        .toList(growable: false);
     return Card(
       elevation: 0,
       child: Padding(
@@ -981,6 +989,49 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   : '${recallAnalytics.wordsTracked} kelimede ${recallAnalytics.totalRatings} değerlendirme. Bu oran kendi cevaplarına dayanır; bilimsel bir hafıza testi değildir.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (historyWords.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              const Text(
+                'Son çalışılan kelimeler',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              ...recentHistory.map((state) {
+                final word = wordsById[state.wordId];
+                if (word == null) return const SizedBox.shrink();
+                final assessment =
+                    WordDifficultyAssessment.fromState(state);
+                final reviewedAt = state.lastReviewedAt!.toLocal();
+                final dateLabel =
+                    '${reviewedAt.day.toString().padLeft(2, '0')}.${reviewedAt.month.toString().padLeft(2, '0')}.${reviewedAt.year}';
+                final difficultyLabel = switch (assessment.level) {
+                  WordDifficultyLevel.newWord => 'Yeni',
+                  WordDifficultyLevel.easy => 'Kolay',
+                  WordDifficultyLevel.medium => 'Orta',
+                  WordDifficultyLevel.hard => 'Zor',
+                };
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  leading: const Icon(Icons.history),
+                  title: Text(word.word),
+                  subtitle: Text('${word.translation} • Son çalışma: $dateLabel'),
+                  trailing: Text(
+                    difficultyLabel,
+                    style: TextStyle(
+                      color: assessment.level == WordDifficultyLevel.hard
+                          ? Theme.of(context).colorScheme.error
+                          : Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                );
+              }),
+              Text(
+                'Bu liste son değerlendirmelerine göre sıralanır; tüm geçmiş oturumların ayrıntılı dökümü değildir.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             if (priorityWords.isNotEmpty) ...[
               const SizedBox(height: 16),
               const Text(
