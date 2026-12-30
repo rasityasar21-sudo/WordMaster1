@@ -38,6 +38,7 @@ void main() {
 
     expect(find.text('B1 seviyesi • Son 7 gün'), findsOneWidget);
     expect(find.text('25 dk'), findsNWidgets(2));
+    expect(find.text('Doğru kelime yanıtı'), findsOneWidget);
     expect(find.text('8'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
