@@ -1,0 +1,97 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/data/study_content_delivery_service.dart';
+import 'package:wordmaster/data/study_content_repository.dart';
+import 'package:wordmaster/models/study_content.dart';
+
+class _FakeRemoteSource implements RemoteStudyContentSource {
+  _FakeRemoteSource(this.response);
+
+  final Future<Map<String, dynamic>?> Function(String contentId) response;
+
+  @override
+  Future<Map<String, dynamic>?> loadPublishedPack(String contentId) =>
+      response(contentId);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const repository = StudyContentRepository();
+  const descriptor = StudyContentPackDescriptor(
+    contentId: 'en-tr-a1-starter-v1',
+    learningLanguage: 'en',
+    explanationLanguage: 'tr',
+    level: 'A1',
+    assetPath: 'assets/data/content/en_tr_a1_starter.json',
+    status: 'draft',
+  );
+
+  test('uses a valid approved remote pack', () async {
+    final remote = _FakeRemoteSource((id) async => {
+      'contentId': id,
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'remote-1',
+          'word': 'journey',
+          'meaning': 'yolculuk',
+          'example': 'The journey was long.',
+          'translation': 'Yolculuk uzundu.',
+          'partOfSpeech': 'noun',
+        },
+      ],
+    });
+    const service = StudyContentDeliveryService(
+      bundledRepository: repository,
+      remoteSource: null,
+    );
+    final delivery = StudyContentDeliveryService(
+      bundledRepository: repository,
+      remoteSource: remote,
+    );
+
+    final result = await delivery.loadPack(descriptor);
+    expect(result.origin, StudyContentOrigin.remote);
+    expect(result.words.single.word, 'journey');
+    expect(service, isNotNull);
+  });
+
+  test('falls back to bundled pack when remote is unavailable', () async {
+    final remote = _FakeRemoteSource((_) async => throw Exception('offline'));
+    final delivery = StudyContentDeliveryService(
+      bundledRepository: repository,
+      remoteSource: remote,
+    );
+
+    final result = await delivery.loadPack(descriptor);
+    expect(result.origin, StudyContentOrigin.bundled);
+    expect(result.words, hasLength(12));
+  });
+
+  test('rejects unapproved remote content and falls back', () async {
+    final remote = _FakeRemoteSource((id) async => {
+      'contentId': id,
+      'status': 'draft',
+      'reviewRequiredBeforePublication': true,
+      'words': [
+        {
+          'id': 'draft-1',
+          'word': 'unsafe',
+          'meaning': 'taslak',
+          'example': 'A draft.',
+          'translation': 'Bir taslak.',
+          'partOfSpeech': 'noun',
+        },
+      ],
+    });
+    final delivery = StudyContentDeliveryService(
+      bundledRepository: repository,
+      remoteSource: remote,
+    );
+
+    final result = await delivery.loadPack(descriptor);
+    expect(result.origin, StudyContentOrigin.bundled);
+  });
+}
