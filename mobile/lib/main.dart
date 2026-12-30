@@ -602,6 +602,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   bool _isSaving = false;
   bool _isLoading = true;
   bool _alreadyRewarded = false;
+  bool _currentReviewSaved = false;
   int _totalXp = 0;
   int _currentStreak = 0;
   final Map<String, WordReviewState> _reviewStates = {};
@@ -626,41 +627,62 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   Future<void> _answer(ReviewRating rating) async {
     if (_isSaving || _isLoading) return;
     setState(() => _isSaving = true);
-    final word = widget.words[_index];
-    final previous = _reviewStates[word.id] ??
-        WordReviewState(wordId: word.id);
-    final nextReview = previous.review(rating, DateTime.now());
-    await widget.repository.saveWordReview(nextReview);
-    _reviewStates[word.id] = nextReview;
 
-    if (rating == ReviewRating.again) {
-      _againCount++;
-    } else {
-      _knownCount++;
-    }
+    try {
+      final word = widget.words[_index];
 
-    if (_index == widget.words.length - 1) {
-      final completion = await widget.repository.completeActivity(
-        activity: LearningActivityType.vocabularyLesson,
-        activityId: widget.activityId,
-        completedAt: DateTime.now(),
+      // If saving the activity completion previously failed, do not apply
+      // the same review rating twice when the learner retries.
+      if (!_currentReviewSaved) {
+        final previous = _reviewStates[word.id] ??
+            WordReviewState(wordId: word.id);
+        final nextReview = previous.review(rating, DateTime.now());
+        await widget.repository.saveWordReview(nextReview);
+        _reviewStates[word.id] = nextReview;
+        _currentReviewSaved = true;
+
+        if (rating == ReviewRating.again) {
+          _againCount++;
+        } else {
+          _knownCount++;
+        }
+      }
+
+      if (_index == widget.words.length - 1) {
+        final completion = await widget.repository.completeActivity(
+          activity: LearningActivityType.vocabularyLesson,
+          activityId: widget.activityId,
+          completedAt: DateTime.now(),
+        );
+        if (!mounted) return;
+        setState(() {
+          _earnedXp = completion.xpAwarded;
+          _alreadyRewarded = completion.alreadyRewarded;
+          _totalXp = completion.progress.totalXp;
+          _currentStreak = completion.progress.currentStreak;
+          _finished = true;
+          _isSaving = false;
+        });
+      } else {
+        if (!mounted) return;
+        setState(() {
+          _index++;
+          _showMeaning = false;
+          _currentReviewSaved = false;
+          _isSaving = false;
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isSaving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'İlerleme kaydedilemedi. İnternet gerekmiyor; depolama alanını '
+            'kontrol edip tekrar deneyebilirsin.',
+          ),
+        ),
       );
-      if (!mounted) return;
-      setState(() {
-        _earnedXp = completion.xpAwarded;
-        _alreadyRewarded = completion.alreadyRewarded;
-        _totalXp = completion.progress.totalXp;
-        _currentStreak = completion.progress.currentStreak;
-        _finished = true;
-        _isSaving = false;
-      });
-    } else {
-      if (!mounted) return;
-      setState(() {
-        _index++;
-        _showMeaning = false;
-        _isSaving = false;
-      });
     }
   }
 
