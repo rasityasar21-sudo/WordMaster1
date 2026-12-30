@@ -4,16 +4,21 @@ import 'package:flutter/material.dart';
 
 import '../../../data/auth_repository.dart';
 import '../../../data/sqlite_progress_repository.dart';
+import '../../../data/guest_progress_merge_preview.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({
     super.key,
     required this.repository,
     this.syncPendingEvents,
+    this.previewGuestProgress,
+    this.importGuestProgress,
   });
 
   final AuthRepository repository;
   final Future<int> Function()? syncPendingEvents;
+  final Future<GuestProgressMergePreview> Function()? previewGuestProgress;
+  final Future<int> Function()? importGuestProgress;
 
   @override
   State<AccountScreen> createState() => _AccountScreenState();
@@ -27,6 +32,9 @@ class _AccountScreenState extends State<AccountScreen> {
   String? _message;
   bool _isError = false;
   bool _isSyncing = false;
+  bool _isPreviewingMerge = false;
+  bool _isImportingMerge = false;
+  GuestProgressMergePreview? _mergePreview;
 
   @override
   void dispose() {
@@ -123,6 +131,85 @@ class _AccountScreenState extends State<AccountScreen> {
     }
   }
 
+  Future<void> _loadMergePreview() async {
+    final preview = widget.previewGuestProgress;
+    if (preview == null) return;
+    setState(() {
+      _isPreviewingMerge = true;
+      _message = null;
+      _mergePreview = null;
+    });
+    try {
+      final result = await preview();
+      if (!mounted) return;
+      setState(() {
+        _isPreviewingMerge = false;
+        _mergePreview = result;
+        _isError = !result.canMerge;
+        _message = result.canMerge
+            ? 'Aktarım önizlemesi hazır. Henüz hiçbir veri değiştirilmedi.'
+            : 'Kayıt çakışması veya desteklenmeyen etkinlik bulundu. Güvenlik için aktarım durduruldu.';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isPreviewingMerge = false;
+        _isError = true;
+        _message = 'Misafir ilerlemesi önizlenemedi. Verilerin değiştirilmedi.';
+      });
+    }
+  }
+
+  Future<void> _confirmGuestImport() async {
+    final import = widget.importGuestProgress;
+    final preview = _mergePreview;
+    if (import == null || preview == null || !preview.canMerge) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('İlerlemeyi hesaba aktar?'),
+        content: Text(
+          '${preview.eventsToImport} yeni kayıt hesabına eklenecek. '
+          'Mevcut hesap ilerlemen korunacak; misafir profilindeki kayıtlar silinmeyecek.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Vazgeç'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Aktarımı onayla'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() {
+      _isImportingMerge = true;
+      _message = null;
+    });
+    try {
+      final imported = await import();
+      if (!mounted) return;
+      setState(() {
+        _isImportingMerge = false;
+        _mergePreview = null;
+        _isError = false;
+        _message = imported == 0
+            ? 'Aktarılacak yeni kayıt bulunamadı.'
+            : '$imported kayıt hesabına aktarıldı. Bulut eşitlemesi sıradaki denemede yapılacak.';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isImportingMerge = false;
+        _isError = true;
+        _message = 'Aktarım tamamlanamadı. İki profilin kayıtları korundu; tekrar önizleme alabilirsin.';
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = widget.repository.currentUser;
@@ -207,8 +294,77 @@ class _AccountScreenState extends State<AccountScreen> {
               ),
               const SizedBox(height: 10),
             ],
+            if (widget.previewGuestProgress != null &&
+                widget.importGuestProgress != null) ...[
+              const SizedBox(height: 14),
+              const Divider(),
+              const Text(
+                'Misafir ilerlemesini hesaba aktar',
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              const Text(
+                'Önce kayıtları incele. Aktarım yalnızca açık onayından sonra yapılır; misafir profilin silinmez.',
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: _isPreviewingMerge || _isImportingMerge
+                    ? null
+                    : _loadMergePreview,
+                icon: _isPreviewingMerge
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.preview_outlined),
+                label: Text(_isPreviewingMerge
+                    ? 'Kayıtlar inceleniyor...'
+                    : 'Aktarım önizlemesini göster'),
+              ),
+              if (_mergePreview != null) ...[
+                const SizedBox(height: 10),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Yeni kayıt: ${_mergePreview!.eventsToImport}'),
+                        Text('Zaten mevcut: ${_mergePreview!.duplicateEvents}'),
+                        Text('Kelime tekrarları: ${_mergePreview!.wordReviews}'),
+                        Text('Öğrenme oturumları: ${_mergePreview!.learningSessions}'),
+                        Text('Çalışma oturumları: ${_mergePreview!.studySessions}'),
+                        Text('Tamamlanan etkinlikler: ${_mergePreview!.activityCompletions}'),
+                        Text('Çalışma süresi: ${(_mergePreview!.studySeconds / 60).round()} dakika'),
+                        if (!_mergePreview!.canMerge)
+                          const Padding(
+                            padding: EdgeInsets.only(top: 8),
+                            child: Text(
+                              'Çakışma bulunduğu için aktarım kullanılamıyor.',
+                              style: TextStyle(color: Colors.red),
+                            ),
+                          ),
+                        if (_mergePreview!.canMerge &&
+                            _mergePreview!.eventsToImport > 0) ...[
+                          const SizedBox(height: 10),
+                          FilledButton(
+                            onPressed: _isImportingMerge
+                                ? null
+                                : _confirmGuestImport,
+                            child: Text(_isImportingMerge
+                                ? 'Aktarılıyor...'
+                                : 'İncelendi, aktarıma devam et'),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
             OutlinedButton(
-              onPressed: _isBusy || _isSyncing ? null : _signOut,
+              onPressed: _isBusy || _isSyncing || _isImportingMerge ? null : _signOut,
               child: const Text('Çıkış yap'),
             ),
           ],
