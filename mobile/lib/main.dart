@@ -5,6 +5,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/supabase_config.dart';
 import 'data/auth_repository.dart';
 import 'data/sqlite_progress_repository.dart';
+import 'data/cloud_progress_event_repository.dart';
+import 'data/progress_event_sync_service.dart';
 import 'features/account/presentation/account_screen.dart';
 
 import 'learning_engine.dart';
@@ -433,6 +435,22 @@ class LearningHomeScreen extends StatefulWidget {
 }
 
 class _LearningHomeScreenState extends State<LearningHomeScreen> {
+  Future<int> _syncPendingEvents() async {
+    final local = widget.repository;
+    if (local is! SqliteProgressRepository) {
+      throw StateError('SQLite progress storage is not available.');
+    }
+    final cloud = SupabaseCloudProgressEventRepository(
+      Supabase.instance.client,
+    );
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+    final result = await service.syncPendingEvents();
+    return result.uploadedCount;
+  }
+
   late Future<List<StudyWord>> _wordsFuture;
   late Future<LearnerProgress> _progressFuture;
 
@@ -890,6 +908,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                         MaterialPageRoute<void>(
                           builder: (_) => AccountScreen(
                             repository: widget.authRepository!,
+                            syncPendingEvents: _syncPendingEvents,
                           ),
                         ),
                       );
