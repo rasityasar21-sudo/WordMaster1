@@ -85,6 +85,17 @@ class StudyContentRepository {
       final countability = item['countability'];
       final pluralForm = item['pluralForm'];
       final verbForms = item['verbForms'];
+      if (partOfSpeech == 'noun' && countability == null) {
+        issues.add('Word at index $index is missing noun countability.');
+      }
+      if (partOfSpeech == 'noun' &&
+          countability == 'countable' &&
+          (pluralForm is! String || pluralForm.trim().isEmpty)) {
+        issues.add('Word at index $index is missing a countable noun pluralForm.');
+      }
+      if (partOfSpeech == 'verb' && verbForms == null) {
+        issues.add('Word at index $index is missing verbForms.');
+      }
       if (countability != null &&
           !{'countable', 'uncountable', 'context_dependent', 'plural_only'}
               .contains(countability)) {
