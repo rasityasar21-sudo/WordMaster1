@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/data/study_content_repository.dart';
 
@@ -19,4 +22,74 @@ void main() {
     expect(words, isNotEmpty);
     expect(words.any((word) => word.id == 'en-a1-001'), isTrue);
   });
+
+  test('blocks draft packs from publication', () async {
+    final source = await rootBundle.loadString(
+      'assets/data/content/en_tr_a1_starter.json',
+    );
+    final pack = jsonDecode(source) as Map<String, dynamic>;
+    final audit = repository.auditContentPack(pack);
+
+    expect(audit.wordCount, 12);
+    expect(audit.isPublishable, isFalse);
+    expect(audit.issues, contains('Content pack must have approved status.'));
+    expect(
+      audit.issues,
+      contains('Expert review must be completed before publication.'),
+    );
+  });
+
+  test('accepts a complete approved pack with unique vocabulary', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'en-a1-001',
+          'word': 'apple',
+          'meaning': 'elma',
+          'example': 'I eat an apple.',
+          'translation': 'Bir elma yerim.',
+          'partOfSpeech': 'noun',
+        },
+      ],
+    });
+
+    expect(audit.wordCount, 1);
+    expect(audit.isPublishable, isTrue);
+    expect(audit.issues, isEmpty);
+  });
+
+  test('reports duplicate IDs, words, and missing translations', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'same',
+          'word': 'apple',
+          'meaning': 'elma',
+          'example': 'I eat an apple.',
+          'translation': 'Bir elma yerim.',
+          'partOfSpeech': 'noun',
+        },
+        {
+          'id': 'same',
+          'word': 'Apple',
+          'meaning': '',
+          'example': 'This is an apple.',
+          'translation': 'Bu bir elmadır.',
+          'partOfSpeech': 'noun',
+        },
+      ],
+    });
+
+    expect(audit.isPublishable, isFalse);
+    expect(audit.issues.any((issue) => issue.contains('Duplicate word id')), isTrue);
+    expect(audit.issues.any((issue) => issue.contains('Duplicate vocabulary item')), isTrue);
+    expect(audit.issues.any((issue) => issue.contains('missing meaning')), isTrue);
+  });
+
 }
