@@ -42,20 +42,6 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ error: "Oturum doğrulanamadı. Yeniden giriş yap." }, 401);
   }
 
-  const admin = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { data: quotaAllowed, error: quotaError } = await admin.rpc(
-    "consume_ai_tutor_request",
-    { p_user_id: user.id, p_daily_limit: 30 },
-  );
-  if (quotaError) {
-    console.error("AI tutor quota check failed", quotaError);
-    return jsonResponse({ error: "AI kullanım sınırı doğrulanamadı. Daha sonra tekrar dene." }, 503);
-  }
-  if (quotaAllowed !== true) {
-    return jsonResponse({ error: "Günlük AI çalışma sınırına ulaştın. Yarın tekrar deneyebilirsin." }, 429);
-  }
 
   let payload: Record<string, unknown>;
   try {
@@ -76,6 +62,22 @@ Deno.serve(async (request: Request) => {
   if (!["explain", "examples", "practice"].includes(mode)) {
     return jsonResponse({ error: "Geçersiz çalışma türü." }, 400);
   }
+
+  const admin = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: quotaAllowed, error: quotaError } = await admin.rpc(
+    "consume_ai_tutor_request",
+    { p_user_id: user.id, p_daily_limit: 30 },
+  );
+  if (quotaError) {
+    console.error("AI tutor quota check failed", quotaError);
+    return jsonResponse({ error: "AI kullanım sınırı doğrulanamadı. Daha sonra tekrar dene." }, 503);
+  }
+  if (quotaAllowed !== true) {
+    return jsonResponse({ error: "Günlük AI çalışma sınırına ulaştın. Yarın tekrar deneyebilirsin." }, 429);
+  }
+
 
   const instructions: Record<string, string> = {
     explain: "Anlamını, kelime türünü, yaygın kullanımını ve gerekiyorsa önemli dilbilgisi ayrımını açıkla. Türkçe karşılığını ver.",
