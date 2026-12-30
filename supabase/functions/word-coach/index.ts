@@ -61,11 +61,12 @@ Deno.serve(async (request: Request) => {
     return jsonResponse({ error: "Geçersiz çalışma türü." }, 400);
   }
 
-  const instructions = {
+  const instructions: Record<string, string> = {
     explain: "Anlamını, kelime türünü, yaygın kullanımını ve gerekiyorsa önemli dilbilgisi ayrımını açıkla. Türkçe karşılığını ver.",
     examples: "İfade için seviyeye uygun 3 doğal İngilizce örnek yaz ve her birinin Türkçe çevirisini ekle. Gerekirse kullanım notu ver.",
     practice: "Bu kelime veya ifadeyle ilgili 3 kısa çoktan seçmeli soru hazırla. Cevap anahtarını ve kısa Türkçe açıklamaları en sona koy.",
-  }[mode];
+  };
+  const taskInstruction = instructions[mode];
 
   const systemPrompt = [
     "Sen WordMaster uygulamasının dikkatli İngilizce öğretmenisin.",
