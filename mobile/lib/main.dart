@@ -1109,20 +1109,32 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 6),
-              ...grammarSchedules.map((item) => Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Row(
-                      children: [
-                        Expanded(child: Text(item.topicId)),
-                        Text(
-                          item.isDue
-                              ? 'Tekrar zamanı'
-                              : '${item.intervalDays} gün aralık',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  )),
+              ...grammarSchedules.map((item) {
+                final reviewDate = item.nextReviewAt;
+                final dateLabel =
+                    '${reviewDate.day.toString().padLeft(2, '0')}/${reviewDate.month.toString().padLeft(2, '0')}/${reviewDate.year}';
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(item.topicId.replaceAll('-', ' ')),
+                      ),
+                      Text(
+                        item.isDue ? 'Tekrar zamanı' : dateLabel,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              fontWeight: item.isDue
+                                  ? FontWeight.w700
+                                  : FontWeight.normal,
+                              color: item.isDue
+                                  ? Theme.of(context).colorScheme.primary
+                                  : null,
+                            ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
               Text(
                 'Aralıklar cevap başarısına göre belirlenen basit bir planlama kuralıdır; bilimsel olarak kalibre edilmiş bir hafıza modeli değildir.',
                 style: Theme.of(context).textTheme.bodySmall,
