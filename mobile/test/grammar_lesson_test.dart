@@ -1,8 +1,9 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/data/grammar_content_repository.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_lesson_screen.dart';
-import 'package:wordmaster/models/grammar_lesson.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
