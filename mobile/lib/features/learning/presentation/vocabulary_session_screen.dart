@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../learning_engine.dart';
+import '../../../learning_session_clock.dart';
 import '../../../progress_repository.dart';
 import '../../../models/study_content.dart';
 import '../../../shared/widgets/result_metric.dart';
@@ -24,7 +25,8 @@ class VocabularySessionScreen extends StatefulWidget {
       _VocabularySessionScreenState();
 }
 
-class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
+class _VocabularySessionScreenState extends State<VocabularySessionScreen>
+    with WidgetsBindingObserver {
   int _index = 0;
   int _knownCount = 0;
   int _againCount = 0;
@@ -38,11 +40,32 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   int _totalXp = 0;
   int _currentStreak = 0;
   final Map<String, WordReviewState> _reviewStates = {};
+  final StudySessionClock _studyClock = StudySessionClock();
+  late final String _studySessionId;
 
   @override
   void initState() {
     super.initState();
+    _studySessionId = '\${widget.activityId}:\${DateTime.now().microsecondsSinceEpoch}';
+    WidgetsBinding.instance.addObserver(this);
+    _studyClock.start();
     _loadProgress();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _studyClock.resume();
+    } else {
+      _studyClock.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _studyClock.pause();
+    super.dispose();
   }
 
   Future<void> _loadProgress() async {
@@ -81,6 +104,11 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
       }
 
       if (_index == widget.words.length - 1) {
+        await widget.repository.recordStudyDuration(
+          sessionId: _studySessionId,
+          duration: _studyClock.elapsed,
+          completedAt: DateTime.now(),
+        );
         final completion = await widget.repository.completeActivity(
           activity: widget.activityType,
           activityId: widget.activityId,
