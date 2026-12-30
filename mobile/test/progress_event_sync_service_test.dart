@@ -115,13 +115,14 @@ void main() {
       id: 'remote-event-1',
       deviceId: 'another-device',
       type: 'learning_result_recorded',
-      occurredAt: DateTime.utc(2026, 12, 30, 10),
+      occurredAt: DateTime.utc(2026, 12, 31, 1),
       payload: {
         'sessionId': 'remote-session-1',
         'activity': 'grammarLesson',
         'itemsCompleted': 5,
         'correctAnswers': 4,
-        'completedAt': DateTime.utc(2026, 12, 30, 10).toIso8601String(),
+        'completedAt': DateTime.utc(2026, 12, 31, 1).toIso8601String(),
+        'localDateKey': '2026-12-30',
       },
     );
     final cloud = FakeCloudEvents()
@@ -140,6 +141,46 @@ void main() {
     expect(second.downloadedCount, 0);
     expect((await local.load()).statsFor(DateTime(2026, 12, 30))
         .grammarQuestionsAnswered, 5);
+    await local.close();
+  });
+
+  test('reconciles streaks when older events arrive after newer local events', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'streak-merge.db'),
+    );
+    await local.completeActivity(
+      activity: LearningActivityType.grammarLesson,
+      activityId: 'local-day-31',
+      completedAt: DateTime(2026, 12, 31, 12),
+    );
+
+    final cloud = FakeCloudEvents();
+    for (var day = 29; day <= 30; day++) {
+      final event = ProgressSyncEvent(
+        id: 'remote-completion-$day',
+        deviceId: 'other-device',
+        type: 'activity_completed',
+        occurredAt: DateTime.utc(2026, 12, day, 12),
+        payload: {
+          'activity': 'grammarLesson',
+          'activityId': 'remote-day-$day',
+          'xpAwarded': XpPolicy.pointsFor(LearningActivityType.grammarLesson),
+          'completedAt': DateTime.utc(2026, 12, day, 12).toIso8601String(),
+          'localDateKey': '2026-12-$day',
+        },
+      );
+      cloud.cloudEvents[event.id] = event;
+    }
+
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+    await service.syncPendingEvents();
+
+    final progress = await local.load();
+    expect(progress.currentStreak, 3);
+    expect(progress.longestStreak, 3);
     await local.close();
   });
 
