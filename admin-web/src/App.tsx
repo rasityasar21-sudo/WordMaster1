@@ -46,6 +46,7 @@ export default function App() {
   const [newExplanation, setNewExplanation] = useState('tr')
   const [newLevel, setNewLevel] = useState('A1')
   const [wordDraft, setWordDraft] = useState<Word>({ id: '', word: '', meaning: '', example: '', translation: '', partOfSpeech: 'noun' })
+  const [bulkText, setBulkText] = useState('')
 
   useEffect(() => {
     if (!client) return
@@ -97,7 +98,7 @@ export default function App() {
     finally { setBusy(false) }
   }
 
-  async function createDraft(event: React.FormEvent) {
+  async function createDraft(event: FormEvent) {
     event.preventDefault()
     if (!client) return
     const contentId = newId.trim()
@@ -110,9 +111,10 @@ export default function App() {
         p_explanation_language: newExplanation, p_cefr_level: newLevel, p_payload: payload,
       })
       if (error) throw error
-      setMessage('Taslak oluşturuldu. Kelimeleri eklemek için içerik editörüne JSON düzenleme özelliği bir sonraki aşamada eklenecek.')
+      setMessage('Taslak oluşturuldu. Kelime ekleyebilir veya toplu aktarım yapabilirsiniz.')
       setNewId('')
       await loadDrafts()
+      await openDraft({ content_id: contentId, version: 1, learning_language: newLearning, explanation_language: newExplanation, cefr_level: newLevel, updated_at: new Date().toISOString(), latest_decision: null })
     } catch (error) { setMessage(errorMessage(error)) }
     finally { setBusy(false) }
   }
@@ -133,6 +135,38 @@ export default function App() {
       setPayload(JSON.stringify({ ...pack, words: [...words, word] }, null, 2))
       setWordDraft({ id: '', word: '', meaning: '', example: '', translation: '', partOfSpeech: 'noun' })
       setMessage('Kelime editöre eklendi. Kalıcı olması için değişiklikleri yeni sürüm olarak kaydedin.')
+    } catch (error) { setMessage(errorMessage(error)) }
+  }
+
+  function importWords(event: FormEvent) {
+    event.preventDefault()
+    try {
+      const parsed: unknown = JSON.parse(bulkText)
+      if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('JSON, en az bir kelime içeren dizi olmalı.')
+      const required = ['id', 'word', 'meaning', 'example', 'translation', 'partOfSpeech'] as const
+      const imported = parsed.map((item, index) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`${index + 1}. kayıt nesne değil.`)
+        const candidate = item as Record<string, unknown>
+        const word = Object.fromEntries(required.map(key => [key, typeof candidate[key] === 'string' ? (candidate[key] as string).trim() : ''])) as Word
+        if (Object.values(word).some(value => !value)) throw new Error(`${index + 1}. kayıtta zorunlu alan eksik.`)
+        return word
+      })
+      const ids = new Set<string>()
+      const vocabulary = new Set<string>()
+      const current = JSON.parse(payload) as Record<string, unknown>
+      if (!Array.isArray(current.words)) throw new Error('Mevcut paketin words alanı dizi değil.')
+      for (const item of current.words as Word[]) {
+        ids.add(item.id)
+        vocabulary.add(item.word.trim().toLocaleLowerCase())
+      }
+      for (const word of imported) {
+        const normalized = word.word.toLocaleLowerCase()
+        if (ids.has(word.id) || vocabulary.has(normalized)) throw new Error(`Tekrarlanan kelime veya kimlik: ${word.word}`)
+        ids.add(word.id); vocabulary.add(normalized)
+      }
+      setPayload(JSON.stringify({ ...current, words: [...current.words, ...imported] }, null, 2))
+      setBulkText('')
+      setMessage(`${imported.length} kelime editöre aktarıldı. Kalıcılaştırmak için yeni sürüm oluşturun.`)
     } catch (error) { setMessage(errorMessage(error)) }
   }
 
@@ -226,6 +260,11 @@ export default function App() {
               <label>Çeviri<input value={wordDraft.translation} onChange={e => setWordDraft(v => ({ ...v, translation: e.target.value }))} placeholder="Hedefine ulaşmak için çok çalıştı." required /></label>
             </div>
             <button className="secondary" disabled={busy}>Pakete kelime ekle</button>
+          </form>
+          <form className="word-form" onSubmit={importWords}>
+            <div className="section-head"><div><h3>Toplu kelime aktarımı</h3><p>JSON dizisi yapıştırın. Her kayıtta altı zorunlu alan kontrol edilir.</p></div></div>
+            <textarea spellCheck={false} rows={7} value={bulkText} onChange={e => setBulkText(e.target.value)} placeholder={'[\n  {"id":"en-a1-027","word":"achieve","meaning":"başarmak","example":"I can achieve my goal.","translation":"Hedefime ulaşabilirim.","partOfSpeech":"verb"}\n]'} />
+            <button className="secondary" disabled={busy || !bulkText.trim()}>Kelime listesini içe aktar</button>
           </form>
           <label>Uzman notu<input value={note} onChange={e => setNote(e.target.value)} placeholder="İnceleme notu (isteğe bağlı)" /></label>
           <div className="actions"><button className="secondary" disabled={busy} onClick={createNextVersion}>Değişiklikleri yeni sürüm olarak kaydet</button><button className="secondary" disabled={busy} onClick={() => review('rejected')}>Reddet</button><button className="secondary" disabled={busy} onClick={() => review('approved')}>Onayla</button><button disabled={busy} onClick={publish}>Yayınla</button></div>
