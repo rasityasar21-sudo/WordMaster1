@@ -13,3 +13,4 @@ Draft versions are immutable: create a higher version rather than updating an ex
 ## Console implementation
 
 The API is ready for a browser console to call. The visual console, Supabase project configuration, trusted role assignment workflow and live database migration are separate setup tasks; this migration does not make them live automatically.
+\nA new draft starts with payload metadata `status: draft` and `reviewRequiredBeforePublication: true`. The review RPC updates these fields atomically with the recorded decision: approval sets them to `approved/false`; rejection returns them to `draft/true`. Publishing revalidates both values.\n
