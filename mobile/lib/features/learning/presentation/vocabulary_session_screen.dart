@@ -233,6 +233,15 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
     }
 
     final word = widget.words[_index];
+    final difficulty = WordDifficultyAssessment.fromState(
+      _reviewStates[word.id] ?? WordReviewState(wordId: word.id),
+    );
+    final difficultyLabel = switch (difficulty.level) {
+      WordDifficultyLevel.newWord => 'Henüz ölçülmedi',
+      WordDifficultyLevel.easy => 'Kolay',
+      WordDifficultyLevel.medium => 'Orta',
+      WordDifficultyLevel.hard => 'Zor',
+    };
     final progress = (_index + 1) / widget.words.length;
     return Scaffold(
       appBar: AppBar(
@@ -266,6 +275,15 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 ),
                 child: Column(
                   children: [
+                    Text(
+                      'KELİME ZORLUĞU: $difficultyLabel',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: Theme.of(context).colorScheme.secondary,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.6,
+                          ),
+                    ),
+                    const SizedBox(height: 12),
                     Text(
                       word.partOfSpeech.toUpperCase(),
                       style: TextStyle(
