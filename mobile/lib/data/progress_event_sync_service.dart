@@ -34,7 +34,7 @@ class ProgressEventSyncService {
   /// Upload local events, then download and apply the recent cloud event
   /// history. Event IDs are retained locally so repeated syncs are idempotent.
   Future<EventSyncResult> syncPendingEvents() async {
-    await _local.bindToAccount(_cloud.currentUserId);
+    await _local.assertBoundToAccount(_cloud.currentUserId);
     final pending = await _local.loadPendingEvents();
     var uploadedCount = 0;
 
