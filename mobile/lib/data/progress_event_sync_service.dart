@@ -47,8 +47,13 @@ class ProgressEventSyncService {
       uploadedCount += batch.length;
     }
 
-    final cloudEvents = await _cloud.loadEvents();
+    final previousSyncAt = await _local.loadLastCloudEventSyncAt();
+    // Re-read a 24-hour overlap to tolerate clock skew and equal timestamps;
+    // local event IDs make the overlap safe to process more than once.
+    final receivedAfter = previousSyncAt?.subtract(const Duration(hours: 24));
+    final cloudEvents = await _cloud.loadEvents(receivedAfter: receivedAfter);
     final downloadedCount = await _local.mergeRemoteEvents(cloudEvents);
+    await _local.saveLastCloudEventSyncAt(DateTime.now().toUtc());
     return EventSyncResult(
       uploadedCount: uploadedCount,
       downloadedCount: downloadedCount,
