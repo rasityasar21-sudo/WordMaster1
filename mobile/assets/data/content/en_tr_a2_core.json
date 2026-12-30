@@ -511,51 +511,56 @@
       "id": "en-a2-045",
       "word": "amazing",
       "meaning": "şaşırtıcı; harika",
-      "example": "Dağdan manzara harikaydı.",
+      "example": "The view from the mountain was amazing.",
       "partOfSpeech": "adjective",
-      "category": "The view from the mountain was amazing."
+      "category": "descriptions",
+      "translation": "Dağdan manzara harikaydı."
     },
     {
       "id": "en-a2-046",
       "word": "available",
       "meaning": "mevcut; müsait",
-      "example": "Cuma öğleden sonra müsait misin?",
+      "example": "Are you available on Friday afternoon?",
       "partOfSpeech": "adjective",
-      "category": "Are you available on Friday afternoon?"
+      "category": "descriptions",
+      "translation": "Cuma öğleden sonra müsait misin?"
     },
     {
       "id": "en-a2-047",
       "word": "become",
       "meaning": "olmak; hâline gelmek",
-      "example": "Dışarısı daha soğuk hâle geliyor.",
-      "translation": "becomes",
+      "example": "It is becoming colder outside.",
+      "translation": "Dışarısı daha soğuk hâle geliyor.",
       "partOfSpeech": "verb",
-      "category": "It is becoming colder outside.",
+      "category": "daily_actions",
       "verbForms": {
-        "thirdPersonSingular": "became",
-        "pastSimple": "become"
+        "thirdPersonSingular": "becomes",
+        "pastSimple": "became",
+        "pastParticiple": "become"
       }
     },
     {
       "id": "en-a2-048",
       "word": "belong",
       "meaning": "ait olmak",
-      "example": "Bu ceket kız kardeşime ait.",
-      "translation": "belongs",
+      "example": "This jacket belongs to my sister.",
+      "translation": "Bu ceket kız kardeşime ait.",
       "partOfSpeech": "verb",
-      "category": "This jacket belongs to my sister.",
+      "category": "people_family",
       "verbForms": {
-        "thirdPersonSingular": "belonged",
-        "pastSimple": "belonged"
+        "thirdPersonSingular": "belongs",
+        "pastSimple": "belonged",
+        "pastParticiple": "belonged"
       }
     },
     {
       "id": "en-a2-049",
       "word": "below",
       "meaning": "aşağıda; altında",
-      "example": "Lütfen adını çizginin altına yaz.",
+      "example": "Please write your name below the line.",
       "partOfSpeech": "preposition",
-      "category": "Please write your name below the line."
+      "category": "places",
+      "translation": "Lütfen adını çizginin altına yaz."
     },
     {
       "id": "en-a2-050",
