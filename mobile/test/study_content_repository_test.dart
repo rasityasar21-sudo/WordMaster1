@@ -9,6 +9,21 @@ void main() {
 
   const repository = StudyContentRepository();
 
+
+  test('loads content pack catalogue and filters by CEFR level', () async {
+    final allPacks = await repository.loadContentPacks();
+    final a1Packs = await repository.loadContentPacks(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'A1',
+    );
+
+    expect(allPacks, isNotEmpty);
+    expect(a1Packs, hasLength(1));
+    expect(a1Packs.single.contentId, 'en-tr-a1-starter-v1');
+    expect(a1Packs.single.status, 'draft');
+  });
+
   test('loads the language catalogue from bundled assets', () async {
     final languages = await repository.loadLanguages();
 
