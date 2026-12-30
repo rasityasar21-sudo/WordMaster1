@@ -145,4 +145,37 @@ void main() {
     expect(find.text('Henüz çalışılmadı'), findsOneWidget);
   });
 
+
+  testWidgets('due vocabulary review starts a focused review session',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        correctCount: 2,
+        againCount: 1,
+        lastReviewedAt: DateTime.now().subtract(const Duration(days: 2)),
+        dueAt: DateTime.now().subtract(const Duration(minutes: 1)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tekrar zamanı gelenleri çalış (1)'), findsOneWidget);
+    await tester.tap(find.text('Tekrar zamanı gelenleri çalış (1)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kelime tekrarı'), findsOneWidget);
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('house'), findsNothing);
+  });
+
 }
