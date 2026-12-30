@@ -214,6 +214,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     'colors': 'Renkler',
     'feelings': 'Duygular',
     'descriptions': 'Tanımlamalar',
+    'transport': 'Ulaşım',
+    'places': 'Yerler',
+    'weather': 'Hava durumu',
+    'body_health': 'Vücut ve sağlık',
+    'clothing': 'Giyim',
+    'shopping': 'Alışveriş',
+    'work': 'İş hayatı',
+    'technology': 'Teknoloji',
+    'nature': 'Doğa',
   };
 
   List<StudyWord> get _filteredWords {
