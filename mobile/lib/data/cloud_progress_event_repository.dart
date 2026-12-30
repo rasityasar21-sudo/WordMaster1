@@ -4,6 +4,8 @@ import 'progress_sync_event.dart';
 
 /// User-scoped event transport. The active Supabase session determines ownership.
 abstract interface class CloudProgressEventRepository {
+  String get currentUserId;
+
   Future<void> uploadEvents(List<ProgressSyncEvent> events);
 
   Future<List<ProgressSyncEvent>> loadEvents({DateTime? receivedAfter});
@@ -15,7 +17,8 @@ class SupabaseCloudProgressEventRepository
 
   final SupabaseClient _client;
 
-  String get _userId {
+  @override
+  String get currentUserId {
     final user = _client.auth.currentUser;
     if (user == null) {
       throw StateError('Sign in before uploading learning events.');
@@ -32,7 +35,7 @@ class SupabaseCloudProgressEventRepository
       var query = _client
           .from('user_progress_events')
           .select('event_id, device_id, event_type, occurred_at, received_at, payload')
-          .eq('user_id', _userId);
+          .eq('user_id', currentUserId);
       if (receivedAfter != null) {
         query = query.gte(
           'received_at',
@@ -65,7 +68,7 @@ class SupabaseCloudProgressEventRepository
   @override
   Future<void> uploadEvents(List<ProgressSyncEvent> events) async {
     if (events.isEmpty) return;
-    final userId = _userId;
+    final userId = currentUserId;
     final rows = events.map((event) => {
       'user_id': userId,
       'event_id': event.id,
