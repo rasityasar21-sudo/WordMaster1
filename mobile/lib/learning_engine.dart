@@ -95,7 +95,7 @@ class WordReviewState {
     };
     final nextInterval = rating == ReviewRating.again
         ? 0
-        : nextStability.round().clamp(1, 3650);
+        : nextStability.round().clamp(1, 3650).toInt();
 
     return WordReviewState(
       wordId: wordId,
