@@ -17,7 +17,10 @@ class SqliteProgressRepository implements ProgressRepository {
   final String _deviceId;
   InMemoryProgressRepository _delegate;
 
-  static Future<SqliteProgressRepository> open({String? databasePath}) async {
+  static Future<SqliteProgressRepository> open({
+    String? databasePath,
+    LearnerProgress? legacyProgress,
+  }) async {
     final path = databasePath ??
         p.join(await getDatabasesPath(), 'wordmaster_progress.db');
     final database = await openDatabase(
@@ -45,12 +48,13 @@ class SqliteProgressRepository implements ProgressRepository {
         ''');
       },
     );
-    return createWithDatabase(database);
+    return createWithDatabase(database, legacyProgress: legacyProgress);
   }
 
   static Future<SqliteProgressRepository> createWithDatabase(
-    Database database,
-  ) async {
+    Database database, {
+    LearnerProgress? legacyProgress,
+  }) async {
     final metadata = await database.query(
       'app_metadata',
       where: 'key = ?',
@@ -78,6 +82,12 @@ class SqliteProgressRepository implements ProgressRepository {
         jsonDecode(rows.first['snapshot_json'] as String)
             as Map<String, dynamic>,
       );
+    } else if (legacyProgress != null) {
+      initial = legacyProgress;
+      await database.insert('progress_snapshot', {
+        'id': 1,
+        'snapshot_json': jsonEncode(legacyProgress.toJson()),
+      });
     }
     return SqliteProgressRepository._(
       database,
