@@ -633,12 +633,40 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   }
 
   Future<void> _openVocabularySession(List<StudyWord> words) async {
+    final progress = await _activeRepository.load();
+    if (!mounted) return;
+    final unseenWords = words
+        .where((word) => !progress.reviewStates.containsKey(word.id))
+        .toList(growable: false);
+    final dueCount = words.where((word) {
+      final state = progress.reviewStates[word.id];
+      return state != null && state.isDueAt(DateTime.now());
+    }).length;
+    final plan = DailyStudyPlan.build(
+      dailyGoalMinutes: widget.dailyGoal,
+      studiedSeconds: progress.studySecondsFor(DateTime.now()),
+      dueReviewCount: dueCount,
+      unseenWordCount: unseenWords.length,
+    );
+    if (plan.newWords == 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            unseenWords.isEmpty
+                ? 'Bu listedeki tüm kelimeleri daha önce çalıştın. Tekrar bölümünü kullanabilirsin.'
+                : 'Günlük çalışma hedefin tamamlandı. Yeni kelimeler yarınki planında.',
+          ),
+        ),
+      );
+      return;
+    }
+    final selectedWords = unseenWords.take(plan.newWords).toList();
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => VocabularySessionScreen(
-          words: words,
+          words: selectedWords,
           repository: _activeRepository,
-          activityId: 'en_tr_a1_starter',
+          activityId: 'en_tr_a1_new_${DateTime.now().year}_${DateTime.now().month}_${DateTime.now().day}',
         ),
       ),
     );
@@ -994,9 +1022,62 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           return state != null &&
                               state.isDueAt(DateTime.now());
                         }).length;
+                  final unseenCount = progress == null
+                      ? 0
+                      : words.where(
+                          (word) => !progress.reviewStates.containsKey(word.id),
+                        ).length;
+                  final plan = progress == null
+                      ? null
+                      : DailyStudyPlan.build(
+                          dailyGoalMinutes: widget.dailyGoal,
+                          studiedSeconds:
+                              progress.studySecondsFor(DateTime.now()),
+                          dueReviewCount: dueCount,
+                          unseenWordCount: unseenCount,
+                        );
                   return Column(
                     children: [
                       _progressCard(progressSnapshot, dueCount),
+                      if (plan != null) ...[
+                        const SizedBox(height: 10),
+                        Card(
+                          elevation: 0,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Row(
+                                  children: [
+                                    Icon(Icons.auto_awesome_outlined),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      'Bugünkü çalışma önerin',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  plan.remainingMinutes == 0
+                                      ? 'Günlük hedefini tamamladın. İstersen serbest tekrar yapabilirsin.'
+                                      : 'Kalan ${plan.remainingMinutes} dakika için '
+                                          '${plan.reviewWords} tekrar ve '
+                                          '${plan.newWords} yeni kelime öneriyoruz.',
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  'Bu öneri mevcut kelime listen ve günlük hedefin temel alınarak hazırlanır; istediğin zaman farklı bir çalışma seçebilirsin.',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 10),
                       SizedBox(
                         width: double.infinity,
@@ -1028,14 +1109,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         ),
                       ),
                       const SizedBox(height: 6),
-                      Text('${words.length} örnek kelime ve cümle'),
+                      Text('Günlük planına göre önerilen yeni kelimeler.'),
                       const SizedBox(height: 16),
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton.icon(
                           onPressed: () => _openVocabularySession(words),
                           icon: const Icon(Icons.play_arrow_rounded),
-                          label: const Text('Kelime çalışmasına başla'),
+                          label: const Text('Önerilen yeni kelimeleri öğren'),
                         ),
                       ),
                     ],
