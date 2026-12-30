@@ -53,14 +53,6 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  Future<SqliteProgressRepository> openBoundRepository(String filename) async {
-    final repository = await SqliteProgressRepository.open(
-      databasePath: p.join(directory.path, filename),
-    );
-    await repository.bindToAccount('test-user');
-    return repository;
-  }
-
   test('acknowledges events only after cloud upload succeeds', () async {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'progress.db'),
