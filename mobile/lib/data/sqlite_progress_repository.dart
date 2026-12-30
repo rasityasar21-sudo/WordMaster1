@@ -157,6 +157,143 @@ class SqliteProgressRepository implements ProgressRepository {
     });
   }
 
+  Future<Set<String>> loadKnownEventIds() async {
+    final rows = await _database.query('progress_events', columns: ['id']);
+    return rows.map((row) => row['id'] as String).toSet();
+  }
+
+  /// Applies previously unseen events from other devices without creating
+  /// duplicate outbound events. Snapshot and imported event IDs commit together.
+  Future<int> mergeRemoteEvents(Iterable<ProgressSyncEvent> remoteEvents) async {
+    final knownIds = await loadKnownEventIds();
+    final incoming = remoteEvents
+        .where((event) => !knownIds.contains(event.id))
+        .toList()
+      ..sort((a, b) {
+        final timeOrder = a.occurredAt.compareTo(b.occurredAt);
+        return timeOrder != 0 ? timeOrder : a.id.compareTo(b.id);
+      });
+    if (incoming.isEmpty) return 0;
+
+    final before = await _delegate.load();
+    final nextDelegate = InMemoryProgressRepository(initial: before);
+    for (final event in incoming) {
+      final payload = event.payload;
+      switch (event.type) {
+        case 'word_review_saved':
+          final wordId = payload['wordId'];
+          if (wordId is! String || wordId.isEmpty) {
+            throw const FormatException('Remote word review has no wordId.');
+          }
+          final rawReviewedAt = payload['lastReviewedAt'];
+          final reviewedAt = rawReviewedAt is String
+              ? DateTime.parse(rawReviewedAt).toUtc()
+              : event.occurredAt;
+          final current = (await nextDelegate.load()).reviewStates[wordId];
+          if (current?.lastReviewedAt != null &&
+              !reviewedAt.isAfter(current!.lastReviewedAt!)) {
+            break;
+          }
+          await nextDelegate.saveWordReview(WordReviewState(
+            wordId: wordId,
+            repetitions: (payload['repetitions'] as num?)?.toInt() ?? 0,
+            intervalDays: (payload['intervalDays'] as num?)?.toInt() ?? 0,
+            easeFactor: (payload['easeFactor'] as num?)?.toDouble() ?? 2.5,
+            dueAt: payload['dueAt'] is String
+                ? DateTime.parse(payload['dueAt'] as String).toUtc()
+                : null,
+            lastReviewedAt: reviewedAt,
+            correctCount: (payload['correctCount'] as num?)?.toInt() ?? 0,
+            againCount: (payload['againCount'] as num?)?.toInt() ?? 0,
+          ));
+          break;
+        case 'study_duration_recorded':
+          final sessionId = payload['sessionId'];
+          final seconds = payload['seconds'];
+          final completedAt = payload['completedAt'];
+          if (sessionId is! String || seconds is! num ||
+              completedAt is! String) {
+            throw const FormatException('Remote study duration is invalid.');
+          }
+          await nextDelegate.recordStudyDuration(
+            sessionId: sessionId,
+            duration: Duration(seconds: seconds.toInt()),
+            completedAt: DateTime.parse(completedAt).toLocal(),
+          );
+          break;
+        case 'learning_result_recorded':
+          final sessionId = payload['sessionId'];
+          final activityName = payload['activity'];
+          final items = payload['itemsCompleted'];
+          final correct = payload['correctAnswers'];
+          final completedAt = payload['completedAt'];
+          if (sessionId is! String || activityName is! String ||
+              items is! num || correct is! num || completedAt is! String) {
+            throw const FormatException('Remote learning result is invalid.');
+          }
+          final activity = LearningActivityType.values
+              .where((value) => value.name == activityName)
+              .firstOrNull;
+          if (activity == null) {
+            throw FormatException('Unknown learning activity: $activityName');
+          }
+          await nextDelegate.recordLearningResult(
+            sessionId: sessionId,
+            activity: activity,
+            itemsCompleted: items.toInt(),
+            correctAnswers: correct.toInt(),
+            completedAt: DateTime.parse(completedAt).toLocal(),
+          );
+          break;
+        case 'activity_completed':
+          final activityName = payload['activity'];
+          final activityId = payload['activityId'];
+          final completedAt = payload['completedAt'];
+          if (activityName is! String || activityId is! String ||
+              completedAt is! String) {
+            throw const FormatException('Remote activity completion is invalid.');
+          }
+          final activity = LearningActivityType.values
+              .where((value) => value.name == activityName)
+              .firstOrNull;
+          if (activity == null) {
+            throw FormatException('Unknown learning activity: $activityName');
+          }
+          await nextDelegate.completeActivity(
+            activity: activity,
+            activityId: activityId,
+            completedAt: DateTime.parse(completedAt).toLocal(),
+          );
+          break;
+        default:
+          throw FormatException('Unsupported progress event type: ${event.type}');
+      }
+    }
+
+    final merged = await nextDelegate.load();
+    final importedAt = DateTime.now().toUtc().toIso8601String();
+    await _database.transaction((txn) async {
+      await txn.insert(
+        'progress_snapshot',
+        {'id': 1, 'snapshot_json': jsonEncode(merged.toJson())},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      for (final event in incoming) {
+        await txn.insert(
+          'progress_events',
+          {
+            'id': event.id,
+            'event_json': jsonEncode(event.toJson()),
+            'uploaded_at': importedAt,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+    });
+    _delegate = nextDelegate;
+    return incoming.length;
+  }
+
   Future<int> get pendingEventCount async {
     final rows = await _database.rawQuery(
       'SELECT COUNT(*) AS count FROM progress_events WHERE uploaded_at IS NULL',
