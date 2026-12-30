@@ -30,7 +30,10 @@ class LegacyProgressDatabaseMigrator {
     final tempDatabase = File(tempPath);
     final tempWal = File('$tempPath-wal');
 
-    if (await marker.exists()) return false;
+    if (await marker.exists() && await destination.exists()) return false;
+    if (await marker.exists() && !await destination.exists()) {
+      await marker.delete();
+    }
 
     // An earlier process may have stopped between copying the database and
     // its WAL/marker. The original remains authoritative until marker exists.
