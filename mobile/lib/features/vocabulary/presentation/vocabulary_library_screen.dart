@@ -2,12 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../models/study_content.dart';
+import '../../../progress_repository.dart';
+import '../../../learning_engine.dart';
+import '../../learning/presentation/vocabulary_session_screen.dart';
 
 /// Searchable catalogue for the vocabulary content currently bundled in the app.
 class VocabularyLibraryScreen extends StatefulWidget {
-  const VocabularyLibraryScreen({super.key, required this.words});
+  const VocabularyLibraryScreen({
+    super.key,
+    required this.words,
+    required this.repository,
+  });
 
   final List<StudyWord> words;
+  final ProgressRepository repository;
 
   @override
   State<VocabularyLibraryScreen> createState() => _VocabularyLibraryScreenState();
@@ -30,6 +38,23 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     final preferences = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() => _favoriteIds = preferences.getStringList(_favoritesKey)?.toSet() ?? <String>{});
+  }
+
+  Future<void> _startFavoriteSession() async {
+    final favorites = widget.words
+        .where((word) => _favoriteIds.contains(word.id))
+        .toList(growable: false);
+    if (favorites.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: favorites,
+          repository: widget.repository,
+          activityId: 'favorite_words_${DateTime.now().microsecondsSinceEpoch}',
+          activityType: LearningActivityType.vocabularyReview,
+        ),
+      ),
+    );
   }
 
   Future<void> _toggleFavorite(StudyWord word) async {
@@ -179,6 +204,18 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               ],
             ),
           ),
+          if (_favoriteIds.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _startFavoriteSession,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: Text('Favorilerimle çalış (${_favoriteIds.length})'),
+                ),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 6),
             child: Row(
