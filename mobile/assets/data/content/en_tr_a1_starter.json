@@ -767,6 +767,991 @@
       "translation": "Okula geç kaldı.",
       "partOfSpeech": "adjective",
       "category": "time"
+    },
+    {
+      "id": "en-a1-061",
+      "word": "bus",
+      "meaning": "otobüs",
+      "example": "I take the bus to school.",
+      "translation": "Okula otobüsle giderim.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "buses"
+    },
+    {
+      "id": "en-a1-062",
+      "word": "train",
+      "meaning": "tren",
+      "example": "The train is late.",
+      "translation": "Tren gecikti.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "trains"
+    },
+    {
+      "id": "en-a1-063",
+      "word": "car",
+      "meaning": "araba",
+      "example": "My car is outside.",
+      "translation": "Arabam dışarıda.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "cars"
+    },
+    {
+      "id": "en-a1-064",
+      "word": "bike",
+      "meaning": "bisiklet",
+      "example": "She rides her bike every day.",
+      "translation": "Her gün bisikletine biner.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "bikes"
+    },
+    {
+      "id": "en-a1-065",
+      "word": "taxi",
+      "meaning": "taksi",
+      "example": "We go home by taxi.",
+      "translation": "Eve taksiyle gideriz.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "taxis"
+    },
+    {
+      "id": "en-a1-066",
+      "word": "plane",
+      "meaning": "uçak",
+      "example": "The plane is very big.",
+      "translation": "Uçak çok büyük.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "planes"
+    },
+    {
+      "id": "en-a1-067",
+      "word": "ticket",
+      "meaning": "bilet",
+      "example": "I have two bus tickets.",
+      "translation": "İki otobüs biletim var.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "tickets"
+    },
+    {
+      "id": "en-a1-068",
+      "word": "station",
+      "meaning": "istasyon",
+      "example": "The station is near my house.",
+      "translation": "İstasyon evimin yakınında.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "stations"
+    },
+    {
+      "id": "en-a1-069",
+      "word": "airport",
+      "meaning": "havalimanı",
+      "example": "We arrive at the airport early.",
+      "translation": "Havalimanına erken varırız.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "airports"
+    },
+    {
+      "id": "en-a1-070",
+      "word": "road",
+      "meaning": "yol",
+      "example": "This road is long.",
+      "translation": "Bu yol uzun.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "roads"
+    },
+    {
+      "id": "en-a1-071",
+      "word": "school",
+      "meaning": "okul",
+      "example": "Our school starts at nine.",
+      "translation": "Okulumuz dokuzda başlar.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "schools"
+    },
+    {
+      "id": "en-a1-072",
+      "word": "hospital",
+      "meaning": "hastane",
+      "example": "The hospital is near the park.",
+      "translation": "Hastane parkın yakınında.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "hospitals"
+    },
+    {
+      "id": "en-a1-073",
+      "word": "bank",
+      "meaning": "banka",
+      "example": "The bank closes at five.",
+      "translation": "Banka saat beşte kapanır.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "banks"
+    },
+    {
+      "id": "en-a1-074",
+      "word": "shop",
+      "meaning": "dükkan; mağaza",
+      "example": "That shop sells books.",
+      "translation": "Şu mağazada kitap satılır.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "shops"
+    },
+    {
+      "id": "en-a1-075",
+      "word": "market",
+      "meaning": "market; pazar",
+      "example": "I buy fruit at the market.",
+      "translation": "Marketten meyve alırım.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "markets"
+    },
+    {
+      "id": "en-a1-076",
+      "word": "park",
+      "meaning": "park",
+      "example": "The children are in the park.",
+      "translation": "Çocuklar parkta.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "parks"
+    },
+    {
+      "id": "en-a1-077",
+      "word": "library",
+      "meaning": "kütüphane",
+      "example": "I read in the library.",
+      "translation": "Kütüphanede okurum.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "libraries"
+    },
+    {
+      "id": "en-a1-078",
+      "word": "restaurant",
+      "meaning": "restoran",
+      "example": "They eat at a restaurant.",
+      "translation": "Bir restoranda yemek yerler.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "restaurants"
+    },
+    {
+      "id": "en-a1-079",
+      "word": "hotel",
+      "meaning": "otel",
+      "example": "Our hotel has a small pool.",
+      "translation": "Otelimizin küçük bir havuzu var.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "hotels"
+    },
+    {
+      "id": "en-a1-080",
+      "word": "street",
+      "meaning": "sokak",
+      "example": "My house is on this street.",
+      "translation": "Evim bu sokakta.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "streets"
+    },
+    {
+      "id": "en-a1-081",
+      "word": "weather",
+      "meaning": "hava durumu",
+      "example": "The weather is nice today.",
+      "translation": "Bugün hava güzel.",
+      "partOfSpeech": "noun",
+      "category": "weather",
+      "countability": "countable",
+      "pluralForm": "weather"
+    },
+    {
+      "id": "en-a1-082",
+      "word": "sunny",
+      "meaning": "güneşli",
+      "example": "It is sunny today.",
+      "translation": "Bugün hava güneşli.",
+      "partOfSpeech": "adjective",
+      "category": "weather"
+    },
+    {
+      "id": "en-a1-083",
+      "word": "rainy",
+      "meaning": "yağmurlu",
+      "example": "It is rainy in April.",
+      "translation": "Nisan ayında hava yağmurludur.",
+      "partOfSpeech": "adjective",
+      "category": "weather"
+    },
+    {
+      "id": "en-a1-084",
+      "word": "windy",
+      "meaning": "rüzgarlı",
+      "example": "It is very windy outside.",
+      "translation": "Dışarıda çok rüzgar var.",
+      "partOfSpeech": "adjective",
+      "category": "weather"
+    },
+    {
+      "id": "en-a1-085",
+      "word": "cloudy",
+      "meaning": "bulutlu",
+      "example": "The sky is cloudy.",
+      "translation": "Gökyüzü bulutlu.",
+      "partOfSpeech": "adjective",
+      "category": "weather"
+    },
+    {
+      "id": "en-a1-086",
+      "word": "cold",
+      "meaning": "soğuk",
+      "example": "It is cold this morning.",
+      "translation": "Bu sabah hava soğuk.",
+      "partOfSpeech": "adjective",
+      "category": "weather"
+    },
+    {
+      "id": "en-a1-087",
+      "word": "warm",
+      "meaning": "ılık; sıcak",
+      "example": "The water is warm.",
+      "translation": "Su ılık.",
+      "partOfSpeech": "adjective",
+      "category": "weather"
+    },
+    {
+      "id": "en-a1-088",
+      "word": "sun",
+      "meaning": "güneş",
+      "example": "The sun is bright.",
+      "translation": "Güneş parlak.",
+      "partOfSpeech": "noun",
+      "category": "weather",
+      "countability": "countable",
+      "pluralForm": "suns"
+    },
+    {
+      "id": "en-a1-089",
+      "word": "rain",
+      "meaning": "yağmur",
+      "example": "The rain starts at noon.",
+      "translation": "Yağmur öğlen başlıyor.",
+      "partOfSpeech": "noun",
+      "category": "weather",
+      "countability": "countable",
+      "pluralForm": "rain"
+    },
+    {
+      "id": "en-a1-090",
+      "word": "snow",
+      "meaning": "kar",
+      "example": "The snow is white.",
+      "translation": "Kar beyazdır.",
+      "partOfSpeech": "noun",
+      "category": "weather",
+      "countability": "countable",
+      "pluralForm": "snow"
+    },
+    {
+      "id": "en-a1-091",
+      "word": "head",
+      "meaning": "baş; kafa",
+      "example": "My head hurts.",
+      "translation": "Başım ağrıyor.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "heads"
+    },
+    {
+      "id": "en-a1-092",
+      "word": "hand",
+      "meaning": "el",
+      "example": "Wash your hands before dinner.",
+      "translation": "Akşam yemeğinden önce ellerini yıka.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "hands"
+    },
+    {
+      "id": "en-a1-093",
+      "word": "foot",
+      "meaning": "ayak",
+      "example": "My foot is cold.",
+      "translation": "Ayağım soğuk.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "feet"
+    },
+    {
+      "id": "en-a1-094",
+      "word": "eye",
+      "meaning": "göz",
+      "example": "Her eyes are blue.",
+      "translation": "Onun gözleri mavi.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "eyes"
+    },
+    {
+      "id": "en-a1-095",
+      "word": "ear",
+      "meaning": "kulak",
+      "example": "The doctor checks my ear.",
+      "translation": "Doktor kulağımı kontrol ediyor.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "ears"
+    },
+    {
+      "id": "en-a1-096",
+      "word": "mouth",
+      "meaning": "ağız",
+      "example": "Open your mouth, please.",
+      "translation": "Lütfen ağzını aç.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "mouths"
+    },
+    {
+      "id": "en-a1-097",
+      "word": "tooth",
+      "meaning": "diş",
+      "example": "I brush my teeth twice a day.",
+      "translation": "Günde iki kez dişlerimi fırçalarım.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "teeth"
+    },
+    {
+      "id": "en-a1-098",
+      "word": "doctor",
+      "meaning": "doktor",
+      "example": "The doctor is very kind.",
+      "translation": "Doktor çok nazik.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "doctors"
+    },
+    {
+      "id": "en-a1-099",
+      "word": "nurse",
+      "meaning": "hemşire",
+      "example": "The nurse helps the doctor.",
+      "translation": "Hemşire doktora yardım eder.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "nurses"
+    },
+    {
+      "id": "en-a1-100",
+      "word": "medicine",
+      "meaning": "ilaç",
+      "example": "Take your medicine with water.",
+      "translation": "İlacını suyla al.",
+      "partOfSpeech": "noun",
+      "category": "body_health",
+      "countability": "countable",
+      "pluralForm": "medicines"
+    },
+    {
+      "id": "en-a1-101",
+      "word": "shirt",
+      "meaning": "gömlek",
+      "example": "He wears a white shirt.",
+      "translation": "Beyaz bir gömlek giyer.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "shirts"
+    },
+    {
+      "id": "en-a1-102",
+      "word": "T-shirt",
+      "meaning": "tişört",
+      "example": "My T-shirt is blue.",
+      "translation": "Tişörtüm mavi.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "T-shirts"
+    },
+    {
+      "id": "en-a1-103",
+      "word": "coat",
+      "meaning": "mont; palto",
+      "example": "Wear your coat outside.",
+      "translation": "Dışarıda montunu giy.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "coats"
+    },
+    {
+      "id": "en-a1-104",
+      "word": "jacket",
+      "meaning": "ceket",
+      "example": "This jacket is warm.",
+      "translation": "Bu ceket sıcak tutuyor.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "jackets"
+    },
+    {
+      "id": "en-a1-105",
+      "word": "shoe",
+      "meaning": "ayakkabı",
+      "example": "These shoes are new.",
+      "translation": "Bu ayakkabılar yeni.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "shoes"
+    },
+    {
+      "id": "en-a1-106",
+      "word": "sock",
+      "meaning": "çorap",
+      "example": "I need a clean pair of socks.",
+      "translation": "Temiz bir çift çoraba ihtiyacım var.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "socks"
+    },
+    {
+      "id": "en-a1-107",
+      "word": "dress",
+      "meaning": "elbise",
+      "example": "She wears a red dress.",
+      "translation": "Kırmızı bir elbise giyiyor.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "dresses"
+    },
+    {
+      "id": "en-a1-108",
+      "word": "trousers",
+      "meaning": "pantolon",
+      "example": "My trousers are black.",
+      "translation": "Pantolonum siyah.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "trousers"
+    },
+    {
+      "id": "en-a1-109",
+      "word": "hat",
+      "meaning": "şapka",
+      "example": "He has a black hat.",
+      "translation": "Siyah bir şapkası var.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "hats"
+    },
+    {
+      "id": "en-a1-110",
+      "word": "bag",
+      "meaning": "çanta",
+      "example": "Put your book in the bag.",
+      "translation": "Kitabını çantaya koy.",
+      "partOfSpeech": "noun",
+      "category": "clothing",
+      "countability": "countable",
+      "pluralForm": "bags"
+    },
+    {
+      "id": "en-a1-111",
+      "word": "money",
+      "meaning": "para",
+      "example": "I need some money for the bus.",
+      "translation": "Otobüs için biraz paraya ihtiyacım var.",
+      "partOfSpeech": "noun",
+      "category": "shopping",
+      "countability": "countable",
+      "pluralForm": "money"
+    },
+    {
+      "id": "en-a1-112",
+      "word": "price",
+      "meaning": "fiyat",
+      "example": "What is the price of this book?",
+      "translation": "Bu kitabın fiyatı ne kadar?",
+      "partOfSpeech": "noun",
+      "category": "shopping",
+      "countability": "countable",
+      "pluralForm": "prices"
+    },
+    {
+      "id": "en-a1-113",
+      "word": "size",
+      "meaning": "beden; boyut",
+      "example": "Do you have this shirt in my size?",
+      "translation": "Bu gömleğin benim bedenimde olanı var mı?",
+      "partOfSpeech": "noun",
+      "category": "shopping",
+      "countability": "countable",
+      "pluralForm": "sizes"
+    },
+    {
+      "id": "en-a1-114",
+      "word": "customer",
+      "meaning": "müşteri",
+      "example": "The customer pays at the desk.",
+      "translation": "Müşteri kasada ödeme yapar.",
+      "partOfSpeech": "noun",
+      "category": "shopping",
+      "countability": "countable",
+      "pluralForm": "customers"
+    },
+    {
+      "id": "en-a1-115",
+      "word": "shop assistant",
+      "meaning": "mağaza görevlisi",
+      "example": "The shop assistant helps me.",
+      "translation": "Mağaza görevlisi bana yardım ediyor.",
+      "partOfSpeech": "noun",
+      "category": "shopping",
+      "countability": "countable",
+      "pluralForm": "shop assistants"
+    },
+    {
+      "id": "en-a1-116",
+      "word": "buy",
+      "meaning": "satın almak",
+      "example": "I buy bread every morning.",
+      "translation": "Her sabah ekmek satın alırım.",
+      "partOfSpeech": "verb",
+      "category": "shopping",
+      "verbForms": {
+        "thirdPersonSingular": "buys",
+        "pastSimple": "bought",
+        "pastParticiple": "bought"
+      }
+    },
+    {
+      "id": "en-a1-117",
+      "word": "pay",
+      "meaning": "ödemek",
+      "example": "Can I pay by card?",
+      "translation": "Kartla ödeyebilir miyim?",
+      "partOfSpeech": "verb",
+      "category": "shopping",
+      "verbForms": {
+        "thirdPersonSingular": "pays",
+        "pastSimple": "paid",
+        "pastParticiple": "paid"
+      }
+    },
+    {
+      "id": "en-a1-118",
+      "word": "cost",
+      "meaning": "tutmak; fiyatı olmak",
+      "example": "How much does this book cost?",
+      "translation": "Bu kitap ne kadar?",
+      "partOfSpeech": "verb",
+      "category": "shopping",
+      "verbForms": {
+        "thirdPersonSingular": "costs",
+        "pastSimple": "cost",
+        "pastParticiple": "cost"
+      }
+    },
+    {
+      "id": "en-a1-119",
+      "word": "wear",
+      "meaning": "giymek",
+      "example": "I wear a uniform at school.",
+      "translation": "Okulda üniforma giyerim.",
+      "partOfSpeech": "verb",
+      "category": "clothing",
+      "verbForms": {
+        "thirdPersonSingular": "wears",
+        "pastSimple": "wore",
+        "pastParticiple": "worn"
+      }
+    },
+    {
+      "id": "en-a1-120",
+      "word": "travel",
+      "meaning": "seyahat etmek",
+      "example": "We travel by train.",
+      "translation": "Trenle seyahat ederiz.",
+      "partOfSpeech": "verb",
+      "category": "transport",
+      "verbForms": {
+        "thirdPersonSingular": "travels",
+        "pastSimple": "travelled",
+        "pastParticiple": "travelled"
+      }
+    },
+    {
+      "id": "en-a1-121",
+      "word": "drive",
+      "meaning": "araba sürmek",
+      "example": "My father can drive.",
+      "translation": "Babam araba sürebilir.",
+      "partOfSpeech": "verb",
+      "category": "transport",
+      "verbForms": {
+        "thirdPersonSingular": "drives",
+        "pastSimple": "drove",
+        "pastParticiple": "driven"
+      }
+    },
+    {
+      "id": "en-a1-122",
+      "word": "walk",
+      "meaning": "yürümek",
+      "example": "I walk to school with my friend.",
+      "translation": "Arkadaşımla okula yürürüm.",
+      "partOfSpeech": "verb",
+      "category": "transport",
+      "verbForms": {
+        "thirdPersonSingular": "walks",
+        "pastSimple": "walked",
+        "pastParticiple": "walked"
+      }
+    },
+    {
+      "id": "en-a1-123",
+      "word": "wait",
+      "meaning": "beklemek",
+      "example": "Please wait for the bus.",
+      "translation": "Lütfen otobüsü bekle.",
+      "partOfSpeech": "verb",
+      "category": "transport",
+      "verbForms": {
+        "thirdPersonSingular": "waits",
+        "pastSimple": "waited",
+        "pastParticiple": "waited"
+      }
+    },
+    {
+      "id": "en-a1-124",
+      "word": "help",
+      "meaning": "yardım etmek",
+      "example": "Can you help me, please?",
+      "translation": "Bana yardım edebilir misin lütfen?",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "helps",
+        "pastSimple": "helped",
+        "pastParticiple": "helped"
+      }
+    },
+    {
+      "id": "en-a1-125",
+      "word": "open",
+      "meaning": "açmak",
+      "example": "Please open the window.",
+      "translation": "Lütfen pencereyi aç.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "opens",
+        "pastSimple": "opened",
+        "pastParticiple": "opened"
+      }
+    },
+    {
+      "id": "en-a1-126",
+      "word": "close",
+      "meaning": "kapatmak",
+      "example": "Close the door quietly.",
+      "translation": "Kapıyı sessizce kapat.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "closes",
+        "pastSimple": "closed",
+        "pastParticiple": "closed"
+      }
+    },
+    {
+      "id": "en-a1-127",
+      "word": "start",
+      "meaning": "başlamak",
+      "example": "The lesson starts at ten.",
+      "translation": "Ders saat onda başlar.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "starts",
+        "pastSimple": "started",
+        "pastParticiple": "started"
+      }
+    },
+    {
+      "id": "en-a1-128",
+      "word": "finish",
+      "meaning": "bitirmek",
+      "example": "I finish work at six.",
+      "translation": "İşi saat altıda bitiririm.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "finishes",
+        "pastSimple": "finished",
+        "pastParticiple": "finished"
+      }
+    },
+    {
+      "id": "en-a1-129",
+      "word": "ask",
+      "meaning": "sormak",
+      "example": "Please ask your teacher.",
+      "translation": "Lütfen öğretmenine sor.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "asks",
+        "pastSimple": "asked",
+        "pastParticiple": "asked"
+      }
+    },
+    {
+      "id": "en-a1-130",
+      "word": "answer",
+      "meaning": "cevaplamak",
+      "example": "Can you answer this question?",
+      "translation": "Bu soruyu cevaplayabilir misin?",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "answers",
+        "pastSimple": "answered",
+        "pastParticiple": "answered"
+      }
+    },
+    {
+      "id": "en-a1-131",
+      "word": "remember",
+      "meaning": "hatırlamak",
+      "example": "I remember her name.",
+      "translation": "Onun adını hatırlıyorum.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "remembers",
+        "pastSimple": "remembered",
+        "pastParticiple": "remembered"
+      }
+    },
+    {
+      "id": "en-a1-132",
+      "word": "forget",
+      "meaning": "unutmak",
+      "example": "Do not forget your keys.",
+      "translation": "Anahtarlarını unutma.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "forgets",
+        "pastSimple": "forgot",
+        "pastParticiple": "forgotten"
+      }
+    },
+    {
+      "id": "en-a1-133",
+      "word": "job",
+      "meaning": "iş; meslek",
+      "example": "She has a new job.",
+      "translation": "Yeni bir işi var.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "jobs"
+    },
+    {
+      "id": "en-a1-134",
+      "word": "office",
+      "meaning": "ofis; büro",
+      "example": "My uncle works in an office.",
+      "translation": "Amcam bir ofiste çalışır.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "offices"
+    },
+    {
+      "id": "en-a1-135",
+      "word": "worker",
+      "meaning": "işçi; çalışan",
+      "example": "The worker starts early.",
+      "translation": "Çalışan erken başlar.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "workers"
+    },
+    {
+      "id": "en-a1-136",
+      "word": "teacher",
+      "meaning": "öğretmen",
+      "example": "Our teacher speaks English.",
+      "translation": "Öğretmenimiz İngilizce konuşur.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "teachers"
+    },
+    {
+      "id": "en-a1-137",
+      "word": "computer",
+      "meaning": "bilgisayar",
+      "example": "I use a computer at school.",
+      "translation": "Okulda bilgisayar kullanırım.",
+      "partOfSpeech": "noun",
+      "category": "technology",
+      "countability": "countable",
+      "pluralForm": "computers"
+    },
+    {
+      "id": "en-a1-138",
+      "word": "phone",
+      "meaning": "telefon",
+      "example": "My phone is on the table.",
+      "translation": "Telefonum masanın üzerinde.",
+      "partOfSpeech": "noun",
+      "category": "technology",
+      "countability": "countable",
+      "pluralForm": "phones"
+    },
+    {
+      "id": "en-a1-139",
+      "word": "message",
+      "meaning": "mesaj",
+      "example": "I send a message to my friend.",
+      "translation": "Arkadaşıma mesaj gönderirim.",
+      "partOfSpeech": "noun",
+      "category": "technology",
+      "countability": "countable",
+      "pluralForm": "messages"
+    },
+    {
+      "id": "en-a1-140",
+      "word": "email",
+      "meaning": "e-posta",
+      "example": "Please send me an email.",
+      "translation": "Lütfen bana e-posta gönder.",
+      "partOfSpeech": "noun",
+      "category": "technology",
+      "countability": "countable",
+      "pluralForm": "emails"
+    },
+    {
+      "id": "en-a1-141",
+      "word": "internet",
+      "meaning": "internet",
+      "example": "We use the internet for study.",
+      "translation": "Ders çalışmak için internet kullanırız.",
+      "partOfSpeech": "noun",
+      "category": "technology",
+      "countability": "countable",
+      "pluralForm": "internet"
+    },
+    {
+      "id": "en-a1-142",
+      "word": "tree",
+      "meaning": "ağaç",
+      "example": "There is a tree in the garden.",
+      "translation": "Bahçede bir ağaç var.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "trees"
+    },
+    {
+      "id": "en-a1-143",
+      "word": "flower",
+      "meaning": "çiçek",
+      "example": "This flower is beautiful.",
+      "translation": "Bu çiçek güzel.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "flowers"
+    },
+    {
+      "id": "en-a1-144",
+      "word": "animal",
+      "meaning": "hayvan",
+      "example": "A cat is an animal.",
+      "translation": "Kedi bir hayvandır.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "animals"
+    },
+    {
+      "id": "en-a1-145",
+      "word": "garden",
+      "meaning": "bahçe",
+      "example": "The children play in the garden.",
+      "translation": "Çocuklar bahçede oynar.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "gardens"
+    },
+    {
+      "id": "en-a1-146",
+      "word": "river",
+      "meaning": "nehir",
+      "example": "The river is very long.",
+      "translation": "Nehir çok uzun.",
+      "partOfSpeech": "noun",
+      "category": "nature",
+      "countability": "countable",
+      "pluralForm": "rivers"
     }
   ],
   "editorialSource": "Original WordMaster-authored learning content; not copied from a third-party word list.",
