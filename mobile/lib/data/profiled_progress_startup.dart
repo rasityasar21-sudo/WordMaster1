@@ -1,8 +1,6 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
-import 'package:sqflite/sqflite.dart';
-
 import '../learning_engine.dart';
 import 'legacy_progress_database_migrator.dart';
 import 'local_profile_registry.dart';
@@ -85,6 +83,9 @@ class ProfiledProgressStartup {
     final activeRepository = await SqliteProgressRepository.open(
       databasePath: registry.progressDatabasePathFor(activeProfile),
     );
+    if (!activeProfile.isGuest) {
+      await activeRepository.bindToAccount(activeProfile.authUserId!);
+    }
 
     return ProfiledProgressStartup(
       registry: registry,
