@@ -16,10 +16,12 @@ echo "Applying checked-in database migrations..."
 supabase db push --linked
 
 echo "Configuring server-only AI secrets..."
-supabase secrets set \
-  OPENAI_API_KEY="$OPENAI_API_KEY" \
-  OPENAI_MODEL="${OPENAI_MODEL:-gpt-4.1-mini}" \
-  --project-ref "$SUPABASE_PROJECT_REF"
+secret_file="$(mktemp)"
+chmod 600 "$secret_file"
+trap 'rm -f "$secret_file"' EXIT
+printf 'OPENAI_API_KEY=%s\nOPENAI_MODEL=%s\n' \
+  "$OPENAI_API_KEY" "${OPENAI_MODEL:-gpt-4.1-mini}" > "$secret_file"
+supabase secrets set --env-file "$secret_file" --project-ref "$SUPABASE_PROJECT_REF"
 
 echo "Deploying the protected WordMaster AI function..."
 supabase functions deploy word-coach --project-ref "$SUPABASE_PROJECT_REF"
