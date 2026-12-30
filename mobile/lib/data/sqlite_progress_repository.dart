@@ -8,6 +8,15 @@ import '../learning_engine.dart';
 import '../progress_repository.dart';
 import 'progress_sync_event.dart';
 
+class ProgressAccountMismatchException implements Exception {
+  const ProgressAccountMismatchException();
+
+  @override
+  String toString() =>
+      'Bu cihazdaki yerel ilerleme başka bir WordMaster hesabına bağlı. '
+      'Hesaplar arasında otomatik veri aktarımı güvenlik nedeniyle durduruldu.';
+}
+
 /// SQLite-backed progress repository. Snapshot and corresponding event are
 /// committed in the same SQLite transaction.
 class SqliteProgressRepository implements ProgressRepository {
@@ -155,6 +164,30 @@ class SqliteProgressRepository implements ProgressRepository {
         );
       }
     });
+  }
+
+  Future<void> bindToAccount(String userId) async {
+    if (userId.isEmpty) {
+      throw ArgumentError.value(userId, 'userId', 'Must not be empty.');
+    }
+    final rows = await _database.query(
+      'app_metadata',
+      where: 'key = ?',
+      whereArgs: ['sync_account_id'],
+      limit: 1,
+    );
+    if (rows.isEmpty) {
+      await _database.insert(
+        'app_metadata',
+        {'key': 'sync_account_id', 'value': userId},
+        conflictAlgorithm: ConflictAlgorithm.abort,
+      );
+      return;
+    }
+    final existingUserId = rows.first['value'] as String;
+    if (existingUserId != userId) {
+      throw ProgressAccountMismatchException();
+    }
   }
 
   Future<DateTime?> loadLastCloudEventSyncAt() async {
