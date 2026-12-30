@@ -54,6 +54,62 @@ void main() {
   });
 
 
+
+  group('WordDifficultyAssessment', () {
+    test('labels unseen words as new rather than easy', () {
+      final result = WordDifficultyAssessment.fromState(
+        const WordReviewState(wordId: 'unseen'),
+      );
+
+      expect(result.level, WordDifficultyLevel.newWord);
+      expect(result.score, 0);
+      expect(result.totalRatings, 0);
+    });
+
+    test('uses repeated lapses to identify difficult words', () {
+      final result = WordDifficultyAssessment.fromState(
+        const WordReviewState(
+          wordId: 'difficult',
+          correctCount: 1,
+          againCount: 4,
+          easeFactor: 1.5,
+        ),
+      );
+
+      expect(result.level, WordDifficultyLevel.hard);
+      expect(result.score, greaterThanOrEqualTo(60));
+      expect(result.totalRatings, 5);
+    });
+
+    test('recognizes consistently recalled words as easy', () {
+      final result = WordDifficultyAssessment.fromState(
+        const WordReviewState(
+          wordId: 'known',
+          correctCount: 8,
+          againCount: 0,
+          easeFactor: 2.8,
+        ),
+      );
+
+      expect(result.level, WordDifficultyLevel.easy);
+      expect(result.score, lessThan(30));
+    });
+
+    test('keeps the score bounded for unusual input values', () {
+      final result = WordDifficultyAssessment.fromState(
+        const WordReviewState(
+          wordId: 'edge',
+          correctCount: 0,
+          againCount: 4,
+          easeFactor: 0.1,
+        ),
+      );
+
+      expect(result.score, 100);
+      expect(result.level, WordDifficultyLevel.hard);
+    });
+  });
+
   group('ReviewQueuePlanner', () {
     final now = DateTime.utc(2026, 12, 30, 12);
 
