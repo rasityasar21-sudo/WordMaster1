@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/supabase_config.dart';
 import 'data/auth_repository.dart';
 import 'data/profiled_progress_startup.dart';
+import 'data/local_profile_registry.dart';
 import 'data/cloud_progress_event_repository.dart';
 import 'data/progress_event_sync_service.dart';
 import 'features/account/presentation/account_screen.dart';
@@ -42,14 +43,15 @@ Future<void> main() async {
   final localRepository =
       await SharedPreferencesProgressRepository.create(preferences);
   final startup = await ProfiledProgressStartup.open(
-    authUserId: Supabase.instance.isInitialized
-        ? Supabase.instance.client.auth.currentUser?.id
-        : null,
+    authUserId: authRepository == null
+        ? null
+        : Supabase.instance.client.auth.currentUser?.id,
     accountDisplayName: 'WordMaster hesabı',
     legacyProgress: await localRepository.load(),
   );
   runApp(WordMasterApp(
     progressRepository: startup.progressRepository,
+    profileRegistry: startup.registry,
     settingsRepository: SharedPreferencesUserSettingsRepository(preferences),
     authRepository: authRepository,
   ));
@@ -59,11 +61,13 @@ class WordMasterApp extends StatelessWidget {
   const WordMasterApp({
     super.key,
     this.progressRepository,
+    this.profileRegistry,
     this.settingsRepository,
     this.authRepository,
   });
 
   final ProgressRepository? progressRepository;
+  final LocalProfileRegistry? profileRegistry;
   final UserSettingsRepository? settingsRepository;
   final AuthRepository? authRepository;
 
