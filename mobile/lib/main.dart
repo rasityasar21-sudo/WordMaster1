@@ -89,16 +89,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _restoreSettings() async {
-    final settings = await widget.settingsRepository.load();
-    if (!mounted) return;
-    if (settings != null) {
-      setState(() {
-        _selectedCode = settings.learningLanguageCode;
-        _selectedLevel = settings.level;
-        _dailyGoal = settings.dailyGoalMinutes;
-      });
+    try {
+      final settings = await widget.settingsRepository.load();
+      if (!mounted) return;
+      if (settings != null) {
+        setState(() {
+          _selectedCode = settings.learningLanguageCode;
+          _selectedLevel = settings.level;
+          _dailyGoal = settings.dailyGoalMinutes;
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Kayıtlı ayarlar yüklenemedi. Varsayılan ayarlar kullanılacak.'),
+        ),
+      );
     }
-    setState(() => _settingsReady = true);
+    if (mounted) setState(() => _settingsReady = true);
   }
 
   Future<void> _continue(List<LearningLanguage> languages) async {
