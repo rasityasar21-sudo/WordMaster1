@@ -15,8 +15,8 @@ type Review = { decision: string; notes: string | null; reviewer_id: string; rev
 type Word = { id: string; word: string; meaning: string; example: string; translation: string; partOfSpeech: string }
 type Pack = {
   contentId: string
-  status: 'approved'
-  reviewRequiredBeforePublication: false
+  status: 'draft' | 'approved'
+  reviewRequiredBeforePublication: boolean
   words: Word[]
 }
 
