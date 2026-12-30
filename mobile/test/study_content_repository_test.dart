@@ -17,6 +17,6 @@ void main() {
     final words = await repository.loadStarterWords();
 
     expect(words, isNotEmpty);
-    expect(words.any((word) => word.id == 'apple'), isTrue);
+    expect(words.any((word) => word.id == 'en-a1-001'), isTrue);
   });
 }
