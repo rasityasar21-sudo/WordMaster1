@@ -51,3 +51,11 @@ This implementation follows Flutter's recommended separation between UI and data
 - `lib/progress_repository.dart`: progress contract, reward idempotency, streaks, and local persistence.
 
 The vocabulary session screen is exported from `main.dart` temporarily to preserve existing test and caller imports while the feature structure is being migrated. New code should import the feature file directly.
+
+## Grammar learning module
+
+- Grammar lesson content is stored as a versioned JSON asset and loaded through `GrammarContentRepository`.
+- `GrammarLesson` and `GrammarQuestion` validate the question option range before a lesson is presented.
+- The A1 Present Simple lesson includes a concise Turkish explanation, translated examples, four multiple-choice questions, and answer-specific feedback.
+- A completed grammar lesson awards XP through the same `ProgressRepository` contract as vocabulary activities. The activity ID prevents duplicate daily rewards.
+- Current scope is one prototype A1 lesson. The lesson is not a complete CEFR grammar syllabus and should receive expert review before public release.
