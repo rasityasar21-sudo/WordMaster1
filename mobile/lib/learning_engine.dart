@@ -245,6 +245,47 @@ class WordPracticePlanner {
 }
 
 
+
+/// Summarizes the last seven calendar days without extrapolating missing data.
+class WeeklyLearningReport {
+  const WeeklyLearningReport({
+    required this.activeDays,
+    required this.totalStudySeconds,
+    required this.totalWordsReviewed,
+  });
+
+  final int activeDays;
+  final int totalStudySeconds;
+  final int totalWordsReviewed;
+
+  int get averageSecondsPerActiveDay =>
+      activeDays == 0 ? 0 : totalStudySeconds ~/ activeDays;
+
+  static WeeklyLearningReport fromDailyTotals({
+    required Iterable<int> studySeconds,
+    required Iterable<int> wordsReviewed,
+  }) {
+    final seconds = studySeconds.map((value) => value < 0 ? 0 : value).toList();
+    final words = wordsReviewed.map((value) => value < 0 ? 0 : value).toList();
+    final days = seconds.length > words.length ? seconds.length : words.length;
+    var activeDays = 0;
+    var totalSeconds = 0;
+    var totalWords = 0;
+    for (var index = 0; index < days; index++) {
+      final daySeconds = index < seconds.length ? seconds[index] : 0;
+      final dayWords = index < words.length ? words[index] : 0;
+      if (daySeconds > 0 || dayWords > 0) activeDays++;
+      totalSeconds += daySeconds;
+      totalWords += dayWords;
+    }
+    return WeeklyLearningReport(
+      activeDays: activeDays,
+      totalStudySeconds: totalSeconds,
+      totalWordsReviewed: totalWords,
+    );
+  }
+}
+
 /// Returns the most recently reviewed words for a compact learning-history view.
 /// Words without a review timestamp are excluded; ties use a stable word ID.
 class WordLearningHistoryPlanner {
