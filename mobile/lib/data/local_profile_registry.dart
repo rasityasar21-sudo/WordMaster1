@@ -41,13 +41,20 @@ class LocalProfileRegistry {
 
   final Database _database;
   final String _databaseDirectory;
+  Future<void> _operationQueue = Future<void>.value();
+
+  Future<T> _serialize<T>(Future<T> Function() operation) {
+    final result = _operationQueue.then((_) => operation());
+    _operationQueue = result.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return result;
+  }
 
   static Future<LocalProfileRegistry> open({String? databasePath}) async {
     final directory = await getDatabasesPath();
     final path = databasePath ?? p.join(directory, 'wordmaster_profiles.db');
     final database = await openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE local_profiles (
@@ -60,14 +67,26 @@ class LocalProfileRegistry {
           )
         ''');
         await db.execute('''
+          CREATE UNIQUE INDEX one_guest_profile_idx
+          ON local_profiles(is_guest) WHERE is_guest = 1
+        ''');
+        await db.execute('''
           CREATE TABLE profile_registry_metadata (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
           )
         ''');
       },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('''
+            CREATE UNIQUE INDEX one_guest_profile_idx
+            ON local_profiles(is_guest) WHERE is_guest = 1
+          ''');
+        }
+      },
     );
-    return LocalProfileRegistry._(database, directory);
+    return LocalProfileRegistry._(database, p.dirname(path));
   }
 
   static String _newId() {
@@ -98,7 +117,7 @@ class LocalProfileRegistry {
 
   Future<LocalLearningProfile> openOrCreateGuest({
     String displayName = 'Misafir',
-  }) async {
+  }) => _serialize(() async {
     final rows = await _database.query(
       'local_profiles',
       where: 'is_guest = 1',
@@ -107,19 +126,19 @@ class LocalProfileRegistry {
     );
     if (rows.isNotEmpty) {
       final profile = LocalLearningProfile.fromMap(rows.first);
-      return activateProfile(profile.id);
+      return _activateProfile(profile.id);
     }
     return _createProfile(
       displayName: displayName,
       isGuest: true,
       authUserId: null,
     );
-  }
+  });
 
   Future<LocalLearningProfile> openOrCreateAccount({
     required String authUserId,
     required String displayName,
-  }) async {
+  }) => _serialize(() async {
     if (authUserId.trim().isEmpty) {
       throw ArgumentError.value(authUserId, 'authUserId', 'Must not be empty.');
     }
@@ -130,14 +149,14 @@ class LocalProfileRegistry {
       limit: 1,
     );
     if (rows.isNotEmpty) {
-      return activateProfile(rows.first['id']! as String);
+      return _activateProfile(rows.first['id']! as String);
     }
     return _createProfile(
       displayName: displayName,
       isGuest: false,
       authUserId: authUserId,
     );
-  }
+  });
 
   Future<LocalLearningProfile> _createProfile({
     required String displayName,
@@ -173,7 +192,10 @@ class LocalProfileRegistry {
     return profile;
   }
 
-  Future<LocalLearningProfile> activateProfile(String profileId) async {
+  Future<LocalLearningProfile> activateProfile(String profileId) =>
+      _serialize(() => _activateProfile(profileId));
+
+  Future<LocalLearningProfile> _activateProfile(String profileId) async {
     final rows = await _database.query(
       'local_profiles',
       where: 'id = ?',
