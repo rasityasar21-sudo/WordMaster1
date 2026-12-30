@@ -45,6 +45,10 @@ class StudyContentRepository {
       return StudyContentAudit(wordCount: 0, issues: List.unmodifiable(issues));
     }
 
+    const supportedCategories = {
+      'people_family', 'home', 'food_drink', 'daily_actions', 'education',
+      'communication', 'time', 'colors', 'feelings', 'descriptions',
+    };
     final ids = <String>{};
     final words = <String>{};
     for (var index = 0; index < rawWords.length; index++) {
@@ -70,11 +74,18 @@ class StudyContentRepository {
         'example',
         'translation',
         'partOfSpeech',
+        'category',
       ]) {
         final value = item[field];
         if (value is! String || value.trim().isEmpty) {
           issues.add('Word at index $index is missing $field.');
         }
+      }
+      final category = item['category'];
+      if (category is String &&
+          category.trim().isNotEmpty &&
+          !supportedCategories.contains(category)) {
+        issues.add('Word at index $index has unsupported category: $category.');
       }
     }
 
