@@ -231,12 +231,13 @@ class SqliteProgressRepository implements ProgressRepository {
               items is! num || correct is! num || completedAt is! String) {
             throw const FormatException('Remote learning result is invalid.');
           }
-          final activity = LearningActivityType.values
+          final matchingActivities = LearningActivityType.values
               .where((value) => value.name == activityName)
-              .firstOrNull;
-          if (activity == null) {
+              .toList(growable: false);
+          if (matchingActivities.isEmpty) {
             throw FormatException('Unknown learning activity: $activityName');
           }
+          final activity = matchingActivities.first;
           await nextDelegate.recordLearningResult(
             sessionId: sessionId,
             activity: activity,
@@ -253,12 +254,13 @@ class SqliteProgressRepository implements ProgressRepository {
               completedAt is! String) {
             throw const FormatException('Remote activity completion is invalid.');
           }
-          final activity = LearningActivityType.values
+          final matchingActivities = LearningActivityType.values
               .where((value) => value.name == activityName)
-              .firstOrNull;
-          if (activity == null) {
+              .toList(growable: false);
+          if (matchingActivities.isEmpty) {
             throw FormatException('Unknown learning activity: $activityName');
           }
+          final activity = matchingActivities.first;
           await nextDelegate.completeActivity(
             activity: activity,
             activityId: activityId,
