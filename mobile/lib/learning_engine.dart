@@ -482,7 +482,11 @@ class GrammarTopicPlanner {
     final candidates = <GrammarPracticeRecommendation>[];
     for (final topic in topics) {
       final id = topic.topicId.trim();
-      if (id.isEmpty || topic.attempts < minimum || topic.attempts <= 0) {
+      if (id.isEmpty ||
+          topic.attempts < minimum ||
+          topic.attempts <= 0 ||
+          topic.correct < 0 ||
+          topic.correct > topic.attempts) {
         continue;
       }
       final accuracy = topic.accuracy;
