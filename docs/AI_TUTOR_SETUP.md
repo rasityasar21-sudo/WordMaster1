@@ -36,5 +36,6 @@ POST to `word-coach` with:
 - The OpenAI API key is never sent to the mobile client.
 - Input length and supported modes/levels are validated server-side.
 - Responses are capped at 550 tokens.
-- Configure provider spending limits and operational monitoring before public release. Add persistent per-user quotas before opening the feature to a large audience.
+- A database-backed server quota limits each authenticated user to 30 requests per day. The quota migration must be applied before deploying the function.
+- Configure provider spending limits and operational monitoring before public release.
 - The AI feature is unavailable until the function is deployed, secrets are configured, and the app is built with Supabase settings. The source-code integration alone does not activate a live AI service.
