@@ -22,8 +22,8 @@ class ProgressAccountMismatchException implements Exception {
 
   @override
   String toString() =>
-      'Bu cihazdaki yerel ilerleme başka bir WordMaster hesabına bağlı. '
-      'Hesaplar arasında otomatik veri aktarımı güvenlik nedeniyle durduruldu.';
+      'Bu yerel profil etkin hesaba bağlı değil veya başka bir hesaba ait. '
+      'Veriler açık onay olmadan hesaplar arasında aktarılamaz.';
 }
 
 /// SQLite-backed progress repository. Snapshot and corresponding event are
@@ -203,6 +203,23 @@ class SqliteProgressRepository implements ProgressRepository {
     final existingUserId = rows.first['value'] as String;
     if (existingUserId != userId) {
       throw ProgressAccountMismatchException();
+    }
+  }
+
+  /// Verifies an existing account association without claiming an unbound
+  /// guest profile. Only explicit account-profile setup may call bindToAccount.
+  Future<void> assertBoundToAccount(String userId) async {
+    if (userId.isEmpty) {
+      throw ArgumentError.value(userId, 'userId', 'Must not be empty.');
+    }
+    final rows = await _database.query(
+      'app_metadata',
+      where: 'key = ?',
+      whereArgs: ['sync_account_id'],
+      limit: 1,
+    );
+    if (rows.isEmpty || rows.first['value'] != userId) {
+      throw const ProgressAccountMismatchException();
     }
   }
 
