@@ -6,7 +6,7 @@ import 'progress_sync_event.dart';
 abstract interface class CloudProgressEventRepository {
   Future<void> uploadEvents(List<ProgressSyncEvent> events);
 
-  Future<List<ProgressSyncEvent>> loadEvents();
+  Future<List<ProgressSyncEvent>> loadEvents({DateTime? receivedAfter});
 }
 
 class SupabaseCloudProgressEventRepository
@@ -24,16 +24,23 @@ class SupabaseCloudProgressEventRepository
   }
 
   @override
-  Future<List<ProgressSyncEvent>> loadEvents() async {
+  Future<List<ProgressSyncEvent>> loadEvents({DateTime? receivedAfter}) async {
     const pageSize = 500;
     final all = <ProgressSyncEvent>[];
     var offset = 0;
     while (true) {
-      final rows = await _client
+      var query = _client
           .from('user_progress_events')
-          .select('event_id, device_id, event_type, occurred_at, payload')
-          .eq('user_id', _userId)
-          .order('occurred_at')
+          .select('event_id, device_id, event_type, occurred_at, received_at, payload')
+          .eq('user_id', _userId);
+      if (receivedAfter != null) {
+        query = query.gte(
+          'received_at',
+          receivedAfter.toUtc().toIso8601String(),
+        );
+      }
+      final rows = await query
+          .order('received_at')
           .order('event_id')
           .range(offset, offset + pageSize - 1);
       for (final row in rows) {
