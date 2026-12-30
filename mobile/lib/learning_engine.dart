@@ -220,6 +220,30 @@ class ReviewQueuePlanner {
 }
 
 
+/// Selects repeatedly difficult words for a focused practice session.
+class WordPracticePlanner {
+  const WordPracticePlanner._();
+
+  static List<WordReviewState> select({
+    required Iterable<WordReviewState> states,
+    int limit = 5,
+  }) {
+    if (limit <= 0) return const [];
+    final candidates = states.where((state) {
+      final attempts = state.correctCount + state.againCount;
+      return attempts >= 3 && state.againCount >= 2;
+    }).toList()
+      ..sort((a, b) {
+        final scoreOrder = WordDifficultyAssessment.fromState(b)
+            .score
+            .compareTo(WordDifficultyAssessment.fromState(a).score);
+        if (scoreOrder != 0) return scoreOrder;
+        return a.wordId.compareTo(b.wordId);
+      });
+    return List.unmodifiable(candidates.take(limit));
+  }
+}
+
 /// A transparent daily workload suggestion. It is a heuristic, not a
 /// prediction of learning ability; learners can still choose any activity.
 class DailyStudyPlan {
