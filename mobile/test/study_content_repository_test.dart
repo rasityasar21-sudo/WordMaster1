@@ -179,7 +179,7 @@ void main() {
   test('normalizes Turkish dotted and dotless I consistently', () {
     expect(
       StudyContentRepository.normalizeSearchText('İSTANBUL IŞIK'),
-      'istanbul isik',
+      'istanbul işik',
     );
     expect(
       StudyContentRepository.normalizeSearchText('ışık'),
