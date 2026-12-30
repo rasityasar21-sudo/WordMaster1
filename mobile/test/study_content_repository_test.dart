@@ -124,6 +124,7 @@ void main() {
     final audit = repository.auditContentPack(pack);
 
     expect(audit.wordCount, 146);
+    expect(audit.issues, hasLength(2), reason: 'The vocabulary entries should pass the schema audit; only editorial approval is pending.');
     expect(audit.isPublishable, isFalse);
     expect(audit.issues, contains('Content pack must have approved status.'));
     expect(
