@@ -97,16 +97,20 @@ class EventRecordingProgressRepository implements ProgressRepository {
   Future<LearnerProgress> recordLearningResult({
     required String sessionId, required LearningActivityType activity,
     required int itemsCompleted, required int correctAnswers, required DateTime completedAt,
+    String? grammarTopicId,
   }) async {
     final before = await _delegate.load();
     final result = await _delegate.recordLearningResult(
       sessionId: sessionId, activity: activity, itemsCompleted: itemsCompleted,
       correctAnswers: correctAnswers, completedAt: completedAt,
+      grammarTopicId: grammarTopicId,
     );
     if (!before.recordedLearningSessionIds.contains(sessionId)) {
       await _append('learning_result_recorded', {
         'sessionId': sessionId, 'activity': activity.name,
         'itemsCompleted': itemsCompleted, 'correctAnswers': correctAnswers,
+        if (grammarTopicId != null && grammarTopicId.trim().isNotEmpty)
+          'grammarTopicId': grammarTopicId.trim(),
         'completedAt': completedAt.toUtc().toIso8601String(),
       });
     }
