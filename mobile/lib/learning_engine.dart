@@ -437,6 +437,88 @@ class WordRecallAnalytics {
   }
 }
 
+enum LearningDomain { vocabulary, grammar, listening, speaking, reading }
+
+class LearningDomainMetric {
+  const LearningDomainMetric({
+    required this.domain,
+    required this.attempts,
+    required this.correct,
+  });
+
+  final LearningDomain domain;
+  final int attempts;
+  final int correct;
+
+  double? get accuracy =>
+      attempts <= 0 ? null : correct.clamp(0, attempts) / attempts;
+}
+
+/// Compares only domains with enough recorded answers; missing data is not
+/// treated as poor performance and never receives a fabricated score.
+class LearningProfileReport {
+  const LearningProfileReport({
+    required this.metrics,
+    required this.minimumAttempts,
+  });
+
+  final List<LearningDomainMetric> metrics;
+  final int minimumAttempts;
+
+  LearningDomainMetric? get recommendedFocus {
+    final measured = metrics
+        .where((metric) =>
+            metric.attempts >= minimumAttempts && metric.accuracy != null)
+        .toList()
+      ..sort((a, b) {
+        final accuracyOrder = a.accuracy!.compareTo(b.accuracy!);
+        if (accuracyOrder != 0) return accuracyOrder;
+        return a.domain.index.compareTo(b.domain.index);
+      });
+    return measured.isEmpty ? null : measured.first;
+  }
+
+  static LearningProfileReport build({
+    required int vocabularyAttempts,
+    required int vocabularyCorrect,
+    required int grammarAttempts,
+    required int grammarCorrect,
+    int minimumAttempts = 5,
+  }) {
+    final safeMinimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    return LearningProfileReport(
+      minimumAttempts: safeMinimum,
+      metrics: List.unmodifiable([
+        LearningDomainMetric(
+          domain: LearningDomain.vocabulary,
+          attempts: vocabularyAttempts < 0 ? 0 : vocabularyAttempts,
+          correct: vocabularyCorrect < 0 ? 0 : vocabularyCorrect,
+        ),
+        LearningDomainMetric(
+          domain: LearningDomain.grammar,
+          attempts: grammarAttempts < 0 ? 0 : grammarAttempts,
+          correct: grammarCorrect < 0 ? 0 : grammarCorrect,
+        ),
+        const LearningDomainMetric(
+          domain: LearningDomain.listening,
+          attempts: 0,
+          correct: 0,
+        ),
+        const LearningDomainMetric(
+          domain: LearningDomain.speaking,
+          attempts: 0,
+          correct: 0,
+        ),
+        const LearningDomainMetric(
+          domain: LearningDomain.reading,
+          attempts: 0,
+          correct: 0,
+        ),
+      ]),
+    );
+  }
+}
+
 class StudySessionResult {
   const StudySessionResult({
     required this.reviewedWords,
