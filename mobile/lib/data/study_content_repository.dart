@@ -158,6 +158,41 @@ class StudyContentRepository {
   }
 
 
+  /// Filters an already-loaded vocabulary list without mutating its source.
+  ///
+  /// Search includes the headword, legacy meaning, examples, translations,
+  /// and every structured sense. Category IDs are matched exactly.
+  List<StudyWord> filterWords(
+    List<StudyWord> words, {
+    String? query,
+    String? category,
+  }) {
+    final normalizedQuery = query?.trim().toLowerCase() ?? '';
+    final normalizedCategory = category?.trim();
+    final filtered = words.where((word) {
+      if (normalizedCategory != null &&
+          normalizedCategory.isNotEmpty &&
+          word.category != normalizedCategory) {
+        return false;
+      }
+      if (normalizedQuery.isEmpty) return true;
+      final searchableText = <String>[
+        word.word,
+        word.meaning,
+        word.example,
+        word.translation,
+        ...word.senses.expand((sense) => [
+              sense.meaning,
+              sense.partOfSpeech,
+              sense.example,
+              sense.translation,
+            ]),
+      ].join(' ').toLowerCase();
+      return searchableText.contains(normalizedQuery);
+    }).toList(growable: false);
+    return List.unmodifiable(filtered);
+  }
+
   Future<List<StudyContentPackDescriptor>> loadContentPacks({
     String? learningLanguage,
     String? explanationLanguage,
