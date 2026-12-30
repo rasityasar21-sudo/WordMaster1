@@ -6,6 +6,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:wordmaster/data/profiled_progress_startup.dart';
 import 'package:wordmaster/data/sqlite_progress_repository.dart';
 import 'package:wordmaster/learning_engine.dart';
+import 'package:wordmaster/progress_repository.dart';
 
 void main() {
   late Directory tempDirectory;
