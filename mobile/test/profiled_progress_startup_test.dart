@@ -50,6 +50,7 @@ void main() {
     );
 
     expect(startup.activeProfile.authUserId, 'account-b');
+    await startup.progressRepository.assertBoundToAccount('account-b');
     expect(
       (await startup.progressRepository.load())
           .statsFor(DateTime(2026, 12, 30)).grammarQuestionsAnswered,
@@ -64,6 +65,10 @@ void main() {
       (await guestRepository.load())
           .statsFor(DateTime(2026, 12, 30)).grammarQuestionsAnswered,
       5,
+    );
+    await expectLater(
+      guestRepository.assertBoundToAccount('account-b'),
+      throwsA(isA<ProgressAccountMismatchException>()),
     );
 
     await guestRepository.close();
@@ -126,7 +131,7 @@ void main() {
 
     expect(
       (await startup.progressRepository.load())
-          .statsFor(DateTime(2026, 12, 30)).vocabularyItemsReviewed,
+          .statsFor(DateTime(2026, 12, 30)).vocabularyWordsReviewed,
       0,
     );
     final guest = await startup.registry.openOrCreateGuest();
@@ -135,7 +140,7 @@ void main() {
     );
     expect(
       (await guestRepository.load())
-          .statsFor(DateTime(2026, 12, 30)).vocabularyItemsReviewed,
+          .statsFor(DateTime(2026, 12, 30)).vocabularyWordsReviewed,
       3,
     );
 
