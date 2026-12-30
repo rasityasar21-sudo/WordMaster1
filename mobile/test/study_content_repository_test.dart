@@ -18,10 +18,23 @@ void main() {
       level: 'A1',
     );
 
-    expect(allPacks, isNotEmpty);
+    expect(allPacks, hasLength(2));
     expect(a1Packs, hasLength(1));
     expect(a1Packs.single.contentId, 'en-tr-a1-starter-v1');
     expect(a1Packs.single.status, 'draft');
+  });
+
+  test('loads the A2 pack through its manifest descriptor', () async {
+    final packs = await repository.loadContentPacks(
+      learningLanguage: 'en', explanationLanguage: 'tr', level: 'A2',
+    );
+    expect(packs, hasLength(1));
+    expect(packs.single.contentId, 'en-tr-a2-core-v1');
+    final words = await repository.loadWordsForPack(packs.single);
+    expect(words, hasLength(41));
+    expect(words.firstWhere((word) => word.word == 'choose').verbForms['pastParticiple'], 'chosen');
+    expect(words.firstWhere((word) => word.word == 'advice').countability, 'uncountable');
+    expect(words.every((word) => word.meaning.isNotEmpty && word.example.isNotEmpty && word.translation.isNotEmpty), isTrue);
   });
 
   test('loads the language catalogue from bundled assets', () async {
