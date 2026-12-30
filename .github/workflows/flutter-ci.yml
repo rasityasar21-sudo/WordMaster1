@@ -7,6 +7,8 @@ on:
     paths:
       - "mobile/**"
       - "admin-web/**"
+      - "supabase/**"
+      - "docs/**"
       - ".github/workflows/flutter-ci.yml"
   pull_request:
     branches:
