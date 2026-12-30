@@ -84,6 +84,13 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
     if (_isSaving) return;
     setState(() => _isSaving = true);
     try {
+      await widget.repository.recordLearningResult(
+        sessionId: _studySessionId,
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: widget.lesson.questions.length,
+        correctAnswers: _correctAnswers,
+        completedAt: DateTime.now(),
+      );
       await widget.repository.recordStudyDuration(
         sessionId: _studySessionId,
         duration: _studyClock.elapsed,
