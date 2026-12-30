@@ -1112,7 +1112,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
-                                  'Bu öneri mevcut kelime listen ve günlük hedefin temel alınarak hazırlanır; istediğin zaman farklı bir çalışma seçebilirsin.',
+                                  'Öneri günlük hedefin ve son kelime cevaplarına göre ayarlanır. Hatırlama oranı düşükse yeni kelime sayısı azaltılır; bu bir öğrenme tahminidir, istediğin zaman farklı çalışabilirsin.',
                                   style: Theme.of(context).textTheme.bodySmall,
                                 ),
                               ],
