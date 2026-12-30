@@ -12,28 +12,50 @@
     "questions": [
       {
         "prompt": "She ___ to school every morning.",
-        "options": ["go", "goes", "going", "is go"],
+        "options": [
+          "go",
+          "goes",
+          "going",
+          "is go"
+        ],
         "correctIndex": 1,
         "explanation": "She üçüncü tekil şahıstır. Present Simple olumlu cümlede go → goes olur."
       },
       {
         "prompt": "___ they play football on Sundays?",
-        "options": ["Does", "Are", "Do", "Is"],
+        "options": [
+          "Does",
+          "Are",
+          "Do",
+          "Is"
+        ],
         "correctIndex": 2,
         "explanation": "They ile soru yaparken Do kullanılır. Does yalnızca he, she ve it ile kullanılır."
       },
       {
         "prompt": "My brother doesn't ___ coffee.",
-        "options": ["drinks", "drinking", "drank", "drink"],
+        "options": [
+          "drinks",
+          "drinking",
+          "drank",
+          "drink"
+        ],
         "correctIndex": 3,
         "explanation": "Doesn't sonrasında fiil yalın hâlde kullanılır: doesn't drink."
       },
       {
         "prompt": "Water ___ at 100°C under standard atmospheric pressure.",
-        "options": ["boil", "boils", "boiling", "is boil"],
+        "options": [
+          "boil",
+          "boils",
+          "boiling",
+          "is boil"
+        ],
         "correctIndex": 1,
         "explanation": "Genel bir bilimsel gerçek anlatılıyor. Water tekil kabul edildiği için boils kullanılır."
       }
-    ]
+    ],
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true
   }
 ]
