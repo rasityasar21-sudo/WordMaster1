@@ -57,6 +57,37 @@ void main() {
     expect(find.text('Kelime çalışmasına başla'), findsOneWidget);
   });
 
+  testWidgets('learner can select B1 and load the B1 vocabulary pack',
+      (tester) async {
+    final settingsRepository = InMemoryUserSettingsRepository();
+
+    await tester.pumpWidget(
+      WordMasterApp(settingsRepository: settingsRepository),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('English'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('B1'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Öğrenmeye başla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('B1 kelime havuzu'), findsOneWidget);
+    expect(find.text('B1 • Günde 10 dakika'), findsOneWidget);
+
+    await tester.tap(find.text('Kelime çalışmasına başla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('achieve'), findsOneWidget);
+    final saved = await settingsRepository.load();
+    expect(saved?.level, 'B1');
+  });
+
   testWidgets('home shows progress toward the saved daily study goal',
       (tester) async {
     final today = DateTime.now();
