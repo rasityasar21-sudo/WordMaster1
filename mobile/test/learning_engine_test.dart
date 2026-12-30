@@ -74,8 +74,9 @@ void main() {
     test('does not confuse app level with language proficiency', () {
       final level = LearnerLevel.fromTotalXp(275);
 
-      expect(level.level, 4);
+      expect(level.level, 3);
       expect(level.xpIntoLevel, 25);
+      expect(level.xpForNextLevel, 250);
       expect(level.progress, closeTo(0.1, 0.0001));
     });
   });
