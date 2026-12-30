@@ -25,6 +25,8 @@ class VocabularyLibraryScreen extends StatefulWidget {
 class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   String _query = '';
   String? _category;
+  String? _partOfSpeech;
+  String? _progressFilter;
   bool _showFavoritesOnly = false;
   Set<String> _favoriteIds = <String>{};
   Map<String, WordReviewState> _reviewStates = <String, WordReviewState>{};
@@ -231,9 +233,22 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     return widget.words.where((word) {
       if (_category != null && word.category != _category) return false;
       if (_showFavoritesOnly && !_favoriteIds.contains(word.id)) return false;
+      if (_partOfSpeech != null &&
+          word.partOfSpeech != _partOfSpeech &&
+          !word.senses.any((sense) => sense.partOfSpeech == _partOfSpeech)) {
+        return false;
+      }
+      final history = _historyFor(word);
+      if (_progressFilter == 'new' && history.isNotEmpty) return false;
+      if (_progressFilter == 'studied' && history.isEmpty) return false;
+      if (_progressFilter == 'due' &&
+          !history.any((state) => state.isDueAt(DateTime.now()))) {
+        return false;
+      }
       if (query.isEmpty) return true;
       final text = <String>[
         word.word, word.meaning, word.example, word.translation,
+        word.partOfSpeech,
         ...word.senses.expand((sense) => [
           sense.meaning, sense.partOfSpeech, sense.example, sense.translation,
         ]),
@@ -427,6 +442,53 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               ],
             ),
           ),
+          SizedBox(
+            height: 44,
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final option in const [
+                  (label: 'Tüm türler', value: null),
+                  (label: 'İsim', value: 'noun'),
+                  (label: 'Fiil', value: 'verb'),
+                  (label: 'Sıfat', value: 'adjective'),
+                  (label: 'Zarf', value: 'adverb'),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(option.label),
+                      selected: _partOfSpeech == option.value,
+                      onSelected: (_) => setState(() => _partOfSpeech = option.value),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          SizedBox(
+            height: 44,
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final option in const [
+                  (label: 'Tüm durumlar', value: null),
+                  (label: 'Yeni', value: 'new'),
+                  (label: 'Çalışıldı', value: 'studied'),
+                  (label: 'Tekrar bekliyor', value: 'due'),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(option.label),
+                      selected: _progressFilter == option.value,
+                      onSelected: (_) => setState(() => _progressFilter = option.value),
+                    ),
+                  ),
+              ],
+            ),
+          ),
           _buildLearningSummary(),
           if (_favoriteIds.isNotEmpty)
             Padding(
@@ -461,12 +523,14 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                       fontWeight: FontWeight.w700,
                     )),
                 const Spacer(),
-                if (_category != null || _query.isNotEmpty || _showFavoritesOnly)
+                if (_category != null || _query.isNotEmpty || _showFavoritesOnly || _partOfSpeech != null || _progressFilter != null)
                   TextButton(
                     onPressed: () => setState(() {
                       _category = null;
                       _query = '';
                       _showFavoritesOnly = false;
+                      _partOfSpeech = null;
+                      _progressFilter = null;
                     }),
                     child: const Text('Filtreleri temizle'),
                   ),
