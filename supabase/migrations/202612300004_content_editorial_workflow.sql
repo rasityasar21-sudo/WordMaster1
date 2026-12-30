@@ -143,7 +143,10 @@ begin
   end if;
 
   v_words := v_pack.payload->'words';
-  if jsonb_typeof(v_words) is distinct from 'array' or jsonb_array_length(v_words) = 0 then
+  if jsonb_typeof(v_words) is distinct from 'array' then
+    raise exception 'Content pack words must be an array.';
+  end if;
+  if jsonb_array_length(v_words) = 0 then
     raise exception 'A content pack must contain at least one word.';
   end if;
 
