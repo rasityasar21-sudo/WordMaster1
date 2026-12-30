@@ -173,6 +173,16 @@ class StudyContentRepository {
   }
 
 
+  /// Normalizes English/Turkish search text so dotted and dotless I
+  /// behave consistently on Turkish keyboards.
+  static String normalizeSearchText(String value) {
+    return value
+        .toLowerCase()
+        .replaceAll('ı', 'i')
+        .replaceAll('\u0307', '')
+        .trim();
+  }
+
   /// Filters an already-loaded vocabulary list without mutating its source.
   ///
   /// Search includes the headword, legacy meaning, examples, translations,
@@ -182,7 +192,7 @@ class StudyContentRepository {
     String? query,
     String? category,
   }) {
-    final normalizedQuery = query?.trim().toLowerCase() ?? '';
+    final normalizedQuery = normalizeSearchText(query ?? '');
     final normalizedCategory = category?.trim();
     final filtered = words.where((word) {
       if (normalizedCategory != null &&
@@ -202,8 +212,8 @@ class StudyContentRepository {
               sense.example,
               sense.translation,
             ]),
-      ].join(' ').toLowerCase();
-      return searchableText.contains(normalizedQuery);
+      ].join(' ');
+      return normalizeSearchText(searchableText).contains(normalizedQuery);
     }).toList(growable: false);
     return List.unmodifiable(filtered);
   }
