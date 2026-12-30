@@ -1,6 +1,6 @@
 // Generate an app-compatible draft vocabulary pack in one batch.
 // Keep OPENAI_API_KEY in the local/server environment; never commit it.
-const [levelArg = "A2", countArg = "50"] = Deno.args;
+const [levelArg = "A2", countArg = "50", excludePath] = Deno.args;
 const level = levelArg.toUpperCase();
 const count = Number(countArg);
 if (!["A1", "A2", "B1", "B2", "C1", "C2"].includes(level)) {
@@ -54,6 +54,7 @@ const words = parsed.words.map((item: Record<string, unknown>, index: number) =>
   const word = (item.word as string).trim();
   const normalized = word.toLowerCase();
   if (seen.has(normalized)) throw new Error(`Duplicate headword: ${word}`);
+  if (excluded.has(normalized)) throw new Error(`Headword already exists in the exclusion pack: ${word}`);
   seen.add(normalized);
   if (!allowed.has(item.category as string)) throw new Error(`Unsupported category: ${item.category}`);
   const partOfSpeech = (item.partOfSpeech as string).trim().toLowerCase();
