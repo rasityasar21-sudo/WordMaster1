@@ -220,6 +220,59 @@ class DailyStudyPlan {
   }
 }
 
+
+/// Aggregate, self-reported recall signals from saved word ratings.
+/// A word is flagged for extra practice only after enough observations,
+/// avoiding strong conclusions from a single difficult answer.
+class WordRecallAnalytics {
+  const WordRecallAnalytics({
+    required this.wordsTracked,
+    required this.totalRatings,
+    required this.correctRatings,
+    required this.againRatings,
+    required this.wordsNeedingPractice,
+  });
+
+  final int wordsTracked;
+  final int totalRatings;
+  final int correctRatings;
+  final int againRatings;
+  final int wordsNeedingPractice;
+
+  double? get recallRate =>
+      totalRatings == 0 ? null : correctRatings / totalRatings;
+
+  static WordRecallAnalytics fromStates(
+    Iterable<WordReviewState> states,
+  ) {
+    var wordsTracked = 0;
+    var totalRatings = 0;
+    var correctRatings = 0;
+    var againRatings = 0;
+    var wordsNeedingPractice = 0;
+
+    for (final state in states) {
+      final attempts = state.correctCount + state.againCount;
+      if (attempts == 0) continue;
+      wordsTracked++;
+      totalRatings += attempts;
+      correctRatings += state.correctCount;
+      againRatings += state.againCount;
+      if (attempts >= 3 && state.againCount >= 2) {
+        wordsNeedingPractice++;
+      }
+    }
+
+    return WordRecallAnalytics(
+      wordsTracked: wordsTracked,
+      totalRatings: totalRatings,
+      correctRatings: correctRatings,
+      againRatings: againRatings,
+      wordsNeedingPractice: wordsNeedingPractice,
+    );
+  }
+}
+
 class StudySessionResult {
   const StudySessionResult({
     required this.reviewedWords,
