@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/supabase_config.dart';
+import 'data/auth_repository.dart';
+import 'features/account/presentation/account_screen.dart';
 
 import 'learning_engine.dart';
 import 'progress_repository.dart';
@@ -20,12 +22,14 @@ export 'features/learning/presentation/vocabulary_session_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  AuthRepository? authRepository;
   final supabaseConfig = SupabaseConfig.fromEnvironment();
   if (supabaseConfig.isConfigured) {
     await Supabase.initialize(
       url: supabaseConfig.url,
       publishableKey: supabaseConfig.publishableKey,
     );
+    authRepository = SupabaseAuthRepository(Supabase.instance.client);
   }
   final preferences = await SharedPreferences.getInstance();
   final repository =
@@ -33,6 +37,7 @@ Future<void> main() async {
   runApp(WordMasterApp(
     progressRepository: repository,
     settingsRepository: SharedPreferencesUserSettingsRepository(preferences),
+    authRepository: authRepository,
   ));
 }
 
@@ -41,10 +46,12 @@ class WordMasterApp extends StatelessWidget {
     super.key,
     this.progressRepository,
     this.settingsRepository,
+    this.authRepository,
   });
 
   final ProgressRepository? progressRepository;
   final UserSettingsRepository? settingsRepository;
+  final AuthRepository? authRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +67,7 @@ class WordMasterApp extends StatelessWidget {
       home: OnboardingScreen(
         repository: progressRepository ?? InMemoryProgressRepository(),
         settingsRepository: settingsRepository ?? InMemoryUserSettingsRepository(),
+        authRepository: authRepository,
       ),
     );
   }
@@ -70,10 +78,12 @@ class OnboardingScreen extends StatefulWidget {
     super.key,
     required this.repository,
     required this.settingsRepository,
+    this.authRepository,
   });
 
   final ProgressRepository repository;
   final UserSettingsRepository settingsRepository;
+  final AuthRepository? authRepository;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -170,6 +180,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             level: _selectedLevel!,
             dailyGoal: _dailyGoal,
             repository: widget.repository,
+            authRepository: widget.authRepository,
           ),
         ),
       );
@@ -404,12 +415,14 @@ class LearningHomeScreen extends StatefulWidget {
     required this.level,
     required this.dailyGoal,
     required this.repository,
+    this.authRepository,
   });
 
   final LearningLanguage language;
   final String level;
   final int dailyGoal;
   final ProgressRepository repository;
+  final AuthRepository? authRepository;
 
   @override
   State<LearningHomeScreen> createState() => _LearningHomeScreenState();
@@ -859,6 +872,27 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                   ),
                 ),
               ),
+              if (widget.authRepository != null) ...[
+                const SizedBox(height: 12),
+                Card(
+                  elevation: 0,
+                  child: ListTile(
+                    leading: const Icon(Icons.cloud_sync_outlined),
+                    title: const Text('Hesap ve bulut'),
+                    subtitle: const Text('Hesap oluştur veya giriş yap'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => AccountScreen(
+                            repository: widget.authRepository!,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
               const SizedBox(height: 12),
               const Text(
                 'Not: Bu ilk örnek içerik taslağıdır. Yayın öncesinde uzman kontrolünden geçmelidir.',
