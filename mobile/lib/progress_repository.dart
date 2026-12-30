@@ -12,6 +12,8 @@ class LearnerProgress {
     this.lastStudyDate,
     this.reviewStates = const {},
     this.completedActivityKeys = const {},
+    this.dailyStudySeconds = const {},
+    this.recordedStudySessionIds = const {},
   });
 
   final int totalXp;
@@ -20,6 +22,13 @@ class LearnerProgress {
   final DateTime? lastStudyDate;
   final Map<String, WordReviewState> reviewStates;
   final Set<String> completedActivityKeys;
+  final Map<String, int> dailyStudySeconds;
+  final Set<String> recordedStudySessionIds;
+
+  int studySecondsFor(DateTime date) {
+    final key = '\${date.year.toString().padLeft(4, '0')}-\${date.month.toString().padLeft(2, '0')}-\${date.day.toString().padLeft(2, '0')}';
+    return dailyStudySeconds[key] ?? 0;
+  }
 
   int get dueReviewCount =>
       reviewStates.values.where((state) => state.isDueAt(DateTime.now())).length;
@@ -34,6 +43,8 @@ class LearnerProgress {
           (key, value) => MapEntry(key, value.toJson()),
         ),
         'completedActivityKeys': completedActivityKeys.toList(),
+        'dailyStudySeconds': dailyStudySeconds,
+        'recordedStudySessionIds': recordedStudySessionIds.toList(),
       };
 
   factory LearnerProgress.fromJson(Map<String, dynamic> json) {
@@ -56,6 +67,12 @@ class LearnerProgress {
           (json['completedActivityKeys'] as List<dynamic>? ?? const [])
               .map((value) => value as String)
               .toSet(),
+      dailyStudySeconds: (json['dailyStudySeconds'] as Map<String, dynamic>? ?? const {})
+          .map((key, value) => MapEntry(key, value as int)),
+      recordedStudySessionIds:
+          (json['recordedStudySessionIds'] as List<dynamic>? ?? const [])
+              .map((value) => value as String)
+              .toSet(),
     );
   }
 }
@@ -76,6 +93,12 @@ abstract interface class ProgressRepository {
   Future<LearnerProgress> load();
 
   Future<void> saveWordReview(WordReviewState state);
+
+  Future<LearnerProgress> recordStudyDuration({
+    required String sessionId,
+    required Duration duration,
+    required DateTime completedAt,
+  });
 
   Future<ActivityCompletion> completeActivity({
     required LearningActivityType activity,
@@ -114,8 +137,37 @@ class InMemoryProgressRepository implements ProgressRepository {
         state.wordId: state,
       },
       completedActivityKeys: _progress.completedActivityKeys,
+      dailyStudySeconds: _progress.dailyStudySeconds,
+      recordedStudySessionIds: _progress.recordedStudySessionIds,
     );
     await persist();
+  }
+
+  @override
+  Future<LearnerProgress> recordStudyDuration({
+    required String sessionId,
+    required Duration duration,
+    required DateTime completedAt,
+  }) async {
+    if (_progress.recordedStudySessionIds.contains(sessionId)) return _progress;
+    final seconds = duration.inSeconds.clamp(0, 24 * 60 * 60);
+    if (seconds <= 0) return _progress;
+    final dayKey = '\${completedAt.year.toString().padLeft(4, '0')}-\${completedAt.month.toString().padLeft(2, '0')}-\${completedAt.day.toString().padLeft(2, '0')}';
+    _progress = LearnerProgress(
+      totalXp: _progress.totalXp,
+      currentStreak: _progress.currentStreak,
+      longestStreak: _progress.longestStreak,
+      lastStudyDate: _progress.lastStudyDate,
+      reviewStates: _progress.reviewStates,
+      completedActivityKeys: _progress.completedActivityKeys,
+      dailyStudySeconds: {
+        ..._progress.dailyStudySeconds,
+        dayKey: (_progress.dailyStudySeconds[dayKey] ?? 0) + seconds,
+      },
+      recordedStudySessionIds: {..._progress.recordedStudySessionIds, sessionId},
+    );
+    await persist();
+    return _progress;
   }
 
   @override
@@ -175,6 +227,8 @@ class InMemoryProgressRepository implements ProgressRepository {
         ..._progress.completedActivityKeys,
         completionKey,
       },
+      dailyStudySeconds: _progress.dailyStudySeconds,
+      recordedStudySessionIds: _progress.recordedStudySessionIds,
     );
     await persist();
 
