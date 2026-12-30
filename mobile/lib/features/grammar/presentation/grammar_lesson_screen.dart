@@ -34,7 +34,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
   @override
   void initState() {
     super.initState();
-    _studySessionId = '\${widget.lesson.id}:\${DateTime.now().microsecondsSinceEpoch}';
+    _studySessionId = '${widget.lesson.id}:${DateTime.now().microsecondsSinceEpoch}';
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
   }
