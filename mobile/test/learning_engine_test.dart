@@ -53,14 +53,28 @@ void main() {
     });
   });
 
-  test('session result calculates XP and success rate', () {
+  test('XP is awarded by completed activity, not answer rating', () {
+    expect(
+      XpPolicy.pointsFor(LearningActivityType.vocabularyLesson),
+      20,
+    );
+    expect(
+      XpPolicy.pointsFor(LearningActivityType.vocabularyReview),
+      15,
+    );
+    expect(
+      XpPolicy.pointsFor(LearningActivityType.grammarLesson),
+      25,
+    );
+  });
+
+  test('recall rate remains separate from XP', () {
     const result = StudySessionResult(
       reviewedWords: 5,
       knownWords: 3,
       reviewAgainWords: 2,
     );
 
-    expect(result.earnedXp, 34);
-    expect(result.successRate, 0.6);
+    expect(result.selfReportedRecallRate, 0.6);
   });
 }
