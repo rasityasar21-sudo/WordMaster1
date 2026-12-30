@@ -243,4 +243,29 @@ void main() {
     expect(find.textContaining('Son çalışma: 29.12.2026'), findsOneWidget);
   });
 
+
+  testWidgets('due review button ignores saved words outside this catalogue',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'not-in-this-pack',
+        correctCount: 1,
+        dueAt: DateTime.now().subtract(const Duration(minutes: 1)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Tekrar zamanı gelenleri çalış'), findsNothing);
+  });
+
 }
