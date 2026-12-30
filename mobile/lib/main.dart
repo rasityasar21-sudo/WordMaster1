@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/supabase_config.dart';
 import 'data/auth_repository.dart';
 import 'data/profiled_progress_startup.dart';
+import 'data/sqlite_progress_repository.dart';
 import 'data/local_profile_registry.dart';
 import 'data/cloud_progress_event_repository.dart';
 import 'data/progress_event_sync_service.dart';
