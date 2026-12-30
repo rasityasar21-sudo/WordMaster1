@@ -11,7 +11,6 @@ import 'data/auth_repository.dart';
 import 'data/profiled_progress_startup.dart';
 import 'data/active_profile_session.dart';
 import 'data/sqlite_progress_repository.dart';
-import 'data/local_profile_registry.dart';
 import 'data/cloud_progress_event_repository.dart';
 import 'data/progress_event_sync_service.dart';
 import 'features/account/presentation/account_screen.dart';
@@ -518,7 +517,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _handleAuthStateChanged(AuthState state) async {
     final session = widget.profileSession;
-    if (session == null || _profileSwitchInProgress || !mounted) {
+    if (session == null || !mounted) {
       if (state.session != null) unawaited(_runAutomaticSync());
       return;
     }
