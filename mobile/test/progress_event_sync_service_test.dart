@@ -53,10 +53,19 @@ void main() {
     await directory.delete(recursive: true);
   });
 
+  Future<SqliteProgressRepository> openBoundRepository(String filename) async {
+    final repository = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, filename),
+    );
+    await repository.bindToAccount('test-user');
+    return repository;
+  }
+
   test('acknowledges events only after cloud upload succeeds', () async {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'progress.db'),
     );
+    await local.bindToAccount('test-user');
     await local.recordLearningResult(
       sessionId: 'lesson-1',
       activity: LearningActivityType.grammarLesson,
@@ -86,6 +95,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'batched.db'),
     );
+    await local.bindToAccount('test-user');
     for (var i = 0; i < 3; i++) {
       await local.recordLearningResult(
         sessionId: 'batch-$i',
@@ -111,6 +121,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'remote.db'),
     );
+    await local.bindToAccount('test-user');
     final remote = ProgressSyncEvent(
       id: 'remote-event-1',
       deviceId: 'another-device',
@@ -148,6 +159,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'streak-merge.db'),
     );
+    await local.bindToAccount('test-user');
     await local.completeActivity(
       activity: LearningActivityType.grammarLesson,
       activityId: 'local-day-31',
@@ -212,6 +224,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'concurrent-writes.db'),
     );
+    await local.bindToAccount('test-user');
 
     await Future.wait(List.generate(10, (index) {
       return local.recordLearningResult(
@@ -234,6 +247,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'duplicate-session.db'),
     );
+    await local.bindToAccount('test-user');
 
     await Future.wait(List.generate(8, (_) {
       return local.recordLearningResult(
@@ -256,6 +270,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'event-conflict.db'),
     );
+    await local.bindToAccount('test-user');
     await local.recordLearningResult(
       sessionId: 'conflict-session',
       activity: LearningActivityType.grammarLesson,
@@ -291,6 +306,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'account-bound.db'),
     );
+    await local.bindToAccount('test-user');
     await local.bindToAccount('account-a');
     await local.recordLearningResult(
       sessionId: 'private-session',
@@ -319,6 +335,7 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'progress.db'),
     );
+    await local.bindToAccount('test-user');
     final cloud = FakeCloudEvents();
     final service = ProgressEventSyncService(
       localRepository: local,
