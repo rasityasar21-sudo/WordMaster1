@@ -1,0 +1,220 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'learning_engine.dart';
+
+class LearnerProgress {
+  const LearnerProgress({
+    this.totalXp = 0,
+    this.currentStreak = 0,
+    this.longestStreak = 0,
+    this.lastStudyDate,
+    this.reviewStates = const {},
+    this.completedActivityKeys = const {},
+  });
+
+  final int totalXp;
+  final int currentStreak;
+  final int longestStreak;
+  final DateTime? lastStudyDate;
+  final Map<String, WordReviewState> reviewStates;
+  final Set<String> completedActivityKeys;
+
+  int get dueReviewCount =>
+      reviewStates.values.where((state) => state.isDueAt(DateTime.now())).length;
+
+  Map<String, Object?> toJson() => {
+        'schemaVersion': 1,
+        'totalXp': totalXp,
+        'currentStreak': currentStreak,
+        'longestStreak': longestStreak,
+        'lastStudyDate': lastStudyDate?.toIso8601String(),
+        'reviewStates': reviewStates.map(
+          (key, value) => MapEntry(key, value.toJson()),
+        ),
+        'completedActivityKeys': completedActivityKeys.toList(),
+      };
+
+  factory LearnerProgress.fromJson(Map<String, dynamic> json) {
+    final rawReviews =
+        json['reviewStates'] as Map<String, dynamic>? ?? const {};
+    return LearnerProgress(
+      totalXp: json['totalXp'] as int? ?? 0,
+      currentStreak: json['currentStreak'] as int? ?? 0,
+      longestStreak: json['longestStreak'] as int? ?? 0,
+      lastStudyDate: json['lastStudyDate'] == null
+          ? null
+          : DateTime.parse(json['lastStudyDate'] as String),
+      reviewStates: rawReviews.map(
+        (key, value) => MapEntry(
+          key,
+          WordReviewState.fromJson(value as Map<String, dynamic>),
+        ),
+      ),
+      completedActivityKeys:
+          (json['completedActivityKeys'] as List<dynamic>? ?? const [])
+              .map((value) => value as String)
+              .toSet(),
+    );
+  }
+}
+
+class ActivityCompletion {
+  const ActivityCompletion({
+    required this.progress,
+    required this.xpAwarded,
+    required this.alreadyRewarded,
+  });
+
+  final LearnerProgress progress;
+  final int xpAwarded;
+  final bool alreadyRewarded;
+}
+
+abstract interface class ProgressRepository {
+  Future<LearnerProgress> load();
+
+  Future<void> saveWordReview(WordReviewState state);
+
+  Future<ActivityCompletion> completeActivity({
+    required LearningActivityType activity,
+    required String activityId,
+    required DateTime completedAt,
+  });
+}
+
+/// Shared implementation used by the device store and deterministic tests.
+class InMemoryProgressRepository implements ProgressRepository {
+  LearnerProgress _progress;
+
+  InMemoryProgressRepository({LearnerProgress? initial})
+      : _progress = initial ?? const LearnerProgress();
+
+  @override
+  Future<LearnerProgress> load() async => _progress;
+
+  Future<void> persist() async {}
+
+  @override
+  Future<void> saveWordReview(WordReviewState state) async {
+    _progress = LearnerProgress(
+      totalXp: _progress.totalXp,
+      currentStreak: _progress.currentStreak,
+      longestStreak: _progress.longestStreak,
+      lastStudyDate: _progress.lastStudyDate,
+      reviewStates: {
+        ..._progress.reviewStates,
+        state.wordId: state,
+      },
+      completedActivityKeys: _progress.completedActivityKeys,
+    );
+    await persist();
+  }
+
+  @override
+  Future<ActivityCompletion> completeActivity({
+    required LearningActivityType activity,
+    required String activityId,
+    required DateTime completedAt,
+  }) async {
+    final day = DateTime(
+      completedAt.year,
+      completedAt.month,
+      completedAt.day,
+    );
+    final dayKey =
+        '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+    final completionKey = '${activity.name}:$activityId:$dayKey';
+
+    if (_progress.completedActivityKeys.contains(completionKey)) {
+      return ActivityCompletion(
+        progress: _progress,
+        xpAwarded: 0,
+        alreadyRewarded: true,
+      );
+    }
+
+    var nextStreak = _progress.currentStreak;
+    final previousDay = _progress.lastStudyDate == null
+        ? null
+        : DateTime(
+            _progress.lastStudyDate!.year,
+            _progress.lastStudyDate!.month,
+            _progress.lastStudyDate!.day,
+          );
+
+    if (previousDay == null) {
+      nextStreak = 1;
+    } else if (day.isAtSameMomentAs(previousDay)) {
+      nextStreak = _progress.currentStreak;
+    } else if (day.difference(previousDay).inDays == 1) {
+      nextStreak = _progress.currentStreak + 1;
+    } else if (day.isAfter(previousDay)) {
+      nextStreak = 1;
+    }
+
+    final points = XpPolicy.pointsFor(activity);
+    _progress = LearnerProgress(
+      totalXp: _progress.totalXp + points,
+      currentStreak: nextStreak,
+      longestStreak: nextStreak > _progress.longestStreak
+          ? nextStreak
+          : _progress.longestStreak,
+      lastStudyDate: day.isAfter(previousDay ?? DateTime(1))
+          ? day
+          : _progress.lastStudyDate,
+      reviewStates: _progress.reviewStates,
+      completedActivityKeys: {
+        ..._progress.completedActivityKeys,
+        completionKey,
+      },
+    );
+    await persist();
+
+    return ActivityCompletion(
+      progress: _progress,
+      xpAwarded: points,
+      alreadyRewarded: false,
+    );
+  }
+}
+
+class SharedPreferencesProgressRepository extends InMemoryProgressRepository {
+  SharedPreferencesProgressRepository._(this._preferences, {LearnerProgress? initial})
+      : super(initial: initial);
+
+  static const _storageKey = 'wordmaster.learner_progress.v1';
+  final SharedPreferences _preferences;
+
+  static Future<SharedPreferencesProgressRepository> create(
+    SharedPreferences preferences,
+  ) async {
+    final raw = preferences.getString(_storageKey);
+    LearnerProgress? restored;
+    if (raw != null) {
+      try {
+        restored = LearnerProgress.fromJson(
+          jsonDecode(raw) as Map<String, dynamic>,
+        );
+      } on FormatException {
+        restored = null;
+      } on TypeError {
+        restored = null;
+      }
+    }
+    return SharedPreferencesProgressRepository._(
+      preferences,
+      initial: restored,
+    );
+  }
+
+  @override
+  Future<void> persist() async {
+    final snapshot = await load();
+    await _preferences.setString(
+      _storageKey,
+      jsonEncode(snapshot.toJson()),
+    );
+  }
+}
