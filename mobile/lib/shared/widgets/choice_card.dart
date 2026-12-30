@@ -39,7 +39,7 @@ class ChoiceCard extends StatelessWidget {
             textDirection: direction,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
-          subtitle: Text(subtitle),
+          subtitle: subtitle == title ? null : Text(subtitle),
           trailing: selected
               ? Icon(Icons.check_circle, color: scheme.primary)
               : const Icon(Icons.chevron_right),
