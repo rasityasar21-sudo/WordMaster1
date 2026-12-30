@@ -2,7 +2,7 @@
 
 ## Status
 
-The local profile registry foundation is implemented in `mobile/lib/data/local_profile_registry.dart` with tests in `mobile/test/local_profile_registry_test.dart`. It can create/reopen guest profiles, create/reopen account profiles, list and activate profiles, and derive opaque per-profile database filenames. The registry is not yet wired into app startup or the learning repository; multi-account switching is therefore not available in the UI. Existing progress migration is deliberately not automated until preservation and ownership checks are implemented.
+The local profile registry foundation is implemented in `mobile/lib/data/local_profile_registry.dart` with tests in `mobile/test/local_profile_registry_test.dart`. It can create/reopen guest profiles, create/reopen account profiles, list and activate profiles, and derive opaque per-profile database filenames. Registry mutations are serialized; a partial unique index enforces one guest profile, and authenticated user IDs are unique. The registry is not yet wired into app startup or the learning repository; multi-account switching is therefore not available in the UI. Existing progress migration is deliberately not automated until preservation and ownership checks are implemented.
 
 ## Problem
 
