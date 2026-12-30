@@ -78,7 +78,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('B1 kelime havuzu'), findsOneWidget);
-    expect(find.text('B1 • Günde 10 dakika'), findsOneWidget);
+    expect(find.text('English • B1 • Günde 10 dakika'), findsOneWidget);
 
     await tester.tap(find.text('Kelime çalışmasına başla'));
     await tester.pumpAndSettle();
