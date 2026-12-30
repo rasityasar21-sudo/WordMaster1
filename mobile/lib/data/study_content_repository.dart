@@ -87,6 +87,32 @@ class StudyContentRepository {
     );
   }
 
+
+  Future<List<StudyContentPackDescriptor>> loadContentPacks({
+    String? learningLanguage,
+    String? explanationLanguage,
+    String? level,
+  }) async {
+    final source = await rootBundle.loadString(
+      'assets/data/content_manifest.json',
+    );
+    final decoded = jsonDecode(source) as Map<String, dynamic>;
+    final items = decoded['packs'] as List<dynamic>;
+    final packs = items
+        .map((item) => StudyContentPackDescriptor.fromJson(
+              item as Map<String, dynamic>,
+            ))
+        .where((pack) =>
+            learningLanguage == null ||
+            pack.learningLanguage == learningLanguage)
+        .where((pack) =>
+            explanationLanguage == null ||
+            pack.explanationLanguage == explanationLanguage)
+        .where((pack) => level == null || pack.level == level)
+        .toList(growable: false);
+    return List.unmodifiable(packs);
+  }
+
   Future<List<LearningLanguage>> loadLanguages() async {
     final source = await rootBundle.loadString('assets/data/languages.json');
     final decoded = jsonDecode(source) as List<dynamic>;
