@@ -46,7 +46,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
   @override
   void initState() {
     super.initState();
-    _studySessionId = '\${widget.activityId}:\${DateTime.now().microsecondsSinceEpoch}';
+    _studySessionId = '${widget.activityId}:${DateTime.now().microsecondsSinceEpoch}';
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
     _loadProgress();
