@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'learning_engine.dart';
 import 'progress_repository.dart';
 import 'models/study_content.dart';
+import 'data/study_content_repository.dart';
 
 export 'models/study_content.dart';
 
@@ -51,7 +50,8 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  late final Future<List<LearningLanguage>> _languages = _loadLanguages();
+  late final Future<List<LearningLanguage>> _languages =
+      const StudyContentRepository().loadLanguages();
   final List<String> _levels = const ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   final List<int> _dailyGoals = const [5, 10, 15, 20, 30];
 
@@ -59,14 +59,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   String? _selectedCode;
   String? _selectedLevel;
   int _dailyGoal = 10;
-
-  Future<List<LearningLanguage>> _loadLanguages() async {
-    final source = await rootBundle.loadString('assets/data/languages.json');
-    final decoded = jsonDecode(source) as List<dynamic>;
-    return decoded
-        .map((item) => LearningLanguage.fromJson(item as Map<String, dynamic>))
-        .toList(growable: false);
-  }
 
   void _continue(List<LearningLanguage> languages) {
     if (_step == 0 && _selectedCode != null) {
@@ -349,18 +341,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
   @override
   void initState() {
     super.initState();
-    _wordsFuture = _loadWords();
+    _wordsFuture = const StudyContentRepository().loadStarterWords();
     _progressFuture = widget.repository.load();
-  }
-
-  Future<List<StudyWord>> _loadWords() async {
-    final source = await rootBundle
-        .loadString('assets/data/content/en_tr_a1_starter.json');
-    final decoded = jsonDecode(source) as Map<String, dynamic>;
-    final items = decoded['words'] as List<dynamic>;
-    return items
-        .map((item) => StudyWord.fromJson(item as Map<String, dynamic>))
-        .toList(growable: false);
   }
 
   Future<void> _openVocabularySession(List<StudyWord> words) async {
