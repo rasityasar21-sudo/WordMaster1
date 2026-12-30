@@ -38,6 +38,11 @@ void main() {
     expect(words.any((word) => word.id == 'en-a1-001'), isTrue);
     expect(words.first.category, 'food_drink');
     expect(words.map((word) => word.category).toSet(), contains('home'));
+    expect(words.first.countability, 'countable');
+    expect(words.first.pluralForm, 'apples');
+    final go = words.firstWhere((word) => word.word == 'go');
+    expect(go.verbForms['pastSimple'], 'went');
+    expect(go.verbForms['pastParticiple'], 'gone');
   });
 
   test('blocks draft packs from publication', () async {
@@ -70,6 +75,8 @@ void main() {
           'translation': 'Bir elma yerim.',
           'partOfSpeech': 'noun',
           'category': 'food_drink',
+          'countability': 'countable',
+          'pluralForm': 'apples',
         },
       ],
     });
@@ -110,6 +117,31 @@ void main() {
     expect(audit.issues.any((issue) => issue.contains('Duplicate word id')), isTrue);
     expect(audit.issues.any((issue) => issue.contains('Duplicate vocabulary item')), isTrue);
     expect(audit.issues.any((issue) => issue.contains('missing meaning')), isTrue);
+  });
+
+  test('rejects incomplete verb forms and invalid countability', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'en-a1-006',
+          'word': 'go',
+          'meaning': 'gitmek',
+          'example': 'I go home.',
+          'translation': 'Eve giderim.',
+          'partOfSpeech': 'verb',
+          'category': 'daily_actions',
+          'verbForms': {'pastSimple': 'went'},
+          'countability': 'sometimes',
+        },
+      ],
+    });
+
+    expect(audit.isPublishable, isFalse);
+    expect(audit.issues.any((issue) => issue.contains('incomplete verbForms')), isTrue);
+    expect(audit.issues.any((issue) => issue.contains('unsupported countability')), isTrue);
   });
 
   test('rejects unknown vocabulary topic categories', () {
