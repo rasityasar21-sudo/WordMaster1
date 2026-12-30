@@ -652,18 +652,13 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     LearnerProgress progress,
   ) async {
     final now = DateTime.now();
-    final dueWords = words.where((word) {
-      final state = progress.reviewStates[word.id];
-      return state != null && state.isDueAt(now);
-    }).toList()
-      ..sort((a, b) {
-        final aDue = progress.reviewStates[a.id]?.dueAt;
-        final bDue = progress.reviewStates[b.id]?.dueAt;
-        if (aDue == null && bDue == null) return 0;
-        if (aDue == null) return -1;
-        if (bDue == null) return 1;
-        return aDue.compareTo(bDue);
-      });
+    final plannedStates = ReviewQueuePlanner.selectDue(
+      states: progress.reviewStates.values,
+      now: now,
+      limit: 20,
+    );
+    final dueIds = plannedStates.map((state) => state.wordId).toSet();
+    final dueWords = words.where((word) => dueIds.contains(word.id)).toList();
 
     if (dueWords.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -672,6 +667,19 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         ),
       );
       return;
+    }
+
+    final remainingDue = plannedStates.length < progress.dueReviewCount
+        ? progress.dueReviewCount - plannedStates.length
+        : 0;
+    if (remainingDue > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Bugünkü oturum 20 kelimeyle sınırlandı. $remainingDue kelime sonraki oturumlara kalacak.',
+          ),
+        ),
+      );
     }
 
     await Navigator.of(context).push(
