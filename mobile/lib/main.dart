@@ -1299,7 +1299,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
               children: [
                 Expanded(
                   child: _AnalyticsMetric(
-                    label: 'Bilinen kelime',
+                    label: 'Doğru kelime yanıtı',
                     value: '${weeklySummary.vocabularyKnown}',
                     icon: Icons.check_circle_outline,
                   ),
