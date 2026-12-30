@@ -15,6 +15,8 @@ class FakeCloudEvents implements CloudProgressEventRepository {
   int calls = 0;
   final uploaded = <String>{};
   final cloudEvents = <String, ProgressSyncEvent>{};
+  DateTime? lastReceivedAfter;
+  int downloadCalls = 0;
 
   @override
   Future<void> uploadEvents(List<ProgressSyncEvent> events) async {
@@ -27,8 +29,11 @@ class FakeCloudEvents implements CloudProgressEventRepository {
   }
 
   @override
-  Future<List<ProgressSyncEvent>> loadEvents({DateTime? receivedAfter}) async =>
-      List.unmodifiable(cloudEvents.values);
+  Future<List<ProgressSyncEvent>> loadEvents({DateTime? receivedAfter}) async {
+    downloadCalls++;
+    lastReceivedAfter = receivedAfter;
+    return List.unmodifiable(cloudEvents.values);
+  }
 }
 
 void main() {
@@ -134,6 +139,30 @@ void main() {
     expect(second.downloadedCount, 0);
     expect((await local.load()).statsFor(DateTime(2026, 12, 30))
         .grammarQuestionsAnswered, 5);
+    await local.close();
+  });
+
+  test('persists an overlap-safe incremental sync cursor', () async {
+    final path = p.join(directory.path, 'cursor.db');
+    var local = await SqliteProgressRepository.open(databasePath: path);
+    final cloud = FakeCloudEvents();
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+
+    await service.syncPendingEvents();
+    final firstCursor = await local.loadLastCloudEventSyncAt();
+    expect(firstCursor, isNotNull);
+
+    await service.syncPendingEvents();
+    expect(cloud.downloadCalls, 2);
+    expect(cloud.lastReceivedAfter, isNotNull);
+    expect(cloud.lastReceivedAfter!.isBefore(firstCursor!), isTrue);
+
+    await local.close();
+    local = await SqliteProgressRepository.open(databasePath: path);
+    expect(await local.loadLastCloudEventSyncAt(), isNotNull);
     await local.close();
   });
 
