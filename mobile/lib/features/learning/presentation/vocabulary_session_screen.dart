@@ -104,6 +104,13 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
       }
 
       if (_index == widget.words.length - 1) {
+        await widget.repository.recordLearningResult(
+          sessionId: _studySessionId,
+          activity: widget.activityType,
+          itemsCompleted: widget.words.length,
+          correctAnswers: _knownCount,
+          completedAt: DateTime.now(),
+        );
         await widget.repository.recordStudyDuration(
           sessionId: _studySessionId,
           duration: _studyClock.elapsed,
