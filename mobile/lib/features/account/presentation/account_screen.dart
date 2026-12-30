@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import '../../../data/auth_repository.dart';
 
 class AccountScreen extends StatefulWidget {
-  const AccountScreen({super.key, required this.repository});
+  const AccountScreen({
+    super.key,
+    required this.repository,
+    this.syncPendingEvents,
+  });
 
   final AuthRepository repository;
+  final Future<int> Function()? syncPendingEvents;
 
   @override
   State<AccountScreen> createState() => _AccountScreenState();
@@ -18,6 +23,7 @@ class _AccountScreenState extends State<AccountScreen> {
   bool _isBusy = false;
   String? _message;
   bool _isError = false;
+  bool _isSyncing = false;
 
   @override
   void dispose() {
@@ -61,6 +67,33 @@ class _AccountScreenState extends State<AccountScreen> {
         _isBusy = false;
         _isError = true;
         _message = 'İşlem tamamlanamadı. Bilgilerini kontrol edip tekrar dene.';
+      });
+    }
+  }
+
+  Future<void> _syncNow() async {
+    final sync = widget.syncPendingEvents;
+    if (sync == null) return;
+    setState(() {
+      _isSyncing = true;
+      _message = null;
+    });
+    try {
+      final count = await sync();
+      if (!mounted) return;
+      setState(() {
+        _isSyncing = false;
+        _isError = false;
+        _message = count == 0
+            ? 'Gönderilmeyi bekleyen yeni kayıt yok.'
+            : '$count öğrenme kaydı güvenli şekilde buluta gönderildi.';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isSyncing = false;
+        _isError = true;
+        _message = 'Senkronizasyon tamamlanamadı. Kayıtlar bu cihazda korunuyor; tekrar deneyebilirsin.';
       });
     }
   }
@@ -154,11 +187,26 @@ class _AccountScreenState extends State<AccountScreen> {
                     : 'Yeni misin? Hesap oluştur',
               ),
             ),
-          ] else
+          ] else ...[
+            if (widget.syncPendingEvents != null) ...[
+              FilledButton.icon(
+                onPressed: _isBusy || _isSyncing ? null : _syncNow,
+                icon: _isSyncing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.cloud_upload_outlined),
+                label: Text(_isSyncing ? 'Senkronize ediliyor...' : 'İlerlemeyi şimdi senkronize et'),
+              ),
+              const SizedBox(height: 10),
+            ],
             OutlinedButton(
-              onPressed: _isBusy ? null : _signOut,
+              onPressed: _isBusy || _isSyncing ? null : _signOut,
               child: const Text('Çıkış yap'),
             ),
+          ],
           if (_message != null) ...[
             const SizedBox(height: 12),
             Text(
