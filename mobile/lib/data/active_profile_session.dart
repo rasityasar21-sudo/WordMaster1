@@ -20,6 +20,7 @@ class ActiveProfileSession {
   Future<void> _operationQueue = Future<void>.value();
   bool _closed = false;
 
+  LocalProfileRegistry get registry => _registry;
   LocalLearningProfile get activeProfile => _activeProfile;
   SqliteProgressRepository get progressRepository => _progressRepository;
 
