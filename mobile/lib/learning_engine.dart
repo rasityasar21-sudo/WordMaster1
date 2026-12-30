@@ -143,3 +143,53 @@ class StudySessionResult {
   double get selfReportedRecallRate =>
       reviewedWords == 0 ? 0 : knownWords / reviewedWords;
 }
+
+/// XP-based motivation level. This is a progress marker, not a CEFR level.
+class LearnerLevel {
+  const LearnerLevel({
+    required this.level,
+    required this.xpIntoLevel,
+    required this.xpForNextLevel,
+    required this.totalXp,
+  });
+
+  static const List<int> _thresholds = [
+    0,
+    100,
+    250,
+    500,
+    900,
+    1400,
+    2100,
+    3000,
+  ];
+
+  final int level;
+  final int xpIntoLevel;
+  final int xpForNextLevel;
+  final int totalXp;
+
+  double get progress =>
+      xpForNextLevel <= 0 ? 1 : (xpIntoLevel / xpForNextLevel).clamp(0, 1);
+
+  static LearnerLevel fromTotalXp(int totalXp) {
+    final safeXp = math.max(0, totalXp);
+    var levelIndex = 0;
+    for (var i = 1; i < _thresholds.length; i++) {
+      if (safeXp < _thresholds[i]) break;
+      levelIndex = i;
+    }
+
+    final start = _thresholds[levelIndex];
+    final next = levelIndex + 1 < _thresholds.length
+        ? _thresholds[levelIndex + 1]
+        : _thresholds.last + 1000;
+
+    return LearnerLevel(
+      level: levelIndex + 1,
+      xpIntoLevel: safeXp - start,
+      xpForNextLevel: next - start,
+      totalXp: safeXp,
+    );
+  }
+}
