@@ -41,6 +41,21 @@ void main() {
       expect(next.easeFactor, greaterThan(2.5));
     });
 
+    test('falls back safely when persisted scheduler signals are non-finite', () {
+      final next = WordReviewState(
+        wordId: 'malformed',
+        repetitions: 2,
+        intervalDays: 3,
+        stabilityDays: double.nan,
+        easeFactor: double.infinity,
+        correctCount: 2,
+      ).review(ReviewRating.good, now);
+
+      expect(next.stabilityDays.isFinite, isTrue);
+      expect(next.easeFactor, 2.5);
+      expect(next.intervalDays, 8);
+    });
+
     test('persists adaptive stability and restores legacy states', () {
       final reviewed = const WordReviewState(wordId: 'legacy')
           .review(ReviewRating.good, now);
