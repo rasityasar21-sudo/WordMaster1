@@ -456,7 +456,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       cloudRepository: cloud,
     );
     final result = await service.syncPendingEvents();
-    return result.uploadedCount;
+    return result.uploadedCount + result.downloadedCount;
   }
 
   late Future<List<StudyWord>> _wordsFuture;
