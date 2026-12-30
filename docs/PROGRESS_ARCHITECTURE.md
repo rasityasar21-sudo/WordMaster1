@@ -38,3 +38,16 @@ This implementation follows Flutter's recommended separation between UI and data
 - A missed calendar date resets the current streak to one on the next study day.
 - Review state is loaded before a study session starts and saved after each answer.
 - XP is awarded only after the last item in the activity is completed.
+
+## Current Flutter module boundaries
+
+- `lib/main.dart`: application bootstrap, onboarding flow, and learning-home orchestration.
+- `lib/models/study_content.dart`: immutable language and vocabulary data models.
+- `lib/data/study_content_repository.dart`: bundled catalogue and starter-content loading.
+- `lib/features/learning/presentation/vocabulary_session_screen.dart`: vocabulary session UI, answer handling, and session completion presentation.
+- `lib/shared/widgets/choice_card.dart`: reusable selection card.
+- `lib/shared/widgets/result_metric.dart`: reusable session-result metric.
+- `lib/learning_engine.dart`: review scheduling and learner-level calculations.
+- `lib/progress_repository.dart`: progress contract, reward idempotency, streaks, and local persistence.
+
+The vocabulary session screen is exported from `main.dart` temporarily to preserve existing test and caller imports while the feature structure is being migrated. New code should import the feature file directly.
