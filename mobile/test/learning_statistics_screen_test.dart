@@ -1,0 +1,62 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/features/progress/presentation/learning_statistics_screen.dart';
+import 'package:wordmaster/progress_repository.dart';
+
+void main() {
+  testWidgets('shows weekly totals and each day in the report', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.recordStudyDuration(
+      sessionId: 'report-study',
+      duration: const Duration(minutes: 25),
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    await repository.recordLearningResult(
+      sessionId: 'report-vocab',
+      activity: LearningActivityType.vocabularyLesson,
+      itemsCompleted: 10,
+      correctAnswers: 8,
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    await repository.recordLearningResult(
+      sessionId: 'report-grammar',
+      activity: LearningActivityType.grammarLesson,
+      itemsCompleted: 4,
+      correctAnswers: 3,
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    final summary = WeeklyLearningSummary.fromProgress(
+      await repository.load(),
+      endDate: DateTime(2026, 12, 31),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(summary: summary, level: 'B1'),
+      ),
+    );
+
+    expect(find.text('B1 seviyesi • Son 7 gün'), findsOneWidget);
+    expect(find.text('25 dk'), findsOneWidget);
+    expect(find.text('8'), findsOneWidget);
+    expect(find.text('75%'), findsOneWidget);
+    expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
+    expect(find.textContaining('Perşembe • 31.12'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNWidgets(7));
+  });
+
+  testWidgets('shows an honest empty state when no data exists', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(),
+      endDate: DateTime(2026, 12, 31),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(summary: summary, level: 'A1'),
+      ),
+    );
+
+    expect(find.text('Veri yok'), findsNWidgets(2));
+    expect(find.textContaining('Henüz bu haftaya ait çalışma kaydın yok'), findsOneWidget);
+  });
+}
