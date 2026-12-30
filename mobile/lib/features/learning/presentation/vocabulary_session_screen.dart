@@ -62,21 +62,32 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
   late final String _studySessionId;
   late final List<_VocabularySessionItem> _sessionItems;
 
+  List<_VocabularySessionItem> _buildSessionItems() {
+    final items = <_VocabularySessionItem>[];
+    for (final word in widget.words) {
+      if (word.senses.isEmpty) {
+        if (widget.reviewIds == null ||
+            widget.reviewIds!.contains(word.id)) {
+          items.add(_VocabularySessionItem(word: word));
+        }
+        continue;
+      }
+
+      for (final sense in word.senses) {
+        if (widget.reviewIds == null ||
+            widget.reviewIds!.contains(sense.id)) {
+          items.add(_VocabularySessionItem(word: word, sense: sense));
+        }
+      }
+    }
+    return List<_VocabularySessionItem>.unmodifiable(items);
+  }
+
   @override
   void initState() {
     super.initState();
     _studySessionId = '${widget.activityId}:${DateTime.now().microsecondsSinceEpoch}';
-    _sessionItems = [
-      for (final word in widget.words)
-        if (word.senses.isEmpty)
-          if (widget.reviewIds == null || widget.reviewIds!.contains(word.id))
-            _VocabularySessionItem(word: word)
-        else
-          for (final sense in word.senses)
-            if (widget.reviewIds == null ||
-                widget.reviewIds!.contains(sense.id))
-              _VocabularySessionItem(word: word, sense: sense),
-    ];
+    _sessionItems = _buildSessionItems();
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
     _loadProgress();
