@@ -479,6 +479,269 @@
         "pastSimple": "caught",
         "pastParticiple": "caught"
       }
+    },
+    {
+      "id": "en-a2-042",
+      "word": "across",
+      "meaning": "karşıdan karşıya; boyunca",
+      "example": "We walked across the bridge.",
+      "translation": "Köprünün karşısına yürüdük.",
+      "partOfSpeech": "preposition",
+      "category": "places"
+    },
+    {
+      "id": "en-a2-043",
+      "word": "afraid",
+      "meaning": "korkmuş; korkan",
+      "example": "My little brother is afraid of dogs.",
+      "translation": "Küçük erkek kardeşim köpeklerden korkar.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
+    },
+    {
+      "id": "en-a2-044",
+      "word": "alone",
+      "meaning": "yalnız; tek başına",
+      "example": "She doesn't like staying alone at night.",
+      "translation": "Geceleri yalnız kalmayı sevmez.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
+    },
+    {
+      "id": "en-a2-045",
+      "word": "amazing",
+      "meaning": "şaşırtıcı; harika",
+      "example": "Dağdan manzara harikaydı.",
+      "partOfSpeech": "adjective",
+      "category": "The view from the mountain was amazing."
+    },
+    {
+      "id": "en-a2-046",
+      "word": "available",
+      "meaning": "mevcut; müsait",
+      "example": "Cuma öğleden sonra müsait misin?",
+      "partOfSpeech": "adjective",
+      "category": "Are you available on Friday afternoon?"
+    },
+    {
+      "id": "en-a2-047",
+      "word": "become",
+      "meaning": "olmak; hâline gelmek",
+      "example": "Dışarısı daha soğuk hâle geliyor.",
+      "translation": "becomes",
+      "partOfSpeech": "verb",
+      "category": "It is becoming colder outside.",
+      "verbForms": {
+        "thirdPersonSingular": "became",
+        "pastSimple": "become"
+      }
+    },
+    {
+      "id": "en-a2-048",
+      "word": "belong",
+      "meaning": "ait olmak",
+      "example": "Bu ceket kız kardeşime ait.",
+      "translation": "belongs",
+      "partOfSpeech": "verb",
+      "category": "This jacket belongs to my sister.",
+      "verbForms": {
+        "thirdPersonSingular": "belonged",
+        "pastSimple": "belonged"
+      }
+    },
+    {
+      "id": "en-a2-049",
+      "word": "below",
+      "meaning": "aşağıda; altında",
+      "example": "Lütfen adını çizginin altına yaz.",
+      "partOfSpeech": "preposition",
+      "category": "Please write your name below the line."
+    },
+    {
+      "id": "en-a2-050",
+      "word": "bottle",
+      "meaning": "şişe",
+      "example": "There is a bottle of juice in the fridge.",
+      "translation": "Buzdolabında bir şişe meyve suyu var.",
+      "partOfSpeech": "noun",
+      "category": "food_drink",
+      "countability": "countable",
+      "pluralForm": "bottles"
+    },
+    {
+      "id": "en-a2-051",
+      "word": "bridge",
+      "meaning": "köprü",
+      "example": "The old bridge is closed today.",
+      "translation": "Eski köprü bugün kapalı.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "bridges"
+    },
+    {
+      "id": "en-a2-052",
+      "word": "busy",
+      "meaning": "meşgul; yoğun",
+      "example": "My parents are busy this week.",
+      "translation": "Annemle babam bu hafta meşgul.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-053",
+      "word": "capital",
+      "meaning": "başkent",
+      "example": "Ankara is the capital of Türkiye.",
+      "translation": "Ankara Türkiye'nin başkentidir.",
+      "partOfSpeech": "noun",
+      "category": "places",
+      "countability": "countable",
+      "pluralForm": "capitals"
+    },
+    {
+      "id": "en-a2-054",
+      "word": "certainly",
+      "meaning": "kesinlikle; elbette",
+      "example": "I can certainly help you with that.",
+      "translation": "Bu konuda sana elbette yardım edebilirim.",
+      "partOfSpeech": "adverb",
+      "category": "communication"
+    },
+    {
+      "id": "en-a2-055",
+      "word": "collect",
+      "meaning": "toplamak; biriktirmek",
+      "example": "My cousin collects old coins.",
+      "translation": "Kuzenim eski madeni paralar biriktirir.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "collects",
+        "pastSimple": "collected",
+        "pastParticiple": "collected"
+      }
+    },
+    {
+      "id": "en-a2-056",
+      "word": "common",
+      "meaning": "yaygın; ortak",
+      "example": "It is common to drink tea here.",
+      "translation": "Burada çay içmek yaygındır.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-057",
+      "word": "condition",
+      "meaning": "durum; koşul",
+      "example": "The car is in good condition.",
+      "translation": "Araba iyi durumda.",
+      "partOfSpeech": "noun",
+      "category": "descriptions",
+      "countability": "countable",
+      "pluralForm": "conditions"
+    },
+    {
+      "id": "en-a2-058",
+      "word": "continue",
+      "meaning": "devam etmek",
+      "example": "Please continue reading the story.",
+      "translation": "Lütfen hikâyeyi okumaya devam et.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "continues",
+        "pastSimple": "continued",
+        "pastParticiple": "continued"
+      }
+    },
+    {
+      "id": "en-a2-059",
+      "word": "create",
+      "meaning": "oluşturmak; yaratmak",
+      "example": "We want to create a new website.",
+      "translation": "Yeni bir internet sitesi oluşturmak istiyoruz.",
+      "partOfSpeech": "verb",
+      "category": "technology",
+      "verbForms": {
+        "thirdPersonSingular": "creates",
+        "pastSimple": "created",
+        "pastParticiple": "created"
+      }
+    },
+    {
+      "id": "en-a2-060",
+      "word": "culture",
+      "meaning": "kültür",
+      "example": "I want to learn about Japanese culture.",
+      "translation": "Japon kültürü hakkında bilgi edinmek istiyorum.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "uncountable"
+    },
+    {
+      "id": "en-a2-061",
+      "word": "dangerous",
+      "meaning": "tehlikeli",
+      "example": "It is dangerous to swim here.",
+      "translation": "Burada yüzmek tehlikelidir.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-062",
+      "word": "degree",
+      "meaning": "derece; diploma",
+      "example": "The temperature is ten degrees today.",
+      "translation": "Bugün hava sıcaklığı on derece.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "degrees"
+    },
+    {
+      "id": "en-a2-063",
+      "word": "department",
+      "meaning": "bölüm; departman",
+      "example": "She works in the sales department.",
+      "translation": "Satış bölümünde çalışıyor.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "departments"
+    },
+    {
+      "id": "en-a2-064",
+      "word": "describe",
+      "meaning": "tanımlamak; anlatmak",
+      "example": "Can you describe your new teacher?",
+      "translation": "Yeni öğretmenini tarif edebilir misin?",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "describes",
+        "pastSimple": "described",
+        "pastParticiple": "described"
+      }
+    },
+    {
+      "id": "en-a2-065",
+      "word": "during",
+      "meaning": "sırasında; boyunca",
+      "example": "Please turn off your phone during the lesson.",
+      "translation": "Lütfen ders sırasında telefonunu kapat.",
+      "partOfSpeech": "preposition",
+      "category": "time"
+    },
+    {
+      "id": "en-a2-066",
+      "word": "especially",
+      "meaning": "özellikle",
+      "example": "I enjoy sports, especially football.",
+      "translation": "Spordan, özellikle futboldan hoşlanırım.",
+      "partOfSpeech": "adverb",
+      "category": "descriptions"
     }
   ]
 }
