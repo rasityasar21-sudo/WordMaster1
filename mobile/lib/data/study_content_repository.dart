@@ -45,6 +45,10 @@ class StudyContentRepository {
       return StudyContentAudit(wordCount: 0, issues: List.unmodifiable(issues));
     }
 
+    const supportedPartsOfSpeech = {
+      'noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition',
+      'conjunction', 'determiner', 'interjection',
+    };
     const supportedCategories = {
       'people_family', 'home', 'food_drink', 'daily_actions', 'education',
       'communication', 'time', 'colors', 'feelings', 'descriptions',
@@ -84,7 +88,21 @@ class StudyContentRepository {
         }
       }
       final partOfSpeech = item['partOfSpeech'];
+      if (partOfSpeech is String &&
+          partOfSpeech.trim().isNotEmpty &&
+          !supportedPartsOfSpeech.contains(partOfSpeech)) {
+        issues.add('Word at index $index has unsupported partOfSpeech: $partOfSpeech.');
+      }
       final countability = item['countability'];
+      if (partOfSpeech == 'noun' &&
+          countability != null &&
+          !{'countable', 'uncountable', 'context_dependent', 'plural_only'}
+              .contains(countability)) {
+        issues.add('Word at index $index has invalid noun countability: $countability.');
+      }
+      if (partOfSpeech != 'noun' && countability != null) {
+        issues.add('Word at index $index has countability but is not a noun.');
+      }
       final pluralForm = item['pluralForm'];
       final verbForms = item['verbForms'];
       if (partOfSpeech == 'noun' && countability == null) {
@@ -97,11 +115,6 @@ class StudyContentRepository {
       }
       if (partOfSpeech == 'verb' && verbForms == null) {
         issues.add('Word at index $index is missing verbForms.');
-      }
-      if (countability != null &&
-          !{'countable', 'uncountable', 'context_dependent', 'plural_only'}
-              .contains(countability)) {
-        issues.add('Word at index $index has unsupported countability: $countability.');
       }
       if (pluralForm != null &&
           (pluralForm is! String || pluralForm.trim().isEmpty)) {
