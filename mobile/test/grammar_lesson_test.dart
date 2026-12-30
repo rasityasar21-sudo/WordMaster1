@@ -14,6 +14,8 @@ void main() {
     expect(lessons, hasLength(1));
     expect(lessons.single.id, 'en-tr-a1-present-simple-v1');
     expect(lessons.single.questions, hasLength(4));
+    expect(lessons.single.status, 'prototype_draft');
+    expect(lessons.single.reviewRequiredBeforePublication, isTrue);
   });
 
   testWidgets('learner can answer a grammar question and see feedback',
