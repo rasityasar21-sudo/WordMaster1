@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent } from 'react'
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js'
 
 type Draft = {
@@ -66,7 +67,7 @@ export default function App() {
     loadDrafts().catch((error) => setMessage(errorMessage(error)))
   }, [session])
 
-  async function signIn(event: React.FormEvent) {
+  async function signIn(event: FormEvent) {
     event.preventDefault()
     if (!client) return
     setBusy(true); setMessage('')
