@@ -49,13 +49,40 @@ void main() {
     expect(book.senses.last.meaning, 'rezervasyon yapmak');
   });
 
+
+  test('expanded A1 pack includes practical categories and complete entries', () async {
+    final words = await repository.loadStarterWords();
+    final categories = words.map((word) => word.category).toSet();
+
+    expect(words.length, 146);
+    expect(categories, containsAll([
+      'transport',
+      'places',
+      'weather',
+      'body_health',
+      'clothing',
+      'shopping',
+      'work',
+      'technology',
+      'nature',
+    ]));
+    expect(words.any((word) => word.word == 'airport'), isTrue);
+    expect(words.any((word) => word.word == 'customer'), isTrue);
+    expect(words.any((word) => word.word == 'computer'), isTrue);
+    expect(words.every((word) =>
+        word.word.trim().isNotEmpty &&
+        word.meaning.trim().isNotEmpty &&
+        word.example.trim().isNotEmpty &&
+        word.translation.trim().isNotEmpty), isTrue);
+  });
+
   test('filters vocabulary by category without changing source order', () async {
     final words = await repository.loadStarterWords();
     final foodWords = repository.filterWords(words, category: 'food_drink');
 
     expect(foodWords, isNotEmpty);
     expect(foodWords.every((word) => word.category == 'food_drink'), isTrue);
-    expect(words.length, 60);
+    expect(words.length, 146);
     expect(words.first.category, 'food_drink');
   });
 
@@ -96,7 +123,7 @@ void main() {
     final pack = jsonDecode(source) as Map<String, dynamic>;
     final audit = repository.auditContentPack(pack);
 
-    expect(audit.wordCount, 60);
+    expect(audit.wordCount, 146);
     expect(audit.isPublishable, isFalse);
     expect(audit.issues, contains('Content pack must have approved status.'));
     expect(
