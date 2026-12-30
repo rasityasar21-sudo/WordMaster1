@@ -52,6 +52,35 @@ class LearningLanguage {
   }
 }
 
+class StudyWord {
+  const StudyWord({
+    required this.id,
+    required this.word,
+    required this.meaning,
+    required this.example,
+    required this.translation,
+    required this.partOfSpeech,
+  });
+
+  final String id;
+  final String word;
+  final String meaning;
+  final String example;
+  final String translation;
+  final String partOfSpeech;
+
+  factory StudyWord.fromJson(Map<String, dynamic> json) {
+    return StudyWord(
+      id: json['id'] as String,
+      word: json['word'] as String,
+      meaning: json['meaning'] as String,
+      example: json['example'] as String,
+      translation: json['translation'] as String,
+      partOfSpeech: json['partOfSpeech'] as String,
+    );
+  }
+}
+
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -80,9 +109,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _continue(List<LearningLanguage> languages) {
     if (_step == 0 && _selectedCode != null) {
       setState(() => _step = 1);
-    } else if (_step == 1 && _selectedLevel != null) {
+      return;
+    }
+    if (_step == 1 && _selectedLevel != null) {
       setState(() => _step = 2);
-    } else if (_step == 2) {
+      return;
+    }
+    if (_step == 2) {
+      if (_selectedCode != 'en' || _selectedLevel != 'A1') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'İlk örnek ders şu an İngilizce A1 için hazır. '
+              'Diğer dil ve seviyelerin içerikleri hazırlanıyor.',
+            ),
+          ),
+        );
+        return;
+      }
       final language = languages.firstWhere(
         (item) => item.code == _selectedCode,
       );
@@ -144,7 +188,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           decoration: BoxDecoration(
                             color: index <= _step
                                 ? Theme.of(context).colorScheme.primary
-                                : Theme.of(context).colorScheme.surfaceContainerHighest,
+                                : Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
@@ -204,7 +250,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         }),
                       if (_step == 1)
                         ..._levels.map((level) {
-                          final descriptions = {
+                          const descriptions = {
                             'A1': 'Başlangıç',
                             'A2': 'Temel',
                             'B1': 'Orta',
@@ -253,7 +299,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           : () => _continue(languages),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        child: Text(_step == 2 ? 'Öğrenmeye başla' : 'Devam et'),
+                        child: Text(
+                          _step == 2 ? 'Öğrenmeye başla' : 'Devam et',
+                        ),
                       ),
                     ),
                   ),
@@ -325,59 +373,271 @@ class LearningHomeScreen extends StatelessWidget {
   final String level;
   final int dailyGoal;
 
+  Future<List<StudyWord>> _loadWords() async {
+    final source = await rootBundle
+        .loadString('assets/data/content/en_tr_a1_starter.json');
+    final decoded = jsonDecode(source) as Map<String, dynamic>;
+    final items = decoded['words'] as List<dynamic>;
+    return items
+        .map((item) => StudyWord.fromJson(item as Map<String, dynamic>))
+        .toList(growable: false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('WordMaster'),
+      appBar: AppBar(title: const Text('WordMaster')),
+      body: FutureBuilder<List<StudyWord>>(
+        future: _loadWords(),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError || !snapshot.hasData) {
+            return const Center(child: Text('Ders içeriği yüklenemedi.'));
+          }
+          final words = snapshot.data!;
+          return ListView(
+            padding: const EdgeInsets.all(22),
+            children: [
+              const SizedBox(height: 12),
+              const Icon(Icons.school_rounded, size: 52),
+              const SizedBox(height: 14),
+              const Text(
+                'Bugün öğrenmeye hazır mısın?',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                '${language.nativeName} • $level • Günde $dailyGoal dakika',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Card(
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'A1 başlangıç kelimeleri',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text('${words.length} örnek kelime ve cümle'),
+                      const SizedBox(height: 16),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => VocabularySessionScreen(
+                                  words: words,
+                                ),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.play_arrow_rounded),
+                          label: const Text('Kelime çalışmasına başla'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Not: Bu ilk örnek içerik taslağıdır. Yayın öncesinde uzman kontrolünden geçmelidir.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 12),
+              ),
+            ],
+          );
+        },
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(22),
-        children: [
-          const SizedBox(height: 18),
-          const Icon(Icons.school_rounded, size: 54),
-          const SizedBox(height: 18),
-          const Text(
-            'Öğrenme yolculuğun başladı!',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            '${language.nativeName} • $level • Günde $dailyGoal dakika',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+  }
+}
+
+class VocabularySessionScreen extends StatefulWidget {
+  const VocabularySessionScreen({super.key, required this.words});
+
+  final List<StudyWord> words;
+
+  @override
+  State<VocabularySessionScreen> createState() =>
+      _VocabularySessionScreenState();
+}
+
+class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
+  int _index = 0;
+  int _knownCount = 0;
+  bool _showMeaning = false;
+  bool _finished = false;
+
+  void _answer(bool known) {
+    if (known) _knownCount++;
+    if (_index == widget.words.length - 1) {
+      setState(() => _finished = true);
+    } else {
+      setState(() {
+        _index++;
+        _showMeaning = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_finished) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Çalışma tamamlandı')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.emoji_events_rounded, size: 64),
+                const SizedBox(height: 18),
+                const Text(
+                  'Harika, oturumu tamamladın!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '${widget.words.length} kelimeden $_knownCount tanesini bildiğini işaretledin.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 22),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Ana ekrana dön'),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 28),
-          Card(
-            elevation: 0,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Sıradaki adım',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Kelime öğrenme ve tekrar ekranlarını hazırlıyoruz. '
-                    'Bu ekran şu an başlangıç özeti olarak çalışır.',
-                  ),
-                  const SizedBox(height: 14),
-                  OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.tune),
-                    label: const Text('Tercihleri değiştir'),
-                  ),
-                ],
+        ),
+      );
+    }
+
+    final word = widget.words[_index];
+    final progress = (_index + 1) / widget.words.length;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Kelime çalışması')),
+      body: Padding(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'KELİME ${_index + 1} / ${widget.words.length}',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1,
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            LinearProgressIndicator(value: progress),
+            const Spacer(),
+            Card(
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 34,
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      word.partOfSpeech.toUpperCase(),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      word.word,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    if (_showMeaning) ...[
+                      Text(
+                        word.meaning,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Text(
+                        word.example,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        word.translation,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ] else
+                      const Text(
+                        'Anlamını hatırlamaya çalış.',
+                        textAlign: TextAlign.center,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const Spacer(),
+            if (!_showMeaning)
+              FilledButton(
+                onPressed: () => setState(() => _showMeaning = true),
+                child: const Padding(
+                  padding: EdgeInsets.all(14),
+                  child: Text('Anlamı göster'),
+                ),
+              )
+            else ...[
+              OutlinedButton(
+                onPressed: () => _answer(false),
+                child: const Padding(
+                  padding: EdgeInsets.all(13),
+                  child: Text('Tekrar etmeliyim'),
+                ),
+              ),
+              const SizedBox(height: 8),
+              FilledButton(
+                onPressed: () => _answer(true),
+                child: const Padding(
+                  padding: EdgeInsets.all(13),
+                  child: Text('Biliyorum'),
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
