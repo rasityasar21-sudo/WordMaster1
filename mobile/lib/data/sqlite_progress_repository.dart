@@ -8,6 +8,15 @@ import '../learning_engine.dart';
 import '../progress_repository.dart';
 import 'progress_sync_event.dart';
 
+class ProgressEventIdConflictException implements Exception {
+  const ProgressEventIdConflictException(this.eventId);
+
+  final String eventId;
+
+  @override
+  String toString() => 'Conflicting payload for progress event: $eventId';
+}
+
 class ProgressAccountMismatchException implements Exception {
   const ProgressAccountMismatchException();
 
@@ -279,19 +288,36 @@ class SqliteProgressRepository implements ProgressRepository {
     );
   }
 
-  Future<Set<String>> loadKnownEventIds() async {
-    final rows = await _database.query('progress_events', columns: ['id']);
-    return rows.map((row) => row['id'] as String).toSet();
+  Future<Map<String, ProgressSyncEvent>> loadKnownEvents() async {
+    final rows = await _database.query(
+      'progress_events',
+      columns: ['id', 'event_json'],
+    );
+    return {
+      for (final row in rows)
+        row['id'] as String: ProgressSyncEvent.fromJson(
+          jsonDecode(row['event_json'] as String) as Map<String, dynamic>,
+        ),
+    };
   }
+
+  Future<Set<String>> loadKnownEventIds() async =>
+      (await loadKnownEvents()).keys.toSet();
 
   /// Applies previously unseen events from other devices without creating
   /// duplicate outbound events. Snapshot and imported event IDs commit together.
   Future<int> mergeRemoteEvents(Iterable<ProgressSyncEvent> remoteEvents) async {
-    final knownIds = await loadKnownEventIds();
-    final incoming = remoteEvents
-        .where((event) => !knownIds.contains(event.id))
-        .toList()
-      ..sort((a, b) {
+    final knownEvents = await loadKnownEvents();
+    final incoming = <ProgressSyncEvent>[];
+    for (final event in remoteEvents) {
+      final existing = knownEvents[event.id];
+      if (existing == null) {
+        incoming.add(event);
+      } else if (existing.canonicalJson != event.canonicalJson) {
+        throw ProgressEventIdConflictException(event.id);
+      }
+    }
+    incoming.sort((a, b) {
         final timeOrder = a.occurredAt.compareTo(b.occurredAt);
         return timeOrder != 0 ? timeOrder : a.id.compareTo(b.id);
       });
