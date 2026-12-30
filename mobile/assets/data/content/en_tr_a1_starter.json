@@ -12,7 +12,8 @@
       "meaning": "elma",
       "example": "I eat an apple.",
       "translation": "Bir elma yerim.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-002",
@@ -20,7 +21,8 @@
       "meaning": "kitap",
       "example": "This is my book.",
       "translation": "Bu benim kitabım.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "education"
     },
     {
       "id": "en-a1-003",
@@ -28,7 +30,8 @@
       "meaning": "su",
       "example": "I drink water every day.",
       "translation": "Her gün su içerim.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-004",
@@ -36,7 +39,8 @@
       "meaning": "arkadaş",
       "example": "She is my friend.",
       "translation": "O benim arkadaşım.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-005",
@@ -44,7 +48,8 @@
       "meaning": "ev",
       "example": "Their house is big.",
       "translation": "Onların evi büyük.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-006",
@@ -52,7 +57,8 @@
       "meaning": "öğrenmek",
       "example": "I learn English at school.",
       "translation": "Okulda İngilizce öğreniyorum.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "education"
     },
     {
       "id": "en-a1-007",
@@ -60,7 +66,8 @@
       "meaning": "mutlu",
       "example": "We are happy today.",
       "translation": "Bugün mutluyuz.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "feelings"
     },
     {
       "id": "en-a1-008",
@@ -68,7 +75,8 @@
       "meaning": "küçük",
       "example": "The dog is small.",
       "translation": "Köpek küçük.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-009",
@@ -76,7 +84,8 @@
       "meaning": "sabah",
       "example": "I study in the morning.",
       "translation": "Sabahları ders çalışırım.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "time"
     },
     {
       "id": "en-a1-010",
@@ -84,7 +93,8 @@
       "meaning": "genellikle",
       "example": "I usually walk to school.",
       "translation": "Genellikle okula yürüyerek giderim.",
-      "partOfSpeech": "adverb"
+      "partOfSpeech": "adverb",
+      "category": "time"
     },
     {
       "id": "en-a1-011",
@@ -92,7 +102,8 @@
       "meaning": "çünkü",
       "example": "I am tired because I worked.",
       "translation": "Çalıştığım için yorgunum.",
-      "partOfSpeech": "conjunction"
+      "partOfSpeech": "conjunction",
+      "category": "communication"
     },
     {
       "id": "en-a1-012",
@@ -100,7 +111,8 @@
       "meaning": "önemli",
       "example": "Practice is important.",
       "translation": "Pratik yapmak önemlidir.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-013",
@@ -108,7 +120,8 @@
       "meaning": "aile",
       "example": "My family is small.",
       "translation": "Ailem küçük.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-014",
@@ -116,7 +129,8 @@
       "meaning": "anne",
       "example": "My mother is at home.",
       "translation": "Annem evde.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-015",
@@ -124,7 +138,8 @@
       "meaning": "baba",
       "example": "My father works.",
       "translation": "Babam çalışır.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-016",
@@ -132,7 +147,8 @@
       "meaning": "kız kardeş",
       "example": "I have one sister.",
       "translation": "Bir kız kardeşim var.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-017",
@@ -140,7 +156,8 @@
       "meaning": "erkek kardeş",
       "example": "My brother is ten.",
       "translation": "Erkek kardeşim on yaşında.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-018",
@@ -148,7 +165,8 @@
       "meaning": "çocuk",
       "example": "The child is happy.",
       "translation": "Çocuk mutlu.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-019",
@@ -156,7 +174,8 @@
       "meaning": "insanlar",
       "example": "Many people live here.",
       "translation": "Burada birçok insan yaşar.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-020",
@@ -164,7 +183,8 @@
       "meaning": "adam; erkek",
       "example": "The man is my teacher.",
       "translation": "Adam benim öğretmenim.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-021",
@@ -172,7 +192,8 @@
       "meaning": "kadın",
       "example": "The woman is a doctor.",
       "translation": "Kadın doktordur.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "people_family"
     },
     {
       "id": "en-a1-022",
@@ -180,7 +201,8 @@
       "meaning": "oda",
       "example": "My room is clean.",
       "translation": "Odam temiz.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-023",
@@ -188,7 +210,8 @@
       "meaning": "mutfak",
       "example": "The kitchen is small.",
       "translation": "Mutfak küçük.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-024",
@@ -196,7 +219,8 @@
       "meaning": "kapı",
       "example": "Please close the door.",
       "translation": "Lütfen kapıyı kapat.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-025",
@@ -204,7 +228,8 @@
       "meaning": "masa",
       "example": "The book is on the table.",
       "translation": "Kitap masanın üzerinde.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-026",
@@ -212,7 +237,8 @@
       "meaning": "sandalye",
       "example": "This chair is old.",
       "translation": "Bu sandalye eski.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-027",
@@ -220,7 +246,8 @@
       "meaning": "yatak",
       "example": "My bed is comfortable.",
       "translation": "Yatağım rahattır.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "home"
     },
     {
       "id": "en-a1-028",
@@ -228,7 +255,8 @@
       "meaning": "ekmek",
       "example": "I eat bread for breakfast.",
       "translation": "Kahvaltıda ekmek yerim.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-029",
@@ -236,7 +264,8 @@
       "meaning": "süt",
       "example": "She drinks milk.",
       "translation": "O süt içer.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-030",
@@ -244,7 +273,8 @@
       "meaning": "pirinç; pilav",
       "example": "We eat rice for lunch.",
       "translation": "Öğle yemeğinde pilav yeriz.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-031",
@@ -252,7 +282,8 @@
       "meaning": "yumurta",
       "example": "I want an egg.",
       "translation": "Bir yumurta istiyorum.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-032",
@@ -260,7 +291,8 @@
       "meaning": "tavuk",
       "example": "We have chicken for dinner.",
       "translation": "Akşam yemeğinde tavuk yeriz.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-033",
@@ -268,7 +300,8 @@
       "meaning": "muz",
       "example": "He eats a banana.",
       "translation": "O bir muz yer.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-034",
@@ -276,7 +309,8 @@
       "meaning": "portakal",
       "example": "This orange is sweet.",
       "translation": "Bu portakal tatlı.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-035",
@@ -284,7 +318,8 @@
       "meaning": "gitmek",
       "example": "I go to school by bus.",
       "translation": "Okula otobüsle giderim.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "daily_actions"
     },
     {
       "id": "en-a1-036",
@@ -292,7 +327,8 @@
       "meaning": "gelmek",
       "example": "Please come here.",
       "translation": "Lütfen buraya gel.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "daily_actions"
     },
     {
       "id": "en-a1-037",
@@ -300,7 +336,8 @@
       "meaning": " yemek",
       "example": "We eat at six.",
       "translation": "Saat altıda yemek yeriz.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-038",
@@ -308,7 +345,8 @@
       "meaning": "içmek",
       "example": "I drink tea in the morning.",
       "translation": "Sabah çay içerim.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "food_drink"
     },
     {
       "id": "en-a1-039",
@@ -316,7 +354,8 @@
       "meaning": "çalışmak",
       "example": "They work in a shop.",
       "translation": "Bir dükkânda çalışırlar.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "daily_actions"
     },
     {
       "id": "en-a1-040",
@@ -324,7 +363,8 @@
       "meaning": "oynamak",
       "example": "The children play outside.",
       "translation": "Çocuklar dışarıda oynar.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "daily_actions"
     },
     {
       "id": "en-a1-041",
@@ -332,7 +372,8 @@
       "meaning": "okumak",
       "example": "I read a book every night.",
       "translation": "Her gece kitap okurum.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "education"
     },
     {
       "id": "en-a1-042",
@@ -340,7 +381,8 @@
       "meaning": "yazmak",
       "example": "Please write your name.",
       "translation": "Lütfen adını yaz.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "education"
     },
     {
       "id": "en-a1-043",
@@ -348,7 +390,8 @@
       "meaning": "konuşmak",
       "example": "Can you speak English?",
       "translation": "İngilizce konuşabilir misin?",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "communication"
     },
     {
       "id": "en-a1-044",
@@ -356,7 +399,8 @@
       "meaning": "dinlemek",
       "example": "I listen to music.",
       "translation": "Müzik dinlerim.",
-      "partOfSpeech": "verb"
+      "partOfSpeech": "verb",
+      "category": "communication"
     },
     {
       "id": "en-a1-045",
@@ -364,7 +408,8 @@
       "meaning": "gün",
       "example": "Have a nice day.",
       "translation": "İyi günler.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "time"
     },
     {
       "id": "en-a1-046",
@@ -372,7 +417,8 @@
       "meaning": "hafta",
       "example": "I study English every week.",
       "translation": "Her hafta İngilizce çalışırım.",
-      "partOfSpeech": "noun"
+      "partOfSpeech": "noun",
+      "category": "time"
     },
     {
       "id": "en-a1-047",
@@ -380,7 +426,8 @@
       "meaning": "bugün",
       "example": "Today is Monday.",
       "translation": "Bugün pazartesi.",
-      "partOfSpeech": "adverb"
+      "partOfSpeech": "adverb",
+      "category": "time"
     },
     {
       "id": "en-a1-048",
@@ -388,7 +435,8 @@
       "meaning": "yarın",
       "example": "See you tomorrow.",
       "translation": "Yarın görüşürüz.",
-      "partOfSpeech": "adverb"
+      "partOfSpeech": "adverb",
+      "category": "time"
     },
     {
       "id": "en-a1-049",
@@ -396,7 +444,8 @@
       "meaning": "kırmızı",
       "example": "My bag is red.",
       "translation": "Çantam kırmızı.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "colors"
     },
     {
       "id": "en-a1-050",
@@ -404,7 +453,8 @@
       "meaning": "mavi",
       "example": "The sky is blue.",
       "translation": "Gökyüzü mavidir.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "colors"
     },
     {
       "id": "en-a1-051",
@@ -412,7 +462,8 @@
       "meaning": "siyah",
       "example": "His shoes are black.",
       "translation": "Onun ayakkabıları siyah.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "colors"
     },
     {
       "id": "en-a1-052",
@@ -420,7 +471,8 @@
       "meaning": "beyaz",
       "example": "The walls are white.",
       "translation": "Duvarlar beyaz.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "colors"
     },
     {
       "id": "en-a1-053",
@@ -428,7 +480,8 @@
       "meaning": "yeni",
       "example": "I have a new phone.",
       "translation": "Yeni bir telefonum var.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-054",
@@ -436,7 +489,8 @@
       "meaning": "eski; yaşlı",
       "example": "This is an old house.",
       "translation": "Bu eski bir ev.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-055",
@@ -444,7 +498,8 @@
       "meaning": "iyi",
       "example": "This is a good idea.",
       "translation": "Bu iyi bir fikir.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-056",
@@ -452,7 +507,8 @@
       "meaning": "kötü",
       "example": "The weather is bad today.",
       "translation": "Bugün hava kötü.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-057",
@@ -460,7 +516,8 @@
       "meaning": "hızlı",
       "example": "That car is fast.",
       "translation": "Şu araba hızlı.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-058",
@@ -468,7 +525,8 @@
       "meaning": "yavaş",
       "example": "The bus is slow.",
       "translation": "Otobüs yavaş.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
     },
     {
       "id": "en-a1-059",
@@ -476,7 +534,8 @@
       "meaning": "erken",
       "example": "I get up early.",
       "translation": "Erken kalkarım.",
-      "partOfSpeech": "adverb"
+      "partOfSpeech": "adverb",
+      "category": "time"
     },
     {
       "id": "en-a1-060",
@@ -484,9 +543,23 @@
       "meaning": "geç",
       "example": "He is late for school.",
       "translation": "Okula geç kaldı.",
-      "partOfSpeech": "adjective"
+      "partOfSpeech": "adjective",
+      "category": "time"
     }
   ],
   "editorialSource": "Original WordMaster-authored learning content; not copied from a third-party word list.",
-  "sourcePolicy": "Examples and Turkish translations are original editorial drafts. CEFR placement and linguistic accuracy require qualified human review before publication."
+  "sourcePolicy": "Examples and Turkish translations are original editorial drafts. CEFR placement and linguistic accuracy require qualified human review before publication.",
+  "categorySchemaVersion": 1,
+  "categoryCatalogue": [
+    "people_family",
+    "home",
+    "food_drink",
+    "daily_actions",
+    "education",
+    "communication",
+    "time",
+    "colors",
+    "feelings",
+    "descriptions"
+  ]
 }
