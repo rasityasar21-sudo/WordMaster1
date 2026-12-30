@@ -359,6 +359,7 @@ void main() {
     expect(find.text('4'), findsOneWidget);
     expect(find.text('1'), findsOneWidget);
     expect(find.textContaining('Son çalışma: 29.12.2026'), findsOneWidget);
+    expect(find.textContaining('Sonraki tekrar: 02.01.2027'), findsOneWidget);
   });
 
 
