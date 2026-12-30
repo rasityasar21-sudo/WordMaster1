@@ -1,0 +1,227 @@
+import 'package:flutter/material.dart';
+
+import '../../../models/study_content.dart';
+
+/// Searchable catalogue for the vocabulary content currently bundled in the app.
+class VocabularyLibraryScreen extends StatefulWidget {
+  const VocabularyLibraryScreen({super.key, required this.words});
+
+  final List<StudyWord> words;
+
+  @override
+  State<VocabularyLibraryScreen> createState() => _VocabularyLibraryScreenState();
+}
+
+class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
+  String _query = '';
+  String? _category;
+
+  static const _categoryLabels = <String, String>{
+    'people_family': 'İnsanlar ve aile',
+    'home': 'Ev',
+    'food_drink': 'Yiyecek ve içecek',
+    'daily_actions': 'Günlük eylemler',
+    'education': 'Eğitim',
+    'communication': 'İletişim',
+    'time': 'Zaman',
+    'colors': 'Renkler',
+    'feelings': 'Duygular',
+    'descriptions': 'Tanımlamalar',
+  };
+
+  List<StudyWord> get _filteredWords {
+    final query = _query.trim().toLowerCase();
+    return widget.words.where((word) {
+      if (_category != null && word.category != _category) return false;
+      if (query.isEmpty) return true;
+      final text = <String>[
+        word.word, word.meaning, word.example, word.translation,
+        ...word.senses.expand((sense) => [
+          sense.meaning, sense.partOfSpeech, sense.example, sense.translation,
+        ]),
+      ].join(' ').toLowerCase();
+      return text.contains(query);
+    }).toList(growable: false);
+  }
+
+  void _showDetails(StudyWord word) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 8, 22, 28),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(word.word,
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    )),
+                const SizedBox(height: 6),
+                Text(_categoryLabels[word.category] ?? word.category),
+                const Divider(height: 24),
+                if (word.senses.isEmpty)
+                  _SenseDetails(
+                    meaning: word.meaning,
+                    partOfSpeech: word.partOfSpeech,
+                    example: word.example,
+                    translation: word.translation,
+                  )
+                else
+                  ...word.senses.indexed.map((entry) => Padding(
+                    padding: EdgeInsets.only(bottom: entry.$1 == word.senses.length - 1 ? 0 : 18),
+                    child: _SenseDetails(
+                      meaning: entry.$2.meaning,
+                      partOfSpeech: entry.$2.partOfSpeech,
+                      example: entry.$2.example,
+                      translation: entry.$2.translation,
+                      number: entry.$1 + 1,
+                    ),
+                  )),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final results = _filteredWords;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Kelime kütüphanesi')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+            child: TextField(
+              onChanged: (value) => setState(() => _query = value),
+              decoration: InputDecoration(
+                hintText: 'Kelime, anlam veya örnek ara',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _query.isEmpty ? null : IconButton(
+                  tooltip: 'Aramayı temizle',
+                  onPressed: () => setState(() => _query = ''),
+                  icon: const Icon(Icons.close),
+                ),
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 48,
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              scrollDirection: Axis.horizontal,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: const Text('Tümü'),
+                    selected: _category == null,
+                    onSelected: (_) => setState(() => _category = null),
+                  ),
+                ),
+                ..._categoryLabels.entries.map((entry) => Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(entry.value),
+                    selected: _category == entry.key,
+                    onSelected: (_) => setState(() => _category = entry.key),
+                  ),
+                )),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 6),
+            child: Row(
+              children: [
+                Text('${results.length} kelime',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    )),
+                const Spacer(),
+                if (_category != null || _query.isNotEmpty)
+                  TextButton(
+                    onPressed: () => setState(() {
+                      _category = null;
+                      _query = '';
+                    }),
+                    child: const Text('Filtreleri temizle'),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: results.isEmpty
+                ? const Center(child: Text('Eşleşen kelime bulunamadı.'))
+                : ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                    itemCount: results.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 6),
+                    itemBuilder: (context, index) {
+                      final word = results[index];
+                      return Card(
+                        elevation: 0,
+                        child: ListTile(
+                          onTap: () => _showDetails(word),
+                          title: Text(word.word,
+                              style: const TextStyle(fontWeight: FontWeight.w700)),
+                          subtitle: Text(word.senses.isEmpty
+                              ? word.meaning
+                              : '${word.senses.length} ayrı anlam • ${word.senses.map((sense) => sense.meaning).join(' / ')}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis),
+                          trailing: const Icon(Icons.chevron_right),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SenseDetails extends StatelessWidget {
+  const _SenseDetails({
+    required this.meaning,
+    required this.partOfSpeech,
+    required this.example,
+    required this.translation,
+    this.number,
+  });
+
+  final String meaning;
+  final String partOfSpeech;
+  final String example;
+  final String translation;
+  final int? number;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(number == null ? meaning : '$number. $meaning',
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            )),
+        const SizedBox(height: 4),
+        Text(partOfSpeech),
+        const SizedBox(height: 12),
+        Text(example, style: const TextStyle(fontStyle: FontStyle.italic)),
+        const SizedBox(height: 4),
+        Text(translation,
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+      ],
+    );
+  }
+}
