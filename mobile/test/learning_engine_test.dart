@@ -519,6 +519,62 @@ void main() {
   });
 
 
+  group('LearningProfileReport', () {
+    test('recommends the weakest domain only after minimum evidence', () {
+      final report = LearningProfileReport.build(
+        vocabularyAttempts: 20,
+        vocabularyCorrect: 18,
+        grammarAttempts: 12,
+        grammarCorrect: 6,
+      );
+
+      expect(report.recommendedFocus?.domain, LearningDomain.grammar);
+      expect(report.recommendedFocus?.accuracy, 0.5);
+    });
+
+    test('does not rank domains with insufficient or missing data', () {
+      final report = LearningProfileReport.build(
+        vocabularyAttempts: 4,
+        vocabularyCorrect: 0,
+        grammarAttempts: 0,
+        grammarCorrect: 0,
+      );
+
+      expect(report.recommendedFocus, isNull);
+      expect(
+        report.metrics
+            .where((metric) => metric.domain == LearningDomain.listening)
+            .single
+            .accuracy,
+        isNull,
+      );
+    });
+
+    test('clamps invalid counts and returns immutable domain metrics', () {
+      final report = LearningProfileReport.build(
+        vocabularyAttempts: -2,
+        vocabularyCorrect: 99,
+        grammarAttempts: 5,
+        grammarCorrect: 7,
+        minimumAttempts: 0,
+      );
+
+      final vocabulary = report.metrics
+          .where((metric) => metric.domain == LearningDomain.vocabulary)
+          .single;
+      expect(vocabulary.attempts, 0);
+      expect(vocabulary.accuracy, isNull);
+      expect(report.minimumAttempts, 1);
+      expect(() => report.metrics.add(
+            const LearningDomainMetric(
+              domain: LearningDomain.reading,
+              attempts: 1,
+              correct: 1,
+            ),
+          ), throwsUnsupportedError);
+    });
+  });
+
   group('WordRecallAnalytics', () {
     test('aggregates recall ratings without mixing them with XP', () {
       final analytics = WordRecallAnalytics.fromStates([
