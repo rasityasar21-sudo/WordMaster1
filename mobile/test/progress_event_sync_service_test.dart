@@ -242,11 +242,6 @@ void main() {
       completedAt: DateTime.utc(2026, 12, 30),
     );
     final cloud = FakeCloudEvents();
-    final service = ProgressEventSyncService(
-      localRepository: local,
-      cloudRepository: cloud,
-    );
-
     final event = (await local.loadPendingEvents()).single;
     await cloud.uploadEvents([event]);
     cloud.cloudEvents[event.id] = ProgressSyncEvent(
