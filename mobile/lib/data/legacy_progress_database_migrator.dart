@@ -59,9 +59,11 @@ class LegacyProgressDatabaseMigrator {
 
     final marker = File('$guestDatabasePath.legacy_migrated');
     final destinationWal = File('$guestDatabasePath-wal');
+    final destinationJournal = File('$guestDatabasePath-journal');
     final tempPath = '$guestDatabasePath.migrating';
     final tempDatabase = File(tempPath);
     final tempWal = File('$tempPath-wal');
+    final tempJournal = File('$tempPath-journal');
 
     final markerState = await marker.exists()
         ? await marker.readAsString()
@@ -72,6 +74,7 @@ class LegacyProgressDatabaseMigrator {
       // destination. An unrelated existing profile database is never erased.
       if (await destination.exists()) await destination.delete();
       if (await destinationWal.exists()) await destinationWal.delete();
+      if (await destinationJournal.exists()) await destinationJournal.delete();
     } else if (await destination.exists()) {
       throw StateError(
         'Refusing to overwrite an existing profile database without a '
@@ -83,6 +86,7 @@ class LegacyProgressDatabaseMigrator {
     }
     if (await tempDatabase.exists()) await tempDatabase.delete();
     if (await tempWal.exists()) await tempWal.delete();
+    if (await tempJournal.exists()) await tempJournal.delete();
 
     await destination.parent.create(recursive: true);
     await marker.writeAsString('started', flush: true);
@@ -92,17 +96,26 @@ class LegacyProgressDatabaseMigrator {
       if (await sourceWal.exists()) {
         await sourceWal.copy('$tempPath-wal');
       }
+      final sourceJournal = File('$legacyDatabasePath-journal');
+      if (await sourceJournal.exists()) {
+        await sourceJournal.copy('$tempPath-journal');
+      }
       await tempDatabase.rename(guestDatabasePath);
       if (await tempWal.exists()) {
         await tempWal.rename('$guestDatabasePath-wal');
+      }
+      if (await tempJournal.exists()) {
+        await tempJournal.rename('$guestDatabasePath-journal');
       }
       await marker.writeAsString('complete', flush: true);
       return true;
     } catch (_) {
       if (await tempDatabase.exists()) await tempDatabase.delete();
       if (await tempWal.exists()) await tempWal.delete();
+      if (await tempJournal.exists()) await tempJournal.delete();
       if (await destination.exists()) await destination.delete();
       if (await destinationWal.exists()) await destinationWal.delete();
+      if (await destinationJournal.exists()) await destinationJournal.delete();
       rethrow;
     }
   }
