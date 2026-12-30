@@ -49,6 +49,23 @@ void main() {
     expect(words.every((word) => word.meaning.isNotEmpty && word.example.isNotEmpty && word.translation.isNotEmpty), isTrue);
   });
 
+  test('A2 vocabulary passes structural audit and remains unpublished pending review', () async {
+    final source = await rootBundle.loadString(
+      'assets/data/content/en_tr_a2_core.json',
+    );
+    final pack = jsonDecode(source) as Map<String, dynamic>;
+    final audit = repository.auditContentPack(pack);
+
+    expect(audit.wordCount, 100);
+    expect(audit.issues, hasLength(2));
+    expect(audit.issues, contains('Content pack must have approved status.'));
+    expect(
+      audit.issues,
+      contains('Expert review must be completed before publication.'),
+    );
+    expect(audit.isPublishable, isFalse);
+  });
+
   test('loads the language catalogue from bundled assets', () async {
     final languages = await repository.loadLanguages();
 
