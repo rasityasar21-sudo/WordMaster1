@@ -92,6 +92,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
         itemsCompleted: widget.lesson.questions.length,
         correctAnswers: _correctAnswers,
         completedAt: DateTime.now(),
+        grammarTopicId: widget.lesson.id,
       );
       await widget.repository.recordStudyDuration(
         sessionId: _studySessionId,
