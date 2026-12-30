@@ -8,7 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/supabase_config.dart';
 import 'data/auth_repository.dart';
-import 'data/sqlite_progress_repository.dart';
+import 'data/profiled_progress_startup.dart';
 import 'data/cloud_progress_event_repository.dart';
 import 'data/progress_event_sync_service.dart';
 import 'features/account/presentation/account_screen.dart';
@@ -41,11 +41,15 @@ Future<void> main() async {
   final preferences = await SharedPreferences.getInstance();
   final localRepository =
       await SharedPreferencesProgressRepository.create(preferences);
-  final repository = await SqliteProgressRepository.open(
+  final startup = await ProfiledProgressStartup.open(
+    authUserId: Supabase.instance.isInitialized
+        ? Supabase.instance.client.auth.currentUser?.id
+        : null,
+    accountDisplayName: 'WordMaster hesabı',
     legacyProgress: await localRepository.load(),
   );
   runApp(WordMasterApp(
-    progressRepository: repository,
+    progressRepository: startup.progressRepository,
     settingsRepository: SharedPreferencesUserSettingsRepository(preferences),
     authRepository: authRepository,
   ));
