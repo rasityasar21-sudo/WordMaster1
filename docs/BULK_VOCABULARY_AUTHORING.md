@@ -4,12 +4,12 @@ Use the bulk generator to create a reviewable draft of 10–100 vocabulary entri
 
 ```sh
 export OPENAI_API_KEY="your-server-side-key"
-deno run --allow-env=OPENAI_API_KEY,OPENAI_MODEL --allow-net scripts/generate_vocab_pack.ts A2 100 > a2-draft.json
+deno run --allow-env=OPENAI_API_KEY,OPENAI_MODEL --allow-net --allow-read=mobile/assets/data/content/en_tr_a1_starter.json scripts/generate_vocab_pack.ts A2 100 mobile/assets/data/content/en_tr_a1_starter.json > a2-draft.json
 ```
 
 The output already follows the app's content-pack structure: `contentId`, language codes, CEFR level, draft status, publication-review flag and word entries with stable IDs. It can be reviewed as a complete pack; it is not a loose list that needs every word copied by hand.
 
-Optional: set `OPENAI_MODEL` to an available model. The generator checks the requested count, duplicate headwords, required fields, supported categories, noun countability, countable-noun plural forms and verb forms. It fails rather than silently accepting an incomplete batch.
+Optional: set `OPENAI_MODEL` to an available model. The optional third argument is an existing content-pack JSON file. When supplied, the generator includes its headwords in the prompt and rejects cross-pack duplicates after generation. The generator checks the requested count, duplicate headwords, required fields, supported categories, noun countability, countable-noun plural forms and verb forms. It fails rather than silently accepting an incomplete batch.
 
 ## Editorial gate
 
