@@ -88,7 +88,7 @@ class _AccountScreenState extends State<AccountScreen> {
         _isError = false;
         _message = count == 0
             ? 'Gönderilmeyi bekleyen yeni kayıt yok.'
-            : '$count öğrenme kaydı güvenli şekilde buluta gönderildi.';
+            : '$count öğrenme kaydı güvenli şekilde eşitlendi.';
       });
     } catch (_) {
       if (!mounted) return;
