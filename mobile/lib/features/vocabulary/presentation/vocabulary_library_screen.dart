@@ -232,6 +232,13 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     }).toList(growable: false);
   }
 
+  String _meaningForReviewState(StudyWord word, WordReviewState state) {
+    for (final sense in word.senses) {
+      if (sense.id == state.wordId) return sense.meaning;
+    }
+    return word.meaning;
+  }
+
   Widget _buildWordProgressDetails(StudyWord word, BuildContext sheetContext) {
     final states = _historyFor(word);
     if (states.isEmpty) {
@@ -290,11 +297,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             return ListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
-              title: Text(
-                word.senses.where((sense) => sense.id == state.wordId)
-                    .map((sense) => sense.meaning)
-                    .firstOrNull ?? word.meaning,
-              ),
+              title: Text(_meaningForReviewState(word, state)),
               subtitle: Text('$label • ${assessment.score}/100 pratik önceliği'),
               trailing: state.isDueAt(DateTime.now())
                   ? const Icon(Icons.event_available_rounded)
