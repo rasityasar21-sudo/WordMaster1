@@ -651,13 +651,23 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Future<void> _openVocabularySession(List<StudyWord> words) async {
     final progress = await _activeRepository.load();
     if (!mounted) return;
-    final unseenWords = words
-        .where((word) => !progress.reviewStates.containsKey(word.id))
-        .toList(growable: false);
-    final dueCount = words.where((word) {
-      final state = progress.reviewStates[word.id];
-      return state != null && state.isDueAt(DateTime.now());
-    }).length;
+    final now = DateTime.now();
+    final unseenWords = <StudyWord>[];
+    var dueCount = 0;
+    for (final word in words) {
+      // Keep daily planning aligned with the per-meaning IDs used by review
+      // sessions; multi-sense entries must not be counted as wholly unseen
+      // merely because their parent word ID has no review state.
+      final reviewIds = word.senses.isEmpty
+          ? <String>[word.id]
+          : word.senses.map((sense) => sense.id).toList(growable: false);
+      final states = reviewIds
+          .map((id) => progress.reviewStates[id])
+          .whereType<WordReviewState>()
+          .toList(growable: false);
+      if (states.isEmpty) unseenWords.add(word);
+      dueCount += states.where((state) => state.isDueAt(now)).length;
+    }
     final plan = DailyStudyPlan.build(
       dailyGoalMinutes: widget.dailyGoal,
       studiedSeconds: progress.studySecondsFor(DateTime.now()),
