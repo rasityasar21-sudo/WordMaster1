@@ -863,6 +863,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         (day) => progress.statsFor(day).vocabularyWordsReviewed,
       ),
     );
+    final weeklySummary = WeeklyLearningSummary.fromProgress(
+      progress,
+      endDate: DateTime.now(),
+    );
     final grammarAccuracy = todayStats.grammarAccuracy;
     final recallAnalytics =
         WordRecallAnalytics.fromStates(progress.reviewStates.values);
@@ -1285,6 +1289,28 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                     label: 'Tekrar edilen kelime',
                     value: '${weeklyReport.totalWordsReviewed}',
                     icon: Icons.menu_book_outlined,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Bilinen kelime',
+                    value: '${weeklySummary.vocabularyKnown}',
+                    icon: Icons.check_circle_outline,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Gramer doğruluğu',
+                    value: weeklySummary.grammarQuestionsAnswered == 0
+                        ? '—'
+                        : '${(weeklySummary.grammarAccuracy * 100).round()}%',
+                    icon: Icons.fact_check_outlined,
                   ),
                 ),
               ],
