@@ -166,6 +166,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('An organization that keeps money'), findsOneWidget);
     expect(find.text('The land beside a river'), findsNothing);
+
+    await tester.tap(find.text('Hatırladım'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Bu ders için bugünkü XP ödülünü daha önce aldın.'),
+      findsOneWidget,
+    );
+    expect((await repository.load()).totalXp, 20);
   });
 
 }
