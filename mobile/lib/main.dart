@@ -441,6 +441,7 @@ class LearningHomeScreen extends StatefulWidget {
 class _LearningHomeScreenState extends State<LearningHomeScreen>
     with WidgetsBindingObserver {
   StreamSubscription<AuthState>? _authSubscription;
+  Timer? _syncRetryTimer;
   bool _automaticSyncInProgress = false;
   Future<int> _syncPendingEvents() async {
     final local = widget.repository;
@@ -473,6 +474,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       _authSubscription = auth.authStateChanges.listen((state) {
         if (state.session != null) unawaited(_runAutomaticSync());
       });
+      _syncRetryTimer = Timer.periodic(
+        const Duration(minutes: 2),
+        (_) => unawaited(_runAutomaticSync()),
+      );
       WidgetsBinding.instance.addPostFrameCallback((_) {
         unawaited(_runAutomaticSync());
       });
@@ -490,6 +495,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     unawaited(_authSubscription?.cancel());
+    _syncRetryTimer?.cancel();
     super.dispose();
   }
 
