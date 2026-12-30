@@ -36,6 +36,8 @@ void main() {
 
     expect(words, isNotEmpty);
     expect(words.any((word) => word.id == 'en-a1-001'), isTrue);
+    expect(words.first.category, 'food_drink');
+    expect(words.map((word) => word.category).toSet(), contains('home'));
   });
 
   test('blocks draft packs from publication', () async {
@@ -67,6 +69,7 @@ void main() {
           'example': 'I eat an apple.',
           'translation': 'Bir elma yerim.',
           'partOfSpeech': 'noun',
+          'category': 'food_drink',
         },
       ],
     });
@@ -89,6 +92,7 @@ void main() {
           'example': 'I eat an apple.',
           'translation': 'Bir elma yerim.',
           'partOfSpeech': 'noun',
+          'category': 'food_drink',
         },
         {
           'id': 'same',
