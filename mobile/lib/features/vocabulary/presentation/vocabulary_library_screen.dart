@@ -338,6 +338,52 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     );
   }
 
+  Widget _buildWordFormDetails(StudyWord word, BuildContext sheetContext) {
+    final theme = Theme.of(sheetContext);
+    final details = <Widget>[];
+    if (word.partOfSpeech == 'noun') {
+      final countabilityLabels = {
+        'countable': 'Sayılabilen isim',
+        'uncountable': 'Sayılamayan isim',
+        'context_dependent': 'Kullanıma göre sayılabilen / sayılamayan',
+        'plural_only': 'Yalnızca çoğul kullanılan isim',
+      };
+      final label = countabilityLabels[word.countability];
+      if (label != null) {
+        details.add(Text(label, style: theme.textTheme.bodyMedium));
+      }
+      if (word.pluralForm != null && word.pluralForm!.isNotEmpty) {
+        details.add(Text('Çoğul: ${word.pluralForm}'));
+      }
+    }
+    if (word.partOfSpeech == 'verb' && word.verbForms.isNotEmpty) {
+      const labels = {
+        'thirdPersonSingular': 'He / She / It',
+        'pastSimple': 'Past Simple',
+        'pastParticiple': 'Past Participle',
+      };
+      details.addAll(labels.entries.where((entry) =>
+        word.verbForms[entry.key] != null
+      ).map((entry) => Text('${entry.value}: ${word.verbForms[entry.key]}')));
+    }
+    if (details.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Divider(),
+          Text('Kelime bilgisi',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              )),
+          const SizedBox(height: 8),
+          ...details,
+        ],
+      ),
+    );
+  }
+
   void _showDetails(StudyWord word) {
     showModalBottomSheet<void>(
       context: context,
@@ -376,6 +422,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                       number: entry.$1 + 1,
                     ),
                   )),
+                _buildWordFormDetails(word, context),
                 _buildWordProgressDetails(word, context),
               ],
             ),
