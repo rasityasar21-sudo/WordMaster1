@@ -212,6 +212,70 @@ class SqliteProgressRepository implements ProgressRepository {
     );
   }
 
+  String _localDayKey(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
+
+  DateTime _dateFromPayload(Map<String, Object?> payload, String fallback) {
+    final dayKey = payload['localDateKey'];
+    if (dayKey is String) {
+      final parsed = DateTime.tryParse(dayKey);
+      if (parsed != null) {
+        return DateTime(parsed.year, parsed.month, parsed.day);
+      }
+    }
+    return DateTime.parse(fallback).toLocal();
+  }
+
+  LearnerProgress _reconcileStreakFromCompletions(LearnerProgress progress) {
+    final days = progress.completedActivityKeys
+        .map((key) {
+          if (key.length < 10) return null;
+          return DateTime.tryParse(key.substring(key.length - 10));
+        })
+        .whereType<DateTime>()
+        .map((date) => DateTime(date.year, date.month, date.day))
+        .toSet()
+        .toList()
+      ..sort();
+    if (days.isEmpty) return progress;
+
+    var run = 1;
+    var longest = 1;
+    for (var index = 1; index < days.length; index++) {
+      final difference = days[index].difference(days[index - 1]).inDays;
+      run = difference == 1 ? run + 1 : 1;
+      if (run > longest) longest = run;
+    }
+    final latestDay = days.last;
+    final existingLastDay = progress.lastStudyDate == null
+        ? null
+        : DateTime(
+            progress.lastStudyDate!.year,
+            progress.lastStudyDate!.month,
+            progress.lastStudyDate!.day,
+          );
+    final latestIsNewer = existingLastDay == null ||
+        latestDay.isAfter(existingLastDay) ||
+        latestDay.isAtSameMomentAs(existingLastDay);
+
+    return LearnerProgress(
+      totalXp: progress.totalXp,
+      currentStreak: latestIsNewer ? run : progress.currentStreak,
+      longestStreak: longest > progress.longestStreak
+          ? longest
+          : progress.longestStreak,
+      lastStudyDate: latestIsNewer ? latestDay : progress.lastStudyDate,
+      reviewStates: progress.reviewStates,
+      completedActivityKeys: progress.completedActivityKeys,
+      dailyStudySeconds: progress.dailyStudySeconds,
+      recordedStudySessionIds: progress.recordedStudySessionIds,
+      dailyLearningStats: progress.dailyLearningStats,
+      recordedLearningSessionIds: progress.recordedLearningSessionIds,
+    );
+  }
+
   Future<Set<String>> loadKnownEventIds() async {
     final rows = await _database.query('progress_events', columns: ['id']);
     return rows.map((row) => row['id'] as String).toSet();
@@ -273,7 +337,7 @@ class SqliteProgressRepository implements ProgressRepository {
           await nextDelegate.recordStudyDuration(
             sessionId: sessionId,
             duration: Duration(seconds: seconds.toInt()),
-            completedAt: DateTime.parse(completedAt).toLocal(),
+            completedAt: _dateFromPayload(payload, completedAt),
           );
           break;
         case 'learning_result_recorded':
@@ -327,7 +391,7 @@ class SqliteProgressRepository implements ProgressRepository {
       }
     }
 
-    final merged = await nextDelegate.load();
+    final merged = _reconcileStreakFromCompletions(await nextDelegate.load());
     final importedAt = DateTime.now().toUtc().toIso8601String();
     await _database.transaction((txn) async {
       await txn.insert(
@@ -400,6 +464,7 @@ class SqliteProgressRepository implements ProgressRepository {
           'sessionId': sessionId,
           'seconds': duration.inSeconds.clamp(0, 86400),
           'completedAt': completedAt.toUtc().toIso8601String(),
+          'localDateKey': _localDayKey(completedAt),
         });
       }
       return result;
