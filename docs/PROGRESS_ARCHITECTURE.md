@@ -1,0 +1,40 @@
+# WordMaster Progress Architecture
+
+## Reference principles
+
+This implementation follows Flutter's recommended separation between UI and data access. Screens request progress through a repository contract; storage and reward rules live outside widgets.
+
+## Data flow
+
+1. A vocabulary answer is converted into a WordReviewState by the learning engine.
+2. The session saves that review state through ProgressRepository.
+3. Completing the final card records an activity completion.
+4. The repository checks an idempotency key composed of activity type, lesson ID, and local calendar date.
+5. If the key is new, the XP policy awards points and the study streak is updated. If the key already exists, no additional XP is awarded.
+6. The complete progress snapshot is persisted locally and the UI reads it back for the dashboard.
+
+## Persisted fields
+
+- Total XP
+- Current and longest study streak
+- Last study date
+- Per-word spaced-repetition state
+- Activity completion keys
+
+## Current limitations
+
+- SharedPreferences is local device storage, not cloud sync or tamper-resistant storage.
+- The daily streak is based on a completed learning activity, not elapsed study minutes.
+- The onboarding daily-minute target is not yet connected to a timer.
+- Activity completion keys currently remain in the local snapshot; a production service should compact/archive them and validate rewards on the server.
+- No achievements, public leaderboards, account sync, or production analytics have been shipped.
+- The repository contract and in-memory implementation allow unit tests to exercise reward and streak rules without platform storage.
+
+## Engineering acceptance criteria
+
+- Repeating one activity ID on the same local date awards zero additional XP.
+- A different activity can be completed on the same date without increasing the streak twice.
+- A consecutive calendar date increments the streak once.
+- A missed calendar date resets the current streak to one on the next study day.
+- Review state is loaded before a study session starts and saved after each answer.
+- XP is awarded only after the last item in the activity is completed.
