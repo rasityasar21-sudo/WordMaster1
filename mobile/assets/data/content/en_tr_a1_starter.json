@@ -99,7 +99,9 @@
       "example": "I study in the morning.",
       "translation": "Sabahları ders çalışırım.",
       "partOfSpeech": "noun",
-      "category": "time"
+      "category": "time",
+      "countability": "countable",
+      "pluralForm": "mornings"
     },
     {
       "id": "en-a1-010",
