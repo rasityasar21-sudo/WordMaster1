@@ -103,7 +103,7 @@ export default function App() {
     if (!contentId) { setMessage('İçerik kimliği gerekli.'); return }
     setBusy(true); setMessage('')
     try {
-      const payload: Pack = { contentId, status: 'approved', reviewRequiredBeforePublication: false, words: [] }
+      const payload: Pack = { contentId, status: 'draft', reviewRequiredBeforePublication: true, words: [] }
       const { error } = await client.rpc('create_learning_content_pack_draft', {
         p_content_id: contentId, p_version: 1, p_learning_language: newLearning,
         p_explanation_language: newExplanation, p_cefr_level: newLevel, p_payload: payload,
