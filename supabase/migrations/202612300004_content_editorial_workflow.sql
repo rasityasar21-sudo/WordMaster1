@@ -15,12 +15,15 @@ grant select on public.public_learning_content_packs to anon, authenticated;
 
 create table if not exists public.learning_content_pack_reviews (
   id bigint generated always as identity primary key,
-  content_id text not null references public.public_learning_content_packs(content_id) on delete cascade,
+  content_id text not null,
   version integer not null check (version > 0),
   reviewer_id uuid not null references auth.users(id),
   decision text not null check (decision in ('approved', 'rejected')),
   notes text,
-  reviewed_at timestamptz not null default now()
+  reviewed_at timestamptz not null default now(),
+  foreign key (content_id, version)
+    references public.public_learning_content_packs(content_id, version)
+    on delete cascade
 );
 
 create index if not exists learning_content_pack_reviews_latest_idx
@@ -166,6 +169,13 @@ begin
   ) then
     raise exception 'Every word must have an ID, text, meaning, example, translation and part of speech.';
   end if;
+
+  update public.public_learning_content_packs
+  set status = 'retired',
+      updated_at = now()
+  where content_id = p_content_id
+    and version <> p_version
+    and status = 'published';
 
   update public.public_learning_content_packs
   set status = 'published',
