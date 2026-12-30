@@ -12,7 +12,7 @@ void main() {
 
     await repository.saveWordReview(
       WordReviewState(
-        wordId: 'apple',
+        wordId: 'en-a1-001',
         dueAt: now.subtract(const Duration(minutes: 5)),
         lastReviewedAt: now.subtract(const Duration(days: 1)),
       ),
