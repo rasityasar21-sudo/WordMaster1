@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../models/study_content.dart';
+import '../../../data/study_content_repository.dart';
 import '../../../progress_repository.dart';
 import '../../../learning_engine.dart';
 import '../../learning/presentation/vocabulary_session_screen.dart';
@@ -226,7 +227,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   };
 
   List<StudyWord> get _filteredWords {
-    final query = _query.trim().toLowerCase();
+    final query = StudyContentRepository.normalizeSearchText(_query);
     return widget.words.where((word) {
       if (_category != null && word.category != _category) return false;
       if (_showFavoritesOnly && !_favoriteIds.contains(word.id)) return false;
@@ -236,8 +237,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
         ...word.senses.expand((sense) => [
           sense.meaning, sense.partOfSpeech, sense.example, sense.translation,
         ]),
-      ].join(' ').toLowerCase();
-      return text.contains(query);
+      ];
+      return StudyContentRepository.normalizeSearchText(text.join(' ')).contains(query);
     }).toList(growable: false);
   }
 
