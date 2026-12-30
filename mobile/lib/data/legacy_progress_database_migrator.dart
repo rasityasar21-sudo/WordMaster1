@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
-/// Copies the pre-profile SQLite progress database into the guest profile.
+/// Copies the pre-profile SQLite progress database into its verified owner profile.
 ///
 /// The source is never opened for writing, renamed, or deleted. SQLite's WAL
 /// file is copied alongside the database so committed-but-not-checkpointed
