@@ -8,6 +8,19 @@ import '../../../progress_repository.dart';
 import '../../../models/study_content.dart';
 import '../../../shared/widgets/result_metric.dart';
 
+class _VocabularySessionItem {
+  const _VocabularySessionItem({required this.word, this.sense});
+
+  final StudyWord word;
+  final StudyWordSense? sense;
+
+  String get reviewId => sense?.id ?? word.id;
+  String get meaning => sense?.meaning ?? word.meaning;
+  String get example => sense?.example ?? word.example;
+  String get translation => sense?.translation ?? word.translation;
+  String get partOfSpeech => sense?.partOfSpeech ?? word.partOfSpeech;
+}
+
 class VocabularySessionScreen extends StatefulWidget {
   const VocabularySessionScreen({
     super.key,
@@ -44,11 +57,20 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
   final Map<String, WordReviewState> _reviewStates = {};
   final StudySessionClock _studyClock = StudySessionClock();
   late final String _studySessionId;
+  late final List<_VocabularySessionItem> _sessionItems;
 
   @override
   void initState() {
     super.initState();
     _studySessionId = '${widget.activityId}:${DateTime.now().microsecondsSinceEpoch}';
+    _sessionItems = [
+      for (final word in widget.words)
+        if (word.senses.isEmpty)
+          _VocabularySessionItem(word: word)
+        else
+          for (final sense in word.senses)
+            _VocabularySessionItem(word: word, sense: sense),
+    ];
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
     _loadProgress();
@@ -86,16 +108,17 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
     setState(() => _isSaving = true);
 
     try {
-      final word = widget.words[_index];
+      final item = _sessionItems[_index];
+      final reviewId = item.reviewId;
 
       // If saving the activity completion previously failed, do not apply
       // the same review rating twice when the learner retries.
       if (!_currentReviewSaved) {
-        final previous = _reviewStates[word.id] ??
-            WordReviewState(wordId: word.id);
+        final previous = _reviewStates[reviewId] ??
+            WordReviewState(wordId: reviewId);
         final nextReview = previous.review(rating, DateTime.now());
         await widget.repository.saveWordReview(nextReview);
-        _reviewStates[word.id] = nextReview;
+        _reviewStates[reviewId] = nextReview;
         _currentReviewSaved = true;
 
         if (rating == ReviewRating.again) {
@@ -105,11 +128,11 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
         }
       }
 
-      if (_index == widget.words.length - 1) {
+      if (_index == _sessionItems.length - 1) {
         await widget.repository.recordLearningResult(
           sessionId: _studySessionId,
           activity: widget.activityType,
-          itemsCompleted: widget.words.length,
+          itemsCompleted: _sessionItems.length,
           correctAnswers: _knownCount,
           completedAt: DateTime.now(),
         );
@@ -180,7 +203,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${widget.words.length} kelimeyi gözden geçirdin.',
+                  '${widget.words.length} kelime ve ${_sessionItems.length} anlamı gözden geçirdin.',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 18),
@@ -232,9 +255,10 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
       );
     }
 
-    final word = widget.words[_index];
+    final item = _sessionItems[_index];
+    final word = item.word;
     final difficulty = WordDifficultyAssessment.fromState(
-      _reviewStates[word.id] ?? WordReviewState(wordId: word.id),
+      _reviewStates[item.reviewId] ?? WordReviewState(wordId: item.reviewId),
     );
     final difficultyLabel = switch (difficulty.level) {
       WordDifficultyLevel.newWord => 'Henüz ölçülmedi',
@@ -255,7 +279,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'KELİME ${_index + 1} / ${widget.words.length}',
+              'İÇERİK ${_index + 1} / ${_sessionItems.length}',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Theme.of(context).colorScheme.primary,
@@ -264,7 +288,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
               ),
             ),
             const SizedBox(height: 12),
-            LinearProgressIndicator(value: progress),
+            LinearProgressIndicator(value: (_index + 1) / _sessionItems.length),
             const Spacer(),
             Card(
               elevation: 0,
@@ -285,7 +309,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      word.partOfSpeech.toUpperCase(),
+                      item.partOfSpeech.toUpperCase(),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.primary,
                         fontWeight: FontWeight.w700,
@@ -304,7 +328,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                     const SizedBox(height: 18),
                     if (_showMeaning) ...[
                       Text(
-                        word.meaning,
+                        item.meaning,
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
@@ -312,13 +336,13 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                       ),
                       const SizedBox(height: 22),
                       Text(
-                        word.example,
+                        item.example,
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 18),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        word.translation,
+                        item.translation,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
