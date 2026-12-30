@@ -208,4 +208,39 @@ void main() {
     expect(find.text('4 öz değerlendirmeye dayanır; ölçüm, uygulamadaki tekrar yanıtlarından hesaplanır.'), findsOneWidget);
   });
 
+
+  testWidgets('word details show individual learning performance',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        correctCount: 4,
+        againCount: 1,
+        lastReviewedAt: DateTime(2026, 12, 29),
+        dueAt: DateTime(2027, 1, 2),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('apple').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Öğrenme performansı'), findsOneWidget);
+    expect(find.text('Değerlendirme'), findsOneWidget);
+    expect(find.text('Tekrar yanıtı'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
+    expect(find.textContaining('Son çalışma: 29.12.2026'), findsOneWidget);
+  });
+
 }
