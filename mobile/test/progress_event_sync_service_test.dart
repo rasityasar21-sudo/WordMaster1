@@ -27,7 +27,7 @@ class FakeCloudEvents implements CloudProgressEventRepository {
   }
 
   @override
-  Future<List<ProgressSyncEvent>> loadEvents() async =>
+  Future<List<ProgressSyncEvent>> loadEvents({DateTime? receivedAfter}) async =>
       List.unmodifiable(cloudEvents.values);
 }
 
