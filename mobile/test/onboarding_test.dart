@@ -50,7 +50,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('elma'), findsOneWidget);
-    await tester.tap(find.text('Biliyorum'));
+    await tester.tap(find.text('Hatırladım'));
     await tester.pumpAndSettle();
 
     expect(find.text('book'), findsOneWidget);
