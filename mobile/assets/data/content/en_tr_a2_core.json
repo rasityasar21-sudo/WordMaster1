@@ -1,0 +1,472 @@
+{
+  "contentId": "en-tr-a2-core-v1",
+  "learningLanguage": "en",
+  "explanationLanguage": "tr",
+  "level": "A2",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "words": [
+    {
+      "id": "en-a2-001",
+      "word": "advice",
+      "meaning": "tavsiye",
+      "example": "My teacher gave me good advice.",
+      "translation": "Öğretmenim bana iyi bir tavsiye verdi.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "countability": "uncountable"
+    },
+    {
+      "id": "en-a2-002",
+      "word": "appointment",
+      "meaning": "randevu",
+      "example": "I have a dentist appointment tomorrow.",
+      "translation": "Yarın dişçi randevum var.",
+      "partOfSpeech": "noun",
+      "category": "daily_actions",
+      "countability": "countable",
+      "pluralForm": "appointments"
+    },
+    {
+      "id": "en-a2-003",
+      "word": "arrive",
+      "meaning": "varmak; ulaşmak",
+      "example": "We arrive at the station at six.",
+      "translation": "İstasyona altıda varırız.",
+      "partOfSpeech": "verb",
+      "category": "transport",
+      "verbForms": {
+        "thirdPersonSingular": "arrives",
+        "pastSimple": "arrived",
+        "pastParticiple": "arrived"
+      }
+    },
+    {
+      "id": "en-a2-004",
+      "word": "borrow",
+      "meaning": "ödünç almak",
+      "example": "Can I borrow your dictionary?",
+      "translation": "Sözlüğünü ödünç alabilir miyim?",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "borrows",
+        "pastSimple": "borrowed",
+        "pastParticiple": "borrowed"
+      }
+    },
+    {
+      "id": "en-a2-005",
+      "word": "careful",
+      "meaning": "dikkatli",
+      "example": "Be careful when you cross the road.",
+      "translation": "Yolu geçerken dikkatli ol.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-006",
+      "word": "carry",
+      "meaning": "taşımak",
+      "example": "She carries a heavy bag.",
+      "translation": "Ağır bir çanta taşıyor.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "carries",
+        "pastSimple": "carried",
+        "pastParticiple": "carried"
+      }
+    },
+    {
+      "id": "en-a2-007",
+      "word": "change",
+      "meaning": "değiştirmek; değişiklik",
+      "example": "There is a change in the plan.",
+      "translation": "Planda bir değişiklik var.",
+      "partOfSpeech": "noun",
+      "category": "daily_actions",
+      "countability": "countable",
+      "pluralForm": "changes"
+    },
+    {
+      "id": "en-a2-008",
+      "word": "cheap",
+      "meaning": "ucuz",
+      "example": "This shop sells cheap clothes.",
+      "translation": "Bu mağaza ucuz kıyafetler satıyor.",
+      "partOfSpeech": "adjective",
+      "category": "shopping"
+    },
+    {
+      "id": "en-a2-009",
+      "word": "choose",
+      "meaning": "seçmek",
+      "example": "You can choose a different colour.",
+      "translation": "Farklı bir renk seçebilirsin.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "chooses",
+        "pastSimple": "chose",
+        "pastParticiple": "chosen"
+      }
+    },
+    {
+      "id": "en-a2-010",
+      "word": "comfortable",
+      "meaning": "rahat; konforlu",
+      "example": "These shoes are comfortable.",
+      "translation": "Bu ayakkabılar rahat.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-011",
+      "word": "decide",
+      "meaning": "karar vermek",
+      "example": "We need to decide today.",
+      "translation": "Bugün karar vermemiz gerekiyor.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "decides",
+        "pastSimple": "decided",
+        "pastParticiple": "decided"
+      }
+    },
+    {
+      "id": "en-a2-012",
+      "word": "delicious",
+      "meaning": "lezzetli",
+      "example": "The soup is delicious.",
+      "translation": "Çorba lezzetli.",
+      "partOfSpeech": "adjective",
+      "category": "food_drink"
+    },
+    {
+      "id": "en-a2-013",
+      "word": "different",
+      "meaning": "farklı",
+      "example": "My opinion is different from yours.",
+      "translation": "Benim fikrim seninkinden farklı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-014",
+      "word": "early",
+      "meaning": "erken",
+      "example": "I arrived early for class.",
+      "translation": "Derse erken geldim.",
+      "partOfSpeech": "adverb",
+      "category": "time"
+    },
+    {
+      "id": "en-a2-015",
+      "word": "enough",
+      "meaning": "yeterince",
+      "example": "We have enough time.",
+      "translation": "Yeterince zamanımız var.",
+      "partOfSpeech": "adverb",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-016",
+      "word": "expensive",
+      "meaning": "pahalı",
+      "example": "That jacket is too expensive.",
+      "translation": "Şu ceket çok pahalı.",
+      "partOfSpeech": "adjective",
+      "category": "shopping"
+    },
+    {
+      "id": "en-a2-017",
+      "word": "forget",
+      "meaning": "unutmak",
+      "example": "Don't forget your keys.",
+      "translation": "Anahtarlarını unutma.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "forgets",
+        "pastSimple": "forgot",
+        "pastParticiple": "forgotten"
+      }
+    },
+    {
+      "id": "en-a2-018",
+      "word": "friendly",
+      "meaning": "arkadaş canlısı; cana yakın",
+      "example": "Our new neighbour is friendly.",
+      "translation": "Yeni komşumuz cana yakın.",
+      "partOfSpeech": "adjective",
+      "category": "people_family"
+    },
+    {
+      "id": "en-a2-019",
+      "word": "healthy",
+      "meaning": "sağlıklı",
+      "example": "Fruit is part of a healthy diet.",
+      "translation": "Meyve sağlıklı beslenmenin bir parçasıdır.",
+      "partOfSpeech": "adjective",
+      "category": "body_health"
+    },
+    {
+      "id": "en-a2-020",
+      "word": "invite",
+      "meaning": "davet etmek",
+      "example": "I want to invite my friends.",
+      "translation": "Arkadaşlarımı davet etmek istiyorum.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "invites",
+        "pastSimple": "invited",
+        "pastParticiple": "invited"
+      }
+    },
+    {
+      "id": "en-a2-021",
+      "word": "journey",
+      "meaning": "yolculuk",
+      "example": "The journey takes two hours.",
+      "translation": "Yolculuk iki saat sürer.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "countable",
+      "pluralForm": "journeys"
+    },
+    {
+      "id": "en-a2-022",
+      "word": "lately",
+      "meaning": "son zamanlarda",
+      "example": "I have been busy lately.",
+      "translation": "Son zamanlarda meşgulüm.",
+      "partOfSpeech": "adverb",
+      "category": "time"
+    },
+    {
+      "id": "en-a2-023",
+      "word": "message",
+      "meaning": "mesaj",
+      "example": "I sent you a message.",
+      "translation": "Sana bir mesaj gönderdim.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "countability": "countable",
+      "pluralForm": "messages"
+    },
+    {
+      "id": "en-a2-024",
+      "word": "miss",
+      "meaning": "kaçırmak; özlemek",
+      "example": "I don't want to miss the bus.",
+      "translation": "Otobüsü kaçırmak istemiyorum.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "misses",
+        "pastSimple": "missed",
+        "pastParticiple": "missed"
+      }
+    },
+    {
+      "id": "en-a2-025",
+      "word": "noisy",
+      "meaning": "gürültülü",
+      "example": "The street is noisy at night.",
+      "translation": "Sokak geceleri gürültülü.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-026",
+      "word": "opinion",
+      "meaning": "fikir; görüş",
+      "example": "In my opinion, this is a good idea.",
+      "translation": "Bence bu iyi bir fikir.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "countability": "countable",
+      "pluralForm": "opinions"
+    },
+    {
+      "id": "en-a2-027",
+      "word": "prepare",
+      "meaning": "hazırlamak; hazırlanmak",
+      "example": "I prepare my lessons after school.",
+      "translation": "Okuldan sonra derslerimi hazırlarım.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "prepares",
+        "pastSimple": "prepared",
+        "pastParticiple": "prepared"
+      }
+    },
+    {
+      "id": "en-a2-028",
+      "word": "quiet",
+      "meaning": "sessiz; sakin",
+      "example": "I need a quiet place to study.",
+      "translation": "Ders çalışmak için sessiz bir yere ihtiyacım var.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-029",
+      "word": "remember",
+      "meaning": "hatırlamak",
+      "example": "Remember to call your mother.",
+      "translation": "Annene telefon etmeyi hatırla.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "remembers",
+        "pastSimple": "remembered",
+        "pastParticiple": "remembered"
+      }
+    },
+    {
+      "id": "en-a2-030",
+      "word": "return",
+      "meaning": "geri dönmek; iade etmek",
+      "example": "We return home in the evening.",
+      "translation": "Akşam eve döneriz.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "returns",
+        "pastSimple": "returned",
+        "pastParticiple": "returned"
+      }
+    },
+    {
+      "id": "en-a2-031",
+      "word": "safe",
+      "meaning": "güvenli; emniyetli",
+      "example": "This is a safe place.",
+      "translation": "Burası güvenli bir yer.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-a2-032",
+      "word": "share",
+      "meaning": "paylaşmak",
+      "example": "I share my notes with my friend.",
+      "translation": "Notlarımı arkadaşımla paylaşırım.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "shares",
+        "pastSimple": "shared",
+        "pastParticiple": "shared"
+      }
+    },
+    {
+      "id": "en-a2-033",
+      "word": "spend",
+      "meaning": "harcamak; zaman geçirmek",
+      "example": "I spend time with my family.",
+      "translation": "Ailemle zaman geçiririm.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "spends",
+        "pastSimple": "spent",
+        "pastParticiple": "spent"
+      }
+    },
+    {
+      "id": "en-a2-034",
+      "word": "suggest",
+      "meaning": "önermek",
+      "example": "Can you suggest a good book?",
+      "translation": "İyi bir kitap önerebilir misin?",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "suggests",
+        "pastSimple": "suggested",
+        "pastParticiple": "suggested"
+      }
+    },
+    {
+      "id": "en-a2-035",
+      "word": "surprised",
+      "meaning": "şaşırmış",
+      "example": "I was surprised by the news.",
+      "translation": "Habere şaşırdım.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
+    },
+    {
+      "id": "en-a2-036",
+      "word": "together",
+      "meaning": "birlikte",
+      "example": "We usually study together.",
+      "translation": "Genellikle birlikte ders çalışırız.",
+      "partOfSpeech": "adverb",
+      "category": "communication"
+    },
+    {
+      "id": "en-a2-037",
+      "word": "traffic",
+      "meaning": "trafik",
+      "example": "There is a lot of traffic today.",
+      "translation": "Bugün çok trafik var.",
+      "partOfSpeech": "noun",
+      "category": "transport",
+      "countability": "uncountable"
+    },
+    {
+      "id": "en-a2-038",
+      "word": "useful",
+      "meaning": "faydalı; kullanışlı",
+      "example": "This website is useful for learning English.",
+      "translation": "Bu internet sitesi İngilizce öğrenmek için faydalı.",
+      "partOfSpeech": "adjective",
+      "category": "education"
+    },
+    {
+      "id": "en-a2-039",
+      "word": "visit",
+      "meaning": "ziyaret etmek",
+      "example": "We visit our grandparents on Sunday.",
+      "translation": "Pazar günü büyükanne ve büyükbabamızı ziyaret ederiz.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "visits",
+        "pastSimple": "visited",
+        "pastParticiple": "visited"
+      }
+    },
+    {
+      "id": "en-a2-040",
+      "word": "wait",
+      "meaning": "beklemek",
+      "example": "Please wait for me outside.",
+      "translation": "Lütfen dışarıda beni bekle.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "waits",
+        "pastSimple": "waited",
+        "pastParticiple": "waited"
+      }
+    },
+    {
+      "id": "en-a2-041",
+      "word": "weather",
+      "meaning": "hava durumu",
+      "example": "The weather is warm today.",
+      "translation": "Bugün hava ılık.",
+      "partOfSpeech": "noun",
+      "category": "weather",
+      "countability": "uncountable"
+    }
+  ]
+}
