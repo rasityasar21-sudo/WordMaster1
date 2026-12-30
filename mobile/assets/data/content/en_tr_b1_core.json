@@ -107,28 +107,31 @@
     },
     {
       "id": "en-b1-009",
-      "word": "behave",
-      "meaning": "davranmak",
-      "example": "Children should behave politely in the library.",
-      "translation": "Çocuklar kütüphanede nazik davranmalı.",
+      "word": "accomplish",
+      "meaning": "başarmak; tamamlamak",
+      "example": "We accomplished everything on our list.",
+      "translation": "Listemizdeki her şeyi tamamladık.",
       "partOfSpeech": "verb",
-      "category": "people_family",
+      "category": "daily_actions",
       "verbForms": {
-        "thirdPersonSingular": "behaves",
-        "pastSimple": "behaved",
-        "pastParticiple": "behaved"
+        "thirdPersonSingular": "accomplishes",
+        "pastSimple": "accomplished",
+        "pastParticiple": "accomplished"
       }
     },
     {
       "id": "en-b1-010",
-      "word": "benefit",
-      "meaning": "fayda; yarar",
-      "example": "Regular reading has many benefits.",
-      "translation": "Düzenli okumanın birçok faydası vardır.",
-      "partOfSpeech": "noun",
-      "category": "education",
-      "countability": "countable",
-      "pluralForm": "benefits"
+      "word": "adapt",
+      "meaning": "uyum sağlamak",
+      "example": "It takes time to adapt to a new school.",
+      "translation": "Yeni bir okula uyum sağlamak zaman alır.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "adapts",
+        "pastSimple": "adapted",
+        "pastParticiple": "adapted"
+      }
     },
     {
       "id": "en-b1-011",
@@ -143,27 +146,30 @@
     },
     {
       "id": "en-b1-012",
-      "word": "community",
-      "meaning": "topluluk",
-      "example": "The local community organized an event.",
-      "translation": "Yerel topluluk bir etkinlik düzenledi.",
-      "partOfSpeech": "noun",
-      "category": "people_family",
-      "countability": "countable",
-      "pluralForm": "communities"
-    },
-    {
-      "id": "en-b1-013",
-      "word": "complain",
-      "meaning": "şikâyet etmek",
-      "example": "Customers complained about the slow service.",
-      "translation": "Müşteriler yavaş hizmetten şikâyet etti.",
+      "word": "admit",
+      "meaning": "itiraf etmek; kabul etmek",
+      "example": "He admitted that he had made a mistake.",
+      "translation": "Bir hata yaptığını kabul etti.",
       "partOfSpeech": "verb",
       "category": "communication",
       "verbForms": {
-        "thirdPersonSingular": "complains",
-        "pastSimple": "complained",
-        "pastParticiple": "complained"
+        "thirdPersonSingular": "admits",
+        "pastSimple": "admitted",
+        "pastParticiple": "admitted"
+      }
+    },
+    {
+      "id": "en-b1-013",
+      "word": "announce",
+      "meaning": "duyurmak; ilan etmek",
+      "example": "The school will announce the results tomorrow.",
+      "translation": "Okul sonuçları yarın açıklayacak.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "announces",
+        "pastSimple": "announced",
+        "pastParticiple": "announced"
       }
     },
     {
@@ -191,25 +197,25 @@
     },
     {
       "id": "en-b1-016",
-      "word": "convenient",
-      "meaning": "kullanışlı; elverişli",
-      "example": "Online lessons are convenient for busy students.",
-      "translation": "Çevrim içi dersler yoğun öğrenciler için kullanışlıdır.",
+      "word": "anxious",
+      "meaning": "endişeli; kaygılı",
+      "example": "She felt anxious before the important exam.",
+      "translation": "Önemli sınavdan önce endişeli hissetti.",
       "partOfSpeech": "adjective",
-      "category": "technology"
+      "category": "feelings"
     },
     {
       "id": "en-b1-017",
-      "word": "create",
-      "meaning": "oluşturmak; yaratmak",
-      "example": "The team created a simple study plan.",
-      "translation": "Ekip basit bir çalışma planı oluşturdu.",
+      "word": "appreciate",
+      "meaning": "takdir etmek; değerini bilmek",
+      "example": "I really appreciate your helpful advice.",
+      "translation": "Yardımcı tavsiyeni gerçekten takdir ediyorum.",
       "partOfSpeech": "verb",
-      "category": "daily_actions",
+      "category": "communication",
       "verbForms": {
-        "thirdPersonSingular": "creates",
-        "pastSimple": "created",
-        "pastParticiple": "created"
+        "thirdPersonSingular": "appreciates",
+        "pastSimple": "appreciated",
+        "pastParticiple": "appreciated"
       }
     },
     {
@@ -239,39 +245,42 @@
     },
     {
       "id": "en-b1-020",
-      "word": "develop",
-      "meaning": "geliştirmek; gelişmek",
-      "example": "Reading helps you develop your vocabulary.",
-      "translation": "Okumak kelime dağarcığını geliştirmeni sağlar.",
-      "partOfSpeech": "verb",
+      "word": "approach",
+      "meaning": "yaklaşmak; yaklaşım",
+      "example": "We need a different approach to this problem.",
+      "translation": "Bu soruna farklı bir yaklaşım gerekiyor.",
+      "partOfSpeech": "noun",
       "category": "education",
-      "verbForms": {
-        "thirdPersonSingular": "develops",
-        "pastSimple": "developed",
-        "pastParticiple": "developed"
-      }
+      "countability": "countable",
+      "pluralForm": "approaches"
     },
     {
       "id": "en-b1-021",
-      "word": "environment",
-      "meaning": "çevre; ortam",
-      "example": "We should protect the environment.",
-      "translation": "Çevreyi korumalıyız.",
-      "partOfSpeech": "noun",
-      "category": "nature",
-      "countability": "countable",
-      "pluralForm": "environments"
+      "word": "arrange",
+      "meaning": "düzenlemek; ayarlamak",
+      "example": "I arranged a meeting with my teacher.",
+      "translation": "Öğretmenimle bir toplantı ayarladım.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "arranges",
+        "pastSimple": "arranged",
+        "pastParticiple": "arranged"
+      }
     },
     {
       "id": "en-b1-022",
-      "word": "experience",
-      "meaning": "deneyim; tecrübe",
-      "example": "Working abroad was a valuable experience.",
-      "translation": "Yurt dışında çalışmak değerli bir deneyimdi.",
-      "partOfSpeech": "noun",
-      "category": "work",
-      "countability": "countable",
-      "pluralForm": "experiences"
+      "word": "avoid",
+      "meaning": "kaçınmak; önlemek",
+      "example": "Try to avoid making the same mistake.",
+      "translation": "Aynı hatayı yapmaktan kaçın.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "avoids",
+        "pastSimple": "avoided",
+        "pastParticiple": "avoided"
+      }
     },
     {
       "id": "en-b1-023",
@@ -289,49 +298,59 @@
     },
     {
       "id": "en-b1-024",
-      "word": "familiar",
-      "meaning": "tanıdık; aşina",
-      "example": "This word looks familiar to me.",
-      "translation": "Bu kelime bana tanıdık geliyor.",
-      "partOfSpeech": "adjective",
-      "category": "descriptions"
-    },
-    {
-      "id": "en-b1-025",
-      "word": "improve",
-      "meaning": "geliştirmek; iyileştirmek",
-      "example": "Daily practice will improve your speaking.",
-      "translation": "Günlük pratik konuşmanı geliştirecek.",
+      "word": "compare",
+      "meaning": "karşılaştırmak",
+      "example": "It is useful to compare different learning methods.",
+      "translation": "Farklı öğrenme yöntemlerini karşılaştırmak faydalıdır.",
       "partOfSpeech": "verb",
       "category": "education",
       "verbForms": {
-        "thirdPersonSingular": "improves",
-        "pastSimple": "improved",
-        "pastParticiple": "improved"
+        "thirdPersonSingular": "compares",
+        "pastSimple": "compared",
+        "pastParticiple": "compared"
+      }
+    },
+    {
+      "id": "en-b1-025",
+      "word": "concentrate",
+      "meaning": "odaklanmak; konsantre olmak",
+      "example": "I find it easier to concentrate in a quiet room.",
+      "translation": "Sessiz bir odada odaklanmayı daha kolay buluyorum.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "concentrates",
+        "pastSimple": "concentrated",
+        "pastParticiple": "concentrated"
       }
     },
     {
       "id": "en-b1-026",
-      "word": "increase",
-      "meaning": "artırmak; artmak",
-      "example": "The company plans to increase production.",
-      "translation": "Şirket üretimi artırmayı planlıyor.",
+      "word": "confuse",
+      "meaning": "kafasını karıştırmak",
+      "example": "These two words often confuse learners.",
+      "translation": "Bu iki kelime öğrenenlerin kafasını sık sık karıştırır.",
       "partOfSpeech": "verb",
-      "category": "work",
+      "category": "education",
       "verbForms": {
-        "thirdPersonSingular": "increases",
-        "pastSimple": "increased",
-        "pastParticiple": "increased"
+        "thirdPersonSingular": "confuses",
+        "pastSimple": "confused",
+        "pastParticiple": "confused"
       }
     },
     {
       "id": "en-b1-027",
-      "word": "instead",
-      "meaning": "onun yerine",
-      "example": "We stayed home instead of going out.",
-      "translation": "Dışarı çıkmak yerine evde kaldık.",
-      "partOfSpeech": "adverb",
-      "category": "communication"
+      "word": "contain",
+      "meaning": "içermek; barındırmak",
+      "example": "The report contains useful information.",
+      "translation": "Rapor faydalı bilgiler içeriyor.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "contains",
+        "pastSimple": "contained",
+        "pastParticiple": "contained"
+      }
     },
     {
       "id": "en-b1-028",
@@ -349,12 +368,17 @@
     },
     {
       "id": "en-b1-029",
-      "word": "local",
-      "meaning": "yerel",
-      "example": "We bought fresh food from a local market.",
-      "translation": "Yerel bir pazardan taze yiyecek aldık.",
-      "partOfSpeech": "adjective",
-      "category": "shopping"
+      "word": "contribute",
+      "meaning": "katkıda bulunmak",
+      "example": "Everyone can contribute to the project.",
+      "translation": "Herkes projeye katkıda bulunabilir.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "contributes",
+        "pastSimple": "contributed",
+        "pastParticiple": "contributed"
+      }
     },
     {
       "id": "en-b1-030",
@@ -372,46 +396,49 @@
     },
     {
       "id": "en-b1-031",
-      "word": "opportunity",
-      "meaning": "fırsat",
-      "example": "This course is a good opportunity to practice.",
-      "translation": "Bu kurs pratik yapmak için iyi bir fırsat.",
-      "partOfSpeech": "noun",
-      "category": "education",
-      "countability": "countable",
-      "pluralForm": "opportunities"
+      "word": "convince",
+      "meaning": "ikna etmek",
+      "example": "She convinced me to join the course.",
+      "translation": "Kursa katılmam için beni ikna etti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "convinces",
+        "pastSimple": "convinced",
+        "pastParticiple": "convinced"
+      }
     },
     {
       "id": "en-b1-032",
-      "word": "organize",
-      "meaning": "düzenlemek; organize etmek",
-      "example": "They organized a meeting for Friday.",
-      "translation": "Cuma günü için bir toplantı düzenlediler.",
+      "word": "damage",
+      "meaning": "zarar vermek; hasar",
+      "example": "The storm damaged several houses.",
+      "translation": "Fırtına birkaç eve zarar verdi.",
       "partOfSpeech": "verb",
-      "category": "work",
+      "category": "nature",
       "verbForms": {
-        "thirdPersonSingular": "organizes",
-        "pastSimple": "organized",
-        "pastParticiple": "organized"
+        "thirdPersonSingular": "damages",
+        "pastSimple": "damaged",
+        "pastParticiple": "damaged"
       }
     },
     {
       "id": "en-b1-033",
-      "word": "patient",
-      "meaning": "sabırlı",
-      "example": "You need to be patient when learning grammar.",
-      "translation": "Dil bilgisi öğrenirken sabırlı olmalısın.",
-      "partOfSpeech": "adjective",
-      "category": "feelings"
+      "word": "despite",
+      "meaning": "-e rağmen",
+      "example": "Despite the traffic, we arrived on time.",
+      "translation": "Trafiğe rağmen zamanında vardık.",
+      "partOfSpeech": "preposition",
+      "category": "communication"
     },
     {
       "id": "en-b1-034",
-      "word": "perhaps",
-      "meaning": "belki",
-      "example": "Perhaps we can discuss this tomorrow.",
-      "translation": "Belki bunu yarın konuşabiliriz.",
-      "partOfSpeech": "adverb",
-      "category": "communication"
+      "word": "disappointed",
+      "meaning": "hayal kırıklığına uğramış",
+      "example": "He was disappointed with the final result.",
+      "translation": "Sonuçtan hayal kırıklığına uğradı.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
     },
     {
       "id": "en-b1-035",
@@ -486,16 +513,16 @@
     },
     {
       "id": "en-b1-041",
-      "word": "suggest",
-      "meaning": "önermek",
-      "example": "I suggest taking notes during the lesson.",
-      "translation": "Ders sırasında not almanı öneriyorum.",
+      "word": "discover",
+      "meaning": "keşfetmek; ortaya çıkarmak",
+      "example": "Scientists continue to discover new information.",
+      "translation": "Bilim insanları yeni bilgiler keşfetmeye devam ediyor.",
       "partOfSpeech": "verb",
-      "category": "communication",
+      "category": "education",
       "verbForms": {
-        "thirdPersonSingular": "suggests",
-        "pastSimple": "suggested",
-        "pastParticiple": "suggested"
+        "thirdPersonSingular": "discovers",
+        "pastSimple": "discovered",
+        "pastParticiple": "discovered"
       }
     },
     {
