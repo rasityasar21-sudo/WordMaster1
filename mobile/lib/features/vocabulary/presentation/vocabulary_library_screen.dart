@@ -57,7 +57,6 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     final attempts = states.fold<int>(0, (sum, state) => sum + state.correctCount + state.againCount);
     final again = states.fold<int>(0, (sum, state) => sum + state.againCount);
     final due = states.where((state) => state.isDueAt(DateTime.now())).length;
-    final reviewed = states.where((state) => state.lastReviewedAt != null).map((state) => state.lastReviewedAt!).toList()..sort((a, b) => b.compareTo(a));
     final nextReview = states.map((state) => state.dueAt).whereType<DateTime>().toList()..sort();
     final dueLabel = due > 0 ? '$due anlam tekrar bekliyor' : nextReview.isNotEmpty ? 'Sonraki tekrar: ${nextReview.first.day.toString().padLeft(2, '0')}.${nextReview.first.month.toString().padLeft(2, '0')}.${nextReview.first.year}' : 'Tekrar tarihi yok';
     return '$attempts değerlendirme • $again tekrar yanıtı • $dueLabel';
