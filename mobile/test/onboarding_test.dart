@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/main.dart';
+import 'package:wordmaster/data/user_settings_repository.dart';
 
 void main() {
   testWidgets('onboarding starts with learning language selection',
@@ -24,6 +25,34 @@ void main() {
     expect(find.text('Mevcut seviyen nedir?'), findsOneWidget);
     expect(find.text('A1'), findsOneWidget);
     expect(find.text('C2'), findsOneWidget);
+  });
+
+  testWidgets('onboarding saves the selected learner preferences',
+      (tester) async {
+    final settingsRepository = InMemoryUserSettingsRepository();
+
+    await tester.pumpWidget(
+      WordMasterApp(settingsRepository: settingsRepository),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('English'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('A1'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('20 dakika'));
+    await tester.tap(find.text('Öğrenmeye başla'));
+    await tester.pumpAndSettle();
+
+    final saved = await settingsRepository.load();
+    expect(saved?.learningLanguageCode, 'en');
+    expect(saved?.level, 'A1');
+    expect(saved?.dailyGoalMinutes, 20);
+    expect(find.text('Öğrenme alanın'), findsNothing);
   });
 
   testWidgets('learner can reveal a word meaning and continue',
