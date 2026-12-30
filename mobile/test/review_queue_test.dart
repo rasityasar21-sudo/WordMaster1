@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/learning_engine.dart';
+import 'package:wordmaster/main.dart';
+import 'package:wordmaster/progress_repository.dart';
+
+void main() {
+  testWidgets('review queue shows only due words from available content',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    final now = DateTime.now();
+
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        dueAt: now.subtract(const Duration(minutes: 5)),
+        lastReviewedAt: now.subtract(const Duration(days: 1)),
+      ),
+    );
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'not-in-current-course',
+        dueAt: now.subtract(const Duration(minutes: 5)),
+        lastReviewedAt: now.subtract(const Duration(days: 1)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningHomeScreen(
+          language: const LearningLanguage(
+            code: 'en',
+            nativeName: 'English',
+            englishName: 'English',
+            textDirection: TextDirection.ltr,
+          ),
+          level: 'A1',
+          dailyGoal: 10,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Zamanı gelen tekrarlar (1)'), findsOneWidget);
+
+    await tester.tap(find.text('Zamanı gelen tekrarlar (1)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kelime tekrarı'), findsOneWidget);
+    expect(find.text('apple'), findsOneWidget);
+  });
+}
