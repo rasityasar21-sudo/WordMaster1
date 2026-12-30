@@ -4,6 +4,68 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_engine.dart';
 
+class DailyLearningStats {
+  const DailyLearningStats({
+    this.vocabularyWordsReviewed = 0,
+    this.vocabularyKnown = 0,
+    this.grammarQuestionsAnswered = 0,
+    this.grammarCorrectAnswers = 0,
+    this.vocabularySessionsCompleted = 0,
+    this.grammarLessonsCompleted = 0,
+  });
+
+  final int vocabularyWordsReviewed;
+  final int vocabularyKnown;
+  final int grammarQuestionsAnswered;
+  final int grammarCorrectAnswers;
+  final int vocabularySessionsCompleted;
+  final int grammarLessonsCompleted;
+
+  double get grammarAccuracy => grammarQuestionsAnswered == 0
+      ? 0
+      : grammarCorrectAnswers / grammarQuestionsAnswered;
+
+  Map<String, Object?> toJson() => {
+        'vocabularyWordsReviewed': vocabularyWordsReviewed,
+        'vocabularyKnown': vocabularyKnown,
+        'grammarQuestionsAnswered': grammarQuestionsAnswered,
+        'grammarCorrectAnswers': grammarCorrectAnswers,
+        'vocabularySessionsCompleted': vocabularySessionsCompleted,
+        'grammarLessonsCompleted': grammarLessonsCompleted,
+      };
+
+  factory DailyLearningStats.fromJson(Map<String, dynamic> json) =>
+      DailyLearningStats(
+        vocabularyWordsReviewed: json['vocabularyWordsReviewed'] as int? ?? 0,
+        vocabularyKnown: json['vocabularyKnown'] as int? ?? 0,
+        grammarQuestionsAnswered: json['grammarQuestionsAnswered'] as int? ?? 0,
+        grammarCorrectAnswers: json['grammarCorrectAnswers'] as int? ?? 0,
+        vocabularySessionsCompleted: json['vocabularySessionsCompleted'] as int? ?? 0,
+        grammarLessonsCompleted: json['grammarLessonsCompleted'] as int? ?? 0,
+      );
+
+  DailyLearningStats add({
+    required LearningActivityType activity,
+    required int itemsCompleted,
+    required int correctAnswers,
+  }) {
+    final isGrammar = activity == LearningActivityType.grammarLesson;
+    return DailyLearningStats(
+      vocabularyWordsReviewed: vocabularyWordsReviewed +
+          (isGrammar ? 0 : itemsCompleted),
+      vocabularyKnown: vocabularyKnown + (isGrammar ? 0 : correctAnswers),
+      grammarQuestionsAnswered: grammarQuestionsAnswered +
+          (isGrammar ? itemsCompleted : 0),
+      grammarCorrectAnswers: grammarCorrectAnswers +
+          (isGrammar ? correctAnswers : 0),
+      vocabularySessionsCompleted: vocabularySessionsCompleted +
+          (isGrammar ? 0 : 1),
+      grammarLessonsCompleted: grammarLessonsCompleted +
+          (isGrammar ? 1 : 0),
+    );
+  }
+}
+
 class LearnerProgress {
   const LearnerProgress({
     this.totalXp = 0,
@@ -14,6 +76,8 @@ class LearnerProgress {
     this.completedActivityKeys = const {},
     this.dailyStudySeconds = const {},
     this.recordedStudySessionIds = const {},
+    this.dailyLearningStats = const {},
+    this.recordedLearningSessionIds = const {},
   });
 
   final int totalXp;
@@ -24,6 +88,13 @@ class LearnerProgress {
   final Set<String> completedActivityKeys;
   final Map<String, int> dailyStudySeconds;
   final Set<String> recordedStudySessionIds;
+  final Map<String, DailyLearningStats> dailyLearningStats;
+  final Set<String> recordedLearningSessionIds;
+
+  DailyLearningStats statsFor(DateTime date) {
+    final key = _dateKey(date);
+    return dailyLearningStats[key] ?? const DailyLearningStats();
+  }
 
   int studySecondsFor(DateTime date) {
     final key = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
@@ -45,6 +116,8 @@ class LearnerProgress {
         'completedActivityKeys': completedActivityKeys.toList(),
         'dailyStudySeconds': dailyStudySeconds,
         'recordedStudySessionIds': recordedStudySessionIds.toList(),
+        'dailyLearningStats': dailyLearningStats.map((key, value) => MapEntry(key, value.toJson())),
+        'recordedLearningSessionIds': recordedLearningSessionIds.toList(),
       };
 
   factory LearnerProgress.fromJson(Map<String, dynamic> json) {
@@ -73,6 +146,13 @@ class LearnerProgress {
           (json['recordedStudySessionIds'] as List<dynamic>? ?? const [])
               .map((value) => value as String)
               .toSet(),
+      dailyLearningStats: (json['dailyLearningStats'] as Map<String, dynamic>? ?? const {}).map(
+        (key, value) => MapEntry(key, DailyLearningStats.fromJson(value as Map<String, dynamic>)),
+      ),
+      recordedLearningSessionIds:
+          (json['recordedLearningSessionIds'] as List<dynamic>? ?? const [])
+              .map((value) => value as String)
+              .toSet(),
     );
   }
 }
@@ -97,6 +177,14 @@ abstract interface class ProgressRepository {
   Future<LearnerProgress> recordStudyDuration({
     required String sessionId,
     required Duration duration,
+    required DateTime completedAt,
+  });
+
+  Future<LearnerProgress> recordLearningResult({
+    required String sessionId,
+    required LearningActivityType activity,
+    required int itemsCompleted,
+    required int correctAnswers,
     required DateTime completedAt,
   });
 
@@ -139,6 +227,8 @@ class InMemoryProgressRepository implements ProgressRepository {
       completedActivityKeys: _progress.completedActivityKeys,
       dailyStudySeconds: _progress.dailyStudySeconds,
       recordedStudySessionIds: _progress.recordedStudySessionIds,
+      dailyLearningStats: _progress.dailyLearningStats,
+      recordedLearningSessionIds: _progress.recordedLearningSessionIds,
     );
     await persist();
   }
@@ -165,6 +255,48 @@ class InMemoryProgressRepository implements ProgressRepository {
         dayKey: (_progress.dailyStudySeconds[dayKey] ?? 0) + seconds,
       },
       recordedStudySessionIds: {..._progress.recordedStudySessionIds, sessionId},
+      dailyLearningStats: _progress.dailyLearningStats,
+      recordedLearningSessionIds: _progress.recordedLearningSessionIds,
+    );
+    await persist();
+    return _progress;
+  }
+
+  @override
+  Future<LearnerProgress> recordLearningResult({
+    required String sessionId,
+    required LearningActivityType activity,
+    required int itemsCompleted,
+    required int correctAnswers,
+    required DateTime completedAt,
+  }) async {
+    if (_progress.recordedLearningSessionIds.contains(sessionId)) return _progress;
+    final itemCount = itemsCompleted < 0 ? 0 : itemsCompleted;
+    final correctCount = correctAnswers.clamp(0, itemCount).toInt();
+    final dayKey = _dateKey(completedAt);
+    final current = _progress.dailyLearningStats[dayKey] ??
+        const DailyLearningStats();
+    _progress = LearnerProgress(
+      totalXp: _progress.totalXp,
+      currentStreak: _progress.currentStreak,
+      longestStreak: _progress.longestStreak,
+      lastStudyDate: _progress.lastStudyDate,
+      reviewStates: _progress.reviewStates,
+      completedActivityKeys: _progress.completedActivityKeys,
+      dailyStudySeconds: _progress.dailyStudySeconds,
+      recordedStudySessionIds: _progress.recordedStudySessionIds,
+      dailyLearningStats: {
+        ..._progress.dailyLearningStats,
+        dayKey: current.add(
+          activity: activity,
+          itemsCompleted: itemCount,
+          correctAnswers: correctCount,
+        ),
+      },
+      recordedLearningSessionIds: {
+        ..._progress.recordedLearningSessionIds,
+        sessionId,
+      },
     );
     await persist();
     return _progress;
@@ -229,6 +361,8 @@ class InMemoryProgressRepository implements ProgressRepository {
       },
       dailyStudySeconds: _progress.dailyStudySeconds,
       recordedStudySessionIds: _progress.recordedStudySessionIds,
+      dailyLearningStats: _progress.dailyLearningStats,
+      recordedLearningSessionIds: _progress.recordedLearningSessionIds,
     );
     await persist();
 
