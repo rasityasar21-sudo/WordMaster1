@@ -36,6 +36,9 @@ class StudyWord {
     required this.translation,
     required this.partOfSpeech,
     this.category = 'uncategorized',
+    this.countability,
+    this.pluralForm,
+    this.verbForms = const {},
   });
 
   final String id;
@@ -45,6 +48,9 @@ class StudyWord {
   final String translation;
   final String partOfSpeech;
   final String category;
+  final String? countability;
+  final String? pluralForm;
+  final Map<String, String> verbForms;
 
   factory StudyWord.fromJson(Map<String, dynamic> json) {
     return StudyWord(
@@ -55,6 +61,10 @@ class StudyWord {
       translation: json['translation'] as String,
       partOfSpeech: json['partOfSpeech'] as String,
       category: json['category'] as String? ?? 'uncategorized',
+      countability: json['countability'] as String?,
+      pluralForm: json['pluralForm'] as String?,
+      verbForms: (json['verbForms'] as Map<String, dynamic>? ?? const {})
+          .map((key, value) => MapEntry(key, value as String)),
     );
   }
 }
