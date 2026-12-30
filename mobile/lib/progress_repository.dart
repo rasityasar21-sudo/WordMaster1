@@ -150,7 +150,7 @@ class InMemoryProgressRepository implements ProgressRepository {
     required DateTime completedAt,
   }) async {
     if (_progress.recordedStudySessionIds.contains(sessionId)) return _progress;
-    final seconds = duration.inSeconds.clamp(0, 24 * 60 * 60);
+    final seconds = duration.inSeconds.clamp(0, 24 * 60 * 60).toInt();
     if (seconds <= 0) return _progress;
     final dayKey = '\${completedAt.year.toString().padLeft(4, '0')}-\${completedAt.month.toString().padLeft(2, '0')}-\${completedAt.day.toString().padLeft(2, '0')}';
     _progress = LearnerProgress(
