@@ -699,8 +699,18 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     LearnerProgress progress,
   ) async {
     final now = DateTime.now();
-    final availableStates = words
-        .map((word) => progress.reviewStates[word.id])
+    // A vocabulary entry may contain several meanings, each tracked with
+    // its own review ID. Build the queue from the same IDs used by the
+    // vocabulary session so multi-sense words are never silently skipped.
+    final reviewIdsByWord = <String, Set<String>>{
+      for (final word in words)
+        word.id: word.senses.isEmpty
+            ? {word.id}
+            : word.senses.map((sense) => sense.id).toSet(),
+    };
+    final availableStates = reviewIdsByWord.values
+        .expand((ids) => ids)
+        .map((id) => progress.reviewStates[id])
         .whereType<WordReviewState>()
         .toList(growable: false);
     final totalDueInCatalogue =
@@ -711,7 +721,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       limit: 20,
     );
     final dueIds = plannedStates.map((state) => state.wordId).toSet();
-    final dueWords = words.where((word) => dueIds.contains(word.id)).toList();
+    final dueWords = words
+        .where((word) =>
+            reviewIdsByWord[word.id]!.any(dueIds.contains))
+        .toList(growable: false);
 
     if (dueWords.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
