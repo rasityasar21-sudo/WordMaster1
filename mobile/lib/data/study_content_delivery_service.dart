@@ -97,7 +97,7 @@ List<StudyWord> _decodeWords(Map<String, dynamic> payload) {
 
 /// Uses published remote content when valid and falls back to bundled assets.
 class StudyContentDeliveryService {
-  const StudyContentDeliveryService({
+  StudyContentDeliveryService({
     required StudyContentRepository bundledRepository,
     RemoteStudyContentSource? remoteSource,
     StudyContentPackCache? cache,
