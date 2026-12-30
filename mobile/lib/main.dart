@@ -28,6 +28,7 @@ import 'features/grammar/presentation/grammar_lesson_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
 import 'features/vocabulary/presentation/vocabulary_library_screen.dart';
+import 'features/ai/presentation/ai_tutor_screen.dart';
 
 export 'models/study_content.dart';
 export 'features/learning/presentation/vocabulary_session_screen.dart';
@@ -1504,6 +1505,52 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           onPressed: () => _openVocabularyLibrary(words),
                           icon: const Icon(Icons.manage_search),
                           label: const Text('Kelimeleri keşfet'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.auto_awesome_rounded),
+                          SizedBox(width: 9),
+                          Text(
+                            'AI İngilizce koçu',
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(widget.authRepository == null
+                          ? 'AI koçunu açmak için Supabase ve sunucu ayarları gereklidir.'
+                          : 'Kelime açıklaması, doğal örnekler ve seviyene uygun mini alıştırmalar.'),
+                      const SizedBox(height: 14),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.tonalIcon(
+                          onPressed: widget.authRepository == null
+                              ? null
+                              : () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => AiTutorScreen(
+                                        client: Supabase.instance.client,
+                                      ),
+                                    ),
+                                  ),
+                          icon: const Icon(Icons.auto_awesome),
+                          label: const Text('AI koçunu aç'),
                         ),
                       ),
                     ],
