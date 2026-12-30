@@ -81,6 +81,29 @@ class StudyContentRepository {
           issues.add('Word at index $index is missing $field.');
         }
       }
+      final partOfSpeech = item['partOfSpeech'];
+      final countability = item['countability'];
+      final pluralForm = item['pluralForm'];
+      final verbForms = item['verbForms'];
+      if (countability != null &&
+          !{'countable', 'uncountable', 'context_dependent', 'plural_only'}
+              .contains(countability)) {
+        issues.add('Word at index $index has unsupported countability: $countability.');
+      }
+      if (pluralForm != null &&
+          (pluralForm is! String || pluralForm.trim().isEmpty)) {
+        issues.add('Word at index $index has invalid pluralForm.');
+      }
+      if (partOfSpeech == 'verb' && verbForms != null) {
+        if (verbForms is! Map ||
+            !const ['thirdPersonSingular', 'pastSimple', 'pastParticiple']
+                .every((key) => verbForms[key] is String &&
+                    (verbForms[key] as String).trim().isNotEmpty)) {
+          issues.add('Word at index $index has incomplete verbForms.');
+        }
+      } else if (verbForms != null && partOfSpeech != 'verb') {
+        issues.add('Word at index $index has verbForms but is not a verb.');
+      }
       final category = item['category'];
       if (category is String &&
           category.trim().isNotEmpty &&
