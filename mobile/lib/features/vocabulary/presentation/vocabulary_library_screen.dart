@@ -86,6 +86,37 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     await _loadReviewHistory();
   }
 
+  Future<void> _startDueSession() async {
+    final dueStates = ReviewQueuePlanner.selectDue(
+      states: _reviewStates.values,
+      now: DateTime.now(),
+      limit: 20,
+    );
+    final dueIds = dueStates.map((state) => state.wordId).toSet();
+    final dueWords = widget.words.where((word) {
+      return dueIds.contains(word.id) ||
+          word.senses.any((sense) => dueIds.contains(sense.id));
+    }).toList(growable: false);
+    if (dueWords.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: dueWords,
+          repository: widget.repository,
+          activityId: 'scheduled_review_${DateTime.now().microsecondsSinceEpoch}',
+          activityType: LearningActivityType.vocabularyReview,
+        ),
+      ),
+    );
+    await _loadReviewHistory();
+  }
+
+  int get _dueReviewCount => ReviewQueuePlanner.selectDue(
+        states: _reviewStates.values,
+        now: DateTime.now(),
+        limit: 20,
+      ).length;
+
   Future<void> _toggleFavorite(StudyWord word) async {
     final next = Set<String>.from(_favoriteIds);
     if (!next.add(word.id)) next.remove(word.id);
@@ -242,6 +273,18 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                   onPressed: _startFavoriteSession,
                   icon: const Icon(Icons.play_arrow_rounded),
                   label: Text('Favorilerimle çalış (${_favoriteIds.length})'),
+                ),
+              ),
+            ),
+          if (_dueReviewCount > 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.tonalIcon(
+                  onPressed: _startDueSession,
+                  icon: const Icon(Icons.event_repeat_rounded),
+                  label: Text('Tekrar zamanı gelenleri çalış ($_dueReviewCount)'),
                 ),
               ),
             ),
