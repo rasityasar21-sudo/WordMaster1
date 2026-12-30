@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../learning_engine.dart';
-import '../../progress_repository.dart';
-import '../../models/study_content.dart';
-import '../../shared/widgets/result_metric.dart';
+import '../../../learning_engine.dart';
+import '../../../progress_repository.dart';
+import '../../../models/study_content.dart';
+import '../../../shared/widgets/result_metric.dart';
 
 class VocabularySessionScreen extends StatefulWidget {
   const VocabularySessionScreen({
