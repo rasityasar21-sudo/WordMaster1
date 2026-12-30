@@ -67,3 +67,13 @@ The vocabulary session screen is exported from `main.dart` temporarily to preser
 - Onboarding restores saved choices on launch and saves validated selections before entering the learning home.
 - Invalid or unreadable stored settings fall back to the onboarding defaults instead of blocking startup.
 - The daily target is currently persisted as a preference; actual elapsed study-time measurement and daily-goal completion are not implemented yet.
+
+## Daily study-time tracking
+
+- Vocabulary and grammar sessions use a shared `StudySessionClock` based on a monotonic stopwatch.
+- The clock pauses when the app leaves the resumed lifecycle state, so background time is not counted as study time.
+- Completed sessions record active elapsed seconds against the device's local calendar date through `ProgressRepository.recordStudyDuration`.
+- Session IDs make duration writes idempotent if a completion flow retries after a storage or XP error.
+- Daily totals are stored in `LearnerProgress` and shown against the learner's saved daily-minute target on the home screen.
+- The current implementation records time when a session reaches its completion flow. Abandoned sessions are not yet flushed to storage.
+- This is active screen time, not proof of attention; it should be presented as an estimate rather than a precise measure of learning.
