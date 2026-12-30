@@ -469,7 +469,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
     setState(() => _progressFuture = widget.repository.load());
   }
 
-  Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot) {
+  Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot, int dueCount) {
     if (snapshot.hasError) {
       return Card(
         elevation: 0,
@@ -547,7 +547,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                 const Spacer(),
                 const Icon(Icons.replay_circle_filled_outlined),
                 const SizedBox(width: 6),
-                Text('Tekrar: ${progress.dueReviewCount}'),
+                Text('Tekrar: $dueCount'),
               ],
             ),
           ],
@@ -603,7 +603,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                         }).length;
                   return Column(
                     children: [
-                      _progressCard(progressSnapshot),
+                      _progressCard(progressSnapshot, dueCount),
                       const SizedBox(height: 10),
                       SizedBox(
                         width: double.infinity,
