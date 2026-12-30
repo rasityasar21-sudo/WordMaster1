@@ -27,6 +27,32 @@ class LearningLanguage {
   }
 }
 
+class StudyWordSense {
+  const StudyWordSense({
+    required this.id,
+    required this.meaning,
+    required this.partOfSpeech,
+    required this.example,
+    required this.translation,
+  });
+
+  final String id;
+  final String meaning;
+  final String partOfSpeech;
+  final String example;
+  final String translation;
+
+  factory StudyWordSense.fromJson(Map<String, dynamic> json) {
+    return StudyWordSense(
+      id: json['id'] as String,
+      meaning: json['meaning'] as String,
+      partOfSpeech: json['partOfSpeech'] as String,
+      example: json['example'] as String,
+      translation: json['translation'] as String,
+    );
+  }
+}
+
 class StudyWord {
   const StudyWord({
     required this.id,
@@ -39,6 +65,7 @@ class StudyWord {
     this.countability,
     this.pluralForm,
     this.verbForms = const {},
+    this.senses = const [],
   });
 
   final String id;
@@ -51,6 +78,7 @@ class StudyWord {
   final String? countability;
   final String? pluralForm;
   final Map<String, String> verbForms;
+  final List<StudyWordSense> senses;
 
   factory StudyWord.fromJson(Map<String, dynamic> json) {
     return StudyWord(
@@ -65,6 +93,9 @@ class StudyWord {
       pluralForm: json['pluralForm'] as String?,
       verbForms: (json['verbForms'] as Map<String, dynamic>? ?? const {})
           .map((key, value) => MapEntry(key, value as String)),
+      senses: (json['senses'] as List<dynamic>? ?? const [])
+          .map((item) => StudyWordSense.fromJson(item as Map<String, dynamic>))
+          .toList(growable: false),
     );
   }
 }
