@@ -46,7 +46,10 @@ void main() {
 
     expect(find.text('Zamanı gelen tekrarlar (1)'), findsOneWidget);
 
-    await tester.tap(find.text('Zamanı gelen tekrarlar (1)'));
+    final reviewAction = find.text('Zamanı gelen tekrarlar (1)');
+    await tester.ensureVisible(reviewAction);
+    await tester.pumpAndSettle();
+    await tester.tap(reviewAction);
     await tester.pumpAndSettle();
 
     expect(find.text('Kelime tekrarı'), findsOneWidget);
