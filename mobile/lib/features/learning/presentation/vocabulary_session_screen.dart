@@ -1,0 +1,329 @@
+import 'package:flutter/material.dart';
+
+import '../../learning_engine.dart';
+import '../../progress_repository.dart';
+import '../../models/study_content.dart';
+import '../../shared/widgets/result_metric.dart';
+
+class VocabularySessionScreen extends StatefulWidget {
+  const VocabularySessionScreen({
+    super.key,
+    required this.words,
+    required this.repository,
+    required this.activityId,
+    this.activityType = LearningActivityType.vocabularyLesson,
+  });
+
+  final List<StudyWord> words;
+  final ProgressRepository repository;
+  final String activityId;
+  final LearningActivityType activityType;
+
+  @override
+  State<VocabularySessionScreen> createState() =>
+      _VocabularySessionScreenState();
+}
+
+class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
+  int _index = 0;
+  int _knownCount = 0;
+  int _againCount = 0;
+  int _earnedXp = 0;
+  bool _showMeaning = false;
+  bool _finished = false;
+  bool _isSaving = false;
+  bool _isLoading = true;
+  bool _alreadyRewarded = false;
+  bool _currentReviewSaved = false;
+  int _totalXp = 0;
+  int _currentStreak = 0;
+  final Map<String, WordReviewState> _reviewStates = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProgress();
+  }
+
+  Future<void> _loadProgress() async {
+    final progress = await widget.repository.load();
+    if (!mounted) return;
+    setState(() {
+      _reviewStates.addAll(progress.reviewStates);
+      _totalXp = progress.totalXp;
+      _currentStreak = progress.currentStreak;
+      _isLoading = false;
+    });
+  }
+
+  Future<void> _answer(ReviewRating rating) async {
+    if (_isSaving || _isLoading) return;
+    setState(() => _isSaving = true);
+
+    try {
+      final word = widget.words[_index];
+
+      // If saving the activity completion previously failed, do not apply
+      // the same review rating twice when the learner retries.
+      if (!_currentReviewSaved) {
+        final previous = _reviewStates[word.id] ??
+            WordReviewState(wordId: word.id);
+        final nextReview = previous.review(rating, DateTime.now());
+        await widget.repository.saveWordReview(nextReview);
+        _reviewStates[word.id] = nextReview;
+        _currentReviewSaved = true;
+
+        if (rating == ReviewRating.again) {
+          _againCount++;
+        } else {
+          _knownCount++;
+        }
+      }
+
+      if (_index == widget.words.length - 1) {
+        final completion = await widget.repository.completeActivity(
+          activity: widget.activityType,
+          activityId: widget.activityId,
+          completedAt: DateTime.now(),
+        );
+        if (!mounted) return;
+        setState(() {
+          _earnedXp = completion.xpAwarded;
+          _alreadyRewarded = completion.alreadyRewarded;
+          _totalXp = completion.progress.totalXp;
+          _currentStreak = completion.progress.currentStreak;
+          _finished = true;
+          _isSaving = false;
+        });
+      } else {
+        if (!mounted) return;
+        setState(() {
+          _index++;
+          _showMeaning = false;
+          _currentReviewSaved = false;
+          _isSaving = false;
+        });
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isSaving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'İlerleme kaydedilemedi. İnternet gerekmiyor; depolama alanını '
+            'kontrol edip tekrar deneyebilirsin.',
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_finished) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Çalışma tamamlandı')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.emoji_events_rounded, size: 64),
+                const SizedBox(height: 18),
+                const Text(
+                  'Harika, oturumu tamamladın!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '${widget.words.length} kelimeyi gözden geçirdin.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 18),
+                Card(
+                  elevation: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        ResultMetric(
+                          label: 'Bildim',
+                          value: '$_knownCount',
+                          icon: Icons.check_circle_outline,
+                        ),
+                        _ResultMetric(
+                          label: 'Tekrar',
+                          value: '$_againCount',
+                          icon: Icons.replay_rounded,
+                        ),
+                        _ResultMetric(
+                          label: 'Kazanılan XP',
+                          value: '+$_earnedXp',
+                          icon: Icons.bolt_rounded,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text('Toplam XP: $_totalXp  •  Günlük seri: $_currentStreak gün'),
+                if (_alreadyRewarded)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: Text(
+                      'Bu ders için bugünkü XP ödülünü daha önce aldın.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                const SizedBox(height: 22),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Ana ekrana dön'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final word = widget.words[_index];
+    final progress = (_index + 1) / widget.words.length;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.activityType == LearningActivityType.vocabularyReview
+            ? 'Kelime tekrarı'
+            : 'Kelime çalışması'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(22),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'KELİME ${_index + 1} / ${widget.words.length}',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1,
+              ),
+            ),
+            const SizedBox(height: 12),
+            LinearProgressIndicator(value: progress),
+            const Spacer(),
+            Card(
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 34,
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      word.partOfSpeech.toUpperCase(),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      word.word,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    if (_showMeaning) ...[
+                      Text(
+                        word.meaning,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Text(
+                        word.example,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        word.translation,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ] else
+                      const Text(
+                        'Anlamını hatırlamaya çalış.',
+                        textAlign: TextAlign.center,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const Spacer(),
+            if (!_showMeaning)
+              FilledButton(
+                onPressed: () => setState(() => _showMeaning = true),
+                child: const Padding(
+                  padding: EdgeInsets.all(14),
+                  child: Text('Anlamı göster'),
+                ),
+              )
+            else ...[
+              OutlinedButton.icon(
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.again),
+                icon: const Icon(Icons.replay_rounded),
+                label: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Tekrar etmeliyim'),
+                ),
+              ),
+              const SizedBox(height: 7),
+              OutlinedButton(
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.hard),
+                child: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Zor hatırladım'),
+                ),
+              ),
+              const SizedBox(height: 7),
+              FilledButton(
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.good),
+                child: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Hatırladım'),
+                ),
+              ),
+              const SizedBox(height: 7),
+              FilledButton.tonal(
+                onPressed: _isSaving ? null : () => _answer(ReviewRating.easy),
+                child: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Çok kolaydı'),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
