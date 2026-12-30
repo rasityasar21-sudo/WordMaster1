@@ -176,6 +176,79 @@ void main() {
     });
   });
 
+
+  group('WordMasteryAssessment', () {
+    test('keeps unseen words separate from low mastery', () {
+      final result = WordMasteryAssessment.fromState(
+        const WordReviewState(wordId: 'unseen'),
+      );
+
+      expect(result.level, WordMasteryLevel.newWord);
+      expect(result.score, 0);
+      expect(result.isReliable, isFalse);
+    });
+
+    test('does not label a word mastered from a tiny sample', () {
+      final result = WordMasteryAssessment.fromState(
+        const WordReviewState(
+          wordId: 'small-sample',
+          correctCount: 2,
+          repetitions: 2,
+        ),
+      );
+
+      expect(result.level, WordMasteryLevel.developing);
+      expect(result.score, 100);
+      expect(result.isReliable, isFalse);
+    });
+
+    test('recognizes consistent recall after sufficient practice', () {
+      final result = WordMasteryAssessment.fromState(
+        const WordReviewState(
+          wordId: 'well-known',
+          correctCount: 9,
+          againCount: 1,
+          repetitions: 8,
+        ),
+      );
+
+      expect(result.level, WordMasteryLevel.mastered);
+      expect(result.score, 90);
+      expect(result.totalRatings, 10);
+      expect(result.isReliable, isTrue);
+    });
+
+    test('flags repeated difficulty without calling it a permanent trait', () {
+      final result = WordMasteryAssessment.fromState(
+        const WordReviewState(
+          wordId: 'needs-review',
+          correctCount: 2,
+          againCount: 3,
+          repetitions: 0,
+        ),
+      );
+
+      expect(result.level, WordMasteryLevel.needsPractice);
+      expect(result.score, 40);
+      expect(result.isReliable, isTrue);
+    });
+
+    test('uses familiar label for good recall without enough mastery history', () {
+      final result = WordMasteryAssessment.fromState(
+        const WordReviewState(
+          wordId: 'familiar',
+          correctCount: 4,
+          againCount: 1,
+          repetitions: 3,
+        ),
+      );
+
+      expect(result.level, WordMasteryLevel.familiar);
+      expect(result.score, 80);
+    });
+  });
+
+
   group('ReviewQueuePlanner', () {
     final now = DateTime.utc(2026, 12, 30, 12);
 
