@@ -59,7 +59,8 @@ void main() {
     final destination = File(p.join(tempDirectory.path, 'guest.db'));
     await source.writeAsBytes([1, 2, 3]);
     await destination.writeAsBytes([8, 8]);
-    // No completion marker simulates a process interrupted before commit.
+    await File('${destination.path}.legacy_migrated').writeAsString('incomplete');
+    // A partial marker simulates a process interrupted before commit.
     final migrated = await migrator.migrate(
       legacyDatabasePath: source.path,
       guestDatabasePath: destination.path,
