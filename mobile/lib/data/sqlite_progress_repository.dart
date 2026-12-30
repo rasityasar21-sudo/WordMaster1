@@ -447,6 +447,9 @@ class SqliteProgressRepository implements ProgressRepository {
             itemsCompleted: items.toInt(),
             correctAnswers: correct.toInt(),
             completedAt: _dateFromPayload(payload, completedAt),
+            grammarTopicId: payload['grammarTopicId'] is String
+                ? payload['grammarTopicId'] as String
+                : null,
           );
           break;
         case 'activity_completed':
@@ -575,6 +578,7 @@ class SqliteProgressRepository implements ProgressRepository {
     required int itemsCompleted,
     required int correctAnswers,
     required DateTime completedAt,
+    String? grammarTopicId,
   }) async {
     return _serializeWrite(() async {
     final before = await _delegate.load();
@@ -582,7 +586,7 @@ class SqliteProgressRepository implements ProgressRepository {
       final result = await _delegate.recordLearningResult(
         sessionId: sessionId, activity: activity,
         itemsCompleted: itemsCompleted, correctAnswers: correctAnswers,
-        completedAt: completedAt,
+        completedAt: completedAt, grammarTopicId: grammarTopicId,
       );
       if (!before.recordedLearningSessionIds.contains(sessionId) &&
           result.recordedLearningSessionIds.contains(sessionId)) {
@@ -591,6 +595,8 @@ class SqliteProgressRepository implements ProgressRepository {
           'activity': activity.name,
           'itemsCompleted': itemsCompleted,
           'correctAnswers': correctAnswers,
+          if (grammarTopicId != null && grammarTopicId.trim().isNotEmpty)
+            'grammarTopicId': grammarTopicId.trim(),
           'completedAt': completedAt.toUtc().toIso8601String(),
           'localDateKey': _localDayKey(completedAt),
         });
