@@ -77,3 +77,13 @@ The vocabulary session screen is exported from `main.dart` temporarily to preser
 - Daily totals are stored in `LearnerProgress` and shown against the learner's saved daily-minute target on the home screen.
 - The current implementation records time when a session reaches its completion flow. Abandoned sessions are not yet flushed to storage.
 - This is active screen time, not proof of attention; it should be presented as an estimate rather than a precise measure of learning.
+
+## Daily learning analytics
+
+- `DailyLearningStats` stores local-calendar-day aggregates for vocabulary reviews and grammar question outcomes.
+- Vocabulary sessions record the number of reviewed words and the learner's self-reported recall ratings; this is not an objective vocabulary mastery score.
+- Grammar sessions record answered questions and correct answers. Accuracy is calculated from these aggregates.
+- Session identifiers make analytics writes idempotent when a completion flow retries.
+- The home dashboard displays today's vocabulary and grammar metrics plus a seven-day study-time chart.
+- Analytics are stored locally with learner progress. Cross-device synchronization, account-level analytics, export, and historical filtering are not implemented yet.
+- The seven-day chart shows tracked active study time; it should not be interpreted as a measure of attention or learning quality.
