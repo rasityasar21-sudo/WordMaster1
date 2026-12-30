@@ -152,25 +152,29 @@ void main() {
       databasePath: p.join(directory.path, 'streak-merge.db'),
     );
     await local.bindToAccount('test-user');
+    final today = DateTime.now();
+    final localDay = DateTime(today.year, today.month, today.day, 12);
     await local.completeActivity(
       activity: LearningActivityType.grammarLesson,
-      activityId: 'local-day-31',
-      completedAt: DateTime(2026, 12, 31, 12),
+      activityId: 'local-today',
+      completedAt: localDay,
     );
 
     final cloud = FakeCloudEvents();
-    for (var day = 29; day <= 30; day++) {
+    for (var offset = 2; offset >= 1; offset--) {
+      final remoteDay = localDay.subtract(Duration(days: offset));
+      final dayKey = '${remoteDay.year.toString().padLeft(4, '0')}-${remoteDay.month.toString().padLeft(2, '0')}-${remoteDay.day.toString().padLeft(2, '0')}';
       final event = ProgressSyncEvent(
-        id: 'remote-completion-$day',
+        id: 'remote-completion-$offset',
         deviceId: 'other-device',
         type: 'activity_completed',
-        occurredAt: DateTime.utc(2026, 12, day, 12),
+        occurredAt: remoteDay.toUtc(),
         payload: {
           'activity': 'grammarLesson',
-          'activityId': 'remote-day-$day',
+          'activityId': 'remote-day-$offset',
           'xpAwarded': XpPolicy.pointsFor(LearningActivityType.grammarLesson),
-          'completedAt': DateTime.utc(2026, 12, day, 12).toIso8601String(),
-          'localDateKey': '2026-12-$day',
+          'completedAt': remoteDay.toIso8601String(),
+          'localDateKey': dayKey,
         },
       );
       cloud.cloudEvents[event.id] = event;
@@ -191,6 +195,7 @@ void main() {
   test('persists an overlap-safe incremental sync cursor', () async {
     final path = p.join(directory.path, 'cursor.db');
     var local = await SqliteProgressRepository.open(databasePath: path);
+    await local.bindToAccount('test-user');
     final cloud = FakeCloudEvents();
     final service = ProgressEventSyncService(
       localRepository: local,
