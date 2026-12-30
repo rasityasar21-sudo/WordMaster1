@@ -45,7 +45,7 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 ## Implementation sequence
 
 1. Complete profile-aware startup and account-safe legacy migration. (Implemented; CI verification pending.)
-2. Add explicit UI for guest-to-account linking with informed consent. A read-only preview, conflict checks, consent-gated transactional import service, and tests are implemented. The remaining work is the user-facing confirmation screen and end-to-end integration with the authenticated account session.
+2. Add explicit UI for guest-to-account linking with informed consent. Implemented: read-only preview, conflict checks, consent-gated transactional import service, authenticated-account ownership checks, account-screen preview/confirmation UI, and profile-session-scoped integration. XP is recalculated by replaying imported events through the same progress rules; the UI currently reports event counts and study time rather than estimating XP.
 3. Add a dedicated account-switch action instead of requiring sign-out first.
 4. Test two accounts and a guest profile on the same installation, including offline events and interrupted uploads.
 
@@ -54,5 +54,6 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 - No profile can read another profile's local snapshot or outbox.
 - Switching accounts never uploads the previous profile's pending events under the new account.
 - Guest progress is never discarded or uploaded without informed user confirmation.
+- Imported guest events are inserted into the authenticated account's local outbox and are uploaded only by that account's normal sync path.
 - Account switching during an active sync cannot change the identity used by that sync.
 - Migration tests prove existing users retain their current progress.
