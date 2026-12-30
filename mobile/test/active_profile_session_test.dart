@@ -112,11 +112,11 @@ void main() {
   });
 
   test('same-profile switch does not reopen or close the repository', () async {
-    final same = await session.switchToUser(
+    final result = await session.switchToUser(
       authUserId: null,
       accountDisplayName: 'Guest',
     );
-    expect(same, same(repository));
+    expect(result, same(repository));
     expect(session.progressRepository, same(repository));
   });
 }
