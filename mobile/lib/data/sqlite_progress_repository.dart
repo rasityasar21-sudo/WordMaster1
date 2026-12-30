@@ -362,7 +362,7 @@ class SqliteProgressRepository implements ProgressRepository {
             activity: activity,
             itemsCompleted: items.toInt(),
             correctAnswers: correct.toInt(),
-            completedAt: DateTime.parse(completedAt).toLocal(),
+            completedAt: _dateFromPayload(payload, completedAt),
           );
           break;
         case 'activity_completed':
@@ -497,6 +497,7 @@ class SqliteProgressRepository implements ProgressRepository {
           'itemsCompleted': itemsCompleted,
           'correctAnswers': correctAnswers,
           'completedAt': completedAt.toUtc().toIso8601String(),
+          'localDateKey': _localDayKey(completedAt),
         });
       }
       return result;
@@ -523,6 +524,7 @@ class SqliteProgressRepository implements ProgressRepository {
           'activityId': activityId,
           'xpAwarded': result.xpAwarded,
           'completedAt': completedAt.toUtc().toIso8601String(),
+          'localDateKey': _localDayKey(completedAt),
         });
       }
       return result;
