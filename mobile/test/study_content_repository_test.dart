@@ -101,6 +101,7 @@ void main() {
           'example': 'This is an apple.',
           'translation': 'Bu bir elmadır.',
           'partOfSpeech': 'noun',
+          'category': 'food_drink',
         },
       ],
     });
@@ -111,4 +112,28 @@ void main() {
     expect(audit.issues.any((issue) => issue.contains('missing meaning')), isTrue);
   });
 
+  test('rejects unknown vocabulary topic categories', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'en-a1-001',
+          'word': 'apple',
+          'meaning': 'elma',
+          'example': 'I eat an apple.',
+          'translation': 'Bir elma yerim.',
+          'partOfSpeech': 'noun',
+          'category': 'random_topic',
+        },
+      ],
+    });
+
+    expect(audit.isPublishable, isFalse);
+    expect(
+      audit.issues.any((issue) => issue.contains('unsupported category')),
+      isTrue,
+    );
+  });
 }
