@@ -412,6 +412,20 @@ void main() {
       expect(plan.newWords, 5);
     });
 
+    test('treats invalid recall rates as unavailable and negative caps as zero', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 15,
+        studiedSeconds: 0,
+        dueReviewCount: 8,
+        unseenWordCount: 10,
+        recallRate: 1.5,
+        maxReviewWords: -3,
+      );
+
+      expect(plan.reviewWords, 0);
+      expect(plan.newWords, 5);
+    });
+
     test('handles short goals and partial minutes conservatively', () {
       final plan = DailyStudyPlan.build(
         dailyGoalMinutes: 5,
