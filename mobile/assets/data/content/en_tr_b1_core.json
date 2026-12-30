@@ -556,6 +556,679 @@
       "translation": "Lütfen bilgilerin doğru olduğundan emin ol.",
       "partOfSpeech": "adjective",
       "category": "education"
+    },
+    {
+      "id": "en-b1-045",
+      "word": "effective",
+      "meaning": "etkili",
+      "example": "This is an effective way to remember new words.",
+      "translation": "Bu, yeni kelimeleri hatırlamanın etkili bir yoludur.",
+      "partOfSpeech": "adjective",
+      "category": "education"
+    },
+    {
+      "id": "en-b1-046",
+      "word": "encourage",
+      "meaning": "teşvik etmek",
+      "example": "Teachers encourage students to ask questions.",
+      "translation": "Öğretmenler öğrencileri soru sormaya teşvik eder.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "encourages",
+        "pastSimple": "encouraged",
+        "pastParticiple": "encouraged"
+      }
+    },
+    {
+      "id": "en-b1-047",
+      "word": "essential",
+      "meaning": "gerekli; temel",
+      "example": "Good communication is essential at work.",
+      "translation": "İyi iletişim iş yerinde gereklidir.",
+      "partOfSpeech": "adjective",
+      "category": "work"
+    },
+    {
+      "id": "en-b1-048",
+      "word": "estimate",
+      "meaning": "tahmin etmek",
+      "example": "Experts estimate that the project will take a year.",
+      "translation": "Uzmanlar projenin bir yıl süreceğini tahmin ediyor.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "estimates",
+        "pastSimple": "estimated",
+        "pastParticiple": "estimated"
+      }
+    },
+    {
+      "id": "en-b1-049",
+      "word": "eventually",
+      "meaning": "sonunda; eninde sonunda",
+      "example": "After several attempts, she eventually succeeded.",
+      "translation": "Birkaç denemeden sonra sonunda başardı.",
+      "partOfSpeech": "adverb",
+      "category": "time"
+    },
+    {
+      "id": "en-b1-050",
+      "word": "examine",
+      "meaning": "incelemek",
+      "example": "The teacher examined the students' answers.",
+      "translation": "Öğretmen öğrencilerin cevaplarını inceledi.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "examines",
+        "pastSimple": "examined",
+        "pastParticiple": "examined"
+      }
+    },
+    {
+      "id": "en-b1-051",
+      "word": "exist",
+      "meaning": "var olmak",
+      "example": "Some animals can exist in very cold conditions.",
+      "translation": "Bazı hayvanlar çok soğuk koşullarda var olabilir.",
+      "partOfSpeech": "verb",
+      "category": "nature",
+      "verbForms": {
+        "thirdPersonSingular": "exists",
+        "pastSimple": "existed",
+        "pastParticiple": "existed"
+      }
+    },
+    {
+      "id": "en-b1-052",
+      "word": "expand",
+      "meaning": "genişletmek; büyümek",
+      "example": "The company plans to expand its services.",
+      "translation": "Şirket hizmetlerini genişletmeyi planlıyor.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "expands",
+        "pastSimple": "expanded",
+        "pastParticiple": "expanded"
+      }
+    },
+    {
+      "id": "en-b1-053",
+      "word": "expect",
+      "meaning": "beklemek; ummak",
+      "example": "We expect the results to arrive tomorrow.",
+      "translation": "Sonuçların yarın gelmesini bekliyoruz.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "expects",
+        "pastSimple": "expected",
+        "pastParticiple": "expected"
+      }
+    },
+    {
+      "id": "en-b1-054",
+      "word": "expert",
+      "meaning": "uzman",
+      "example": "You should ask an expert for reliable information.",
+      "translation": "Güvenilir bilgi için bir uzmana danışmalısın.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "experts"
+    },
+    {
+      "id": "en-b1-055",
+      "word": "express",
+      "meaning": "ifade etmek",
+      "example": "It can be difficult to express your feelings.",
+      "translation": "Duygularını ifade etmek zor olabilir.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "expresses",
+        "pastSimple": "expressed",
+        "pastParticiple": "expressed"
+      }
+    },
+    {
+      "id": "en-b1-056",
+      "word": "focus",
+      "meaning": "odaklanmak",
+      "example": "Try to focus on one task at a time.",
+      "translation": "Her seferinde tek bir göreve odaklanmaya çalış.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "focuses",
+        "pastSimple": "focused",
+        "pastParticiple": "focused"
+      }
+    },
+    {
+      "id": "en-b1-057",
+      "word": "frequent",
+      "meaning": "sık; sık gerçekleşen",
+      "example": "Frequent practice helps improve your pronunciation.",
+      "translation": "Sık pratik yapmak telaffuzunu geliştirmeye yardımcı olur.",
+      "partOfSpeech": "adjective",
+      "category": "time"
+    },
+    {
+      "id": "en-b1-058",
+      "word": "gain",
+      "meaning": "kazanmak; elde etmek",
+      "example": "You can gain confidence through regular practice.",
+      "translation": "Düzenli pratikle özgüven kazanabilirsin.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "gains",
+        "pastSimple": "gained",
+        "pastParticiple": "gained"
+      }
+    },
+    {
+      "id": "en-b1-059",
+      "word": "generous",
+      "meaning": "cömert",
+      "example": "Our neighbor was generous with their time.",
+      "translation": "Komşumuz zamanını paylaşma konusunda cömertti.",
+      "partOfSpeech": "adjective",
+      "category": "people_family"
+    },
+    {
+      "id": "en-b1-060",
+      "word": "identify",
+      "meaning": "tanımlamak; tespit etmek",
+      "example": "Can you identify the main problem?",
+      "translation": "Temel sorunu tespit edebilir misin?",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "identifies",
+        "pastSimple": "identified",
+        "pastParticiple": "identified"
+      }
+    },
+    {
+      "id": "en-b1-061",
+      "word": "imagine",
+      "meaning": "hayal etmek",
+      "example": "Imagine living in a different country.",
+      "translation": "Başka bir ülkede yaşadığını hayal et.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "imagines",
+        "pastSimple": "imagined",
+        "pastParticiple": "imagined"
+      }
+    },
+    {
+      "id": "en-b1-062",
+      "word": "independent",
+      "meaning": "bağımsız",
+      "example": "The course helps learners become more independent.",
+      "translation": "Kurs, öğrencilerin daha bağımsız olmasına yardımcı olur.",
+      "partOfSpeech": "adjective",
+      "category": "education"
+    },
+    {
+      "id": "en-b1-063",
+      "word": "influence",
+      "meaning": "etkilemek",
+      "example": "Friends can influence our decisions.",
+      "translation": "Arkadaşlar kararlarımızı etkileyebilir.",
+      "partOfSpeech": "verb",
+      "category": "people_family",
+      "verbForms": {
+        "thirdPersonSingular": "influences",
+        "pastSimple": "influenced",
+        "pastParticiple": "influenced"
+      }
+    },
+    {
+      "id": "en-b1-064",
+      "word": "injure",
+      "meaning": "yaralamak",
+      "example": "The accident injured two passengers.",
+      "translation": "Kaza iki yolcunun yaralanmasına neden oldu.",
+      "partOfSpeech": "verb",
+      "category": "body_health",
+      "verbForms": {
+        "thirdPersonSingular": "injures",
+        "pastSimple": "injured",
+        "pastParticiple": "injured"
+      }
+    },
+    {
+      "id": "en-b1-065",
+      "word": "insist",
+      "meaning": "ısrar etmek",
+      "example": "He insisted on paying for the meal.",
+      "translation": "Yemeğin parasını ödemekte ısrar etti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "insists",
+        "pastSimple": "insisted",
+        "pastParticiple": "insisted"
+      }
+    },
+    {
+      "id": "en-b1-066",
+      "word": "intend",
+      "meaning": "niyet etmek; amaçlamak",
+      "example": "I intend to finish this course by June.",
+      "translation": "Bu kursu hazirana kadar bitirmeyi amaçlıyorum.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "intends",
+        "pastSimple": "intended",
+        "pastParticiple": "intended"
+      }
+    },
+    {
+      "id": "en-b1-067",
+      "word": "issue",
+      "meaning": "konu; mesele; sorun",
+      "example": "We need to discuss an important issue.",
+      "translation": "Önemli bir konuyu tartışmamız gerekiyor.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "countability": "countable",
+      "pluralForm": "issues"
+    },
+    {
+      "id": "en-b1-068",
+      "word": "lack",
+      "meaning": "eksiklik; yoksunluk",
+      "example": "The report shows a lack of clear information.",
+      "translation": "Rapor, açık bilgi eksikliği olduğunu gösteriyor.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "countability": "countable",
+      "pluralForm": "lacks"
+    },
+    {
+      "id": "en-b1-069",
+      "word": "likely",
+      "meaning": "muhtemel; olası",
+      "example": "It is likely to rain this evening.",
+      "translation": "Bu akşam yağmur yağması muhtemel.",
+      "partOfSpeech": "adjective",
+      "category": "nature"
+    },
+    {
+      "id": "en-b1-070",
+      "word": "maintain",
+      "meaning": "sürdürmek; korumak",
+      "example": "It is important to maintain a regular study routine.",
+      "translation": "Düzenli bir çalışma düzenini sürdürmek önemlidir.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "maintains",
+        "pastSimple": "maintained",
+        "pastParticiple": "maintained"
+      }
+    },
+    {
+      "id": "en-b1-071",
+      "word": "mention",
+      "meaning": "bahsetmek",
+      "example": "She mentioned the new schedule during the meeting.",
+      "translation": "Toplantıda yeni programdan bahsetti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "mentions",
+        "pastSimple": "mentioned",
+        "pastParticiple": "mentioned"
+      }
+    },
+    {
+      "id": "en-b1-072",
+      "word": "method",
+      "meaning": "yöntem",
+      "example": "This method makes grammar easier to understand.",
+      "translation": "Bu yöntem dil bilgisini anlamayı kolaylaştırır.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "methods"
+    },
+    {
+      "id": "en-b1-073",
+      "word": "negative",
+      "meaning": "olumsuz",
+      "example": "Try to avoid negative comments about other people.",
+      "translation": "Diğer insanlar hakkında olumsuz yorumlardan kaçın.",
+      "partOfSpeech": "adjective",
+      "category": "communication"
+    },
+    {
+      "id": "en-b1-074",
+      "word": "obvious",
+      "meaning": "açık; belli",
+      "example": "It was obvious that he needed more time.",
+      "translation": "Daha fazla zamana ihtiyacı olduğu açıktı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-b1-075",
+      "word": "perform",
+      "meaning": "gerçekleştirmek; performans sergilemek",
+      "example": "The team performed well during the presentation.",
+      "translation": "Ekip sunum sırasında iyi performans gösterdi.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "performs",
+        "pastSimple": "performed",
+        "pastParticiple": "performed"
+      }
+    },
+    {
+      "id": "en-b1-076",
+      "word": "persuade",
+      "meaning": "ikna etmek",
+      "example": "They persuaded him to try a different approach.",
+      "translation": "Onu farklı bir yaklaşım denemeye ikna ettiler.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "persuades",
+        "pastSimple": "persuaded",
+        "pastParticiple": "persuaded"
+      }
+    },
+    {
+      "id": "en-b1-077",
+      "word": "pleasant",
+      "meaning": "hoş; keyifli",
+      "example": "We had a pleasant conversation after class.",
+      "translation": "Dersten sonra hoş bir sohbet ettik.",
+      "partOfSpeech": "adjective",
+      "category": "feelings"
+    },
+    {
+      "id": "en-b1-078",
+      "word": "pressure",
+      "meaning": "baskı; basınç",
+      "example": "Some students feel pressure before exams.",
+      "translation": "Bazı öğrenciler sınavlardan önce baskı hisseder.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "pressures"
+    },
+    {
+      "id": "en-b1-079",
+      "word": "purpose",
+      "meaning": "amaç; maksat",
+      "example": "The main purpose of this activity is to practise speaking.",
+      "translation": "Bu etkinliğin temel amacı konuşma pratiği yapmaktır.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "purposes"
+    },
+    {
+      "id": "en-b1-080",
+      "word": "reduce",
+      "meaning": "azaltmak",
+      "example": "The new system can reduce waiting time.",
+      "translation": "Yeni sistem bekleme süresini azaltabilir.",
+      "partOfSpeech": "verb",
+      "category": "technology",
+      "verbForms": {
+        "thirdPersonSingular": "reduces",
+        "pastSimple": "reduced",
+        "pastParticiple": "reduced"
+      }
+    },
+    {
+      "id": "en-b1-081",
+      "word": "refuse",
+      "meaning": "reddetmek",
+      "example": "She refused to share private information.",
+      "translation": "Özel bilgileri paylaşmayı reddetti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "refuses",
+        "pastSimple": "refused",
+        "pastParticiple": "refused"
+      }
+    },
+    {
+      "id": "en-b1-082",
+      "word": "remain",
+      "meaning": "kalmak; sürmek",
+      "example": "Only a few questions remain unanswered.",
+      "translation": "Yalnızca birkaç soru cevapsız kaldı.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "remains",
+        "pastSimple": "remained",
+        "pastParticiple": "remained"
+      }
+    },
+    {
+      "id": "en-b1-083",
+      "word": "remove",
+      "meaning": "kaldırmak; çıkarmak",
+      "example": "Please remove the old files from the folder.",
+      "translation": "Lütfen eski dosyaları klasörden kaldır.",
+      "partOfSpeech": "verb",
+      "category": "technology",
+      "verbForms": {
+        "thirdPersonSingular": "removes",
+        "pastSimple": "removed",
+        "pastParticiple": "removed"
+      }
+    },
+    {
+      "id": "en-b1-084",
+      "word": "replace",
+      "meaning": "yerine koymak; değiştirmek",
+      "example": "We need to replace the damaged part.",
+      "translation": "Hasarlı parçayı değiştirmemiz gerekiyor.",
+      "partOfSpeech": "verb",
+      "category": "technology",
+      "verbForms": {
+        "thirdPersonSingular": "replaces",
+        "pastSimple": "replaced",
+        "pastParticiple": "replaced"
+      }
+    },
+    {
+      "id": "en-b1-085",
+      "word": "request",
+      "meaning": "talep etmek",
+      "example": "You can request further information by email.",
+      "translation": "E-posta yoluyla daha fazla bilgi talep edebilirsin.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "requests",
+        "pastSimple": "requested",
+        "pastParticiple": "requested"
+      }
+    },
+    {
+      "id": "en-b1-086",
+      "word": "research",
+      "meaning": "araştırma",
+      "example": "The students conducted research on renewable energy.",
+      "translation": "Öğrenciler yenilenebilir enerji üzerine araştırma yaptı.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "uncountable"
+    },
+    {
+      "id": "en-b1-087",
+      "word": "respond",
+      "meaning": "cevap vermek; yanıtlamak",
+      "example": "Please respond to the message when you have time.",
+      "translation": "Vaktin olduğunda lütfen mesaja cevap ver.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "responds",
+        "pastSimple": "responded",
+        "pastParticiple": "responded"
+      }
+    },
+    {
+      "id": "en-b1-088",
+      "word": "risk",
+      "meaning": "risk; tehlike ihtimali",
+      "example": "Every decision involves some level of risk.",
+      "translation": "Her karar belirli bir risk içerir.",
+      "partOfSpeech": "noun",
+      "category": "daily_actions",
+      "countability": "countable",
+      "pluralForm": "risks"
+    },
+    {
+      "id": "en-b1-089",
+      "word": "separate",
+      "meaning": "ayırmak",
+      "example": "Keep the clean and dirty clothes separate.",
+      "translation": "Temiz ve kirli kıyafetleri ayrı tut.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "separates",
+        "pastSimple": "separated",
+        "pastParticiple": "separated"
+      }
+    },
+    {
+      "id": "en-b1-090",
+      "word": "similar",
+      "meaning": "benzer",
+      "example": "The two languages have some similar words.",
+      "translation": "İki dilde bazı benzer kelimeler var.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions"
+    },
+    {
+      "id": "en-b1-091",
+      "word": "solution",
+      "meaning": "çözüm",
+      "example": "We are looking for a practical solution.",
+      "translation": "Pratik bir çözüm arıyoruz.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "solutions"
+    },
+    {
+      "id": "en-b1-092",
+      "word": "specific",
+      "meaning": "belirli; özel",
+      "example": "Could you give a specific example?",
+      "translation": "Belirli bir örnek verebilir misin?",
+      "partOfSpeech": "adjective",
+      "category": "communication"
+    },
+    {
+      "id": "en-b1-093",
+      "word": "strength",
+      "meaning": "güç; güçlü yön",
+      "example": "Patience is one of her greatest strengths.",
+      "translation": "Sabır onun en güçlü yönlerinden biridir.",
+      "partOfSpeech": "noun",
+      "category": "descriptions",
+      "countability": "countable",
+      "pluralForm": "strengths"
+    },
+    {
+      "id": "en-b1-094",
+      "word": "struggle",
+      "meaning": "zorlanmak; mücadele etmek",
+      "example": "Many learners struggle with pronunciation at first.",
+      "translation": "Birçok öğrenci başlangıçta telaffuz konusunda zorlanır.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "struggles",
+        "pastSimple": "struggled",
+        "pastParticiple": "struggled"
+      }
+    },
+    {
+      "id": "en-b1-095",
+      "word": "successful",
+      "meaning": "başarılı",
+      "example": "The project was successful because of careful planning.",
+      "translation": "Dikkatli planlama sayesinde proje başarılı oldu.",
+      "partOfSpeech": "adjective",
+      "category": "work"
+    },
+    {
+      "id": "en-b1-096",
+      "word": "therefore",
+      "meaning": "bu nedenle; dolayısıyla",
+      "example": "The road was closed; therefore, we took another route.",
+      "translation": "Yol kapalıydı; bu nedenle başka bir güzergâh kullandık.",
+      "partOfSpeech": "adverb",
+      "category": "communication"
+    },
+    {
+      "id": "en-b1-097",
+      "word": "traditional",
+      "meaning": "geleneksel",
+      "example": "The town is famous for its traditional food.",
+      "translation": "Kasaba geleneksel yemekleriyle ünlüdür.",
+      "partOfSpeech": "adjective",
+      "category": "culture"
+    },
+    {
+      "id": "en-b1-098",
+      "word": "various",
+      "meaning": "çeşitli; türlü",
+      "example": "The website offers various learning activities.",
+      "translation": "Web sitesi çeşitli öğrenme etkinlikleri sunuyor.",
+      "partOfSpeech": "adjective",
+      "category": "education"
+    },
+    {
+      "id": "en-b1-099",
+      "word": "warn",
+      "meaning": "uyarmak",
+      "example": "The sign warns visitors about the wet floor.",
+      "translation": "Tabela ziyaretçileri ıslak zemin hakkında uyarıyor.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "warns",
+        "pastSimple": "warned",
+        "pastParticiple": "warned"
+      }
+    },
+    {
+      "id": "en-b1-100",
+      "word": "waste",
+      "meaning": "boşa harcamak; israf etmek",
+      "example": "Try not to waste time searching for the same information.",
+      "translation": "Aynı bilgiyi arayarak zamanını boşa harcamamaya çalış.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "wastes",
+        "pastSimple": "wasted",
+        "pastParticiple": "wasted"
+      }
     }
   ]
 }
