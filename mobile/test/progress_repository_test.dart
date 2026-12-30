@@ -175,6 +175,51 @@ void main() {
       expect(stats.grammarLessonsCompleted, 1);
     });
 
+    test('records and restores grammar results separately by topic', () async {
+      final repository = InMemoryProgressRepository();
+      final first = await repository.recordLearningResult(
+        sessionId: 'present-perfect-session',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 10,
+        correctAnswers: 7,
+        completedAt: DateTime(2026, 12, 30, 18),
+        grammarTopicId: 'present-perfect',
+      );
+      final second = await repository.recordLearningResult(
+        sessionId: 'passive-voice-session',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 8,
+        correctAnswers: 3,
+        completedAt: DateTime(2026, 12, 31, 18),
+        grammarTopicId: 'passive-voice',
+      );
+
+      final totals = <String, GrammarTopicPerformance>{};
+      for (final daily in second.dailyLearningStats.values) {
+        for (final entry in daily.grammarTopicStats.entries) {
+          totals[entry.key] = entry.value;
+        }
+      }
+      expect(totals['present-perfect']?.attempts, 10);
+      expect(totals['present-perfect']?.correct, 7);
+      expect(totals['passive-voice']?.attempts, 8);
+      expect(totals['passive-voice']?.correct, 3);
+
+      final restored = LearnerProgress.fromJson(second.toJson());
+      expect(
+        restored.dailyLearningStats['2026-12-30']!
+            .grammarTopicStats['present-perfect']!.accuracy,
+        0.7,
+      );
+      expect(
+        restored.dailyLearningStats['2026-12-31']!
+            .grammarTopicStats['passive-voice']!.accuracy,
+        0.375,
+      );
+      expect(first.statsFor(DateTime(2026, 12, 30))
+          .grammarTopicStats['present-perfect']?.attempts, 10);
+    });
+
     test('round-trips daily learning analytics through JSON', () {
       const progress = LearnerProgress(
         dailyLearningStats: {
