@@ -4,9 +4,88 @@ import 'package:flutter/services.dart';
 
 import '../models/study_content.dart';
 
+
+/// Quality gate for draft learning packs before they can be published.
+class StudyContentAudit {
+  const StudyContentAudit({
+    required this.wordCount,
+    required this.issues,
+  });
+
+  final int wordCount;
+  final List<String> issues;
+
+  bool get isPublishable => issues.isEmpty;
+}
+
 /// Loads curated learning catalogues and lesson content from bundled assets.
 class StudyContentRepository {
   const StudyContentRepository();
+
+
+  /// Audits a content pack without changing it or silently repairing its data.
+  StudyContentAudit auditContentPack(Map<String, dynamic> pack) {
+    final issues = <String>[];
+    final contentId = pack['contentId'];
+    final status = pack['status'];
+    final reviewRequired = pack['reviewRequiredBeforePublication'];
+    final rawWords = pack['words'];
+
+    if (contentId is! String || contentId.trim().isEmpty) {
+      issues.add('contentId is required.');
+    }
+    if (status != 'approved') {
+      issues.add('Content pack must have approved status.');
+    }
+    if (reviewRequired != false) {
+      issues.add('Expert review must be completed before publication.');
+    }
+    if (rawWords is! List) {
+      issues.add('words must be a list.');
+      return StudyContentAudit(wordCount: 0, issues: List.unmodifiable(issues));
+    }
+
+    final ids = <String>{};
+    final words = <String>{};
+    for (var index = 0; index < rawWords.length; index++) {
+      final item = rawWords[index];
+      if (item is! Map) {
+        issues.add('Word at index $index must be an object.');
+        continue;
+      }
+      final id = item['id'];
+      final word = item['word'];
+      if (id is! String || id.trim().isEmpty) {
+        issues.add('Word at index $index has no valid id.');
+      } else if (!ids.add(id.trim())) {
+        issues.add('Duplicate word id: ${id.trim()}.');
+      }
+      if (word is! String || word.trim().isEmpty) {
+        issues.add('Word at index $index has no valid word text.');
+      } else if (!words.add(word.trim().toLowerCase())) {
+        issues.add('Duplicate vocabulary item: ${word.trim()}.');
+      }
+      for (final field in const [
+        'meaning',
+        'example',
+        'translation',
+        'partOfSpeech',
+      ]) {
+        final value = item[field];
+        if (value is! String || value.trim().isEmpty) {
+          issues.add('Word at index $index is missing $field.');
+        }
+      }
+    }
+
+    if (rawWords.isEmpty) {
+      issues.add('Content pack must contain at least one word.');
+    }
+    return StudyContentAudit(
+      wordCount: rawWords.length,
+      issues: List.unmodifiable(issues),
+    );
+  }
 
   Future<List<LearningLanguage>> loadLanguages() async {
     final source = await rootBundle.loadString('assets/data/languages.json');
