@@ -1,0 +1,15 @@
+[
+  {"code":"en","locale":"en","nativeName":"English","englishName":"English","textDirection":"ltr"},
+  {"code":"de","locale":"de","nativeName":"Deutsch","englishName":"German","textDirection":"ltr"},
+  {"code":"es","locale":"es","nativeName":"Español","englishName":"Spanish","textDirection":"ltr"},
+  {"code":"fr","locale":"fr","nativeName":"Français","englishName":"French","textDirection":"ltr"},
+  {"code":"it","locale":"it","nativeName":"Italiano","englishName":"Italian","textDirection":"ltr"},
+  {"code":"pt","locale":"pt","nativeName":"Português","englishName":"Portuguese","textDirection":"ltr"},
+  {"code":"nl","locale":"nl","nativeName":"Nederlands","englishName":"Dutch","textDirection":"ltr"},
+  {"code":"ru","locale":"ru","nativeName":"Русский","englishName":"Russian","textDirection":"ltr"},
+  {"code":"ja","locale":"ja","nativeName":"日本語","englishName":"Japanese","textDirection":"ltr"},
+  {"code":"ko","locale":"ko","nativeName":"한국어","englishName":"Korean","textDirection":"ltr"},
+  {"code":"zh","locale":"zh-Hans","nativeName":"简体中文","englishName":"Chinese (Simplified)","textDirection":"ltr"},
+  {"code":"ar","locale":"ar","nativeName":"العربية","englishName":"Arabic","textDirection":"rtl"},
+  {"code":"tr","locale":"tr","nativeName":"Türkçe","englishName":"Turkish","textDirection":"ltr"}
+]
