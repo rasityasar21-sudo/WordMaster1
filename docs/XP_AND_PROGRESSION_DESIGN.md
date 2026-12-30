@@ -43,7 +43,8 @@ data after a real pilot. They are not claims about equivalent educational value.
 
 ## Current implementation scope
 
-The vocabulary prototype awards 20 XP once, when the session is completed.
-Answer ratings only update the spaced-repetition state and the session's recall
-summary. XP persistence, duplicate-completion protection across app restarts,
-levels, daily goals, achievements, and leaderboards are not yet implemented.
+The vocabulary prototype awards 20 XP once per lesson ID per local calendar day. Answer ratings update spaced-repetition state and the session's recall summary; they do not change XP. Local progress is persisted on-device with SharedPreferences, including total XP, review states, study streaks, and completion keys. Repeating the same lesson on the same day does not award XP again. The home screen displays total XP, the current level, the streak, and the number of due reviews.
+
+The current level thresholds are 0, 100, 250, 500, 900, 1,400, 2,100, and 3,000 XP. Levels are motivational markers and are not CEFR proficiency levels.
+
+Still not implemented: account-based cloud sync, server-side reward validation, daily-goal time tracking, achievements, leaderboards, and production analytics. Local storage is appropriate for this prototype, but it is not tamper-resistant and must not be treated as a trusted source for competitive rewards.
