@@ -996,8 +996,7 @@
       "translation": "Bugün hava güzel.",
       "partOfSpeech": "noun",
       "category": "weather",
-      "countability": "countable",
-      "pluralForm": "weather"
+      "countability": "uncountable"
     },
     {
       "id": "en-a1-082",
@@ -1281,8 +1280,7 @@
       "translation": "Pantolonum siyah.",
       "partOfSpeech": "noun",
       "category": "clothing",
-      "countability": "countable",
-      "pluralForm": "trousers"
+      "countability": "plural_only"
     },
     {
       "id": "en-a1-109",
