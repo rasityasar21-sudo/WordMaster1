@@ -267,8 +267,20 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     return word.meaning;
   }
 
+  String _formatReviewDate(DateTime? date) {
+    if (date == null) return 'Kayıt yok';
+    return '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}';
+  }
+
   Widget _buildWordProgressDetails(StudyWord word, BuildContext sheetContext) {
-    final states = _historyFor(word);
+    final states = _historyFor(word)
+      ..sort((a, b) {
+        final aDate = a.lastReviewedAt;
+        final bDate = b.lastReviewedAt;
+        if (aDate == null) return bDate == null ? 0 : 1;
+        if (bDate == null) return -1;
+        return bDate.compareTo(aDate);
+      });
     if (states.isEmpty) {
       return const Padding(
         padding: EdgeInsets.only(top: 20),
@@ -326,7 +338,12 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(_meaningForReviewState(word, state)),
-              subtitle: Text('$label • ${assessment.score}/100 pratik önceliği'),
+              subtitle: Text(
+                '$label • ${assessment.score}/100 pratik önceliği\\n'
+                'Son çalışma: ${_formatReviewDate(state.lastReviewedAt)} • '
+                'Sonraki tekrar: ${_formatReviewDate(state.dueAt)}',
+              ),
+              isThreeLine: true,
               trailing: state.isDueAt(DateTime.now())
                   ? const Icon(Icons.event_available_rounded)
                   : const Icon(Icons.check_circle_outline_rounded),
