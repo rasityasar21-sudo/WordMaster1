@@ -1466,7 +1466,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         '${widget.level} kelime havuzu',
                         style: TextStyle(
                           fontSize: 19,
