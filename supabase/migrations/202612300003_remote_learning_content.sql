@@ -3,7 +3,7 @@
 -- tooling using the Supabase service role; never ship that key in the app.
 
 create table if not exists public.public_learning_content_packs (
-  content_id text primary key,
+  content_id text not null,
   version integer not null check (version > 0),
   learning_language text not null,
   explanation_language text not null,
@@ -13,6 +13,7 @@ create table if not exists public.public_learning_content_packs (
   payload jsonb not null check (jsonb_typeof(payload) = 'object'),
   published_at timestamptz,
   updated_at timestamptz not null default now(),
+  primary key (content_id, version),
   constraint published_pack_requires_timestamp
     check (status <> 'published' or published_at is not null)
 );
