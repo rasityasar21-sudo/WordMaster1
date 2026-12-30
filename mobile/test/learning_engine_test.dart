@@ -41,6 +41,56 @@ void main() {
       expect(next.easeFactor, greaterThan(2.5));
     });
 
+    test('persists adaptive stability and restores legacy states', () {
+      final reviewed = const WordReviewState(wordId: 'legacy')
+          .review(ReviewRating.good, now);
+      final restored = WordReviewState.fromJson(reviewed.toJson());
+      expect(restored.stabilityDays, 1);
+
+      final legacyJson = <String, dynamic>{
+        'wordId': 'old-record',
+        'intervalDays': 4,
+        'easeFactor': 2.5,
+      };
+      final legacy = WordReviewState.fromJson(legacyJson);
+      expect(legacy.stabilityDays, 0);
+      expect(legacy.review(ReviewRating.good, now).intervalDays, 10);
+    });
+
+    test('shortens future intervals when review history has repeated lapses', () {
+      final clean = const WordReviewState(
+        wordId: 'clean',
+        repetitions: 2,
+        intervalDays: 4,
+        stabilityDays: 4,
+        correctCount: 8,
+        againCount: 0,
+      ).review(ReviewRating.good, now);
+      final lapsed = const WordReviewState(
+        wordId: 'lapsed',
+        repetitions: 2,
+        intervalDays: 4,
+        stabilityDays: 4,
+        correctCount: 4,
+        againCount: 4,
+      ).review(ReviewRating.good, now);
+
+      expect(lapsed.intervalDays, lessThan(clean.intervalDays));
+    });
+
+    test('caps unusually long intervals to ten years', () {
+      final next = const WordReviewState(
+        wordId: 'long',
+        repetitions: 8,
+        intervalDays: 3000,
+        stabilityDays: 3000,
+        easeFactor: 3.2,
+      ).review(ReviewRating.easy, now);
+
+      expect(next.intervalDays, 3650);
+      expect(next.dueAt, now.add(const Duration(days: 3650)));
+    });
+
     test('review state survives JSON round trip', () {
       final state = const WordReviewState(wordId: 'book')
           .review(ReviewRating.good, now);
