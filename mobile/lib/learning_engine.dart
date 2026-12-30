@@ -194,8 +194,8 @@ class DailyStudyPlan {
   }) {
     final goal = dailyGoalMinutes < 0 ? 0 : dailyGoalMinutes;
     final studiedMinutes = (studiedSeconds < 0 ? 0 : studiedSeconds) ~/ 60;
-    final remaining = (goal - studiedMinutes).clamp(0, goal);
-    final reviews = dueReviewCount.clamp(0, maxReviewWords);
+    final remaining = (goal - studiedMinutes).clamp(0, goal).toInt();
+    final reviews = dueReviewCount.clamp(0, maxReviewWords).toInt();
 
     if (remaining == 0 || unseenWordCount <= 0) {
       return DailyStudyPlan(
@@ -210,7 +210,7 @@ class DailyStudyPlan {
     if (dueReviewCount >= 10) {
       suggestedNewWords = (suggestedNewWords / 2).ceil();
     }
-    suggestedNewWords = suggestedNewWords.clamp(0, unseenWordCount);
+    suggestedNewWords = suggestedNewWords.clamp(0, unseenWordCount).toInt();
 
     return DailyStudyPlan(
       remainingMinutes: remaining,
