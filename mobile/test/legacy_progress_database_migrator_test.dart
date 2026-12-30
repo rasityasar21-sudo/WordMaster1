@@ -128,6 +128,23 @@ void main() {
     expect(await File('${destination.path}.legacy_migrated').exists(), isTrue);
   });
 
+  test('refuses to overwrite an unrelated existing profile database', () async {
+    final source = File(p.join(tempDirectory.path, 'old.db'));
+    final destination = File(p.join(tempDirectory.path, 'existing.db'));
+    await source.writeAsBytes([1, 2, 3]);
+    await destination.writeAsBytes([9, 9, 9]);
+
+    await expectLater(
+      migrator.migrate(
+        legacyDatabasePath: source.path,
+        guestDatabasePath: destination.path,
+      ),
+      throwsStateError,
+    );
+    expect(await destination.readAsBytes(), [9, 9, 9]);
+    expect(await source.readAsBytes(), [1, 2, 3]);
+  });
+
   test('returns false when there is no legacy database', () async {
     final migrated = await migrator.migrate(
       legacyDatabasePath: p.join(tempDirectory.path, 'missing.db'),
