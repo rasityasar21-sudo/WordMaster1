@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'learning_engine.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const WordMasterApp());
@@ -481,11 +483,31 @@ class VocabularySessionScreen extends StatefulWidget {
 class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   int _index = 0;
   int _knownCount = 0;
+  int _againCount = 0;
+  int _xp = 0;
   bool _showMeaning = false;
   bool _finished = false;
+  final Map<String, WordReviewState> _reviewStates = {};
 
-  void _answer(bool known) {
-    if (known) _knownCount++;
+  void _answer(ReviewRating rating) {
+    final word = widget.words[_index];
+    final previous = _reviewStates[word.id] ??
+        WordReviewState(wordId: word.id);
+    _reviewStates[word.id] = previous.review(rating, DateTime.now());
+
+    if (rating == ReviewRating.again) {
+      _againCount++;
+      _xp += 2;
+    } else {
+      _knownCount++;
+      _xp += switch (rating) {
+        ReviewRating.hard => 6,
+        ReviewRating.good => 10,
+        ReviewRating.easy => 12,
+        ReviewRating.again => 0,
+      };
+    }
+
     if (_index == widget.words.length - 1) {
       setState(() => _finished = true);
     } else {
@@ -516,8 +538,35 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${widget.words.length} kelimeden $_knownCount tanesini bildiğini işaretledin.',
+                  '${widget.words.length} kelimeyi gözden geçirdin.',
                   textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 18),
+                Card(
+                  elevation: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _ResultMetric(
+                          label: 'Bildim',
+                          value: '$_knownCount',
+                          icon: Icons.check_circle_outline,
+                        ),
+                        _ResultMetric(
+                          label: 'Tekrar',
+                          value: '$_againCount',
+                          icon: Icons.replay_rounded,
+                        ),
+                        _ResultMetric(
+                          label: 'XP',
+                          value: '+$_xp',
+                          icon: Icons.bolt_rounded,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 22),
                 FilledButton(
@@ -620,25 +669,70 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                 ),
               )
             else ...[
-              OutlinedButton(
-                onPressed: () => _answer(false),
-                child: const Padding(
-                  padding: EdgeInsets.all(13),
-                  child: Text('Tekrar etmeliyim'),
+              OutlinedButton.icon(
+                onPressed: () => _answer(ReviewRating.again),
+                icon: const Icon(Icons.replay_rounded),
+                label: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Tekrar etmeliyim · +2 XP'),
                 ),
               ),
-              const SizedBox(height: 8),
-              FilledButton(
-                onPressed: () => _answer(true),
+              const SizedBox(height: 7),
+              OutlinedButton(
+                onPressed: () => _answer(ReviewRating.hard),
                 child: const Padding(
-                  padding: EdgeInsets.all(13),
-                  child: Text('Biliyorum'),
+                  padding: EdgeInsets.all(11),
+                  child: Text('Zor hatırladım · +6 XP'),
+                ),
+              ),
+              const SizedBox(height: 7),
+              FilledButton(
+                onPressed: () => _answer(ReviewRating.good),
+                child: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Biliyorum · +10 XP'),
+                ),
+              ),
+              const SizedBox(height: 7),
+              FilledButton.tonal(
+                onPressed: () => _answer(ReviewRating.easy),
+                child: const Padding(
+                  padding: EdgeInsets.all(11),
+                  child: Text('Çok kolay · +12 XP'),
                 ),
               ),
             ],
           ],
         ),
       ),
+    );
+  }
+}
+
+
+class _ResultMetric extends StatelessWidget {
+  const _ResultMetric({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Icon(icon, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(height: 6),
+        Text(
+          value,
+          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+        ),
+        Text(label, style: Theme.of(context).textTheme.labelMedium),
+      ],
     );
   }
 }
