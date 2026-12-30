@@ -136,7 +136,7 @@ class _AccountScreenState extends State<AccountScreen> {
           const SizedBox(height: 8),
           Text(
             user == null
-                ? 'Hesap oluşturabilir veya mevcut hesabınla giriş yapabilirsin. İlerleme senkronizasyonu sonraki aşamada bağlanacak.'
+                ? 'Hesap oluşturabilir veya mevcut hesabınla giriş yapabilirsin. Öğrenme kayıtların giriş yaptığında ve uygulamaya geri döndüğünde otomatik senkronize edilir.'
                 : user.email ?? 'Giriş yapılmış kullanıcı',
             textAlign: TextAlign.center,
           ),
