@@ -178,4 +178,34 @@ void main() {
     expect(find.text('house'), findsNothing);
   });
 
+
+  testWidgets('learning summary reports catalogue recall metrics',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        correctCount: 3,
+        againCount: 1,
+        lastReviewedAt: DateTime.now(),
+        dueAt: DateTime.now().add(const Duration(days: 1)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Öğrenme özeti'), findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget);
+    expect(find.text('75%'), findsOneWidget);
+    expect(find.text('4 öz değerlendirmeye dayanır; ölçüm, uygulamadaki tekrar yanıtlarından hesaplanır.'), findsOneWidget);
+  });
+
 }
