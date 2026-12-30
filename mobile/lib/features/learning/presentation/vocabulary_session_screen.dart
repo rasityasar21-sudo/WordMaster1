@@ -185,6 +185,38 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
         body: Center(child: CircularProgressIndicator()),
       );
     }
+    if (_sessionItems.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Kelime çalışması')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.menu_book_outlined, size: 52),
+                const SizedBox(height: 16),
+                const Text(
+                  'Bu oturumda gösterilecek kelime yok.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Kelime havuzuna içerik eklendiğinde tekrar deneyebilirsin.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Geri dön'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Çalışma tamamlandı')),
