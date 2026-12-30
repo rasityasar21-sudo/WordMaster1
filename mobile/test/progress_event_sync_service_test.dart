@@ -11,11 +11,14 @@ import 'package:wordmaster/learning_engine.dart';
 
 class FakeCloudEvents implements CloudProgressEventRepository {
   bool shouldFail = false;
+  int? failOnCall;
+  int calls = 0;
   final uploaded = <String>{};
 
   @override
   Future<void> uploadEvents(List<ProgressSyncEvent> events) async {
-    if (shouldFail) throw StateError('network unavailable');
+    calls++;
+    if (shouldFail || calls == failOnCall) throw StateError('network unavailable');
     uploaded.addAll(events.map((event) => event.id));
   }
 }
@@ -62,6 +65,31 @@ void main() {
     expect(result.uploadedCount, 1);
     expect(await local.pendingEventCount, 0);
     expect(cloud.uploaded, hasLength(1));
+    await local.close();
+  });
+
+  test('keeps failed later batch pending after earlier batch succeeds', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'batched.db'),
+    );
+    for (var i = 0; i < 3; i++) {
+      await local.recordLearningResult(
+        sessionId: 'batch-$i',
+        activity: LearningActivityType.vocabularyLesson,
+        itemsCompleted: 1,
+        correctAnswers: 1,
+        completedAt: DateTime.utc(2026, 12, 30),
+      );
+    }
+    final cloud = FakeCloudEvents()..failOnCall = 2;
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+      batchSize: 2,
+    );
+    await expectLater(service.syncPendingEvents(), throwsStateError);
+    expect(cloud.uploaded, hasLength(2));
+    expect(await local.pendingEventCount, 1);
     await local.close();
   });
 
