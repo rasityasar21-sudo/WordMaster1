@@ -52,7 +52,7 @@ void main() {
     expect(saved?.learningLanguageCode, 'en');
     expect(saved?.level, 'A1');
     expect(saved?.dailyGoalMinutes, 20);
-    expect(find.text('Öğrenme alanın'), findsNothing);
+    expect(find.text('Kelime çalışmasına başla'), findsOneWidget);
   });
 
   testWidgets('learner can reveal a word meaning and continue',
