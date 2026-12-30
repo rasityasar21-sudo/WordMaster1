@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "contentId": "en-tr-a1-starter-v1",
+      "learningLanguage": "en",
+      "explanationLanguage": "tr",
+      "level": "A1",
+      "assetPath": "assets/data/content/en_tr_a1_starter.json",
+      "status": "draft"
+    }
+  ]
+}
