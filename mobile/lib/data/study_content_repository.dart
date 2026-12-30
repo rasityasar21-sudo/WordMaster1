@@ -115,6 +115,31 @@ class StudyContentRepository {
       } else if (verbForms != null && partOfSpeech != 'verb') {
         issues.add('Word at index $index has verbForms but is not a verb.');
       }
+      final rawSenses = item['senses'];
+      if (rawSenses != null) {
+        if (rawSenses is! List || rawSenses.isEmpty) {
+          issues.add('Word at index $index has invalid senses; provide a non-empty list.');
+        } else {
+          final senseIds = <String>{};
+          for (var senseIndex = 0; senseIndex < rawSenses.length; senseIndex++) {
+            final sense = rawSenses[senseIndex];
+            if (sense is! Map) {
+              issues.add('Word at index $index has a non-object sense.');
+              continue;
+            }
+            for (final field in const ['id', 'meaning', 'partOfSpeech', 'example', 'translation']) {
+              final value = sense[field];
+              if (value is! String || value.trim().isEmpty) {
+                issues.add('Word at index $index sense $senseIndex is missing $field.');
+              }
+            }
+            final senseId = sense['id'];
+            if (senseId is String && !senseIds.add(senseId)) {
+              issues.add('Word at index $index has duplicate sense id: $senseId.');
+            }
+          }
+        }
+      }
       final category = item['category'];
       if (category is String &&
           category.trim().isNotEmpty &&
