@@ -5,6 +5,8 @@ import 'learning_engine.dart';
 import 'progress_repository.dart';
 import 'models/study_content.dart';
 import 'data/study_content_repository.dart';
+import 'shared/widgets/choice_card.dart';
+import 'shared/widgets/result_metric.dart';
 
 export 'models/study_content.dart';
 
@@ -192,7 +194,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       if (_step == 0)
                         ...languages.map((language) {
                           final selected = _selectedCode == language.code;
-                          return _ChoiceCard(
+                          return ChoiceCard(
                             selected: selected,
                             title: language.nativeName,
                             subtitle: language.englishName,
@@ -265,52 +267,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         );
       },
-    );
-  }
-}
-
-class _ChoiceCard extends StatelessWidget {
-  const _ChoiceCard({
-    required this.selected,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.direction = TextDirection.ltr,
-  });
-
-  final bool selected;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-  final TextDirection direction;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 9),
-      child: Card(
-        elevation: 0,
-        color: selected ? scheme.primaryContainer : scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: selected ? scheme.primary : scheme.outlineVariant,
-          ),
-        ),
-        child: ListTile(
-          onTap: onTap,
-          title: Text(
-            title,
-            textDirection: direction,
-            style: const TextStyle(fontWeight: FontWeight.w700),
-          ),
-          subtitle: Text(subtitle),
-          trailing: selected
-              ? Icon(Icons.check_circle, color: scheme.primary)
-              : const Icon(Icons.chevron_right),
-        ),
-      ),
     );
   }
 }
@@ -742,7 +698,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _ResultMetric(
+                        ResultMetric(
                           label: 'Bildim',
                           value: '$_knownCount',
                           icon: Icons.check_circle_outline,
@@ -916,30 +872,3 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen> {
   }
 }
 
-
-class _ResultMetric extends StatelessWidget {
-  const _ResultMetric({
-    required this.label,
-    required this.value,
-    required this.icon,
-  });
-
-  final String label;
-  final String value;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Icon(icon, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(height: 6),
-        Text(
-          value,
-          style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
-        ),
-        Text(label, style: Theme.of(context).textTheme.labelMedium),
-      ],
-    );
-  }
-}
