@@ -198,6 +198,11 @@ abstract interface class ProgressRepository {
   });
 }
 
+String _dateKey(DateTime date) =>
+    '${date.year.toString().padLeft(4, '0')}-'
+    '${date.month.toString().padLeft(2, '0')}-'
+    '${date.day.toString().padLeft(2, '0')}';
+
 int _calendarDayDistance(DateTime earlier, DateTime later) {
   final earlierDay = DateTime.utc(earlier.year, earlier.month, earlier.day);
   final laterDay = DateTime.utc(later.year, later.month, later.day);
