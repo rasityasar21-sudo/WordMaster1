@@ -13,6 +13,8 @@ import 'data/active_profile_session.dart';
 import 'data/sqlite_progress_repository.dart';
 import 'data/cloud_progress_event_repository.dart';
 import 'data/progress_event_sync_service.dart';
+import 'data/guest_progress_merge_preview.dart';
+import 'data/guest_progress_merge_service.dart';
 import 'features/account/presentation/account_screen.dart';
 
 import 'learning_engine.dart';
@@ -465,6 +467,47 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   bool _automaticSyncInProgress = false;
   late ProgressRepository _activeRepository;
   int _profileSwitchesInProgress = 0;
+  Future<T> _withGuestMergeService<T>(
+    Future<T> Function(GuestProgressMergeService service) operation,
+  ) async {
+    final session = widget.profileSession;
+    if (session == null) {
+      throw StateError('Profil yönetimi kullanılamıyor.');
+    }
+    return session.runExclusive((accountRepository) async {
+      final accountUserId = session.activeProfile.authUserId;
+      if (session.activeProfile.isGuest || accountUserId == null) {
+        throw StateError('Misafir ilerlemesini aktarmak için önce hesabına giriş yap.');
+      }
+      final profiles = await session.registry.listProfiles();
+      final guestProfile = profiles.where((profile) => profile.isGuest).firstOrNull;
+      if (guestProfile == null) {
+        throw StateError('Bu cihazda aktarılabilecek misafir profili bulunamadı.');
+      }
+      final guestRepository = await SqliteProgressRepository.open(
+        databasePath: session.registry.progressDatabasePathFor(guestProfile),
+      );
+      try {
+        final service = GuestProgressMergeService(
+          guestRepository: guestRepository,
+          accountRepository: accountRepository,
+          accountUserId: accountUserId,
+        );
+        return await operation(service);
+      } finally {
+        await guestRepository.close();
+      }
+    });
+  }
+
+  Future<GuestProgressMergePreview> _previewGuestProgress() =>
+      _withGuestMergeService((service) => service.preview());
+
+  Future<int> _importGuestProgress() =>
+      _withGuestMergeService(
+        (service) => service.confirmAndImport(userConfirmed: true),
+      );
+
   Future<int> _syncPendingEvents() async {
     final session = widget.profileSession;
     if (session != null) {
@@ -1037,6 +1080,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           builder: (_) => AccountScreen(
                             repository: widget.authRepository!,
                             syncPendingEvents: _syncPendingEvents,
+                            previewGuestProgress: _previewGuestProgress,
+                            importGuestProgress: _importGuestProgress,
                           ),
                         ),
                       );
