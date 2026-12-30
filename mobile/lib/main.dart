@@ -464,7 +464,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Timer? _syncRetryTimer;
   bool _automaticSyncInProgress = false;
   late ProgressRepository _activeRepository;
-  bool _profileSwitchInProgress = false;
+  int _profileSwitchesInProgress = 0;
   Future<int> _syncPendingEvents() async {
     final session = widget.profileSession;
     if (session != null) {
@@ -527,7 +527,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       if (userId != null) unawaited(_runAutomaticSync());
       return;
     }
-    _profileSwitchInProgress = true;
+    _profileSwitchesInProgress++;
+    var switchedSuccessfully = false;
     try {
       final repository = await session.switchToUser(
         authUserId: userId,
@@ -538,7 +539,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         _activeRepository = repository;
         _progressFuture = repository.load();
       });
-      if (userId != null) await _runAutomaticSync();
+      switchedSuccessfully = true;
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -548,7 +549,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         );
       }
     } finally {
-      _profileSwitchInProgress = false;
+      _profileSwitchesInProgress--;
+    }
+    if (switchedSuccessfully && userId != null) {
+      await _runAutomaticSync();
     }
   }
 
@@ -570,7 +574,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Future<void> _runAutomaticSync() async {
     if (!mounted ||
         _automaticSyncInProgress ||
-        _profileSwitchInProgress ||
+        _profileSwitchesInProgress > 0 ||
         widget.authRepository?.currentUser == null) {
       return;
     }
