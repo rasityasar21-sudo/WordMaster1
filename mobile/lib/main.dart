@@ -349,6 +349,44 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
+
+class _AnalyticsMetric extends StatelessWidget {
+  const _AnalyticsMetric({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest
+            .withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 19),
+          const SizedBox(height: 8),
+          Text(
+            value,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 3),
+          Text(label, style: Theme.of(context).textTheme.labelSmall),
+        ],
+      ),
+    );
+  }
+}
+
 class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
     super.key,
@@ -504,6 +542,18 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
         : (todayStudySeconds / dailyTargetSeconds).clamp(0.0, 1.0).toDouble();
     final studiedMinutes = todayStudySeconds ~/ 60;
     final remainingMinutes = ((dailyTargetSeconds - todayStudySeconds).clamp(0, dailyTargetSeconds) / 60).ceil();
+    final todayStats = progress.statsFor(DateTime.now());
+    final weekDays = List.generate(
+      7,
+      (index) => DateTime.now().subtract(Duration(days: 6 - index)),
+    );
+    final weekSeconds = weekDays
+        .map(progress.studySecondsFor)
+        .fold<int>(60, (maximum, seconds) => seconds > maximum ? seconds : maximum);
+    final weekMinutes = weekDays
+        .map(progress.studySecondsFor)
+        .fold<int>(0, (total, seconds) => total + seconds) ~/ 60;
+    final grammarAccuracy = todayStats.grammarAccuracy;
     return Card(
       elevation: 0,
       child: Padding(
@@ -580,6 +630,89 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                   ? 'Günlük hedef tamamlandı!'
                   : 'Hedefe ulaşmak için $remainingMinutes dakika daha çalış.',
               style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const Divider(height: 28),
+            const Text(
+              'Bugünkü öğrenme istatistikleri',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Tekrar edilen kelime',
+                    value: '${todayStats.vocabularyWordsReviewed}',
+                    icon: Icons.menu_book_outlined,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Gramer doğruluğu',
+                    value: todayStats.grammarQuestionsAnswered == 0
+                        ? '—'
+                        : '${(grammarAccuracy * 100).round()}%',
+                    icon: Icons.fact_check_outlined,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Son 7 gün',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  '$weekMinutes dk toplam',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 104,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: weekDays.map((day) {
+                  final seconds = progress.studySecondsFor(day);
+                  final barHeight = seconds == 0
+                      ? 4.0
+                      : (72 * seconds / weekSeconds).clamp(4.0, 72.0).toDouble();
+                  const dayLabels = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+                  return Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          seconds == 0 ? '' : '${(seconds / 60).ceil()}',
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                        const SizedBox(height: 4),
+                        Container(
+                          height: barHeight,
+                          width: 17,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          dayLabels[day.weekday - 1],
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
             ),
           ],
         ),
