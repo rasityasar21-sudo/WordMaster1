@@ -23,6 +23,8 @@ class SupabaseStudyContentSource implements RemoteStudyContentSource {
         .select('payload')
         .eq('content_id', contentId)
         .eq('status', 'published')
+        .order('version', ascending: false)
+        .limit(1)
         .maybeSingle();
     if (row == null) return null;
     final payload = row['payload'];
