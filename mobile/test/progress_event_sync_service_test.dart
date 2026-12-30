@@ -208,6 +208,28 @@ void main() {
     await local.close();
   });
 
+  test('serializes concurrent learning result writes without lost updates', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'concurrent-writes.db'),
+    );
+
+    await Future.wait(List.generate(10, (index) {
+      return local.recordLearningResult(
+        sessionId: 'parallel-session-$index',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 3,
+        correctAnswers: 2,
+        completedAt: DateTime.utc(2026, 12, 30),
+      );
+    }));
+
+    final progress = await local.load();
+    expect(progress.recordedLearningSessionIds, hasLength(10));
+    expect(progress.statsFor(DateTime(2026, 12, 30)).grammarQuestionsAnswered, 30);
+    expect(await local.pendingEventCount, 10);
+    await local.close();
+  });
+
   test('rejects a duplicate event ID with a different payload', () async {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'event-conflict.db'),
