@@ -88,7 +88,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
 
   Future<void> _startDueSession() async {
     final dueStates = ReviewQueuePlanner.selectDue(
-      states: _reviewStates.values,
+      states: _catalogueReviewStates,
       now: DateTime.now(),
       limit: 20,
     );
@@ -183,7 +183,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   }
 
   int get _dueReviewCount => ReviewQueuePlanner.selectDue(
-        states: _reviewStates.values,
+        states: _catalogueReviewStates,
         now: DateTime.now(),
         limit: 20,
       ).length;
