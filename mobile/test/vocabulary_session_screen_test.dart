@@ -104,4 +104,68 @@ void main() {
     expect(find.text('Ana ekrana dön'), findsOneWidget);
   });
 
+  testWidgets('can retry only meanings marked for another review',
+      (tester) async {
+    const word = StudyWord(
+      id: 'bank',
+      word: 'bank',
+      meaning: 'A financial institution',
+      example: 'I went to the bank.',
+      translation: 'banka',
+      partOfSpeech: 'noun',
+      senses: [
+        StudyWordSense(
+          id: 'bank-finance',
+          meaning: 'An organization that keeps money',
+          partOfSpeech: 'noun',
+          example: 'I went to the bank.',
+          translation: 'banka',
+        ),
+        StudyWordSense(
+          id: 'bank-river',
+          meaning: 'The land beside a river',
+          partOfSpeech: 'noun',
+          example: 'They sat on the river bank.',
+          translation: 'nehir kıyısı',
+        ),
+      ],
+    );
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularySessionScreen(
+          words: const [word],
+          repository: repository,
+          activityId: 'focused-retry-test',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Anlamı göster'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tekrar etmeliyim'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Anlamı göster'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hatırladım'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Yeniden çalışılacak anlamlar'), findsOneWidget);
+    expect(find.text('An organization that keeps money'), findsOneWidget);
+    expect(find.text('The land beside a river'), findsNothing);
+    expect(find.text('Yanlışları yeniden çalış'), findsOneWidget);
+
+    await tester.tap(find.text('Yanlışları yeniden çalış'));
+    await tester.pumpAndSettle();
+    expect(find.text('bank'), findsOneWidget);
+
+    await tester.tap(find.text('Anlamı göster'));
+    await tester.pumpAndSettle();
+    expect(find.text('An organization that keeps money'), findsOneWidget);
+    expect(find.text('The land beside a river'), findsNothing);
+  });
+
 }
