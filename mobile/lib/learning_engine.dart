@@ -129,6 +129,53 @@ class WordReviewState {
 }
 
 
+
+enum WordDifficultyLevel { newWord, easy, medium, hard }
+
+/// Estimates practice difficulty from a learner's own review history.
+/// It is a prioritization signal, not an objective measure of ability.
+class WordDifficultyAssessment {
+  const WordDifficultyAssessment({
+    required this.level,
+    required this.score,
+    required this.totalRatings,
+  });
+
+  final WordDifficultyLevel level;
+  final int score;
+  final int totalRatings;
+
+  factory WordDifficultyAssessment.fromState(WordReviewState state) {
+    final total = state.correctCount + state.againCount;
+    if (total == 0) {
+      return const WordDifficultyAssessment(
+        level: WordDifficultyLevel.newWord,
+        score: 0,
+        totalRatings: 0,
+      );
+    }
+
+    final lapseRate = state.againCount / total;
+    final easePenalty =
+        ((2.5 - state.easeFactor).clamp(0.0, 1.2) / 1.2);
+    final score = ((lapseRate * 70) + (easePenalty * 30))
+        .round()
+        .clamp(0, 100)
+        .toInt();
+    final level = score >= 60
+        ? WordDifficultyLevel.hard
+        : score >= 30
+            ? WordDifficultyLevel.medium
+            : WordDifficultyLevel.easy;
+
+    return WordDifficultyAssessment(
+      level: level,
+      score: score,
+      totalRatings: total,
+    );
+  }
+}
+
 /// Deterministic planner for a manageable daily review queue.
 ///
 /// Overdue cards come first. When cards are equally overdue, cards with more
@@ -153,10 +200,11 @@ class ReviewQueuePlanner {
           final overdueOrder = aDue.compareTo(bDue);
           if (overdueOrder != 0) return overdueOrder;
         }
-        final lapseOrder = b.againCount.compareTo(a.againCount);
-        if (lapseOrder != 0) return lapseOrder;
-        final easeOrder = a.easeFactor.compareTo(b.easeFactor);
-        if (easeOrder != 0) return easeOrder;
+        final difficultyOrder =
+            WordDifficultyAssessment.fromState(b).score.compareTo(
+                  WordDifficultyAssessment.fromState(a).score,
+                );
+        if (difficultyOrder != 0) return difficultyOrder;
         final aLast = a.lastReviewedAt;
         final bLast = b.lastReviewedAt;
         if (aLast == null && bLast != null) return -1;
