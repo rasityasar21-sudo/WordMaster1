@@ -15,6 +15,9 @@ on:
       - main
     paths:
       - "mobile/**"
+      - "admin-web/**"
+      - "supabase/**"
+      - "docs/**"
       - ".github/workflows/flutter-ci.yml"
 
 jobs:
