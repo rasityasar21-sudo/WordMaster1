@@ -45,6 +45,7 @@ export default function App() {
   const [newLearning, setNewLearning] = useState('en')
   const [newExplanation, setNewExplanation] = useState('tr')
   const [newLevel, setNewLevel] = useState('A1')
+  const [wordDraft, setWordDraft] = useState<Word>({ id: '', word: '', meaning: '', example: '', translation: '', partOfSpeech: 'noun' })
 
   useEffect(() => {
     if (!client) return
@@ -114,6 +115,25 @@ export default function App() {
       await loadDrafts()
     } catch (error) { setMessage(errorMessage(error)) }
     finally { setBusy(false) }
+  }
+
+  function addWord(event: FormEvent) {
+    event.preventDefault()
+    try {
+      const parsed: unknown = JSON.parse(payload)
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Paket JSON nesnesi olmalı.')
+      const pack = parsed as Record<string, unknown>
+      if (!Array.isArray(pack.words)) throw new Error('Paketin words alanı dizi olmalı.')
+      const word = Object.fromEntries(Object.entries(wordDraft).map(([key, value]) => [key, value.trim()])) as Word
+      if (Object.values(word).some(value => !value)) throw new Error('Kelimenin tüm alanları doldurulmalı.')
+      const words = pack.words as Word[]
+      if (words.some(item => item.id === word.id || item.word?.trim().toLocaleLowerCase() === word.word.toLocaleLowerCase())) {
+        throw new Error('Bu kelime kimliği veya kelime zaten pakette bulunuyor.')
+      }
+      setPayload(JSON.stringify({ ...pack, words: [...words, word] }, null, 2))
+      setWordDraft({ id: '', word: '', meaning: '', example: '', translation: '', partOfSpeech: 'noun' })
+      setMessage('Kelime editöre eklendi. Kalıcı olması için değişiklikleri yeni sürüm olarak kaydedin.')
+    } catch (error) { setMessage(errorMessage(error)) }
   }
 
   async function createNextVersion() {
@@ -195,8 +215,20 @@ export default function App() {
         {!selected ? <div className="empty"><h2>Bir taslak seçin</h2><p>İçeriğin JSON verisini, uzman kararlarını ve yayınlama durumunu burada yönetin.</p></div> : <>
           <div className="section-head"><div><h2>{selected.content_id}</h2><p>{selected.learning_language.toUpperCase()} → {selected.explanation_language.toUpperCase()} · {selected.cefr_level} · sürüm {selected.version}</p></div><span className="status">DRAFT</span></div>
           <label>İçerik paketi JSON<textarea spellCheck={false} value={payload} onChange={e => setPayload(e.target.value)} rows={15} /></label>
+          <form className="word-form" onSubmit={addWord}>
+            <div className="section-head"><div><h3>Kelime ekle</h3><p>Yeni kelime JSON paketine eklenir; kaydetmek için yeni sürüm oluşturun.</p></div></div>
+            <div className="word-grid">
+              <label>Kimlik<input value={wordDraft.id} onChange={e => setWordDraft(v => ({ ...v, id: e.target.value }))} placeholder="en-a1-026" required /></label>
+              <label>Kelime<input value={wordDraft.word} onChange={e => setWordDraft(v => ({ ...v, word: e.target.value }))} placeholder="achieve" required /></label>
+              <label>Tür<input value={wordDraft.partOfSpeech} onChange={e => setWordDraft(v => ({ ...v, partOfSpeech: e.target.value }))} placeholder="verb" required /></label>
+              <label>Türkçe anlam<input value={wordDraft.meaning} onChange={e => setWordDraft(v => ({ ...v, meaning: e.target.value }))} placeholder="başarmak" required /></label>
+              <label>Örnek cümle<input value={wordDraft.example} onChange={e => setWordDraft(v => ({ ...v, example: e.target.value }))} placeholder="She worked hard to achieve her goal." required /></label>
+              <label>Çeviri<input value={wordDraft.translation} onChange={e => setWordDraft(v => ({ ...v, translation: e.target.value }))} placeholder="Hedefine ulaşmak için çok çalıştı." required /></label>
+            </div>
+            <button className="secondary" disabled={busy}>Pakete kelime ekle</button>
+          </form>
           <label>Uzman notu<input value={note} onChange={e => setNote(e.target.value)} placeholder="İnceleme notu (isteğe bağlı)" /></label>
-          <div className="actions"><button className="secondary" disabled={busy} onClick={createNextVersion}>Yeni sürüm taslağı oluştur</button><button className="secondary" disabled={busy} onClick={() => review('rejected')}>Reddet</button><button className="secondary" disabled={busy} onClick={() => review('approved')}>Onayla</button><button disabled={busy} onClick={publish}>Yayınla</button></div>
+          <div className="actions"><button className="secondary" disabled={busy} onClick={createNextVersion}>Değişiklikleri yeni sürüm olarak kaydet</button><button className="secondary" disabled={busy} onClick={() => review('rejected')}>Reddet</button><button className="secondary" disabled={busy} onClick={() => review('approved')}>Onayla</button><button disabled={busy} onClick={publish}>Yayınla</button></div>
           <h3>İnceleme geçmişi</h3>
           {history.length === 0 ? <p className="muted">Henüz inceleme kaydı yok.</p> : history.map((item, i) => <article className="review" key={item.reviewer_id + item.reviewed_at + i}><strong>{item.decision === 'approved' ? 'Onaylandı' : 'Reddedildi'}</strong><span>{new Date(item.reviewed_at).toLocaleString('tr-TR')}</span>{item.notes && <p>{item.notes}</p>}</article>)}
           <p className="muted">Yayınlama kararı sunucu tarafında yeniden doğrulanır. JSON editöründeki değişiklikler mevcut sürümü değiştirmez; yeni sürüm oluşturma akışı gereklidir.</p>
