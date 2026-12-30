@@ -298,7 +298,6 @@ void main() {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'account-bound.db'),
     );
-    await local.bindToAccount('test-user');
     await local.bindToAccount('account-a');
     await local.recordLearningResult(
       sessionId: 'private-session',
@@ -309,6 +308,32 @@ void main() {
     );
 
     final cloud = FakeCloudEvents()..currentUserId = 'account-b';
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+
+    await expectLater(
+      service.syncPendingEvents(),
+      throwsA(isA<ProgressAccountMismatchException>()),
+    );
+    expect(cloud.uploaded, isEmpty);
+    expect(await local.pendingEventCount, 1);
+    await local.close();
+  });
+
+  test('does not let sync claim an unbound guest profile', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'unbound-guest.db'),
+    );
+    await local.recordLearningResult(
+      sessionId: 'guest-session',
+      activity: LearningActivityType.grammarLesson,
+      itemsCompleted: 2,
+      correctAnswers: 1,
+      completedAt: DateTime.utc(2026, 12, 30),
+    );
+    final cloud = FakeCloudEvents();
     final service = ProgressEventSyncService(
       localRepository: local,
       cloudRepository: cloud,
