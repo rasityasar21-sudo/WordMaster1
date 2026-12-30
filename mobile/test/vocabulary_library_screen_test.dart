@@ -98,6 +98,30 @@ void main() {
     expect(find.text('1 kelime'), findsOneWidget);
   });
 
+  testWidgets('search matches plural nouns and verb forms', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: InMemoryProgressRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'apples');
+    await tester.pumpAndSettle();
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('house'), findsNothing);
+    expect(find.text('run'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'ran');
+    await tester.pumpAndSettle();
+    expect(find.text('run'), findsOneWidget);
+    expect(find.text('apple'), findsNothing);
+    expect(find.text('house'), findsNothing);
+  });
+
   testWidgets('learner can filter new words separately from reviewed words',
       (tester) async {
     final repository = InMemoryProgressRepository();
