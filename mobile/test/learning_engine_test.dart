@@ -575,7 +575,7 @@ void main() {
 
       expect(schedules.map((item) => item.topicId), ['a', 'b']);
       expect(() => schedules.add(
-            const GrammarTopicSchedule(
+            GrammarTopicSchedule(
               topicId: 'extra',
               accuracy: 0.5,
               attempts: 10,
