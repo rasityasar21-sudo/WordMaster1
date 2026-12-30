@@ -50,16 +50,19 @@ class DailyLearningStats {
     required int correctAnswers,
   }) {
     final isGrammar = activity == LearningActivityType.grammarLesson;
+    final isVocabulary = activity == LearningActivityType.vocabularyLesson ||
+        activity == LearningActivityType.vocabularyReview;
     return DailyLearningStats(
       vocabularyWordsReviewed: vocabularyWordsReviewed +
-          (isGrammar ? 0 : itemsCompleted),
-      vocabularyKnown: vocabularyKnown + (isGrammar ? 0 : correctAnswers),
+          (isVocabulary ? itemsCompleted : 0),
+      vocabularyKnown: vocabularyKnown +
+          (isVocabulary ? correctAnswers : 0),
       grammarQuestionsAnswered: grammarQuestionsAnswered +
           (isGrammar ? itemsCompleted : 0),
       grammarCorrectAnswers: grammarCorrectAnswers +
           (isGrammar ? correctAnswers : 0),
       vocabularySessionsCompleted: vocabularySessionsCompleted +
-          (isGrammar ? 0 : 1),
+          (isVocabulary ? 1 : 0),
       grammarLessonsCompleted: grammarLessonsCompleted +
           (isGrammar ? 1 : 0),
     );
