@@ -42,7 +42,7 @@ Do not replace the publishable key with a service-role or secret key. Do not com
 - The account screen offers a manual sync action. The app also retries while active, on sign-in, on resume, and after returning from a lesson.
 - Sync uploads local events in batches of up to 100, then downloads the user's cloud event history and applies previously unseen events to SQLite. Imported event IDs are stored locally, so repeated downloads do not double-count sessions or XP.
 - Remote word-review states use the newest review timestamp. Learning results and study durations are deduplicated by session ID; activity XP is recomputed using the app's XP policy and completion key.
-- Event sync requires both SQL migrations to be applied to the configured Supabase project. The app downloads the full event history on each sync; incremental cursors and large-history optimization remain future work.
+- Event sync requires both SQL migrations to be applied to the configured Supabase project. The first sync downloads the available event history; later syncs use a persisted server-received timestamp with a 24-hour overlap to tolerate clock skew. Local event IDs make overlap processing idempotent.
 - Snapshot sync remains a protected bootstrap/conflict path and does not overwrite different snapshots automatically. Events created before event logging was introduced are not reconstructed from cloud snapshots on another device. Account deletion, password reset, email confirmation UX, and deep-link handling remain future work.
 - The SQL migration has been committed but has not been applied to a live Supabase project in this repository workflow.
 
