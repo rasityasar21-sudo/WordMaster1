@@ -171,11 +171,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     if (_step == 2) {
-      if (_selectedCode != 'en' || !const {'A1', 'A2'}.contains(_selectedLevel)) {
+      if (_selectedCode != 'en' || !const {'A1', 'A2', 'B1'}.contains(_selectedLevel)) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Şu anda İngilizce A1 ve A2 kelime paketleri kullanılabilir. '
+              'Şu anda İngilizce A1, A2 ve B1 kelime paketleri kullanılabilir. '
               'Diğer seviyeler içerikleri tamamlandığında açılacak.',
             ),
           ),
@@ -1467,7 +1467,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        'A1 başlangıç kelimeleri',
+                        '${widget.level} kelime havuzu',
                         style: TextStyle(
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
