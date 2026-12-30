@@ -1,0 +1,82 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:wordmaster/data/cloud_progress_event_repository.dart';
+import 'package:wordmaster/data/progress_event_sync_service.dart';
+import 'package:wordmaster/data/progress_sync_event.dart';
+import 'package:wordmaster/data/sqlite_progress_repository.dart';
+import 'package:wordmaster/learning_engine.dart';
+
+class FakeCloudEvents implements CloudProgressEventRepository {
+  bool shouldFail = false;
+  final uploaded = <String>{};
+
+  @override
+  Future<void> uploadEvents(List<ProgressSyncEvent> events) async {
+    if (shouldFail) throw StateError('network unavailable');
+    uploaded.addAll(events.map((event) => event.id));
+  }
+}
+
+void main() {
+  late Directory directory;
+
+  setUpAll(() {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  });
+
+  setUp(() async {
+    directory = await Directory.systemTemp.createTemp('wordmaster_event_sync_');
+  });
+
+  tearDown(() async {
+    await directory.delete(recursive: true);
+  });
+
+  test('acknowledges events only after cloud upload succeeds', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'progress.db'),
+    );
+    await local.recordLearningResult(
+      sessionId: 'lesson-1',
+      activity: LearningActivityType.grammarLesson,
+      itemsCompleted: 4,
+      correctAnswers: 3,
+      completedAt: DateTime.utc(2026, 12, 30),
+    );
+
+    final cloud = FakeCloudEvents()..shouldFail = true;
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+
+    await expectLater(service.syncPendingEvents(), throwsStateError);
+    expect(await local.pendingEventCount, 1);
+
+    cloud.shouldFail = false;
+    final result = await service.syncPendingEvents();
+    expect(result.uploadedCount, 1);
+    expect(await local.pendingEventCount, 0);
+    expect(cloud.uploaded, hasLength(1));
+    await local.close();
+  });
+
+  test('empty outbox makes no cloud upload', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'progress.db'),
+    );
+    final cloud = FakeCloudEvents();
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+    final result = await service.syncPendingEvents();
+    expect(result.uploadedCount, 0);
+    expect(cloud.uploaded, isEmpty);
+    await local.close();
+  });
+}
