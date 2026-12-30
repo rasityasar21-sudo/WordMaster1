@@ -31,9 +31,12 @@ void main() {
     expect(packs, hasLength(1));
     expect(packs.single.contentId, 'en-tr-a2-core-v1');
     final words = await repository.loadWordsForPack(packs.single);
-    expect(words, hasLength(41));
+    expect(words, hasLength(66));
     expect(words.firstWhere((word) => word.word == 'choose').verbForms['pastParticiple'], 'chosen');
     expect(words.firstWhere((word) => word.word == 'advice').countability, 'uncountable');
+    expect(words.firstWhere((word) => word.word == 'become').verbForms['pastSimple'], 'became');
+    expect(words.firstWhere((word) => word.word == 'bottle').pluralForm, 'bottles');
+    expect(words.any((word) => word.word == 'especially'), isTrue);
     expect(words.every((word) => word.meaning.isNotEmpty && word.example.isNotEmpty && word.translation.isNotEmpty), isTrue);
   });
 
