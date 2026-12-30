@@ -831,6 +831,12 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     final weekMinutes = weekDays
         .map(progress.studySecondsFor)
         .fold<int>(0, (total, seconds) => total + seconds) ~/ 60;
+    final weeklyReport = WeeklyLearningReport.fromDailyTotals(
+      studySeconds: weekDays.map(progress.studySecondsFor),
+      wordsReviewed: weekDays.map(
+        (day) => progress.statsFor(day).vocabularyWordsReviewed,
+      ),
+    );
     final grammarAccuracy = todayStats.grammarAccuracy;
     final recallAnalytics =
         WordRecallAnalytics.fromStates(progress.reviewStates.values);
@@ -1090,6 +1096,32 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               ],
+            ),
+
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Aktif gün',
+                    value: '${weeklyReport.activeDays}/7',
+                    icon: Icons.calendar_today_outlined,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _AnalyticsMetric(
+                    label: 'Tekrar edilen kelime',
+                    value: '${weeklyReport.totalWordsReviewed}',
+                    icon: Icons.menu_book_outlined,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Aktif gün başına ortalama ${weeklyReport.averageSecondsPerActiveDay ~/ 60} dakika çalışma.',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
             SizedBox(
