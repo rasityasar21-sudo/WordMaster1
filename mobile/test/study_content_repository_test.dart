@@ -18,7 +18,7 @@ void main() {
       level: 'A1',
     );
 
-    expect(allPacks, hasLength(2));
+    expect(allPacks, hasLength(3));
     expect(a1Packs, hasLength(1));
     expect(a1Packs.single.contentId, 'en-tr-a1-starter-v1');
     expect(a1Packs.single.status, 'draft');
@@ -47,6 +47,61 @@ void main() {
     expect(words.firstWhere((word) => word.word == 'bottle').pluralForm, 'bottles');
     expect(words.any((word) => word.word == 'especially'), isTrue);
     expect(words.every((word) => word.meaning.isNotEmpty && word.example.isNotEmpty && word.translation.isNotEmpty), isTrue);
+  });
+
+  test('loads the B1 pack with unique complete vocabulary and correct CEFR metadata', () async {
+    final packs = await repository.loadContentPacks(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'B1',
+    );
+    expect(packs, hasLength(1));
+    expect(packs.single.contentId, 'en-tr-b1-core-v1');
+    expect(packs.single.status, 'draft');
+
+    final words = await repository.loadWordsForPack(packs.single);
+    expect(words, hasLength(43));
+    expect(words.map((word) => word.id).toSet(), hasLength(43));
+    expect(words.map((word) => word.word.toLowerCase()).toSet(), hasLength(43));
+    expect(words.every((word) =>
+      word.meaning.trim().isNotEmpty &&
+      word.example.trim().isNotEmpty &&
+      word.translation.trim().isNotEmpty), isTrue);
+
+    final lowerLevels = <String>{};
+    for (final level in ['A1', 'A2']) {
+      final lowerPack = (await repository.loadContentPacks(
+        learningLanguage: 'en',
+        explanationLanguage: 'tr',
+        level: level,
+      )).single;
+      final lowerWords = await repository.loadWordsForPack(lowerPack);
+      lowerLevels.addAll(lowerWords.map((word) => word.word.toLowerCase()));
+    }
+    expect(
+      words.any((word) => lowerLevels.contains(word.word.toLowerCase())),
+      isFalse,
+      reason: 'B1 must not repeat A1 or A2 headwords.',
+    );
+    expect(words.firstWhere((word) => word.word == 'achieve').verbForms['pastSimple'], 'achieved');
+    expect(words.firstWhere((word) => word.word == 'opportunity').pluralForm, 'opportunities');
+  });
+
+  test('B1 vocabulary passes structural audit and remains unpublished pending review', () async {
+    final source = await rootBundle.loadString(
+      'assets/data/content/en_tr_b1_core.json',
+    );
+    final pack = jsonDecode(source) as Map<String, dynamic>;
+    final audit = repository.auditContentPack(pack);
+
+    expect(audit.wordCount, 43);
+    expect(audit.issues, hasLength(2));
+    expect(audit.issues, contains('Content pack must have approved status.'));
+    expect(
+      audit.issues,
+      contains('Expert review must be completed before publication.'),
+    );
+    expect(audit.isPublishable, isFalse);
   });
 
   test('A2 vocabulary passes structural audit and remains unpublished pending review', () async {
