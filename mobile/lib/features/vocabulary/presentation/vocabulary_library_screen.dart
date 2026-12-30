@@ -83,6 +83,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
         ),
       ),
     );
+    await _loadReviewHistory();
   }
 
   Future<void> _toggleFavorite(StudyWord word) async {
