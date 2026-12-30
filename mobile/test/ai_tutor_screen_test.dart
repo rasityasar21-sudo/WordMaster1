@@ -17,6 +17,11 @@ void main() {
     );
 
     expect(find.text('AI İngilizce koçu'), findsOneWidget);
+    expect(find.text('İngilizce seviyen'), findsOneWidget);
+    expect(find.text('Çalışma türü'), findsOneWidget);
+    expect(find.text('Anlam ve kullanımını açıkla'), findsOneWidget);
+    expect(find.text('Örnek cümleler oluştur'), findsOneWidget);
+    expect(find.text('Mini alıştırma hazırla'), findsOneWidget);
     await tester.enterText(
       find.byType(TextField),
       'although',
