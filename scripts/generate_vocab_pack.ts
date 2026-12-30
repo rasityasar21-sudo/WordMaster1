@@ -44,7 +44,7 @@ if (!Array.isArray(parsed.words) || parsed.words.length !== count) {
 const allowed = new Set(categories);
 const seen = new Set<string>();
 const slug = (value: string) => value.toLowerCase().normalize("NFKD")
-  .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const words = parsed.words.map((item: Record<string, unknown>, index: number) => {
   for (const field of ["word", "meaning", "partOfSpeech", "category", "example", "translation"]) {
     if (typeof item[field] !== "string" || !(item[field] as string).trim()) {
