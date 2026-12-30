@@ -4,7 +4,7 @@ A separate browser-based editorial console built with Vite, React, TypeScript an
 
 ## Local setup
 
-1. Install Node.js 20 or newer.
+1. Install Node.js 22 or newer.
 2. Copy `.env.example` to `.env`.
 3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project's public URL and anon/publishable key.
 4. Apply Supabase migrations `001` through `005` in order.
