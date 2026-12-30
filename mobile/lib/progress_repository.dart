@@ -12,6 +12,7 @@ class DailyLearningStats {
     this.grammarCorrectAnswers = 0,
     this.vocabularySessionsCompleted = 0,
     this.grammarLessonsCompleted = 0,
+    this.grammarTopicStats = const {},
   });
 
   final int vocabularyWordsReviewed;
@@ -20,6 +21,7 @@ class DailyLearningStats {
   final int grammarCorrectAnswers;
   final int vocabularySessionsCompleted;
   final int grammarLessonsCompleted;
+  final Map<String, GrammarTopicPerformance> grammarTopicStats;
 
   double get grammarAccuracy => grammarQuestionsAnswered == 0
       ? 0
@@ -32,6 +34,8 @@ class DailyLearningStats {
         'grammarCorrectAnswers': grammarCorrectAnswers,
         'vocabularySessionsCompleted': vocabularySessionsCompleted,
         'grammarLessonsCompleted': grammarLessonsCompleted,
+        'grammarTopicStats': grammarTopicStats.map((key, value) =>
+            MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
       };
 
   factory DailyLearningStats.fromJson(Map<String, dynamic> json) =>
@@ -42,16 +46,34 @@ class DailyLearningStats {
         grammarCorrectAnswers: json['grammarCorrectAnswers'] as int? ?? 0,
         vocabularySessionsCompleted: json['vocabularySessionsCompleted'] as int? ?? 0,
         grammarLessonsCompleted: json['grammarLessonsCompleted'] as int? ?? 0,
+        grammarTopicStats: (json['grammarTopicStats'] as Map<String, dynamic>? ?? const {})
+            .map((key, value) => MapEntry(key, GrammarTopicPerformance(
+                  topicId: key,
+                  attempts: (value['attempts'] as num?)?.toInt() ?? 0,
+                  correct: (value['correct'] as num?)?.toInt() ?? 0,
+                ))),
       );
 
   DailyLearningStats add({
     required LearningActivityType activity,
     required int itemsCompleted,
     required int correctAnswers,
+    String? grammarTopicId,
   }) {
     final isGrammar = activity == LearningActivityType.grammarLesson;
     final isVocabulary = activity == LearningActivityType.vocabularyLesson ||
         activity == LearningActivityType.vocabularyReview;
+    final nextGrammarTopics = Map<String, GrammarTopicPerformance>.from(grammarTopicStats);
+    if (isGrammar && grammarTopicId != null && grammarTopicId.trim().isNotEmpty) {
+      final id = grammarTopicId.trim();
+      final previous = nextGrammarTopics[id] ??
+          GrammarTopicPerformance(topicId: id, attempts: 0, correct: 0);
+      nextGrammarTopics[id] = GrammarTopicPerformance(
+        topicId: id,
+        attempts: previous.attempts + itemsCompleted,
+        correct: previous.correct + correctAnswers,
+      );
+    }
     return DailyLearningStats(
       vocabularyWordsReviewed: vocabularyWordsReviewed +
           (isVocabulary ? itemsCompleted : 0),
@@ -65,6 +87,7 @@ class DailyLearningStats {
           (isVocabulary ? 1 : 0),
       grammarLessonsCompleted: grammarLessonsCompleted +
           (isGrammar ? 1 : 0),
+      grammarTopicStats: Map.unmodifiable(nextGrammarTopics),
     );
   }
 }
@@ -189,6 +212,7 @@ abstract interface class ProgressRepository {
     required int itemsCompleted,
     required int correctAnswers,
     required DateTime completedAt,
+    String? grammarTopicId,
   });
 
   Future<ActivityCompletion> completeActivity({
@@ -277,6 +301,7 @@ class InMemoryProgressRepository implements ProgressRepository {
     required int itemsCompleted,
     required int correctAnswers,
     required DateTime completedAt,
+    String? grammarTopicId,
   }) async {
     if (_progress.recordedLearningSessionIds.contains(sessionId)) return _progress;
     final itemCount = itemsCompleted < 0 ? 0 : itemsCompleted;
@@ -299,6 +324,7 @@ class InMemoryProgressRepository implements ProgressRepository {
           activity: activity,
           itemsCompleted: itemCount,
           correctAnswers: correctCount,
+          grammarTopicId: grammarTopicId,
         ),
       },
       recordedLearningSessionIds: {
