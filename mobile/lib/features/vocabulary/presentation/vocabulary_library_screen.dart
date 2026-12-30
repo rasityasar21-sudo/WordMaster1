@@ -122,6 +122,9 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   WordRecallAnalytics get _catalogueAnalytics =>
       WordRecallAnalytics.fromStates(_catalogueReviewStates);
 
+  int get _catalogueReviewedWordCount =>
+      widget.words.where((word) => _historyFor(word).isNotEmpty).length;
+
   Widget _buildLearningSummary() {
     final analytics = _catalogueAnalytics;
     final recall = analytics.recallRate;
@@ -142,7 +145,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                 Expanded(
                   child: _SummaryMetric(
                     label: 'Çalışılan kelime',
-                    value: '${analytics.wordsTracked}/${widget.words.length}',
+                    value: '$_catalogueReviewedWordCount/${widget.words.length}',
                   ),
                 ),
                 Expanded(
@@ -153,7 +156,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                 ),
                 Expanded(
                   child: _SummaryMetric(
-                    label: 'Ek pratik',
+                    label: 'Zorlanan anlam',
                     value: '${analytics.wordsNeedingPractice}',
                   ),
                 ),
