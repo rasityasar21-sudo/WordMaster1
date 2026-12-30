@@ -6,6 +6,8 @@ import 'progress_repository.dart';
 import 'models/study_content.dart';
 import 'data/study_content_repository.dart';
 import 'data/grammar_content_repository.dart';
+import 'data/user_settings_repository.dart';
+import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
@@ -18,13 +20,21 @@ Future<void> main() async {
   final preferences = await SharedPreferences.getInstance();
   final repository =
       await SharedPreferencesProgressRepository.create(preferences);
-  runApp(WordMasterApp(progressRepository: repository));
+  runApp(WordMasterApp(
+    progressRepository: repository,
+    settingsRepository: SharedPreferencesUserSettingsRepository(preferences),
+  ));
 }
 
 class WordMasterApp extends StatelessWidget {
-  const WordMasterApp({super.key, this.progressRepository});
+  const WordMasterApp({
+    super.key,
+    this.progressRepository,
+    this.settingsRepository,
+  });
 
   final ProgressRepository? progressRepository;
+  final UserSettingsRepository? settingsRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -39,15 +49,21 @@ class WordMasterApp extends StatelessWidget {
       ),
       home: OnboardingScreen(
         repository: progressRepository ?? InMemoryProgressRepository(),
+        settingsRepository: settingsRepository ?? InMemoryUserSettingsRepository(),
       ),
     );
   }
 }
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, required this.repository});
+  const OnboardingScreen({
+    super.key,
+    required this.repository,
+    required this.settingsRepository,
+  });
 
   final ProgressRepository repository;
+  final UserSettingsRepository settingsRepository;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -63,8 +79,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   String? _selectedCode;
   String? _selectedLevel;
   int _dailyGoal = 10;
+  bool _settingsReady = false;
+  bool _isSavingSettings = false;
 
-  void _continue(List<LearningLanguage> languages) {
+  @override
+  void initState() {
+    super.initState();
+    _restoreSettings();
+  }
+
+  Future<void> _restoreSettings() async {
+    final settings = await widget.settingsRepository.load();
+    if (!mounted) return;
+    if (settings != null) {
+      setState(() {
+        _selectedCode = settings.learningLanguageCode;
+        _selectedLevel = settings.level;
+        _dailyGoal = settings.dailyGoalMinutes;
+      });
+    }
+    setState(() => _settingsReady = true);
+  }
+
+  Future<void> _continue(List<LearningLanguage> languages) async {
     if (_step == 0 && _selectedCode != null) {
       setState(() => _step = 1);
       return;
@@ -88,6 +125,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       final language = languages.firstWhere(
         (item) => item.code == _selectedCode,
       );
+      setState(() => _isSavingSettings = true);
+      try {
+        await widget.settingsRepository.save(
+          UserLearningSettings(
+            learningLanguageCode: _selectedCode!,
+            level: _selectedLevel!,
+            dailyGoalMinutes: _dailyGoal,
+          ),
+        );
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _isSavingSettings = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Ayarlar kaydedilemedi. Tekrar dene.')),
+        );
+        return;
+      }
+      if (!mounted) return;
+      setState(() => _isSavingSettings = false);
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => LearningHomeScreen(
@@ -103,6 +159,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_settingsReady) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
     return FutureBuilder<List<LearningLanguage>>(
       future: _languages,
       builder: (context, snapshot) {
@@ -252,14 +313,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      onPressed: (_step == 0 && _selectedCode == null) ||
+                      onPressed: _isSavingSettings ||
+                              (_step == 0 && _selectedCode == null) ||
                               (_step == 1 && _selectedLevel == null)
                           ? null
                           : () => _continue(languages),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         child: Text(
-                          _step == 2 ? 'Öğrenmeye başla' : 'Devam et',
+                          _isSavingSettings
+                              ? 'Kaydediliyor...'
+                              : _step == 2
+                                  ? 'Öğrenmeye başla'
+                                  : 'Devam et',
                         ),
                       ),
                     ),
