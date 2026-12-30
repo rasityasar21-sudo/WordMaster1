@@ -81,7 +81,7 @@
     {
       "id": "en-a2-007",
       "word": "change",
-      "meaning": "değiştirmek; değişiklik",
+      "meaning": "değişiklik",
       "example": "There is a change in the plan.",
       "translation": "Planda bir değişiklik var.",
       "partOfSpeech": "noun",
@@ -155,12 +155,17 @@
     },
     {
       "id": "en-a2-014",
-      "word": "early",
-      "meaning": "erken",
-      "example": "I arrived early for class.",
-      "translation": "Derse erken geldim.",
-      "partOfSpeech": "adverb",
-      "category": "time"
+      "word": "believe",
+      "meaning": "inanmak",
+      "partOfSpeech": "verb",
+      "category": "feelings",
+      "example": "I believe you.",
+      "translation": "Sana inanıyorum.",
+      "verbForms": {
+        "thirdPersonSingular": "believes",
+        "pastSimple": "believed",
+        "pastParticiple": "believed"
+      }
     },
     {
       "id": "en-a2-015",
@@ -182,16 +187,16 @@
     },
     {
       "id": "en-a2-017",
-      "word": "forget",
-      "meaning": "unutmak",
-      "example": "Don't forget your keys.",
-      "translation": "Anahtarlarını unutma.",
+      "word": "begin",
+      "meaning": "başlamak",
       "partOfSpeech": "verb",
       "category": "daily_actions",
+      "example": "The film begins at eight.",
+      "translation": "Film saat sekizde başlıyor.",
       "verbForms": {
-        "thirdPersonSingular": "forgets",
-        "pastSimple": "forgot",
-        "pastParticiple": "forgotten"
+        "thirdPersonSingular": "begins",
+        "pastSimple": "began",
+        "pastParticiple": "begun"
       }
     },
     {
@@ -248,14 +253,17 @@
     },
     {
       "id": "en-a2-023",
-      "word": "message",
-      "meaning": "mesaj",
-      "example": "I sent you a message.",
-      "translation": "Sana bir mesaj gönderdim.",
-      "partOfSpeech": "noun",
-      "category": "communication",
-      "countability": "countable",
-      "pluralForm": "messages"
+      "word": "break",
+      "meaning": "kırmak; bozulmak",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "example": "Be careful not to break the glass.",
+      "translation": "Bardağı kırmamaya dikkat et.",
+      "verbForms": {
+        "thirdPersonSingular": "breaks",
+        "pastSimple": "broke",
+        "pastParticiple": "broken"
+      }
     },
     {
       "id": "en-a2-024",
@@ -316,16 +324,16 @@
     },
     {
       "id": "en-a2-029",
-      "word": "remember",
-      "meaning": "hatırlamak",
-      "example": "Remember to call your mother.",
-      "translation": "Annene telefon etmeyi hatırla.",
+      "word": "bring",
+      "meaning": "getirmek",
       "partOfSpeech": "verb",
       "category": "daily_actions",
+      "example": "Please bring your notebook tomorrow.",
+      "translation": "Lütfen yarın defterini getir.",
       "verbForms": {
-        "thirdPersonSingular": "remembers",
-        "pastSimple": "remembered",
-        "pastParticiple": "remembered"
+        "thirdPersonSingular": "brings",
+        "pastSimple": "brought",
+        "pastParticiple": "brought"
       }
     },
     {
@@ -446,27 +454,31 @@
     },
     {
       "id": "en-a2-040",
-      "word": "wait",
-      "meaning": "beklemek",
-      "example": "Please wait for me outside.",
-      "translation": "Lütfen dışarıda beni bekle.",
+      "word": "build",
+      "meaning": "inşa etmek; yapmak",
       "partOfSpeech": "verb",
-      "category": "daily_actions",
+      "category": "work",
+      "example": "They want to build a new school.",
+      "translation": "Yeni bir okul inşa etmek istiyorlar.",
       "verbForms": {
-        "thirdPersonSingular": "waits",
-        "pastSimple": "waited",
-        "pastParticiple": "waited"
+        "thirdPersonSingular": "builds",
+        "pastSimple": "built",
+        "pastParticiple": "built"
       }
     },
     {
       "id": "en-a2-041",
-      "word": "weather",
-      "meaning": "hava durumu",
-      "example": "The weather is warm today.",
-      "translation": "Bugün hava ılık.",
-      "partOfSpeech": "noun",
-      "category": "weather",
-      "countability": "uncountable"
+      "word": "catch",
+      "meaning": "yakalamak; yetişmek",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "example": "I need to catch the early bus.",
+      "translation": "Erken otobüse yetişmem gerekiyor.",
+      "verbForms": {
+        "thirdPersonSingular": "catches",
+        "pastSimple": "caught",
+        "pastParticiple": "caught"
+      }
     }
   ]
 }
