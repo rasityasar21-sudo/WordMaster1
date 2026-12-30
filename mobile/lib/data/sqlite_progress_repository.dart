@@ -196,6 +196,19 @@ class SqliteProgressRepository implements ProgressRepository {
     });
   }
 
+  /// Confirms that this database is still a guest profile before export.
+  Future<void> assertUnboundGuestProfile() async {
+    final rows = await _database.query(
+      'app_metadata',
+      where: 'key = ?',
+      whereArgs: ['sync_account_id'],
+      limit: 1,
+    );
+    if (rows.isNotEmpty) {
+      throw const ProgressAccountMismatchException();
+    }
+  }
+
   Future<void> bindToAccount(String userId) async {
     if (userId.isEmpty) {
       throw ArgumentError.value(userId, 'userId', 'Must not be empty.');
@@ -344,7 +357,10 @@ class SqliteProgressRepository implements ProgressRepository {
 
   /// Applies previously unseen events from other devices without creating
   /// duplicate outbound events. Snapshot and imported event IDs commit together.
-  Future<int> mergeRemoteEvents(Iterable<ProgressSyncEvent> remoteEvents) async {
+  Future<int> mergeRemoteEvents(
+    Iterable<ProgressSyncEvent> remoteEvents, {
+    bool markAsUploaded = true,
+  }) async {
     return _serializeWrite(() async {
     final knownEvents = await loadKnownEvents();
     final incoming = <ProgressSyncEvent>[];
@@ -460,7 +476,9 @@ class SqliteProgressRepository implements ProgressRepository {
     }
 
     final merged = _reconcileStreakFromCompletions(await nextDelegate.load());
-    final importedAt = DateTime.now().toUtc().toIso8601String();
+    final importedAt = markAsUploaded
+        ? DateTime.now().toUtc().toIso8601String()
+        : null;
     await _database.transaction((txn) async {
       await txn.insert(
         'progress_snapshot',
