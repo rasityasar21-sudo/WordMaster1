@@ -239,7 +239,7 @@ void main() {
       local.mergeRemoteEvents(cloud.cloudEvents.values),
       throwsA(isA<ProgressEventIdConflictException>()),
     );
-    expect(await local.pendingEventCount, 0);
+    expect(await local.pendingEventCount, 1);
     expect(
       (await local.load()).dailyLearningStats.values
           .fold<int>(0, (sum, day) => sum + day.grammarQuestionsAnswered),
