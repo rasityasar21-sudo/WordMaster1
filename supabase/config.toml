@@ -1,0 +1,2 @@
+[functions.word-coach]
+verify_jwt = true
