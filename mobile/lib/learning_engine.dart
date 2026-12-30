@@ -171,6 +171,55 @@ class ReviewQueuePlanner {
   }
 }
 
+
+/// A transparent daily workload suggestion. It is a heuristic, not a
+/// prediction of learning ability; learners can still choose any activity.
+class DailyStudyPlan {
+  const DailyStudyPlan({
+    required this.remainingMinutes,
+    required this.reviewWords,
+    required this.newWords,
+  });
+
+  final int remainingMinutes;
+  final int reviewWords;
+  final int newWords;
+
+  static DailyStudyPlan build({
+    required int dailyGoalMinutes,
+    required int studiedSeconds,
+    required int dueReviewCount,
+    required int unseenWordCount,
+    int maxReviewWords = 20,
+  }) {
+    final goal = dailyGoalMinutes < 0 ? 0 : dailyGoalMinutes;
+    final studiedMinutes = (studiedSeconds < 0 ? 0 : studiedSeconds) ~/ 60;
+    final remaining = (goal - studiedMinutes).clamp(0, goal);
+    final reviews = dueReviewCount.clamp(0, maxReviewWords);
+
+    if (remaining == 0 || unseenWordCount <= 0) {
+      return DailyStudyPlan(
+        remainingMinutes: remaining,
+        reviewWords: reviews,
+        newWords: 0,
+      );
+    }
+
+    // Keep first-time learning modest while a large review backlog exists.
+    var suggestedNewWords = remaining >= 10 ? 5 : (remaining >= 5 ? 3 : 1);
+    if (dueReviewCount >= 10) {
+      suggestedNewWords = (suggestedNewWords / 2).ceil();
+    }
+    suggestedNewWords = suggestedNewWords.clamp(0, unseenWordCount);
+
+    return DailyStudyPlan(
+      remainingMinutes: remaining,
+      reviewWords: reviews,
+      newWords: suggestedNewWords,
+    );
+  }
+}
+
 class StudySessionResult {
   const StudySessionResult({
     required this.reviewedWords,
