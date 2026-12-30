@@ -110,7 +110,7 @@ class _AccountScreenState extends State<AccountScreen> {
       if (!mounted) return;
       setState(() {
         _isBusy = false;
-        _message = 'Hesaptan çıkış yapıldı. Bu cihazdaki yerel ilerlemen korunuyor.';
+        _message = 'Hesaptan çıkış yapıldı. Misafir profiline geçiliyor; hesap ilerlemen ayrı tutuluyor.';
         _isError = false;
       });
     } catch (_) {
@@ -141,8 +141,8 @@ class _AccountScreenState extends State<AccountScreen> {
           const SizedBox(height: 8),
           Text(
             user == null
-                ? 'Hesap oluşturabilir veya mevcut hesabınla giriş yapabilirsin. Profil güvenliği için giriş yaptıktan ya da çıkış yaptıktan sonra uygulamayı yeniden başlat; misafir ilerlemesi hesabına izinsiz aktarılmaz.'
-                : '${user.email ?? 'Giriş yapılmış kullanıcı'}\nBu hesap profili uygulama açılışında yüklenir. Hesap değiştirirsen profilin yenilenmesi için uygulamayı yeniden başlat.',
+                ? 'Hesap oluşturabilir veya mevcut hesabınla giriş yapabilirsin. Giriş yaptığında hesabına ait ayrı profil otomatik açılır. Misafir ilerlemen hesabına izinsiz aktarılmaz.'
+                : '${user.email ?? 'Giriş yapılmış kullanıcı'}\nBu hesabın öğrenme verileri ayrı profilde saklanır. Hesaptan çıkınca misafir profiline dönersin.',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
