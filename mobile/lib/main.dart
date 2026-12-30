@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -434,7 +436,10 @@ class LearningHomeScreen extends StatefulWidget {
   State<LearningHomeScreen> createState() => _LearningHomeScreenState();
 }
 
-class _LearningHomeScreenState extends State<LearningHomeScreen> {
+class _LearningHomeScreenState extends State<LearningHomeScreen>
+    with WidgetsBindingObserver {
+  StreamSubscription<AuthState>? _authSubscription;
+  bool _automaticSyncInProgress = false;
   Future<int> _syncPendingEvents() async {
     final local = widget.repository;
     if (local is! SqliteProgressRepository) {
@@ -457,8 +462,49 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _wordsFuture = const StudyContentRepository().loadStarterWords();
     _progressFuture = widget.repository.load();
+
+    final auth = widget.authRepository;
+    if (auth != null) {
+      _authSubscription = auth.authStateChanges.listen((state) {
+        if (state.session != null) unawaited(_runAutomaticSync());
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(_runAutomaticSync());
+      });
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_runAutomaticSync());
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_authSubscription?.cancel());
+    super.dispose();
+  }
+
+  Future<void> _runAutomaticSync() async {
+    if (!mounted ||
+        _automaticSyncInProgress ||
+        widget.authRepository?.currentUser == null) {
+      return;
+    }
+    _automaticSyncInProgress = true;
+    try {
+      await _syncPendingEvents();
+    } catch (_) {
+      // Keep the local outbox pending. A later resume or sign-in retries it.
+    } finally {
+      _automaticSyncInProgress = false;
+    }
   }
 
   Future<void> _openVocabularySession(List<StudyWord> words) async {
@@ -473,6 +519,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
     );
     if (!mounted) return;
     setState(() => _progressFuture = widget.repository.load());
+    await _runAutomaticSync();
   }
 
   Future<void> _openReviewSession(
