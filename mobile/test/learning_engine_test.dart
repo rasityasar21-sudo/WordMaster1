@@ -200,6 +200,64 @@ void main() {
   });
 
 
+  group('WordPracticePlanner', () {
+    test('selects repeatedly difficult words and sorts by score', () {
+      final selected = WordPracticePlanner.select(
+        states: const [
+          WordReviewState(
+            wordId: 'medium',
+            correctCount: 2,
+            againCount: 2,
+            easeFactor: 2.3,
+          ),
+          WordReviewState(
+            wordId: 'hard',
+            correctCount: 1,
+            againCount: 4,
+            easeFactor: 1.5,
+          ),
+          WordReviewState(
+            wordId: 'not-enough-data',
+            correctCount: 0,
+            againCount: 2,
+          ),
+          WordReviewState(
+            wordId: 'easy',
+            correctCount: 8,
+            againCount: 0,
+          ),
+        ],
+      );
+
+      expect(selected.map((state) => state.wordId), ['hard', 'medium']);
+    });
+
+    test('respects limit and returns immutable results', () {
+      final selected = WordPracticePlanner.select(
+        states: const [
+          WordReviewState(wordId: 'a', correctCount: 1, againCount: 4),
+          WordReviewState(wordId: 'b', correctCount: 1, againCount: 3),
+        ],
+        limit: 1,
+      );
+
+      expect(selected, hasLength(1));
+      expect(() => selected.add(const WordReviewState(wordId: 'c')),
+          throwsUnsupportedError);
+    });
+
+    test('returns empty list for a non-positive limit', () {
+      final selected = WordPracticePlanner.select(
+        states: const [
+          WordReviewState(wordId: 'a', correctCount: 1, againCount: 4),
+        ],
+        limit: 0,
+      );
+
+      expect(selected, isEmpty);
+    });
+  });
+
   group('DailyStudyPlan', () {
     test('keeps new learning modest when there is a large review backlog', () {
       final plan = DailyStudyPlan.build(
