@@ -31,7 +31,7 @@ void main() {
     expect(packs, hasLength(1));
     expect(packs.single.contentId, 'en-tr-a2-core-v1');
     final words = await repository.loadWordsForPack(packs.single);
-    expect(words, hasLength(66));
+    expect(words, hasLength(100));
     expect(words.firstWhere((word) => word.word == 'choose').verbForms['pastParticiple'], 'chosen');
     expect(words.firstWhere((word) => word.word == 'advice').countability, 'uncountable');
     expect(words.firstWhere((word) => word.word == 'become').verbForms['pastSimple'], 'became');
