@@ -176,6 +176,17 @@ void main() {
         word.translation.trim().isNotEmpty), isTrue);
   });
 
+  test('normalizes Turkish dotted and dotless I consistently', () {
+    expect(
+      StudyContentRepository.normalizeSearchText('İSTANBUL IŞIK'),
+      'istanbul isik',
+    );
+    expect(
+      StudyContentRepository.normalizeSearchText('ışık'),
+      'isik',
+    );
+  });
+
   test('filters vocabulary by category without changing source order', () async {
     final words = await repository.loadStarterWords();
     final foodWords = repository.filterWords(words, category: 'food_drink');
