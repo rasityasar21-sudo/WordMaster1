@@ -43,10 +43,6 @@ void main() {
         },
       ],
     });
-    const service = StudyContentDeliveryService(
-      bundledRepository: repository,
-      remoteSource: null,
-    );
     final delivery = StudyContentDeliveryService(
       bundledRepository: repository,
       remoteSource: remote,
@@ -55,7 +51,6 @@ void main() {
     final result = await delivery.loadPack(descriptor);
     expect(result.origin, StudyContentOrigin.remote);
     expect(result.words.single.word, 'journey');
-    expect(service, isNotNull);
   });
 
   test('falls back to bundled pack when remote is unavailable', () async {
