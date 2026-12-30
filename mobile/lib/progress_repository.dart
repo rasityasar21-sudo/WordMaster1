@@ -26,7 +26,7 @@ class LearnerProgress {
   final Set<String> recordedStudySessionIds;
 
   int studySecondsFor(DateTime date) {
-    final key = '\${date.year.toString().padLeft(4, '0')}-\${date.month.toString().padLeft(2, '0')}-\${date.day.toString().padLeft(2, '0')}';
+    final key = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     return dailyStudySeconds[key] ?? 0;
   }
 
@@ -152,7 +152,7 @@ class InMemoryProgressRepository implements ProgressRepository {
     if (_progress.recordedStudySessionIds.contains(sessionId)) return _progress;
     final seconds = duration.inSeconds.clamp(0, 24 * 60 * 60).toInt();
     if (seconds <= 0) return _progress;
-    final dayKey = '\${completedAt.year.toString().padLeft(4, '0')}-\${completedAt.month.toString().padLeft(2, '0')}-\${completedAt.day.toString().padLeft(2, '0')}';
+    final dayKey = '${completedAt.year.toString().padLeft(4, '0')}-${completedAt.month.toString().padLeft(2, '0')}-${completedAt.day.toString().padLeft(2, '0')}';
     _progress = LearnerProgress(
       totalXp: _progress.totalXp,
       currentStreak: _progress.currentStreak,
