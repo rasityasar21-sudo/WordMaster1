@@ -208,6 +208,46 @@ void main() {
     await local.close();
   });
 
+  test('rejects a duplicate event ID with a different payload', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'event-conflict.db'),
+    );
+    await local.recordLearningResult(
+      sessionId: 'conflict-session',
+      activity: LearningActivityType.grammarLesson,
+      itemsCompleted: 2,
+      correctAnswers: 2,
+      completedAt: DateTime.utc(2026, 12, 30),
+    );
+    final cloud = FakeCloudEvents();
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+
+    final event = (await local.loadPendingEvents()).single;
+    await cloud.uploadEvents([event]);
+    cloud.cloudEvents[event.id] = ProgressSyncEvent(
+      id: event.id,
+      deviceId: event.deviceId,
+      type: event.type,
+      occurredAt: event.occurredAt,
+      payload: {...event.payload, 'itemsCompleted': 999},
+    );
+
+    await expectLater(
+      local.mergeRemoteEvents(cloud.cloudEvents.values),
+      throwsA(isA<ProgressEventIdConflictException>()),
+    );
+    expect(await local.pendingEventCount, 0);
+    expect(
+      (await local.load()).dailyLearningStats.values
+          .fold<int>(0, (sum, day) => sum + day.grammarQuestionsAnswered),
+      2,
+    );
+    await local.close();
+  });
+
   test('blocks syncing local progress into a different account', () async {
     final local = await SqliteProgressRepository.open(
       databasePath: p.join(directory.path, 'account-bound.db'),
