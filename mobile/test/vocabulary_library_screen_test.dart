@@ -18,6 +18,8 @@ void main() {
       translation: 'Bir elma yerim.',
       partOfSpeech: 'noun',
       category: 'food_drink',
+      countability: 'countable',
+      pluralForm: 'apples',
     ),
     StudyWord(
       id: 'house',
@@ -36,11 +38,41 @@ void main() {
       translation: 'Her sabah koşarım.',
       partOfSpeech: 'verb',
       category: 'daily_actions',
+      verbForms: {
+        'thirdPersonSingular': 'runs',
+        'pastSimple': 'ran',
+        'pastParticiple': 'run',
+      },
     ),
   ];
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('word details display noun and verb forms', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: InMemoryProgressRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('apple').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Sayılabilen isim'), findsOneWidget);
+    expect(find.text('Çoğul: apples'), findsOneWidget);
+    Navigator.of(tester.element(find.text('apple').first)).pop();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('run').first);
+    await tester.pumpAndSettle();
+    expect(find.text('He / She / It: runs'), findsOneWidget);
+    expect(find.text('Past Simple: ran'), findsOneWidget);
+    expect(find.text('Past Participle: run'), findsOneWidget);
   });
 
   testWidgets('learner can filter vocabulary by part of speech',
