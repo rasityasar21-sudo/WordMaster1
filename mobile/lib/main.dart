@@ -850,6 +850,21 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       grammarAttempts: lifetimeGrammarAttempts,
       grammarCorrect: lifetimeGrammarCorrect,
     );
+    final grammarTopicTotals = <String, GrammarTopicPerformance>{};
+    for (final dailyStats in progress.dailyLearningStats.values) {
+      for (final entry in dailyStats.grammarTopicStats.entries) {
+        final previous = grammarTopicTotals[entry.key];
+        grammarTopicTotals[entry.key] = GrammarTopicPerformance(
+          topicId: entry.key,
+          attempts: (previous?.attempts ?? 0) + entry.value.attempts,
+          correct: (previous?.correct ?? 0) + entry.value.correct,
+        );
+      }
+    }
+    final grammarRecommendations = GrammarTopicPlanner.prioritize(
+      topics: grammarTopicTotals.values,
+      limit: 5,
+    );
     final priorityStates = WordPracticePlanner.select(
       states: progress.reviewStates.values,
       limit: 5,
@@ -1046,6 +1061,32 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   : 'Şu an daha fazla pratik önerilen alan: ${learningProfile.recommendedFocus!.domain == LearningDomain.vocabulary ? 'Kelime' : 'Gramer'}.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (grammarTopicTotals.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              const Text(
+                'Gramer konu analizi',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              if (grammarRecommendations.isEmpty)
+                Text(
+                  'Konu önerisi için her başlıkta en az 5 cevap gerekiyor.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                )
+              else
+                ...grammarRecommendations.map((item) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Row(
+                        children: [
+                          Expanded(child: Text(item.topicId)),
+                          Text(
+                            '${(item.accuracy * 100).round()}%  •  ${item.attempts} soru',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    )),
+            ],
             if (historyWords.isNotEmpty) ...[
               const SizedBox(height: 18),
               const Text(
