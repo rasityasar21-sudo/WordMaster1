@@ -21,6 +21,7 @@ class LegacyProgressDatabaseMigrator {
       legacyDatabasePath,
       readOnly: true,
       singleInstance: false,
+      version: 1,
     );
     try {
       final tables = await database.rawQuery(
@@ -69,7 +70,7 @@ class LegacyProgressDatabaseMigrator {
         ? await marker.readAsString()
         : null;
     if (markerState == 'complete' && await destination.exists()) return false;
-    if (markerState == 'started') {
+    if (markerState != null && markerState != 'complete') {
       // Only a migration that wrote its intent marker may clean up a partial
       // destination. An unrelated existing profile database is never erased.
       if (await destination.exists()) await destination.delete();
