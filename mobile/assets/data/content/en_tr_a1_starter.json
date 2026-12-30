@@ -26,7 +26,23 @@
       "partOfSpeech": "noun",
       "category": "education",
       "countability": "countable",
-      "pluralForm": "books"
+      "pluralForm": "books",
+      "senses": [
+        {
+          "id": "book-noun",
+          "meaning": "kitap",
+          "partOfSpeech": "noun",
+          "example": "This is my book.",
+          "translation": "Bu benim kitabım."
+        },
+        {
+          "id": "book-verb",
+          "meaning": "rezervasyon yapmak",
+          "partOfSpeech": "verb",
+          "example": "I want to book a room.",
+          "translation": "Bir oda rezerve etmek istiyorum."
+        }
+      ]
     },
     {
       "id": "en-a1-003",
@@ -344,7 +360,23 @@
       "partOfSpeech": "noun",
       "category": "food_drink",
       "countability": "context_dependent",
-      "pluralForm": "chickens"
+      "pluralForm": "chickens",
+      "senses": [
+        {
+          "id": "chicken-animal",
+          "meaning": "tavuk",
+          "partOfSpeech": "noun",
+          "example": "The chicken is in the garden.",
+          "translation": "Tavuk bahçede."
+        },
+        {
+          "id": "chicken-food",
+          "meaning": "tavuk eti",
+          "partOfSpeech": "noun",
+          "example": "We eat chicken for dinner.",
+          "translation": "Akşam yemeğinde tavuk eti yeriz."
+        }
+      ]
     },
     {
       "id": "en-a1-033",
@@ -366,7 +398,23 @@
       "partOfSpeech": "noun",
       "category": "food_drink",
       "countability": "countable",
-      "pluralForm": "oranges"
+      "pluralForm": "oranges",
+      "senses": [
+        {
+          "id": "orange-fruit",
+          "meaning": "portakal",
+          "partOfSpeech": "noun",
+          "example": "I eat an orange.",
+          "translation": "Bir portakal yerim."
+        },
+        {
+          "id": "orange-colour",
+          "meaning": "turuncu",
+          "partOfSpeech": "adjective",
+          "example": "The orange bag is new.",
+          "translation": "Turuncu çanta yeni."
+        }
+      ]
     },
     {
       "id": "en-a1-035",
@@ -422,7 +470,23 @@
         "thirdPersonSingular": "drinks",
         "pastSimple": "drank",
         "pastParticiple": "drunk"
-      }
+      },
+      "senses": [
+        {
+          "id": "drink-verb",
+          "meaning": "içmek",
+          "partOfSpeech": "verb",
+          "example": "I drink water.",
+          "translation": "Su içerim."
+        },
+        {
+          "id": "drink-noun",
+          "meaning": "içecek",
+          "partOfSpeech": "noun",
+          "example": "Would you like a drink?",
+          "translation": "Bir içecek ister misin."
+        }
+      ]
     },
     {
       "id": "en-a1-039",
@@ -436,7 +500,23 @@
         "thirdPersonSingular": "works",
         "pastSimple": "worked",
         "pastParticiple": "worked"
-      }
+      },
+      "senses": [
+        {
+          "id": "work-verb",
+          "meaning": "çalışmak",
+          "partOfSpeech": "verb",
+          "example": "I work every day.",
+          "translation": "Her gün çalışırım."
+        },
+        {
+          "id": "work-noun",
+          "meaning": "iş; çalışma",
+          "partOfSpeech": "noun",
+          "example": "I have a lot of work.",
+          "translation": "Çok işim var."
+        }
+      ]
     },
     {
       "id": "en-a1-040",
@@ -450,7 +530,23 @@
         "thirdPersonSingular": "plays",
         "pastSimple": "played",
         "pastParticiple": "played"
-      }
+      },
+      "senses": [
+        {
+          "id": "play-verb",
+          "meaning": "oynamak",
+          "partOfSpeech": "verb",
+          "example": "Children play outside.",
+          "translation": "Çocuklar dışarıda oynar."
+        },
+        {
+          "id": "play-noun",
+          "meaning": "oyun; tiyatro oyunu",
+          "partOfSpeech": "noun",
+          "example": "We watched a play.",
+          "translation": "Bir tiyatro oyunu izledik."
+        }
+      ]
     },
     {
       "id": "en-a1-041",
@@ -600,7 +696,23 @@
       "example": "This is an old house.",
       "translation": "Bu eski bir ev.",
       "partOfSpeech": "adjective",
-      "category": "descriptions"
+      "category": "descriptions",
+      "senses": [
+        {
+          "id": "old-age",
+          "meaning": "yaşlı",
+          "partOfSpeech": "adjective",
+          "example": "My grandfather is old.",
+          "translation": "Dedem yaşlı."
+        },
+        {
+          "id": "old-not-new",
+          "meaning": "eski",
+          "partOfSpeech": "adjective",
+          "example": "This is an old phone.",
+          "translation": "Bu eski bir telefon."
+        }
+      ]
     },
     {
       "id": "en-a1-055",
@@ -672,5 +784,6 @@
     "feelings",
     "descriptions"
   ],
-  "lexicalMetadataSchemaVersion": 1
+  "lexicalMetadataSchemaVersion": 1,
+  "senseSchemaVersion": 1
 }
