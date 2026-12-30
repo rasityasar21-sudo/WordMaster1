@@ -884,14 +884,14 @@
     },
     {
       "id": "en-a2-079",
-      "word": "customer",
-      "meaning": "müşteri",
-      "example": "The customer asked for a different size.",
-      "translation": "Müşteri farklı bir beden istedi.",
+      "word": "direction",
+      "meaning": "yön; yol tarifi",
+      "example": "Could you give me directions to the train station?",
+      "translation": "Bana tren istasyonunun yol tarifini verebilir misiniz?",
       "partOfSpeech": "noun",
-      "category": "shopping",
+      "category": "transport",
       "countability": "countable",
-      "pluralForm": "customers"
+      "pluralForm": "directions"
     },
     {
       "id": "en-a2-080",
