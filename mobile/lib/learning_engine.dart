@@ -238,6 +238,7 @@ class DailyStudyPlan {
     required int studiedSeconds,
     required int dueReviewCount,
     required int unseenWordCount,
+    double? recallRate,
     int maxReviewWords = 20,
   }) {
     final goal = dailyGoalMinutes < 0 ? 0 : dailyGoalMinutes;
@@ -256,6 +257,11 @@ class DailyStudyPlan {
     // Keep first-time learning modest while a large review backlog exists.
     var suggestedNewWords = remaining >= 10 ? 5 : (remaining >= 5 ? 3 : 1);
     if (dueReviewCount >= 10) {
+      suggestedNewWords = (suggestedNewWords / 2).ceil();
+    }
+    // When recent self-ratings show low recall, reduce new material rather
+    // than increasing workload. Missing data leaves the default plan intact.
+    if (recallRate != null && recallRate.isFinite && recallRate < 0.5) {
       suggestedNewWords = (suggestedNewWords / 2).ceil();
     }
     suggestedNewWords = suggestedNewWords.clamp(0, unseenWordCount).toInt();
