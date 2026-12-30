@@ -547,6 +547,15 @@
       "translation": "Cevabı bilip bilmediğinden emin değilim.",
       "partOfSpeech": "conjunction",
       "category": "communication"
+    },
+    {
+      "id": "en-b1-100",
+      "word": "accurate",
+      "meaning": "doğru; kesin",
+      "example": "Please make sure the information is accurate.",
+      "translation": "Lütfen bilgilerin doğru olduğundan emin ol.",
+      "partOfSpeech": "adjective",
+      "category": "education"
     }
   ]
 }
