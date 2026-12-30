@@ -86,6 +86,14 @@ begin
     (content_id, version, reviewer_id, decision, notes)
   values
     (p_content_id, p_version, auth.uid(), p_decision, nullif(trim(p_notes), ''));
+
+  update public.public_learning_content_packs
+  set payload = jsonb_set(
+        jsonb_set(payload, '{status}', to_jsonb(case when p_decision = 'approved' then 'approved' else 'draft' end)),
+        '{reviewRequiredBeforePublication}', to_jsonb(p_decision <> 'approved')
+      ),
+      updated_at = now()
+  where content_id = p_content_id and version = p_version;
 end;
 $$;
 
