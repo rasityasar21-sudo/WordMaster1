@@ -111,6 +111,74 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     await _loadReviewHistory();
   }
 
+  Set<String> get _catalogueWordIds => widget.words
+      .expand((word) => <String>[word.id, ...word.senses.map((sense) => sense.id)])
+      .toSet();
+
+  List<WordReviewState> get _catalogueReviewStates => _reviewStates.values
+      .where((state) => _catalogueWordIds.contains(state.wordId))
+      .toList(growable: false);
+
+  WordRecallAnalytics get _catalogueAnalytics =>
+      WordRecallAnalytics.fromStates(_catalogueReviewStates);
+
+  Widget _buildLearningSummary() {
+    final analytics = _catalogueAnalytics;
+    final recall = analytics.recallRate;
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Öğrenme özeti',
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    )),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: _SummaryMetric(
+                    label: 'Çalışılan kelime',
+                    value: '${analytics.wordsTracked}/${widget.words.length}',
+                  ),
+                ),
+                Expanded(
+                  child: _SummaryMetric(
+                    label: 'Geri çağırma',
+                    value: recall == null ? '—' : '${(recall * 100).round()}%',
+                  ),
+                ),
+                Expanded(
+                  child: _SummaryMetric(
+                    label: 'Ek pratik',
+                    value: '${analytics.wordsNeedingPractice}',
+                  ),
+                ),
+              ],
+            ),
+            if (recall == null)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text('İlk tekrarlarından sonra burada özetini göreceksin.',
+                    style: TextStyle(fontSize: 12)),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  '${analytics.totalRatings} öz değerlendirmeye dayanır; ölçüm, uygulamadaki tekrar yanıtlarından hesaplanır.',
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   int get _dueReviewCount => ReviewQueuePlanner.selectDue(
         states: _reviewStates.values,
         now: DateTime.now(),
@@ -264,6 +332,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               ],
             ),
           ),
+          _buildLearningSummary(),
           if (_favoriteIds.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -346,6 +415,29 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+
+class _SummaryMetric extends StatelessWidget {
+  const _SummaryMetric({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(value,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                )),
+        const SizedBox(height: 2),
+        Text(label, style: Theme.of(context).textTheme.bodySmall),
+      ],
     );
   }
 }
