@@ -95,7 +95,7 @@ Deno.serve(async (request: Request) => {
           { role: "system", content: systemPrompt },
           {
             role: "user",
-            content: "Öğrenilecek kelime/ifade: " + word + "\nGörev: " + instructions,
+            content: "Öğrenilecek kelime/ifade: " + word + "\nGörev: " + taskInstruction,
           },
         ],
       }),
