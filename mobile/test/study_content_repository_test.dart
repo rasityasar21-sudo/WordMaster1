@@ -45,7 +45,7 @@ void main() {
     final pack = jsonDecode(source) as Map<String, dynamic>;
     final audit = repository.auditContentPack(pack);
 
-    expect(audit.wordCount, 12);
+    expect(audit.wordCount, 60);
     expect(audit.isPublishable, isFalse);
     expect(audit.issues, contains('Content pack must have approved status.'));
     expect(
