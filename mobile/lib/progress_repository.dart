@@ -84,6 +84,12 @@ abstract interface class ProgressRepository {
   });
 }
 
+int _calendarDayDistance(DateTime earlier, DateTime later) {
+  final earlierDay = DateTime.utc(earlier.year, earlier.month, earlier.day);
+  final laterDay = DateTime.utc(later.year, later.month, later.day);
+  return laterDay.difference(earlierDay).inDays;
+}
+
 /// Shared implementation used by the device store and deterministic tests.
 class InMemoryProgressRepository implements ProgressRepository {
   LearnerProgress _progress;
@@ -148,7 +154,7 @@ class InMemoryProgressRepository implements ProgressRepository {
       nextStreak = 1;
     } else if (day.isAtSameMomentAs(previousDay)) {
       nextStreak = _progress.currentStreak;
-    } else if (day.difference(previousDay).inDays == 1) {
+    } else if (_calendarDayDistance(previousDay, day) == 1) {
       nextStreak = _progress.currentStreak + 1;
     } else if (day.isAfter(previousDay)) {
       nextStreak = 1;
