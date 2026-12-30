@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/main.dart';
 import 'package:wordmaster/data/user_settings_repository.dart';
+import 'package:wordmaster/models/user_learning_settings.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
