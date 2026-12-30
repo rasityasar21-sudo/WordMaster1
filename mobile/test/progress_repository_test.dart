@@ -245,6 +245,58 @@ void main() {
       expect(restored.recordedLearningSessionIds, contains('session-analytics-1'));
     });
 
+    test('builds a seven-day summary from saved learning data', () async {
+      final repository = InMemoryProgressRepository();
+      await repository.recordStudyDuration(
+        sessionId: 'week-study-1',
+        duration: const Duration(minutes: 12),
+        completedAt: DateTime(2026, 12, 29, 20),
+      );
+      await repository.recordLearningResult(
+        sessionId: 'week-vocab-1',
+        activity: LearningActivityType.vocabularyLesson,
+        itemsCompleted: 10,
+        correctAnswers: 8,
+        completedAt: DateTime(2026, 12, 29, 20),
+      );
+      await repository.recordLearningResult(
+        sessionId: 'week-grammar-1',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 4,
+        correctAnswers: 3,
+        completedAt: DateTime(2026, 12, 31, 20),
+      );
+
+      final summary = WeeklyLearningSummary.fromProgress(
+        await repository.load(),
+        endDate: DateTime(2026, 12, 31, 23),
+      );
+
+      expect(summary.days, hasLength(7));
+      expect(summary.days.first.date, DateTime(2026, 12, 25));
+      expect(summary.days.last.date, DateTime(2026, 12, 31));
+      expect(summary.totalStudySeconds, 720);
+      expect(summary.vocabularyWordsReviewed, 10);
+      expect(summary.vocabularyKnown, 8);
+      expect(summary.vocabularyRecallRate, 0.8);
+      expect(summary.grammarQuestionsAnswered, 4);
+      expect(summary.grammarCorrectAnswers, 3);
+      expect(summary.grammarAccuracy, 0.75);
+      expect(summary.activeDays, 2);
+    });
+
+    test('weekly summary returns zero-safe rates when there is no activity', () {
+      final summary = WeeklyLearningSummary.fromProgress(
+        const LearnerProgress(),
+        endDate: DateTime(2026, 12, 31),
+      );
+
+      expect(summary.totalStudySeconds, 0);
+      expect(summary.vocabularyRecallRate, 0);
+      expect(summary.grammarAccuracy, 0);
+      expect(summary.activeDays, 0);
+    });
+
     test('persists review state in repository snapshot', () async {
       final repository = InMemoryProgressRepository();
       final reviewed = const WordReviewState(wordId: 'apple')
