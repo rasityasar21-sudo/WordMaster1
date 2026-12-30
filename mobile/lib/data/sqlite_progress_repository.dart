@@ -151,6 +151,20 @@ class SqliteProgressRepository implements ProgressRepository {
     });
   }
 
+  /// Returns the complete local event history for a read-only merge preview.
+  /// Callers must not upload these events under a different account unless the
+  /// user explicitly confirms a separately implemented merge operation.
+  Future<List<ProgressSyncEvent>> loadAllEvents() async {
+    final rows = await _database.query(
+      'progress_events',
+      orderBy: 'rowid ASC',
+    );
+    return List.unmodifiable(rows.map((row) =>
+        ProgressSyncEvent.fromJson(
+          jsonDecode(row['event_json'] as String) as Map<String, dynamic>,
+        )));
+  }
+
   Future<List<ProgressSyncEvent>> loadPendingEvents() async {
     final rows = await _database.query(
       'progress_events',
