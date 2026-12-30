@@ -96,7 +96,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
           ),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
-            value: _level,
+            initialValue: _level,
             decoration: const InputDecoration(
               labelText: 'İngilizce seviyen',
               border: OutlineInputBorder(),
@@ -115,7 +115,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            value: _mode,
+            initialValue: _mode,
             decoration: const InputDecoration(
               labelText: 'Çalışma türü',
               border: OutlineInputBorder(),
