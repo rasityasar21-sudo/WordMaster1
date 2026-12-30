@@ -213,7 +213,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
           repository: widget.repository,
           // Reuse the activity ID so a retry cannot award the lesson XP twice.
           activityId: widget.activityId,
-          activityType: LearningActivityType.vocabularyReview,
+          activityType: widget.activityType,
         ),
       ),
     );
