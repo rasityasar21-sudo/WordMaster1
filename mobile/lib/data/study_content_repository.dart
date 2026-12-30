@@ -228,13 +228,27 @@ class StudyContentRepository {
         .toList(growable: false);
   }
 
-  Future<List<StudyWord>> loadStarterWords() async {
-    final source = await rootBundle
-        .loadString('assets/data/content/en_tr_a1_starter.json');
+  /// Loads words from a manifest descriptor, keeping CEFR packs independent.
+  Future<List<StudyWord>> loadWordsForPack(
+    StudyContentPackDescriptor pack,
+  ) async {
+    final source = await rootBundle.loadString(pack.assetPath);
     final decoded = jsonDecode(source) as Map<String, dynamic>;
+    if (decoded['contentId'] != pack.contentId || decoded['level'] != pack.level) {
+      throw FormatException('Content pack metadata does not match its manifest entry.');
+    }
     final items = decoded['words'] as List<dynamic>;
-    return items
-        .map((item) => StudyWord.fromJson(item as Map<String, dynamic>))
-        .toList(growable: false);
+    return List.unmodifiable(items.map((item) =>
+        StudyWord.fromJson(item as Map<String, dynamic>)));
+  }
+
+  Future<List<StudyWord>> loadStarterWords() async {
+    final packs = await loadContentPacks(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'A1',
+    );
+    if (packs.isEmpty) throw StateError('English-Turkish A1 pack is not registered.');
+    return loadWordsForPack(packs.first);
   }
 }
