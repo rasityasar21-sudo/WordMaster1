@@ -53,6 +53,33 @@ void main() {
     });
   });
 
+  group('LearnerLevel', () {
+    test('starts at level one with a bounded progress value', () {
+      final level = LearnerLevel.fromTotalXp(0);
+
+      expect(level.level, 1);
+      expect(level.xpIntoLevel, 0);
+      expect(level.xpForNextLevel, 100);
+      expect(level.progress, 0);
+    });
+
+    test('moves to the next level at the exact threshold', () {
+      final level = LearnerLevel.fromTotalXp(100);
+
+      expect(level.level, 2);
+      expect(level.xpIntoLevel, 0);
+      expect(level.xpForNextLevel, 150);
+    });
+
+    test('does not confuse app level with language proficiency', () {
+      final level = LearnerLevel.fromTotalXp(275);
+
+      expect(level.level, 4);
+      expect(level.xpIntoLevel, 25);
+      expect(level.progress, closeTo(0.1, 0.0001));
+    });
+  });
+
   test('XP is awarded by completed activity, not answer rating', () {
     expect(
       XpPolicy.pointsFor(LearningActivityType.vocabularyLesson),
