@@ -69,4 +69,39 @@ void main() {
     expect(find.text('An organization that keeps money'), findsOneWidget);
     expect(find.text('The land beside a river'), findsNothing);
   });
+
+  testWidgets('completion summary reports reviewed items and answer rate',
+      (tester) async {
+    const word = StudyWord(
+      id: 'hello',
+      word: 'hello',
+      meaning: 'A greeting',
+      example: 'Hello, how are you?',
+      translation: 'merhaba',
+      partOfSpeech: 'interjection',
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularySessionScreen(
+          words: const [word],
+          repository: InMemoryProgressRepository(),
+          activityId: 'completion-summary-test',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Anlamı göster'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hatırladım'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Harika, oturumu tamamladın!'), findsOneWidget);
+    expect(find.text('1 kelime ve 1 anlamı gözden geçirdin.'), findsOneWidget);
+    expect(find.text('Doğru yanıt oranı: 100%'), findsOneWidget);
+    expect(find.textContaining('Çalışma süresi:'), findsOneWidget);
+    expect(find.text('Ana ekrana dön'), findsOneWidget);
+  });
+
 }
