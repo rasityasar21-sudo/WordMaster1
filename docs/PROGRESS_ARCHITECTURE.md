@@ -59,3 +59,11 @@ The vocabulary session screen is exported from `main.dart` temporarily to preser
 - The A1 Present Simple lesson includes a concise Turkish explanation, translated examples, four multiple-choice questions, and answer-specific feedback.
 - A completed grammar lesson awards XP through the same `ProgressRepository` contract as vocabulary activities. The activity ID prevents duplicate daily rewards.
 - Current scope is one prototype A1 lesson. The lesson is not a complete CEFR grammar syllabus and should receive expert review before public release.
+
+## Learner settings
+
+- `UserLearningSettings` stores the selected learning-language code, CEFR level, and daily target in a versioned local preference key.
+- `UserSettingsRepository` separates preference persistence from onboarding UI and has both SharedPreferences and in-memory implementations.
+- Onboarding restores saved choices on launch and saves validated selections before entering the learning home.
+- Invalid or unreadable stored settings fall back to the onboarding defaults instead of blocking startup.
+- The daily target is currently persisted as a preference; actual elapsed study-time measurement and daily-goal completion are not implemented yet.
