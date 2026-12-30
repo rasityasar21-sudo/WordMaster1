@@ -1547,21 +1547,21 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                       ),
                       const SizedBox(height: 6),
                       Text(widget.authRepository == null
-                          ? 'AI koçunu açmak için Supabase ve sunucu ayarları gereklidir.'
+                          ? 'AI koçu bölümü hazır; güvenli sunucu bağlantısı tamamlandığında gerçek yanıtlar açılacak.'
                           : 'Kelime açıklaması, doğal örnekler ve seviyene uygun mini alıştırmalar.'),
                       const SizedBox(height: 14),
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton.tonalIcon(
-                          onPressed: widget.authRepository == null
-                              ? null
-                              : () => Navigator.of(context).push(
-                                    MaterialPageRoute<void>(
-                                      builder: (_) => AiTutorScreen(
-                                        client: Supabase.instance.client,
-                                      ),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => widget.authRepository == null
+                                  ? const AiTutorSetupScreen()
+                                  : AiTutorScreen(
+                                      client: Supabase.instance.client,
                                     ),
-                                  ),
+                            ),
+                          ),
                           icon: const Icon(Icons.auto_awesome),
                           label: const Text('AI koçunu aç'),
                         ),
