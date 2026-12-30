@@ -10,20 +10,34 @@ class ProgressEventSyncService {
   ProgressEventSyncService({
     required SqliteProgressRepository localRepository,
     required CloudProgressEventRepository cloudRepository,
-  }) : _local = localRepository, _cloud = cloudRepository;
+    this.batchSize = 100,
+  })  : _local = localRepository,
+        _cloud = cloudRepository {
+    if (batchSize < 1 || batchSize > 500) {
+      throw ArgumentError.value(batchSize, 'batchSize', 'Must be between 1 and 500.');
+    }
+  }
 
   final SqliteProgressRepository _local;
   final CloudProgressEventRepository _cloud;
+  final int batchSize;
 
-  /// Upload first, acknowledge locally only after the server call succeeds.
-  /// If the request times out after the server accepted it, retry is safe
-  /// because the server upsert is idempotent on (user_id, event_id).
+  /// Upload bounded batches and acknowledge each only after server success.
+  /// A failed batch remains pending; already acknowledged batches stay complete.
   Future<EventSyncResult> syncPendingEvents() async {
     final pending = await _local.loadPendingEvents();
     if (pending.isEmpty) return const EventSyncResult(uploadedCount: 0);
 
-    await _cloud.uploadEvents(pending);
-    await _local.markEventsUploaded(pending.map((event) => event.id));
-    return EventSyncResult(uploadedCount: pending.length);
+    var uploadedCount = 0;
+    for (var start = 0; start < pending.length; start += batchSize) {
+      final end = (start + batchSize < pending.length)
+          ? start + batchSize
+          : pending.length;
+      final batch = pending.sublist(start, end);
+      await _cloud.uploadEvents(batch);
+      await _local.markEventsUploaded(batch.map((event) => event.id));
+      uploadedCount += batch.length;
+    }
+    return EventSyncResult(uploadedCount: uploadedCount);
   }
 }
