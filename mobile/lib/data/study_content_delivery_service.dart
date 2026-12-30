@@ -88,7 +88,7 @@ class StudyContentDeliveryService {
 
     final source = await rootBundle.loadString(descriptor.assetPath);
     final payload = Map<String, dynamic>.from(
-      (const JsonDecoder()).convert(source) as Map,
+      jsonDecode(source) as Map,
     );
     final rawWords = payload['words'] as List<dynamic>;
     final words = rawWords
