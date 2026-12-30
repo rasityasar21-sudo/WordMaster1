@@ -157,6 +157,28 @@ class SqliteProgressRepository implements ProgressRepository {
     });
   }
 
+  Future<DateTime?> loadLastCloudEventSyncAt() async {
+    final rows = await _database.query(
+      'app_metadata',
+      where: 'key = ?',
+      whereArgs: ['last_cloud_event_sync_at'],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return DateTime.tryParse(rows.first['value'] as String)?.toUtc();
+  }
+
+  Future<void> saveLastCloudEventSyncAt(DateTime timestamp) async {
+    await _database.insert(
+      'app_metadata',
+      {
+        'key': 'last_cloud_event_sync_at',
+        'value': timestamp.toUtc().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
   Future<Set<String>> loadKnownEventIds() async {
     final rows = await _database.query('progress_events', columns: ['id']);
     return rows.map((row) => row['id'] as String).toSet();
