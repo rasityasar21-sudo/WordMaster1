@@ -731,6 +731,24 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     setState(() => _progressFuture = _activeRepository.load());
   }
 
+  Future<void> _openDifficultWordsSession(List<StudyWord> words) async {
+    if (words.isEmpty) return;
+    final now = DateTime.now();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: words,
+          repository: _activeRepository,
+          activityId: 'difficult_words_${now.year}_${now.month}_${now.day}',
+          activityType: LearningActivityType.vocabularyReview,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    setState(() => _progressFuture = _activeRepository.load());
+    await _runAutomaticSync();
+  }
+
   Future<void> _openGrammarLesson() async {
     try {
       final lessons = await const GrammarContentRepository().loadLessons();
@@ -759,7 +777,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     }
   }
 
-  Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot, int dueCount) {
+  Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot, int dueCount, List<StudyWord> words) {
     if (snapshot.hasError) {
       return Card(
         elevation: 0,
@@ -816,6 +834,22 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     final grammarAccuracy = todayStats.grammarAccuracy;
     final recallAnalytics =
         WordRecallAnalytics.fromStates(progress.reviewStates.values);
+    final difficultWords = words.where((word) {
+      final state = progress.reviewStates[word.id];
+      if (state == null) return false;
+      final attempts = state.correctCount + state.againCount;
+      return attempts >= 3 && state.againCount >= 2;
+    }).toList()
+      ..sort((a, b) {
+        final aScore = WordDifficultyAssessment.fromState(
+          progress.reviewStates[a.id]!,
+        ).score;
+        final bScore = WordDifficultyAssessment.fromState(
+          progress.reviewStates[b.id]!,
+        ).score;
+        return bScore.compareTo(aScore);
+      });
+    final priorityWords = difficultWords.take(5).toList(growable: false);
     return Card(
       elevation: 0,
       child: Padding(
@@ -954,6 +988,48 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   : '${recallAnalytics.wordsTracked} kelimede ${recallAnalytics.totalRatings} değerlendirme. Bu oran kendi cevaplarına dayanır; bilimsel bir hafıza testi değildir.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (priorityWords.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              const Text(
+                'Özel tekrar listen',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              ...priorityWords.map((word) {
+                final state = progress.reviewStates[word.id]!;
+                final assessment =
+                    WordDifficultyAssessment.fromState(state);
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  leading: const Icon(Icons.flag_outlined),
+                  title: Text(word.word),
+                  subtitle: Text(
+                    '${word.translation} • ${state.againCount} tekrar hatası',
+                  ),
+                  trailing: Text(
+                    '${assessment.score}/100',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                );
+              }),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      _openDifficultWordsSession(priorityWords),
+                  icon: const Icon(Icons.center_focus_strong),
+                  label: const Text('Zor kelimeleri çalış'),
+                ),
+              ),
+              Text(
+                'Liste, en az 3 değerlendirmesi ve en az 2 tekrar hatası olan kelimelerden oluşturulur.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
             const SizedBox(height: 18),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1080,7 +1156,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         );
                   return Column(
                     children: [
-                      _progressCard(progressSnapshot, dueCount),
+                      _progressCard(progressSnapshot, dueCount, words),
                       if (plan != null) ...[
                         const SizedBox(height: 10),
                         Card(
