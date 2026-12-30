@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../learning_engine.dart';
+import '../../../learning_session_clock.dart';
 import '../../../models/grammar_lesson.dart';
 import '../../../progress_repository.dart';
 
@@ -18,7 +19,8 @@ class GrammarLessonScreen extends StatefulWidget {
   State<GrammarLessonScreen> createState() => _GrammarLessonScreenState();
 }
 
-class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
+class _GrammarLessonScreenState extends State<GrammarLessonScreen>
+    with WidgetsBindingObserver {
   int _questionIndex = 0;
   int? _selectedIndex;
   int _correctAnswers = 0;
@@ -26,6 +28,32 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
   bool _isSaving = false;
   int _earnedXp = 0;
   int _totalXp = 0;
+  final StudySessionClock _studyClock = StudySessionClock();
+  late final String _studySessionId;
+
+  @override
+  void initState() {
+    super.initState();
+    _studySessionId = '\${widget.lesson.id}:\${DateTime.now().microsecondsSinceEpoch}';
+    WidgetsBinding.instance.addObserver(this);
+    _studyClock.start();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _studyClock.resume();
+    } else {
+      _studyClock.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _studyClock.pause();
+    super.dispose();
+  }
 
   GrammarQuestion get _question =>
       widget.lesson.questions[_questionIndex];
@@ -56,6 +84,11 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen> {
     if (_isSaving) return;
     setState(() => _isSaving = true);
     try {
+      await widget.repository.recordStudyDuration(
+        sessionId: _studySessionId,
+        duration: _studyClock.elapsed,
+        completedAt: DateTime.now(),
+      );
       final completion = await widget.repository.completeActivity(
         activity: LearningActivityType.grammarLesson,
         activityId: widget.lesson.id,
