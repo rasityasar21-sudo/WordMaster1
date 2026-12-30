@@ -436,7 +436,15 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
     final dueWords = words.where((word) {
       final state = progress.reviewStates[word.id];
       return state != null && state.isDueAt(now);
-    }).toList(growable: false);
+    }).toList()
+      ..sort((a, b) {
+        final aDue = progress.reviewStates[a.id]?.dueAt;
+        final bDue = progress.reviewStates[b.id]?.dueAt;
+        if (aDue == null && bDue == null) return 0;
+        if (aDue == null) return -1;
+        if (bDue == null) return 1;
+        return aDue.compareTo(bDue);
+      });
 
     if (dueWords.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -462,6 +470,29 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
   }
 
   Widget _progressCard(AsyncSnapshot<LearnerProgress> snapshot) {
+    if (snapshot.hasError) {
+      return Card(
+        elevation: 0,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('İlerleme bilgileri yüklenemedi.'),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    setState(() => _progressFuture = widget.repository.load());
+                  },
+                  child: const Text('Yeniden dene'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (snapshot.connectionState != ConnectionState.done || !snapshot.hasData) {
       return const Card(
         elevation: 0,
@@ -563,10 +594,13 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                 future: _progressFuture,
                 builder: (context, progressSnapshot) {
                   final progress = progressSnapshot.data;
-                  final dueCount = progress?.reviewStates.values
-                          .where((state) => state.isDueAt(DateTime.now()))
-                          .length ??
-                      0;
+                  final dueCount = progress == null
+                      ? 0
+                      : words.where((word) {
+                          final state = progress.reviewStates[word.id];
+                          return state != null &&
+                              state.isDueAt(DateTime.now());
+                        }).length;
                   return Column(
                     children: [
                       _progressCard(progressSnapshot),
