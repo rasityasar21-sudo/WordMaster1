@@ -35,6 +35,7 @@ class StudyWord {
     required this.example,
     required this.translation,
     required this.partOfSpeech,
+    this.category = 'uncategorized',
   });
 
   final String id;
@@ -43,6 +44,7 @@ class StudyWord {
   final String example;
   final String translation;
   final String partOfSpeech;
+  final String category;
 
   factory StudyWord.fromJson(Map<String, dynamic> json) {
     return StudyWord(
@@ -52,6 +54,7 @@ class StudyWord {
       example: json['example'] as String,
       translation: json['translation'] as String,
       partOfSpeech: json['partOfSpeech'] as String,
+      category: json['category'] as String? ?? 'uncategorized',
     );
   }
 }
