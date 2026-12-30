@@ -10,6 +10,7 @@ import 'package:wordmaster/data/sqlite_progress_repository.dart';
 import 'package:wordmaster/learning_engine.dart';
 
 class FakeCloudEvents implements CloudProgressEventRepository {
+  String currentUserId = 'test-user';
   bool shouldFail = false;
   int? failOnCall;
   int calls = 0;
@@ -163,6 +164,34 @@ void main() {
     await local.close();
     local = await SqliteProgressRepository.open(databasePath: path);
     expect(await local.loadLastCloudEventSyncAt(), isNotNull);
+    await local.close();
+  });
+
+  test('blocks syncing local progress into a different account', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'account-bound.db'),
+    );
+    await local.bindToAccount('account-a');
+    await local.recordLearningResult(
+      sessionId: 'private-session',
+      activity: LearningActivityType.grammarLesson,
+      itemsCompleted: 2,
+      correctAnswers: 2,
+      completedAt: DateTime.utc(2026, 12, 30),
+    );
+
+    final cloud = FakeCloudEvents()..currentUserId = 'account-b';
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+
+    await expectLater(
+      service.syncPendingEvents(),
+      throwsA(isA<ProgressAccountMismatchException>()),
+    );
+    expect(cloud.uploaded, isEmpty);
+    expect(await local.pendingEventCount, 1);
     await local.close();
   });
 
