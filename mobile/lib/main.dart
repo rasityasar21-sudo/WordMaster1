@@ -497,6 +497,13 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
 
     final progress = snapshot.data!;
     final level = LearnerLevel.fromTotalXp(progress.totalXp);
+    final todayStudySeconds = progress.studySecondsFor(DateTime.now());
+    final dailyTargetSeconds = widget.dailyGoal * 60;
+    final dailyGoalProgress = dailyTargetSeconds == 0
+        ? 0.0
+        : (todayStudySeconds / dailyTargetSeconds).clamp(0.0, 1.0);
+    final studiedMinutes = todayStudySeconds ~/ 60;
+    final remainingMinutes = ((dailyTargetSeconds - todayStudySeconds).clamp(0, dailyTargetSeconds) / 60).ceil();
     return Card(
       elevation: 0,
       child: Padding(
@@ -541,6 +548,38 @@ class _LearningHomeScreenState extends State<LearningHomeScreen> {
                 const SizedBox(width: 6),
                 Text('Tekrar: $dueCount'),
               ],
+            ),
+            const SizedBox(height: 18),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Günlük çalışma hedefi',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  '$studiedMinutes / ${widget.dailyGoal} dk',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: dailyGoalProgress,
+                minHeight: 9,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              dailyGoalProgress >= 1
+                  ? 'Günlük hedef tamamlandı!'
+                  : 'Hedefe ulaşmak için $remainingMinutes dakika daha çalış.',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
         ),
