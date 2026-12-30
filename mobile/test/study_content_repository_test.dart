@@ -32,6 +32,15 @@ void main() {
     expect(packs.single.contentId, 'en-tr-a2-core-v1');
     final words = await repository.loadWordsForPack(packs.single);
     expect(words, hasLength(100));
+    expect(words.map((word) => word.id).toSet(), hasLength(100));
+    expect(words.map((word) => word.word.toLowerCase()).toSet(), hasLength(100));
+    final a1Words = await repository.loadStarterWords();
+    final a1Headwords = a1Words.map((word) => word.word.toLowerCase()).toSet();
+    expect(
+      words.any((word) => a1Headwords.contains(word.word.toLowerCase())),
+      isFalse,
+      reason: 'A2 must not duplicate A1 headwords.',
+    );
     expect(words.firstWhere((word) => word.word == 'choose').verbForms['pastParticiple'], 'chosen');
     expect(words.firstWhere((word) => word.word == 'advice').countability, 'uncountable');
     expect(words.firstWhere((word) => word.word == 'become').verbForms['pastSimple'], 'became');
