@@ -28,10 +28,72 @@ void main() {
       partOfSpeech: 'noun',
       category: 'home',
     ),
+    StudyWord(
+      id: 'run',
+      word: 'run',
+      meaning: 'koşmak',
+      example: 'I run every morning.',
+      translation: 'Her sabah koşarım.',
+      partOfSpeech: 'verb',
+      category: 'daily_actions',
+    ),
   ];
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('learner can filter vocabulary by part of speech',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: InMemoryProgressRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('run'), findsOneWidget);
+    await tester.tap(find.text('Fiil'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('run'), findsOneWidget);
+    expect(find.text('apple'), findsNothing);
+    expect(find.text('house'), findsNothing);
+    expect(find.text('1 kelime'), findsOneWidget);
+  });
+
+  testWidgets('learner can filter new words separately from reviewed words',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        correctCount: 1,
+        dueAt: DateTime.now().add(const Duration(days: 1)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Yeni'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('apple'), findsNothing);
+    expect(find.text('house'), findsOneWidget);
+    expect(find.text('run'), findsOneWidget);
+    expect(find.text('2 kelime'), findsOneWidget);
   });
 
   testWidgets('learner can favorite a word and filter to favorites',
