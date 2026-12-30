@@ -2,11 +2,18 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
+import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:wordmaster/data/legacy_progress_database_migrator.dart';
 
 void main() {
   late Directory tempDirectory;
   late LegacyProgressDatabaseMigrator migrator;
+
+  setUpAll(() {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  });
 
   setUp(() async {
     tempDirectory = await Directory.systemTemp.createTemp('wordmaster_legacy_');
@@ -15,6 +22,55 @@ void main() {
 
   tearDown(() async {
     await tempDirectory.delete(recursive: true);
+  });
+
+  test('reads legacy account ownership without changing the database', () async {
+    final path = p.join(tempDirectory.path, 'old.db');
+    final database = await openDatabase(
+      path,
+      version: 1,
+      onCreate: (db, version) async {
+        await db.execute(
+          'CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+        );
+      },
+    );
+    await database.insert('app_metadata', {
+      'key': 'sync_account_id',
+      'value': 'account-owner-123',
+    });
+    await database.close();
+
+    final owner = await migrator.readBoundAccountId(legacyDatabasePath: path);
+
+    expect(owner, 'account-owner-123');
+    final reopened = await openDatabase(path, readOnly: true);
+    expect(await reopened.query('app_metadata'), hasLength(1));
+    await reopened.close();
+  });
+
+  test('returns null for an unbound or missing legacy database', () async {
+    final unboundPath = p.join(tempDirectory.path, 'unbound.db');
+    final database = await openDatabase(
+      unboundPath,
+      onCreate: (db, version) async {
+        await db.execute(
+          'CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
+        );
+      },
+    );
+    await database.close();
+
+    expect(
+      await migrator.readBoundAccountId(legacyDatabasePath: unboundPath),
+      isNull,
+    );
+    expect(
+      await migrator.readBoundAccountId(
+        legacyDatabasePath: p.join(tempDirectory.path, 'missing.db'),
+      ),
+      isNull,
+    );
   });
 
   test('copies legacy database and WAL while preserving the source', () async {
