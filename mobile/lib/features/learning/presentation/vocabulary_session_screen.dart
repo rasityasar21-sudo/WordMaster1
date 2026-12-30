@@ -266,7 +266,6 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
       WordDifficultyLevel.medium => 'Orta',
       WordDifficultyLevel.hard => 'Zor',
     };
-    final progress = (_index + 1) / widget.words.length;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.activityType == LearningActivityType.vocabularyReview
@@ -288,7 +287,9 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
               ),
             ),
             const SizedBox(height: 12),
-            LinearProgressIndicator(value: (_index + 1) / _sessionItems.length),
+            LinearProgressIndicator(
+              value: (_index + 1) / _sessionItems.length,
+            ),
             const Spacer(),
             Card(
               elevation: 0,
