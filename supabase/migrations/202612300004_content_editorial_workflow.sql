@@ -11,6 +11,7 @@ create table if not exists public.wordmaster_user_roles (
 
 alter table public.wordmaster_user_roles enable row level security;
 revoke all on public.wordmaster_user_roles from anon, authenticated;
+grant select on public.public_learning_content_packs to anon, authenticated;
 
 create table if not exists public.learning_content_pack_reviews (
   id bigint generated always as identity primary key,
@@ -119,16 +120,15 @@ begin
 
   if not exists (
     select 1
-    from public.learning_content_pack_reviews r
-    where r.content_id = p_content_id
-      and r.version = p_version
-      and r.decision = 'approved'
-      and r.reviewed_at = (
-        select max(latest.reviewed_at)
-        from public.learning_content_pack_reviews latest
-        where latest.content_id = p_content_id
-          and latest.version = p_version
-      )
+    from (
+      select r.decision
+      from public.learning_content_pack_reviews r
+      where r.content_id = p_content_id
+        and r.version = p_version
+      order by r.reviewed_at desc, r.id desc
+      limit 1
+    ) latest_review
+    where latest_review.decision = 'approved'
   ) then
     raise exception 'The latest review for this version must be approved.';
   end if;
