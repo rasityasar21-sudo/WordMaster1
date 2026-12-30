@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/features/learning/presentation/vocabulary_session_screen.dart';
+import 'package:wordmaster/models/study_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
