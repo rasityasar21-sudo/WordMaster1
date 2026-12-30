@@ -1452,18 +1452,26 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 future: _progressFuture,
                 builder: (context, progressSnapshot) {
                   final progress = progressSnapshot.data;
-                  final dueCount = progress == null
-                      ? 0
-                      : words.where((word) {
-                          final state = progress.reviewStates[word.id];
-                          return state != null &&
-                              state.isDueAt(DateTime.now());
-                        }).length;
-                  final unseenCount = progress == null
-                      ? 0
-                      : words.where(
-                          (word) => !progress.reviewStates.containsKey(word.id),
-                        ).length;
+                  final now = DateTime.now();
+                  var dueCount = 0;
+                  var unseenCount = 0;
+                  if (progress != null) {
+                    for (final word in words) {
+                      // Match the meaning-level IDs used by the review queue.
+                      final reviewIds = word.senses.isEmpty
+                          ? <String>[word.id]
+                          : word.senses
+                              .map((sense) => sense.id)
+                              .toList(growable: false);
+                      final states = reviewIds
+                          .map((id) => progress.reviewStates[id])
+                          .whereType<WordReviewState>()
+                          .toList(growable: false);
+                      if (states.isEmpty) unseenCount++;
+                      dueCount +=
+                          states.where((state) => state.isDueAt(now)).length;
+                    }
+                  }
                   final plan = progress == null
                       ? null
                       : DailyStudyPlan.build(
@@ -1504,9 +1512,23 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                                 Text(
                                   plan.remainingMinutes == 0
                                       ? 'Günlük hedefini tamamladın. İstersen serbest tekrar yapabilirsin.'
-                                      : 'Kalan ${plan.remainingMinutes} dakika için '
-                                          '${plan.reviewWords} tekrar ve '
-                                          '${plan.newWords} yeni kelime öneriyoruz.',
+                                      : 'Kalan ${plan.remainingMinutes} dakika için önerilen plan:',
+                                ),
+                                const SizedBox(height: 10),
+                                Row(
+                                  children: [
+                                    const Icon(Icons.replay_rounded, size: 19),
+                                    const SizedBox(width: 8),
+                                    Expanded(child: Text('Tekrar: ${plan.reviewWords} anlam')),
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Row(
+                                  children: [
+                                    const Icon(Icons.fiber_new_outlined, size: 19),
+                                    const SizedBox(width: 8),
+                                    Expanded(child: Text('Yeni kelime: ${plan.newWords}')),
+                                  ],
                                 ),
                                 const SizedBox(height: 6),
                                 Text(
@@ -1556,7 +1578,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         child: FilledButton.icon(
                           onPressed: () => _openVocabularySession(words),
                           icon: const Icon(Icons.play_arrow_rounded),
-                          label: const Text('Önerilen yeni kelimeleri öğren'),
+                          label: const Text('Günlük plana göre yeni kelimeleri öğren'),
                         ),
                       ),
                     ],
