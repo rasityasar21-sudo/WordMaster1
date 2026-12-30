@@ -313,7 +313,64 @@ void main() {
 
     expect(audit.isPublishable, isFalse);
     expect(audit.issues.any((issue) => issue.contains('incomplete verbForms')), isTrue);
-    expect(audit.issues.any((issue) => issue.contains('unsupported countability')), isTrue);
+    expect(audit.issues.any((issue) => issue.contains('countability but is not a noun')), isTrue);
+  });
+
+  test('rejects unsupported parts of speech and noun metadata on non-nouns', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'word-1',
+          'word': 'quickly',
+          'meaning': 'hızlıca',
+          'example': 'She walked quickly.',
+          'translation': 'Hızlıca yürüdü.',
+          'partOfSpeech': 'made_up',
+          'category': 'daily_actions',
+          'countability': 'countable',
+        },
+      ],
+    });
+
+    expect(audit.isPublishable, isFalse);
+    expect(
+      audit.issues.any((issue) => issue.contains('unsupported partOfSpeech')),
+      isTrue,
+    );
+    expect(
+      audit.issues.any((issue) => issue.contains('countability but is not a noun')),
+      isTrue,
+    );
+  });
+
+  test('rejects invalid noun countability even when a plural is present', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [
+        {
+          'id': 'word-1',
+          'word': 'water',
+          'meaning': 'su',
+          'example': 'Water is important.',
+          'translation': 'Su önemlidir.',
+          'partOfSpeech': 'noun',
+          'category': 'nature',
+          'countability': 'maybe',
+          'pluralForm': 'waters',
+        },
+      ],
+    });
+
+    expect(audit.isPublishable, isFalse);
+    expect(
+      audit.issues.any((issue) => issue.contains('invalid noun countability')),
+      isTrue,
+    );
   });
 
   test('rejects duplicate or incomplete word senses', () {
