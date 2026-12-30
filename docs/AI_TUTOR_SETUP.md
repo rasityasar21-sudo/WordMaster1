@@ -8,11 +8,14 @@ The mobile AI tutor calls the `word-coach` Supabase Edge Function. The OpenAI cr
 2. Set the Edge Function secrets in the Supabase project:
    - `OPENAI_API_KEY`: the server-side OpenAI API key.
    - `OPENAI_MODEL`: optional model name; defaults to `gpt-4.1-mini`.
-3. Deploy the function:
+3. Link the local Supabase project and apply the migrations, including the AI quota table:
+   `supabase link --project-ref YOUR_PROJECT_REF`
+   `supabase db push`
+4. Deploy the function:
    `supabase functions deploy word-coach`
-4. Build the Flutter app with the project URL and publishable key:
+5. Build the Flutter app with the project URL and publishable key:
    `flutter run --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY`
-5. Enable the authentication provider(s) used by the app and sign in. The tutor rejects requests without a verified user session.
+6. Enable the authentication provider(s) used by the app and sign in. The tutor rejects requests without a verified user session.
 
 ## Request contract
 
