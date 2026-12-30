@@ -8,14 +8,18 @@ class GuestProgressMergeService {
   const GuestProgressMergeService({
     required SqliteProgressRepository guestRepository,
     required SqliteProgressRepository accountRepository,
+    required String accountUserId,
   })  : _guest = guestRepository,
-        _account = accountRepository;
+        _account = accountRepository,
+        _accountUserId = accountUserId;
 
   final SqliteProgressRepository _guest;
   final SqliteProgressRepository _account;
+  final String _accountUserId;
 
   Future<GuestProgressMergePreview> preview() async {
     await _guest.assertUnboundGuestProfile();
+    await _account.assertBoundToAccount(_accountUserId);
     final guestEvents = await _guest.loadAllEvents();
     final accountEvents = await _account.loadAllEvents();
     return GuestProgressMergePreview.create(
@@ -33,6 +37,7 @@ class GuestProgressMergeService {
       throw StateError('Guest progress import requires explicit confirmation.');
     }
     await _guest.assertUnboundGuestProfile();
+    await _account.assertBoundToAccount(_accountUserId);
     // This check prevents writing into an unclaimed or differently owned
     // account database.
     final accountEvents = await _account.loadAllEvents();
