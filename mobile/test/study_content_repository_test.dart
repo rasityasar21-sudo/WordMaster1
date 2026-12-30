@@ -60,9 +60,9 @@ void main() {
     expect(packs.single.status, 'draft');
 
     final words = await repository.loadWordsForPack(packs.single);
-    expect(words, hasLength(43));
-    expect(words.map((word) => word.id).toSet(), hasLength(43));
-    expect(words.map((word) => word.word.toLowerCase()).toSet(), hasLength(43));
+    expect(words, hasLength(100));
+    expect(words.map((word) => word.id).toSet(), hasLength(100));
+    expect(words.map((word) => word.word.toLowerCase()).toSet(), hasLength(100));
     expect(words.every((word) =>
       word.meaning.trim().isNotEmpty &&
       word.example.trim().isNotEmpty &&
@@ -85,6 +85,9 @@ void main() {
     );
     expect(words.firstWhere((word) => word.word == 'achieve').verbForms['pastSimple'], 'achieved');
     expect(words.firstWhere((word) => word.word == 'approach').pluralForm, 'approaches');
+    expect(words.firstWhere((word) => word.word == 'research').countability, 'uncountable');
+    expect(words.firstWhere((word) => word.word == 'warn').verbForms['pastSimple'], 'warned');
+    expect(words.firstWhere((word) => word.word == 'accurate').partOfSpeech, 'adjective');
   });
 
   test('B1 vocabulary passes structural audit and remains unpublished pending review', () async {
@@ -94,7 +97,7 @@ void main() {
     final pack = jsonDecode(source) as Map<String, dynamic>;
     final audit = repository.auditContentPack(pack);
 
-    expect(audit.wordCount, 43);
+    expect(audit.wordCount, 100);
     expect(audit.issues, hasLength(2));
     expect(audit.issues, contains('Content pack must have approved status.'));
     expect(
