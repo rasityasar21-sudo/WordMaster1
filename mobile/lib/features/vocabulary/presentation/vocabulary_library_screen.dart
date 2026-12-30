@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../models/study_content.dart';
 
@@ -15,6 +16,36 @@ class VocabularyLibraryScreen extends StatefulWidget {
 class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   String _query = '';
   String? _category;
+  bool _showFavoritesOnly = false;
+  Set<String> _favoriteIds = <String>{};
+  static const _favoritesKey = 'wordmaster_vocabulary_favorites_v1';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFavorites();
+  }
+
+  Future<void> _loadFavorites() async {
+    final preferences = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() => _favoriteIds = preferences.getStringList(_favoritesKey)?.toSet() ?? <String>{});
+  }
+
+  Future<void> _toggleFavorite(StudyWord word) async {
+    final next = Set<String>.from(_favoriteIds);
+    if (!next.add(word.id)) next.remove(word.id);
+    setState(() => _favoriteIds = next);
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setStringList(_favoritesKey, next.toList()..sort());
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Favori tercihi kaydedilemedi.')),
+      );
+    }
+  }
 
   static const _categoryLabels = <String, String>{
     'people_family': 'İnsanlar ve aile',
@@ -33,6 +64,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     final query = _query.trim().toLowerCase();
     return widget.words.where((word) {
       if (_category != null && word.category != _category) return false;
+      if (_showFavoritesOnly && !_favoriteIds.contains(word.id)) return false;
       if (query.isEmpty) return true;
       final text = <String>[
         word.word, word.meaning, word.example, word.translation,
@@ -94,7 +126,16 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   Widget build(BuildContext context) {
     final results = _filteredWords;
     return Scaffold(
-      appBar: AppBar(title: const Text('Kelime kütüphanesi')),
+      appBar: AppBar(
+        title: const Text('Kelime kütüphanesi'),
+        actions: [
+          IconButton(
+            tooltip: _showFavoritesOnly ? 'Tüm kelimeleri göster' : 'Favorileri göster',
+            onPressed: () => setState(() => _showFavoritesOnly = !_showFavoritesOnly),
+            icon: Icon(_showFavoritesOnly ? Icons.favorite : Icons.favorite_border),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -147,11 +188,12 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                       fontWeight: FontWeight.w700,
                     )),
                 const Spacer(),
-                if (_category != null || _query.isNotEmpty)
+                if (_category != null || _query.isNotEmpty || _showFavoritesOnly)
                   TextButton(
                     onPressed: () => setState(() {
                       _category = null;
                       _query = '';
+                      _showFavoritesOnly = false;
                     }),
                     child: const Text('Filtreleri temizle'),
                   ),
@@ -167,6 +209,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                     separatorBuilder: (_, __) => const SizedBox(height: 6),
                     itemBuilder: (context, index) {
                       final word = results[index];
+                      final isFavorite = _favoriteIds.contains(word.id);
                       return Card(
                         elevation: 0,
                         child: ListTile(
@@ -178,7 +221,17 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                               : '${word.senses.length} ayrı anlam • ${word.senses.map((sense) => sense.meaning).join(' / ')}',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis),
-                          trailing: const Icon(Icons.chevron_right),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
+                                onPressed: () => _toggleFavorite(word),
+                                icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+                              ),
+                              const Icon(Icons.chevron_right),
+                            ],
+                          ),
                         ),
                       );
                     },
