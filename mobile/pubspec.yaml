@@ -20,3 +20,4 @@ flutter:
   assets:
     - assets/data/languages.json
     - assets/data/monetization.json
+    - assets/data/content/en_tr_a1_starter.json
