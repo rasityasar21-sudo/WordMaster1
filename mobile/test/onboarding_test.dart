@@ -65,6 +65,13 @@ void main() {
     final progressRepository = InMemoryProgressRepository(
       initial: LearnerProgress(
         dailyStudySeconds: {todayKey: 600},
+        dailyLearningStats: {
+          todayKey: const DailyLearningStats(
+            vocabularyWordsReviewed: 12,
+            grammarQuestionsAnswered: 4,
+            grammarCorrectAnswers: 3,
+          ),
+        },
       ),
     );
     final settingsRepository = InMemoryUserSettingsRepository(
@@ -86,6 +93,10 @@ void main() {
     expect(find.text('Günlük çalışma hedefi'), findsOneWidget);
     expect(find.text('10 / 20 dk'), findsOneWidget);
     expect(find.text('Hedefe ulaşmak için 10 dakika daha çalış.'), findsOneWidget);
+    expect(find.text('Bugünkü öğrenme istatistikleri'), findsOneWidget);
+    expect(find.text('12'), findsOneWidget);
+    expect(find.text('75%'), findsOneWidget);
+    expect(find.text('Son 7 gün'), findsOneWidget);
   });
 
   testWidgets('learner can reveal a word meaning and continue',
