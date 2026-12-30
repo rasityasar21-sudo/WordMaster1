@@ -519,6 +519,56 @@ void main() {
   });
 
 
+  group('GrammarTopicPlanner', () {
+    test('prioritizes topics with the lowest measured accuracy', () {
+      final recommendations = GrammarTopicPlanner.prioritize(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'present-simple', attempts: 10, correct: 9),
+          GrammarTopicPerformance(topicId: 'past-perfect', attempts: 12, correct: 5),
+          GrammarTopicPerformance(topicId: 'passive-voice', attempts: 8, correct: 4),
+        ],
+      );
+
+      expect(recommendations.map((item) => item.topicId),
+          ['past-perfect', 'passive-voice', 'present-simple']);
+      expect(recommendations.first.priority, 58);
+    });
+
+    test('ignores low-sample, empty and invalid topic records', () {
+      final recommendations = GrammarTopicPlanner.prioritize(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'few-answers', attempts: 4, correct: 0),
+          GrammarTopicPerformance(topicId: '', attempts: 20, correct: 0),
+          GrammarTopicPerformance(topicId: 'no-data', attempts: 0, correct: 0),
+          GrammarTopicPerformance(topicId: 'invalid-count', attempts: 6, correct: -4),
+        ],
+      );
+
+      expect(recommendations, isEmpty);
+    });
+
+    test('uses deterministic tie-breaking and respects result limit', () {
+      final recommendations = GrammarTopicPlanner.prioritize(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'z-topic', attempts: 10, correct: 5),
+          GrammarTopicPerformance(topicId: 'a-topic', attempts: 10, correct: 5),
+          GrammarTopicPerformance(topicId: 'b-topic', attempts: 10, correct: 5),
+        ],
+        limit: 2,
+      );
+
+      expect(recommendations.map((item) => item.topicId), ['a-topic', 'b-topic']);
+      expect(() => recommendations.add(
+            const GrammarPracticeRecommendation(
+              topicId: 'extra',
+              accuracy: 0,
+              attempts: 5,
+              priority: 100,
+            ),
+          ), throwsUnsupportedError);
+    });
+  });
+
   group('LearningProfileReport', () {
     test('recommends the weakest domain only after minimum evidence', () {
       final report = LearningProfileReport.build(
