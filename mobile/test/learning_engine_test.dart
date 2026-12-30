@@ -143,6 +143,72 @@ void main() {
     });
   });
 
+
+  group('DailyStudyPlan', () {
+    test('keeps new learning modest when there is a large review backlog', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 15,
+        studiedSeconds: 0,
+        dueReviewCount: 12,
+        unseenWordCount: 20,
+      );
+
+      expect(plan.remainingMinutes, 15);
+      expect(plan.reviewWords, 12);
+      expect(plan.newWords, 3);
+    });
+
+    test('does not recommend new words after daily goal is reached', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 10,
+        studiedSeconds: 600,
+        dueReviewCount: 4,
+        unseenWordCount: 20,
+      );
+
+      expect(plan.remainingMinutes, 0);
+      expect(plan.reviewWords, 4);
+      expect(plan.newWords, 0);
+    });
+
+    test('caps review workload and available new words', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 30,
+        studiedSeconds: 0,
+        dueReviewCount: 40,
+        unseenWordCount: 2,
+      );
+
+      expect(plan.reviewWords, 20);
+      expect(plan.newWords, 2);
+    });
+
+    test('handles short goals and partial minutes conservatively', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 5,
+        studiedSeconds: 240,
+        dueReviewCount: 0,
+        unseenWordCount: 10,
+      );
+
+      expect(plan.remainingMinutes, 1);
+      expect(plan.newWords, 1);
+    });
+
+    test('does not create negative workload from invalid inputs', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: -5,
+        studiedSeconds: -60,
+        dueReviewCount: -2,
+        unseenWordCount: -3,
+      );
+
+      expect(plan.remainingMinutes, 0);
+      expect(plan.reviewWords, 0);
+      expect(plan.newWords, 0);
+    });
+  });
+
   group('LearnerLevel', () {
     test('starts at level one with a bounded progress value', () {
       final level = LearnerLevel.fromTotalXp(0);
