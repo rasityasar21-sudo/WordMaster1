@@ -2,6 +2,30 @@ import 'dart:math' as math;
 
 enum ReviewRating { again, hard, good, easy }
 
+/// Learning activities earn XP when the complete activity is finished.
+/// A learner's self-rating never changes the XP reward.
+enum LearningActivityType {
+  vocabularyLesson,
+  vocabularyReview,
+  grammarLesson,
+  listeningLesson,
+  speakingPractice,
+  readingLesson,
+}
+
+class XpPolicy {
+  const XpPolicy._();
+
+  static int pointsFor(LearningActivityType activity) => switch (activity) {
+        LearningActivityType.vocabularyLesson => 20,
+        LearningActivityType.vocabularyReview => 15,
+        LearningActivityType.grammarLesson => 25,
+        LearningActivityType.listeningLesson => 20,
+        LearningActivityType.speakingPractice => 20,
+        LearningActivityType.readingLesson => 20,
+      };
+}
+
 class WordReviewState {
   const WordReviewState({
     required this.wordId,
@@ -115,8 +139,7 @@ class StudySessionResult {
   final int knownWords;
   final int reviewAgainWords;
 
-  int get earnedXp => knownWords * 10 + reviewAgainWords * 2;
-
-  double get successRate =>
+  /// A learning-quality metric, not an XP multiplier.
+  double get selfReportedRecallRate =>
       reviewedWords == 0 ? 0 : knownWords / reviewedWords;
 }
