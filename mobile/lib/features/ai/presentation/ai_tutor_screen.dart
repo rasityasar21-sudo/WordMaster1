@@ -185,30 +185,71 @@ class AiTutorSetupScreen extends StatelessWidget {
           Icon(Icons.auto_awesome_rounded,
               size: 42, color: theme.colorScheme.primary),
           const SizedBox(height: 12),
-          Text('AI koçu uygulamaya eklendi',
+          Text('AI altyapısı hazır, bağlantı bekliyor',
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
               )),
           const SizedBox(height: 8),
           const Text(
-            'Gerçek AI yanıtlarını güvenli şekilde açmak için sunucu bağlantısı '
-            'henüz yapılandırılmalı. Bu ekran sahte yanıt üretmez.',
+            'WordMaster içinde AI koç ekranı ve güvenli sunucu fonksiyonu '
+            'hazırlandı. Ancak bu uygulama henüz bir Supabase projesine '
+            'bağlanmadığı için şu anda gerçek AI yanıtı veremez. Sahte veya '
+            'önceden yazılmış yanıt gösterilmez.',
           ),
           const SizedBox(height: 20),
+          Text('Tamamlanan uygulama işleri',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              )),
+          const SizedBox(height: 10),
+          const _AiSetupStep(
+            number: '✓',
+            title: 'AI koç ekranı',
+            detail: 'Kelime açıklama, örnek cümle ve mini alıştırma modları.',
+          ),
+          const _AiSetupStep(
+            number: '✓',
+            title: 'Güvenli sunucu bağlantısı',
+            detail: 'OpenAI anahtarı mobil uygulamaya konulmaz; sunucuda tutulur.',
+          ),
+          const _AiSetupStep(
+            number: '✓',
+            title: 'Kullanıcı doğrulama ve kota',
+            detail: 'İstekler oturumla doğrulanır ve kullanıcı başına günlük sınır uygulanır.',
+          ),
+          const Divider(height: 28),
+          Text('Gerçek AI’ı etkinleştirmek için gerekenler',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              )),
+          const SizedBox(height: 10),
           const _AiSetupStep(
             number: '1',
             title: 'Supabase projesi',
-            detail: 'WordMaster için bir Supabase projesi ve uygulama anahtarları gerekir.',
+            detail: 'WordMaster için bir Supabase projesi oluşturulup proje bağlantı bilgileri alınmalı.',
           ),
           const _AiSetupStep(
             number: '2',
             title: 'Sunucu AI anahtarı',
-            detail: 'OpenAI anahtarı yalnızca Supabase sunucu secret alanında tutulmalıdır; mobil uygulamaya eklenmemelidir.',
+            detail: 'OpenAI API anahtarı Supabase sunucu secret alanına eklenmeli. Anahtarı sohbete veya GitHub’a gönderme.',
           ),
           const _AiSetupStep(
             number: '3',
-            title: 'AI fonksiyonu ve veritabanı',
-            detail: 'word-coach Edge Function ve kota migration’ı dağıtılmalı, ardından uygulama Supabase ayarlarıyla derlenmelidir.',
+            title: 'Dağıtım ve uygulama bağlantısı',
+            detail: 'Veritabanı migration’ı ve word-coach fonksiyonu dağıtılmalı; mobil uygulama aynı projenin URL ve publishable key bilgileriyle derlenmeli.',
+          ),
+          const SizedBox(height: 12),
+          Card(
+            elevation: 0,
+            color: theme.colorScheme.surfaceContainerHighest,
+            child: const Padding(
+              padding: EdgeInsets.all(14),
+              child: Text(
+                'Bu adımlar özel hesap erişimi ve proje bilgileri gerektirir. '
+                'Kod tarafındaki hazırlıkları ben yapabilirim; hesap oluşturma '
+                've gizli anahtar ekleme işlemleri hesap sahibinin kontrolünde kalır.',
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           OutlinedButton.icon(
@@ -218,7 +259,7 @@ class AiTutorSetupScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Kurulum tamamlandığında bu bölüm kelime açıklaması, örnek cümle ve mini alıştırma modlarını kullanır.',
+            'Ayrıntılı teknik kurulum adımları docs/AI_TUTOR_SETUP.md dosyasında bulunur.',
             style: theme.textTheme.bodySmall,
           ),
         ],
