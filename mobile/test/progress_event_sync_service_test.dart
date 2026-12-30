@@ -14,13 +14,21 @@ class FakeCloudEvents implements CloudProgressEventRepository {
   int? failOnCall;
   int calls = 0;
   final uploaded = <String>{};
+  final cloudEvents = <String, ProgressSyncEvent>{};
 
   @override
   Future<void> uploadEvents(List<ProgressSyncEvent> events) async {
     calls++;
     if (shouldFail || calls == failOnCall) throw StateError('network unavailable');
     uploaded.addAll(events.map((event) => event.id));
+    for (final event in events) {
+      cloudEvents[event.id] = event;
+    }
   }
+
+  @override
+  Future<List<ProgressSyncEvent>> loadEvents() async =>
+      List.unmodifiable(cloudEvents.values);
 }
 
 void main() {
@@ -90,6 +98,42 @@ void main() {
     await expectLater(service.syncPendingEvents(), throwsStateError);
     expect(cloud.uploaded, hasLength(2));
     expect(await local.pendingEventCount, 1);
+    await local.close();
+  });
+
+  test('downloads and merges remote device events once', () async {
+    final local = await SqliteProgressRepository.open(
+      databasePath: p.join(directory.path, 'remote.db'),
+    );
+    final remote = ProgressSyncEvent(
+      id: 'remote-event-1',
+      deviceId: 'another-device',
+      type: 'learning_result_recorded',
+      occurredAt: DateTime.utc(2026, 12, 30, 10),
+      payload: {
+        'sessionId': 'remote-session-1',
+        'activity': 'grammarLesson',
+        'itemsCompleted': 5,
+        'correctAnswers': 4,
+        'completedAt': DateTime.utc(2026, 12, 30, 10).toIso8601String(),
+      },
+    );
+    final cloud = FakeCloudEvents()
+      ..cloudEvents[remote.id] = remote;
+    final service = ProgressEventSyncService(
+      localRepository: local,
+      cloudRepository: cloud,
+    );
+
+    final first = await service.syncPendingEvents();
+    expect(first.downloadedCount, 1);
+    expect((await local.load()).statsFor(DateTime(2026, 12, 30))
+        .grammarQuestionsAnswered, 5);
+
+    final second = await service.syncPendingEvents();
+    expect(second.downloadedCount, 0);
+    expect((await local.load()).statsFor(DateTime(2026, 12, 30))
+        .grammarQuestionsAnswered, 5);
     await local.close();
   });
 
