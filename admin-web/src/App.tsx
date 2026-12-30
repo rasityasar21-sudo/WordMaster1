@@ -115,6 +115,28 @@ export default function App() {
     finally { setBusy(false) }
   }
 
+  async function createNextVersion() {
+    if (!client || !selected) return
+    setBusy(true); setMessage('')
+    try {
+      let parsed: unknown
+      try { parsed = JSON.parse(payload) } catch { throw new Error('JSON biçimi geçersiz.') }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('İçerik paketi JSON nesnesi olmalı.')
+      if ((parsed as Record<string, unknown>).contentId !== selected.content_id) throw new Error('contentId, seçili paket kimliğiyle eşleşmeli.')
+      const { error } = await client.rpc('create_learning_content_pack_draft', {
+        p_content_id: selected.content_id, p_version: selected.version + 1,
+        p_learning_language: selected.learning_language,
+        p_explanation_language: selected.explanation_language,
+        p_cefr_level: selected.cefr_level, p_payload: parsed,
+      })
+      if (error) throw error
+      setMessage('Yeni sürüm taslağı oluşturuldu. Önceki sürüm değişmeden korundu.')
+      await loadDrafts()
+      await openDraft({ ...selected, version: selected.version + 1, latest_decision: null, updated_at: new Date().toISOString() })
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
+
   async function review(decision: 'approved' | 'rejected') {
     if (!client || !selected) return
     setBusy(true); setMessage('')
@@ -168,7 +190,7 @@ export default function App() {
           <div className="section-head"><div><h2>{selected.content_id}</h2><p>{selected.learning_language.toUpperCase()} → {selected.explanation_language.toUpperCase()} · {selected.cefr_level} · sürüm {selected.version}</p></div><span className="status">DRAFT</span></div>
           <label>İçerik paketi JSON<textarea spellCheck={false} value={payload} onChange={e => setPayload(e.target.value)} rows={15} /></label>
           <label>Uzman notu<input value={note} onChange={e => setNote(e.target.value)} placeholder="İnceleme notu (isteğe bağlı)" /></label>
-          <div className="actions"><button className="secondary" disabled={busy} onClick={() => review('rejected')}>Reddet</button><button className="secondary" disabled={busy} onClick={() => review('approved')}>Onayla</button><button disabled={busy} onClick={publish}>Yayınla</button></div>
+          <div className="actions"><button className="secondary" disabled={busy} onClick={createNextVersion}>Yeni sürüm taslağı oluştur</button><button className="secondary" disabled={busy} onClick={() => review('rejected')}>Reddet</button><button className="secondary" disabled={busy} onClick={() => review('approved')}>Onayla</button><button disabled={busy} onClick={publish}>Yayınla</button></div>
           <h3>İnceleme geçmişi</h3>
           {history.length === 0 ? <p className="muted">Henüz inceleme kaydı yok.</p> : history.map((item, i) => <article className="review" key={item.reviewer_id + item.reviewed_at + i}><strong>{item.decision === 'approved' ? 'Onaylandı' : 'Reddedildi'}</strong><span>{new Date(item.reviewed_at).toLocaleString('tr-TR')}</span>{item.notes && <p>{item.notes}</p>}</article>)}
           <p className="muted">Yayınlama kararı sunucu tarafında yeniden doğrulanır. JSON editöründeki değişiklikler mevcut sürümü değiştirmez; yeni sürüm oluşturma akışı gereklidir.</p>
