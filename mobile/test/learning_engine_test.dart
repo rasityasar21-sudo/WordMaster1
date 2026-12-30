@@ -239,6 +239,41 @@ void main() {
       expect(plan.newWords, 2);
     });
 
+    test('reduces new words when recent recall is below fifty percent', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 15,
+        studiedSeconds: 0,
+        dueReviewCount: 0,
+        unseenWordCount: 20,
+        recallRate: 0.4,
+      );
+
+      expect(plan.newWords, 3);
+    });
+
+    test('keeps the normal plan when recall data is unavailable', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 15,
+        studiedSeconds: 0,
+        dueReviewCount: 0,
+        unseenWordCount: 20,
+      );
+
+      expect(plan.newWords, 5);
+    });
+
+    test('does not reduce new words when recall is at the threshold', () {
+      final plan = DailyStudyPlan.build(
+        dailyGoalMinutes: 15,
+        studiedSeconds: 0,
+        dueReviewCount: 0,
+        unseenWordCount: 20,
+        recallRate: 0.5,
+      );
+
+      expect(plan.newWords, 5);
+    });
+
     test('handles short goals and partial minutes conservatively', () {
       final plan = DailyStudyPlan.build(
         dailyGoalMinutes: 5,
