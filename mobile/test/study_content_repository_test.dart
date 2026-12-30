@@ -43,6 +43,10 @@ void main() {
     final go = words.firstWhere((word) => word.word == 'go');
     expect(go.verbForms['pastSimple'], 'went');
     expect(go.verbForms['pastParticiple'], 'gone');
+    final book = words.firstWhere((word) => word.word == 'book');
+    expect(book.senses, hasLength(2));
+    expect(book.senses.map((sense) => sense.partOfSpeech), ['noun', 'verb']);
+    expect(book.senses.last.meaning, 'rezervasyon yapmak');
   });
 
   test('blocks draft packs from publication', () async {
@@ -142,6 +146,29 @@ void main() {
     expect(audit.isPublishable, isFalse);
     expect(audit.issues.any((issue) => issue.contains('incomplete verbForms')), isTrue);
     expect(audit.issues.any((issue) => issue.contains('unsupported countability')), isTrue);
+  });
+
+  test('rejects duplicate or incomplete word senses', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'sample-v1',
+      'status': 'approved',
+      'reviewRequiredBeforePublication': false,
+      'words': [{
+        'id': 'en-a1-002', 'word': 'book', 'meaning': 'kitap',
+        'example': 'This is my book.', 'translation': 'Bu benim kitabım.',
+        'partOfSpeech': 'noun', 'category': 'education',
+        'countability': 'countable', 'pluralForm': 'books',
+        'senses': [
+          {'id': 'book-noun', 'meaning': 'kitap', 'partOfSpeech': 'noun',
+           'example': 'This is my book.', 'translation': 'Bu benim kitabım.'},
+          {'id': 'book-noun', 'meaning': '', 'partOfSpeech': 'verb',
+           'example': 'I book a room.', 'translation': 'Oda ayırtırım.'}
+        ]
+      }]
+    });
+    expect(audit.isPublishable, isFalse);
+    expect(audit.issues.any((issue) => issue.contains('duplicate sense id')), isTrue);
+    expect(audit.issues.any((issue) => issue.contains('missing meaning')), isTrue);
   });
 
   test('rejects unknown vocabulary topic categories', () {
