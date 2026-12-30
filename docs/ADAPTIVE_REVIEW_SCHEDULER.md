@@ -44,6 +44,26 @@ validated against real learning outcomes before tuning.
 - A future migration to a calibrated scheduler must preserve existing review
   timestamps and include explicit state-version handling.
 
+## Per-word mastery assessment
+
+The app also derives a separate mastery label from the same saved ratings. This
+does not alter the review scheduler or XP policy.
+
+- No ratings: `newWord`.
+- Fewer than three ratings: `developing`, with the estimate marked as low
+  confidence.
+- At least three ratings and a lapse ratio of 40% or more:
+  `needsPractice`.
+- At least eight ratings, six or more positive ratings, at least five
+  repetitions, and a lapse ratio no greater than 10%: `mastered`.
+- Other histories with at least 75% positive ratings: `familiar`.
+- Remaining histories: `developing`.
+
+The percentage is a descriptive ratio of positive self-ratings, not a
+validated probability of remembering a word. The minimum-evidence flag should
+be respected by any future UI; a small sample must not be presented as a
+confident mastery claim.
+
 ## Validation
 
 Unit tests cover JSON round-tripping, legacy records, rating-dependent interval
