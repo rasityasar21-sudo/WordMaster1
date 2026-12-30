@@ -28,12 +28,15 @@ class VocabularySessionScreen extends StatefulWidget {
     required this.repository,
     required this.activityId,
     this.activityType = LearningActivityType.vocabularyLesson,
+    this.reviewIds,
   });
 
   final List<StudyWord> words;
   final ProgressRepository repository;
   final String activityId;
   final LearningActivityType activityType;
+  /// When supplied, only these individual word/sense IDs enter the session.
+  final Set<String>? reviewIds;
 
   @override
   State<VocabularySessionScreen> createState() =>
@@ -66,10 +69,13 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
     _sessionItems = [
       for (final word in widget.words)
         if (word.senses.isEmpty)
-          _VocabularySessionItem(word: word)
+          if (widget.reviewIds == null || widget.reviewIds!.contains(word.id))
+            _VocabularySessionItem(word: word)
         else
           for (final sense in word.senses)
-            _VocabularySessionItem(word: word, sense: sense),
+            if (widget.reviewIds == null ||
+                widget.reviewIds!.contains(sense.id))
+              _VocabularySessionItem(word: word, sense: sense),
     ];
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
