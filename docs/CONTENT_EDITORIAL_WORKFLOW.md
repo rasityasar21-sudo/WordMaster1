@@ -17,7 +17,7 @@ Role assignments are stored in `wordmaster_user_roles`. There are no client inse
 4. The database checks the latest review decision, payload metadata, non-empty words, required fields, and uniqueness of word IDs and vocabulary entries before changing status to published.
 5. The mobile app can read only published rows under the existing RLS policy.
 
-A new edit must use a new version and receive a new review. The database does not permit a rejected latest review to be bypassed by an older approval.
+A new edit must use a new version and receive a new review. Multiple versions are retained; publishing a newer version retires the previously published version. The client therefore sees only the current published version. The database does not permit a rejected latest review to be bypassed by an older approval.
 
 ## Migration
 
