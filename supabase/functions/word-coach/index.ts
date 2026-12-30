@@ -28,7 +28,8 @@ Deno.serve(async (request: Request) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const openAiKey = Deno.env.get("OPENAI_API_KEY");
-  if (!supabaseUrl || !anonKey || !openAiKey) {
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !anonKey || !openAiKey || !serviceRoleKey) {
     return jsonResponse({ error: "AI sunucusu henüz yapılandırılmadı." }, 503);
   }
 
@@ -39,6 +40,21 @@ Deno.serve(async (request: Request) => {
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) {
     return jsonResponse({ error: "Oturum doğrulanamadı. Yeniden giriş yap." }, 401);
+  }
+
+  const admin = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: quotaAllowed, error: quotaError } = await admin.rpc(
+    "consume_ai_tutor_request",
+    { p_user_id: user.id, p_daily_limit: 30 },
+  );
+  if (quotaError) {
+    console.error("AI tutor quota check failed", quotaError);
+    return jsonResponse({ error: "AI kullanım sınırı doğrulanamadı. Daha sonra tekrar dene." }, 503);
+  }
+  if (quotaAllowed !== true) {
+    return jsonResponse({ error: "Günlük AI çalışma sınırına ulaştın. Yarın tekrar deneyebilirsin." }, 429);
   }
 
   let payload: Record<string, unknown>;
