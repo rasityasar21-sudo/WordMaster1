@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
-import '../learning_engine.dart';
 import '../progress_repository.dart';
 import 'legacy_progress_database_migrator.dart';
 import 'local_profile_registry.dart';
