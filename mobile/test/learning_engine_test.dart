@@ -259,6 +259,33 @@ void main() {
   });
 
 
+
+  group('WeeklyLearningReport', () {
+    test('summarizes active days, time, and reviewed words', () {
+      final report = WeeklyLearningReport.fromDailyTotals(
+        studySeconds: [600, 0, 900, 300, 0, 0, 1200],
+        wordsReviewed: [5, 0, 3, 2, 0, 0, 8],
+      );
+
+      expect(report.activeDays, 4);
+      expect(report.totalStudySeconds, 3000);
+      expect(report.totalWordsReviewed, 18);
+      expect(report.averageSecondsPerActiveDay, 750);
+    });
+
+    test('handles empty and negative inputs safely', () {
+      final report = WeeklyLearningReport.fromDailyTotals(
+        studySeconds: [-10, 0],
+        wordsReviewed: [-2, 0],
+      );
+
+      expect(report.activeDays, 0);
+      expect(report.totalStudySeconds, 0);
+      expect(report.totalWordsReviewed, 0);
+      expect(report.averageSecondsPerActiveDay, 0);
+    });
+  });
+
   group('WordLearningHistoryPlanner', () {
     final now = DateTime.utc(2026, 12, 30, 12);
 
