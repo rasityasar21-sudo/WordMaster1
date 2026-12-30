@@ -53,7 +53,7 @@ class _AccountScreenState extends State<AccountScreen> {
         _isError = false;
         _message = widget.repository.currentUser == null
             ? 'Hesap isteği alındı. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.'
-            : 'Hesabınla giriş yaptın. Bulut hesabın hazır.';
+            : 'Hesabınla giriş yaptın.';
       });
     } catch (_) {
       if (!mounted) return;
@@ -103,7 +103,7 @@ class _AccountScreenState extends State<AccountScreen> {
           const SizedBox(height: 8),
           Text(
             user == null
-                ? 'Hesap açma ve giriş altyapısı hazır. Bulut senkronizasyonu ayrıca etkinleştirilecek.'
+                ? 'Hesap oluşturabilir veya mevcut hesabınla giriş yapabilirsin. İlerleme senkronizasyonu sonraki aşamada bağlanacak.'
                 : user.email ?? 'Giriş yapılmış kullanıcı',
             textAlign: TextAlign.center,
           ),
