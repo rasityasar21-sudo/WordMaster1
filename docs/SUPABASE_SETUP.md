@@ -33,8 +33,9 @@ Do not replace the publishable key with a service-role or secret key. Do not com
 
 - Supabase client initialization is conditional and does not block offline/local-only startup.
 - `AuthRepository` and `SupabaseAuthRepository` provide sign-up, sign-in, sign-out and auth-state access.
+- The home screen exposes an account page when Supabase is configured. It supports email/password sign-up and sign-in, plus sign-out.
 - `CloudProgressRepository` reads and writes only the current authenticated user's progress snapshot.
-- Cloud persistence is not yet automatically connected to the local progress repository. Conflict resolution, background sync, account UI, password reset, email confirmation UX, and deep-link handling remain future work.
+- Cloud persistence is not yet automatically connected to the local progress repository. Conflict resolution, background sync, password reset, email confirmation UX, and deep-link handling remain future work.
 - The SQL migration has been committed but has not been applied to a live Supabase project in this repository workflow.
 
 ## Security checklist before public release
