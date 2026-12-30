@@ -183,6 +183,88 @@ class LearnerProgress {
   }
 }
 
+/// A seven-day, calendar-based learning summary derived from persisted progress.
+class WeeklyLearningSummary {
+  const WeeklyLearningSummary({
+    required this.days,
+    required this.totalStudySeconds,
+    required this.vocabularyWordsReviewed,
+    required this.vocabularyKnown,
+    required this.grammarQuestionsAnswered,
+    required this.grammarCorrectAnswers,
+    required this.activeDays,
+  });
+
+  final List<DailyLearningPoint> days;
+  final int totalStudySeconds;
+  final int vocabularyWordsReviewed;
+  final int vocabularyKnown;
+  final int grammarQuestionsAnswered;
+  final int grammarCorrectAnswers;
+  final int activeDays;
+
+  double get vocabularyRecallRate => vocabularyWordsReviewed == 0
+      ? 0
+      : vocabularyKnown / vocabularyWordsReviewed;
+
+  double get grammarAccuracy => grammarQuestionsAnswered == 0
+      ? 0
+      : grammarCorrectAnswers / grammarQuestionsAnswered;
+
+  factory WeeklyLearningSummary.fromProgress(
+    LearnerProgress progress, {
+    required DateTime endDate,
+  }) {
+    final end = DateTime(endDate.year, endDate.month, endDate.day);
+    final points = List<DailyLearningPoint>.generate(7, (index) {
+      final date = end.subtract(Duration(days: 6 - index));
+      final stats = progress.statsFor(date);
+      return DailyLearningPoint(
+        date: date,
+        studySeconds: progress.studySecondsFor(date),
+        vocabularyWordsReviewed: stats.vocabularyWordsReviewed,
+        vocabularyKnown: stats.vocabularyKnown,
+        grammarQuestionsAnswered: stats.grammarQuestionsAnswered,
+        grammarCorrectAnswers: stats.grammarCorrectAnswers,
+      );
+    }, growable: false);
+    return WeeklyLearningSummary(
+      days: List.unmodifiable(points),
+      totalStudySeconds: points.fold(0, (sum, day) => sum + day.studySeconds),
+      vocabularyWordsReviewed: points.fold(
+        0, (sum, day) => sum + day.vocabularyWordsReviewed),
+      vocabularyKnown: points.fold(
+        0, (sum, day) => sum + day.vocabularyKnown),
+      grammarQuestionsAnswered: points.fold(
+        0, (sum, day) => sum + day.grammarQuestionsAnswered),
+      grammarCorrectAnswers: points.fold(
+        0, (sum, day) => sum + day.grammarCorrectAnswers),
+      activeDays: points.where((day) =>
+        day.studySeconds > 0 ||
+        day.vocabularyWordsReviewed > 0 ||
+        day.grammarQuestionsAnswered > 0).length,
+    );
+  }
+}
+
+class DailyLearningPoint {
+  const DailyLearningPoint({
+    required this.date,
+    required this.studySeconds,
+    required this.vocabularyWordsReviewed,
+    required this.vocabularyKnown,
+    required this.grammarQuestionsAnswered,
+    required this.grammarCorrectAnswers,
+  });
+
+  final DateTime date;
+  final int studySeconds;
+  final int vocabularyWordsReviewed;
+  final int vocabularyKnown;
+  final int grammarQuestionsAnswered;
+  final int grammarCorrectAnswers;
+}
+
 class ActivityCompletion {
   const ActivityCompletion({
     required this.progress,
