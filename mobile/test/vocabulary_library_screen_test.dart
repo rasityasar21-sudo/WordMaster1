@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wordmaster/features/vocabulary/presentation/vocabulary_library_screen.dart';
+import 'package:wordmaster/models/study_content.dart';
+import 'package:wordmaster/progress_repository.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const words = [
+    StudyWord(
+      id: 'apple',
+      word: 'apple',
+      meaning: 'elma',
+      example: 'I eat an apple.',
+      translation: 'Bir elma yerim.',
+      partOfSpeech: 'noun',
+      category: 'food_drink',
+    ),
+    StudyWord(
+      id: 'house',
+      word: 'house',
+      meaning: 'ev',
+      example: 'This is my house.',
+      translation: 'Bu benim evim.',
+      partOfSpeech: 'noun',
+      category: 'home',
+    ),
+  ];
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  testWidgets('learner can favorite a word and filter to favorites',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: InMemoryProgressRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('house'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Favorilere ekle').first);
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Favorilerden çıkar'), findsOneWidget);
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getStringList('wordmaster_vocabulary_favorites_v1'),
+        contains('apple'));
+
+    await tester.tap(find.byTooltip('Favorileri göster'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('house'), findsNothing);
+    expect(find.text('1 kelime'), findsOneWidget);
+  });
+
+  testWidgets('favorite study action opens the existing review session',
+      (tester) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setStringList(
+      'wordmaster_vocabulary_favorites_v1',
+      ['apple'],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: InMemoryProgressRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Favorilerimle çalış (1)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kelime tekrarı'), findsOneWidget);
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('Anlamını göster'), findsOneWidget);
+  });
+
+  testWidgets('favorite selection is restored when the library is reopened',
+      (tester) async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setStringList(
+      'wordmaster_vocabulary_favorites_v1',
+      ['house'],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: InMemoryProgressRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Favorilerden çıkar'), findsOneWidget);
+    await tester.tap(find.byTooltip('Favorileri göster'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('house'), findsOneWidget);
+    expect(find.text('apple'), findsNothing);
+  });
+}
