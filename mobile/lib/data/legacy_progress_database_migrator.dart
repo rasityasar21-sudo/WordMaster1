@@ -63,27 +63,29 @@ class LegacyProgressDatabaseMigrator {
     final tempDatabase = File(tempPath);
     final tempWal = File('$tempPath-wal');
 
-    final migrationIsComplete = await marker.exists() &&
-        await marker.readAsString() == 'complete';
-    if (migrationIsComplete && await destination.exists()) return false;
-    if (await marker.exists()) await marker.delete();
-
-    // An earlier process may have stopped between copying the database and
-    // its WAL/marker. The original remains authoritative until marker exists.
-    if (await destination.exists()) {
-      await destination.delete();
+    final markerState = await marker.exists()
+        ? await marker.readAsString()
+        : null;
+    if (markerState == 'complete' && await destination.exists()) return false;
+    if (markerState == 'started') {
+      // Only a migration that wrote its intent marker may clean up a partial
+      // destination. An unrelated existing profile database is never erased.
+      if (await destination.exists()) await destination.delete();
+      if (await destinationWal.exists()) await destinationWal.delete();
+    } else if (await destination.exists()) {
+      throw StateError(
+        'Refusing to overwrite an existing profile database without a '
+        'matching migration marker.',
+      );
     }
-    if (await destinationWal.exists()) {
-      await destinationWal.delete();
+    if (markerState == 'complete' || markerState != null) {
+      await marker.delete();
     }
-    if (await tempDatabase.exists()) {
-      await tempDatabase.delete();
-    }
-    if (await tempWal.exists()) {
-      await tempWal.delete();
-    }
+    if (await tempDatabase.exists()) await tempDatabase.delete();
+    if (await tempWal.exists()) await tempWal.delete();
 
     await destination.parent.create(recursive: true);
+    await marker.writeAsString('started', flush: true);
     try {
       await source.copy(tempPath);
       final sourceWal = File('$legacyDatabasePath-wal');
