@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/supabase_config.dart';
 import 'data/auth_repository.dart';
+import 'data/event_recording_progress_repository.dart';
 import 'features/account/presentation/account_screen.dart';
 
 import 'learning_engine.dart';
@@ -32,8 +33,12 @@ Future<void> main() async {
     authRepository = SupabaseAuthRepository(Supabase.instance.client);
   }
   final preferences = await SharedPreferences.getInstance();
-  final repository =
+  final localRepository =
       await SharedPreferencesProgressRepository.create(preferences);
+  final repository = await EventRecordingProgressRepository.create(
+    localRepository,
+    preferences,
+  );
   runApp(WordMasterApp(
     progressRepository: repository,
     settingsRepository: SharedPreferencesUserSettingsRepository(preferences),
