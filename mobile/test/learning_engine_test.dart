@@ -50,6 +50,7 @@ void main() {
       final legacyJson = <String, dynamic>{
         'wordId': 'old-record',
         'intervalDays': 4,
+        'repetitions': 2,
         'easeFactor': 2.5,
       };
       final legacy = WordReviewState.fromJson(legacyJson);
