@@ -865,6 +865,23 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       topics: grammarTopicTotals.values,
       limit: 5,
     );
+    final grammarLastPracticed = <String, DateTime>{};
+    for (final entry in progress.dailyLearningStats.entries) {
+      final date = DateTime.tryParse(entry.key);
+      if (date == null) continue;
+      for (final topicId in entry.value.grammarTopicStats.keys) {
+        final previous = grammarLastPracticed[topicId];
+        if (previous == null || date.isAfter(previous)) {
+          grammarLastPracticed[topicId] = date;
+        }
+      }
+    }
+    final grammarSchedules = GrammarTopicSchedulePlanner.build(
+      topics: grammarTopicTotals.values,
+      lastPracticedAt: grammarLastPracticed,
+      now: DateTime.now(),
+      limit: 5,
+    );
     final priorityStates = WordPracticePlanner.select(
       states: progress.reviewStates.values,
       limit: 5,
@@ -1086,6 +1103,30 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         ],
                       ),
                     )),
+              const SizedBox(height: 12),
+              const Text(
+                'Tekrar takvimi',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 6),
+              ...grammarSchedules.map((item) => Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(
+                      children: [
+                        Expanded(child: Text(item.topicId)),
+                        Text(
+                          item.isDue
+                              ? 'Tekrar zamanı'
+                              : '${item.intervalDays} gün aralık',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  )),
+              Text(
+                'Aralıklar cevap başarısına göre belirlenen basit bir planlama kuralıdır; bilimsel olarak kalibre edilmiş bir hafıza modeli değildir.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ],
             if (historyWords.isNotEmpty) ...[
               const SizedBox(height: 18),
