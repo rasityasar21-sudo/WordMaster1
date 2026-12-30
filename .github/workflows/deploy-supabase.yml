@@ -17,6 +17,7 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       OPENAI_MODEL: gpt-4.1-mini
     steps:
@@ -24,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for name in SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF OPENAI_API_KEY; do
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF SUPABASE_DB_PASSWORD OPENAI_API_KEY; do
             if [ -z "${!name:-}" ]; then
               echo "::error::Missing GitHub Actions secret: $name"
               exit 1
@@ -39,19 +40,19 @@ jobs:
         with:
           version: latest
 
-      - name: Link Supabase project
+      - name: Link the single scoped Supabase project
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
 
       - name: Apply database migrations
-        run: supabase db push --linked
+        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD" --yes
 
       - name: Configure server-side AI secrets
         shell: bash
         run: |
           set +x
-          supabase secrets set --project-ref "$SUPABASE_PROJECT_REF" \
+          supabase secrets set --yes \
             "OPENAI_API_KEY=$OPENAI_API_KEY" \
             "OPENAI_MODEL=$OPENAI_MODEL"
 
       - name: Deploy protected AI function
-        run: supabase functions deploy word-coach --project-ref "$SUPABASE_PROJECT_REF"
+        run: supabase functions deploy word-coach --yes
