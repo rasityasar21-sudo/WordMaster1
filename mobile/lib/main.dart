@@ -753,6 +753,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           repository: _activeRepository,
           activityId: 'due_words_${now.year}_${now.month}_${now.day}',
           activityType: LearningActivityType.vocabularyReview,
+          reviewIds: dueIds,
         ),
       ),
     );
