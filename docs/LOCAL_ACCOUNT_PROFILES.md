@@ -2,7 +2,7 @@
 
 ## Status
 
-The local profile registry foundation is implemented in `mobile/lib/data/local_profile_registry.dart` with tests in `mobile/test/local_profile_registry_test.dart`. It can create/reopen guest profiles, create/reopen account profiles, list and activate profiles, and derive opaque per-profile database filenames. Registry mutations are serialized; a partial unique index enforces one guest profile, and authenticated user IDs are unique. A non-destructive migrator is implemented in `mobile/lib/data/legacy_progress_database_migrator.dart`, with coverage in `mobile/test/legacy_progress_database_migrator_test.dart`. It can read the old `sync_account_id` in read-only mode, copy the legacy database and its WAL sidecar, preserve the source, write a completion marker, and recover interrupted copies. It is intentionally not wired into app startup yet: the next step is to build and test the profile-aware startup factory so the legacy database is always copied into the matching account profile (or guest profile when unbound), never into the wrong user's profile. Multi-account switching is not available in the UI.
+The local profile registry is implemented in `mobile/lib/data/local_profile_registry.dart`. A profile-aware startup factory in `mobile/lib/data/profiled_progress_startup.dart` is now used by `mobile/lib/main.dart`. It reads the legacy database owner, migrates the database and WAL into that owner's isolated profile, and retains unbound legacy/SharedPreferences progress in the guest profile. Startup tests cover unbound legacy data, account-bound legacy data, and the SharedPreferences-only path. Account profiles are bound to their authenticated UUID before sync. Sync now asserts an existing binding and cannot silently claim a guest profile. The migrator refuses to overwrite an unrelated existing profile database and recovers only copies marked as started. Multi-account switching and explicit guest-to-account linking are not yet available in the UI.
 
 ## Problem
 
@@ -44,13 +44,12 @@ The installation ID remains device-scoped. Profile ID and Supabase user ID are s
 
 ## Implementation sequence
 
-1. Identify the legacy database's account binding, then run the tested non-destructive migration into the matching profile; unbound legacy data goes to guest only after explicit ownership rules are applied.
-2. Add a profile-aware database factory and repository lifecycle tests.
-3. Add account-to-profile association and mismatch tests.
-4. Add explicit UI for guest linking, account switching, and sign-out destination.
-5. Add sync cancellation/serialization across profile changes.
-6. Test two accounts and a guest profile on the same installation, including offline events and interrupted uploads.
-7. Only then enable multi-account switching in the UI.
+1. Complete profile-aware startup and account-safe legacy migration. (Implemented; CI verification pending.)
+2. Add explicit UI for guest-to-account linking with informed consent and a deterministic event merge policy.
+3. Add account switching and sign-out destination UI.
+4. Add sync cancellation/serialization across profile changes.
+5. Test two accounts and a guest profile on the same installation, including offline events and interrupted uploads.
+6. Only then enable multi-account switching in the UI.
 
 ## Release gates
 
