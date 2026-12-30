@@ -1,0 +1,179 @@
+import { useEffect, useMemo, useState } from 'react'
+import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js'
+
+type Draft = {
+  content_id: string
+  version: number
+  learning_language: string
+  explanation_language: string
+  cefr_level: string
+  updated_at: string
+  latest_decision: 'approved' | 'rejected' | null
+}
+type Review = { decision: string; notes: string | null; reviewer_id: string; reviewed_at: string }
+type Word = { id: string; word: string; meaning: string; example: string; translation: string; partOfSpeech: string }
+type Pack = {
+  contentId: string
+  status: 'approved'
+  reviewRequiredBeforePublication: false
+  words: Word[]
+}
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+const client: SupabaseClient | null = supabaseUrl && supabaseKey
+  ? createClient(supabaseUrl, supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } })
+  : null
+
+function errorMessage(error: unknown) {
+  return error instanceof Error ? error.message : 'Beklenmeyen bir hata oluştu.'
+}
+
+export default function App() {
+  const [session, setSession] = useState<Session | null>(null)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [drafts, setDrafts] = useState<Draft[]>([])
+  const [selected, setSelected] = useState<Draft | null>(null)
+  const [payload, setPayload] = useState('')
+  const [history, setHistory] = useState<Review[]>([])
+  const [note, setNote] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [newId, setNewId] = useState('')
+  const [newLearning, setNewLearning] = useState('en')
+  const [newExplanation, setNewExplanation] = useState('tr')
+  const [newLevel, setNewLevel] = useState('A1')
+
+  useEffect(() => {
+    if (!client) return
+    client.auth.getSession().then(({ data }) => setSession(data.session))
+    const { data } = client.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  const roleHelp = useMemo(() => 'Bu hesapta içerik paneli yetkisi bulunamadı. Yönetici, hesabınıza güvenli sunucu üzerinden content_editor, content_reviewer veya content_admin rolü vermelidir.', [])
+
+  async function loadDrafts() {
+    if (!client) return
+    const { data, error } = await client.rpc('list_learning_content_drafts')
+    if (error) throw error
+    setDrafts((data ?? []) as Draft[])
+  }
+
+  useEffect(() => {
+    if (!session || !client) return
+    loadDrafts().catch((error) => setMessage(errorMessage(error)))
+  }, [session])
+
+  async function signIn(event: React.FormEvent) {
+    event.preventDefault()
+    if (!client) return
+    setBusy(true); setMessage('')
+    try {
+      const { error } = await client.auth.signInWithPassword({ email, password })
+      if (error) throw error
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
+
+  async function openDraft(draft: Draft) {
+    if (!client) return
+    setBusy(true); setMessage('')
+    try {
+      const [{ data, error }, historyResult] = await Promise.all([
+        client.rpc('get_learning_content_draft', { p_content_id: draft.content_id, p_version: draft.version }),
+        client.rpc('get_learning_content_review_history', { p_content_id: draft.content_id, p_version: draft.version }),
+      ])
+      if (error) throw error
+      if (historyResult.error) throw historyResult.error
+      setSelected(draft)
+      setPayload(JSON.stringify(data, null, 2))
+      setHistory((historyResult.data ?? []) as Review[])
+      setNote('')
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
+
+  async function createDraft(event: React.FormEvent) {
+    event.preventDefault()
+    if (!client) return
+    const contentId = newId.trim()
+    if (!contentId) { setMessage('İçerik kimliği gerekli.'); return }
+    setBusy(true); setMessage('')
+    try {
+      const payload: Pack = { contentId, status: 'approved', reviewRequiredBeforePublication: false, words: [] }
+      const { error } = await client.rpc('create_learning_content_pack_draft', {
+        p_content_id: contentId, p_version: 1, p_learning_language: newLearning,
+        p_explanation_language: newExplanation, p_cefr_level: newLevel, p_payload: payload,
+      })
+      if (error) throw error
+      setMessage('Taslak oluşturuldu. Kelimeleri eklemek için içerik editörüne JSON düzenleme özelliği bir sonraki aşamada eklenecek.')
+      setNewId('')
+      await loadDrafts()
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
+
+  async function review(decision: 'approved' | 'rejected') {
+    if (!client || !selected) return
+    setBusy(true); setMessage('')
+    try {
+      const { error } = await client.rpc('review_learning_content_pack', {
+        p_content_id: selected.content_id, p_version: selected.version,
+        p_decision: decision, p_notes: note || null,
+      })
+      if (error) throw error
+      setMessage(decision === 'approved' ? 'İnceleme onaylandı.' : 'İçerik reddedildi.')
+      await openDraft(selected)
+      await loadDrafts()
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
+
+  async function publish() {
+    if (!client || !selected) return
+    setBusy(true); setMessage('')
+    try {
+      let parsed: unknown
+      try { parsed = JSON.parse(payload) } catch { throw new Error('JSON biçimi geçersiz.') }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('İçerik paketi JSON nesnesi olmalı.')
+      if ((parsed as Record<string, unknown>).contentId !== selected.content_id) throw new Error('contentId, seçili paket kimliğiyle eşleşmeli.')
+      const { error } = await client.rpc('publish_learning_content_pack', {
+        p_content_id: selected.content_id, p_version: selected.version,
+      })
+      if (error) throw error
+      setMessage('Yayınlama isteği tamamlandı.')
+      setSelected(null); setPayload('')
+      await loadDrafts()
+    } catch (error) { setMessage(errorMessage(error)) }
+    finally { setBusy(false) }
+  }
+
+  if (!client) return <main className="setup"><section className="panel"><span className="eyebrow">WORDMASTER / ADMIN</span><h1>Yapılandırma gerekli</h1><p>Paneli çalıştırmak için admin-web klasöründe .env dosyası oluşturup Supabase proje URL'si ve anon/publishable anahtarını ekleyin.</p><code>cp .env.example .env</code><p>Service-role anahtarını buraya veya tarayıcıya kesinlikle koymayın.</p></section></main>
+
+  if (!session) return <main className="setup"><form className="panel login" onSubmit={signIn}><span className="eyebrow">WORDMASTER / ADMIN</span><h1>İçerik yönetimi</h1><p>Yetkili editör ve uzman girişi.</p><label>E-posta<input type="email" value={email} onChange={e => setEmail(e.target.value)} required /></label><label>Şifre<input type="password" value={password} onChange={e => setPassword(e.target.value)} required /></label><button disabled={busy}>{busy ? 'Giriş yapılıyor…' : 'Giriş yap'}</button>{message && <p className="notice">{message}</p>}</form></main>
+
+  return <main className="shell">
+    <header className="topbar"><div><span className="eyebrow">WORDMASTER / CONTENT OPERATIONS</span><h1>İçerik yönetimi</h1></div><div className="user"><span>{session.user.email}</span><button className="secondary" onClick={() => client.auth.signOut()}>Çıkış</button></div></header>
+    {message && <div className="notice" role="status">{message}</div>}
+    <div className="layout">
+      <aside className="panel">
+        <div className="section-head"><div><h2>Taslaklar</h2><p>İnceleme bekleyen içerikler</p></div><button className="secondary" onClick={() => loadDrafts().catch(e => setMessage(errorMessage(e)))}>Yenile</button></div>
+        {drafts.length === 0 ? <p className="muted">{roleHelp}</p> : drafts.map(draft => <button key={draft.content_id + draft.version} className={'draft ' + (selected?.content_id === draft.content_id && selected.version === draft.version ? 'active' : '')} onClick={() => openDraft(draft)}><strong>{draft.content_id}</strong><span>{draft.learning_language.toUpperCase()} → {draft.explanation_language.toUpperCase()} · {draft.cefr_level} · v{draft.version}</span><small>{draft.latest_decision ? 'Son karar: ' + draft.latest_decision : 'İnceleme bekliyor'}</small></button>)}
+        <form className="create" onSubmit={createDraft}><h3>Yeni taslak</h3><label>İçerik kimliği<input value={newId} onChange={e => setNewId(e.target.value)} placeholder="en-tr-a1-unit-02" required /></label><div className="three"><label>Öğrenme dili<input value={newLearning} onChange={e => setNewLearning(e.target.value)} maxLength={8} required /></label><label>Açıklama dili<input value={newExplanation} onChange={e => setNewExplanation(e.target.value)} maxLength={8} required /></label><label>Seviye<select value={newLevel} onChange={e => setNewLevel(e.target.value)}>{['A1','A2','B1','B2','C1','C2'].map(x => <option key={x}>{x}</option>)}</select></label></div><button disabled={busy}>Taslak oluştur</button></form>
+      </aside>
+      <section className="panel editor">
+        {!selected ? <div className="empty"><h2>Bir taslak seçin</h2><p>İçeriğin JSON verisini, uzman kararlarını ve yayınlama durumunu burada yönetin.</p></div> : <>
+          <div className="section-head"><div><h2>{selected.content_id}</h2><p>{selected.learning_language.toUpperCase()} → {selected.explanation_language.toUpperCase()} · {selected.cefr_level} · sürüm {selected.version}</p></div><span className="status">DRAFT</span></div>
+          <label>İçerik paketi JSON<textarea spellCheck={false} value={payload} onChange={e => setPayload(e.target.value)} rows={15} /></label>
+          <label>Uzman notu<input value={note} onChange={e => setNote(e.target.value)} placeholder="İnceleme notu (isteğe bağlı)" /></label>
+          <div className="actions"><button className="secondary" disabled={busy} onClick={() => review('rejected')}>Reddet</button><button className="secondary" disabled={busy} onClick={() => review('approved')}>Onayla</button><button disabled={busy} onClick={publish}>Yayınla</button></div>
+          <h3>İnceleme geçmişi</h3>
+          {history.length === 0 ? <p className="muted">Henüz inceleme kaydı yok.</p> : history.map((item, i) => <article className="review" key={item.reviewer_id + item.reviewed_at + i}><strong>{item.decision === 'approved' ? 'Onaylandı' : 'Reddedildi'}</strong><span>{new Date(item.reviewed_at).toLocaleString('tr-TR')}</span>{item.notes && <p>{item.notes}</p>}</article>)}
+          <p className="muted">Yayınlama kararı sunucu tarafında yeniden doğrulanır. JSON editöründeki değişiklikler mevcut sürümü değiştirmez; yeni sürüm oluşturma akışı gereklidir.</p>
+        </>}
+      </section>
+    </div>
+  </main>
+}
