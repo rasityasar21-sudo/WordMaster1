@@ -524,6 +524,19 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
       );
     }
 
+    final relationships = WordRelationshipEngine.build(
+      synonyms: word.synonyms,
+      antonyms: word.antonyms,
+      wordFamily: word.wordFamily,
+      collocations: word.collocations,
+    );
+    const relationLabels = {
+      LexicalRelationType.synonym: 'Eş anlamlı',
+      LexicalRelationType.antonym: 'Zıt anlamlı',
+      LexicalRelationType.wordFamily: 'Kelime ailesi',
+      LexicalRelationType.collocation: 'Kelime birlikteliği',
+    };
+
     return Padding(
       padding: const EdgeInsets.only(top: 18),
       child: Column(
@@ -544,10 +557,34 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               padding: const EdgeInsets.only(top: 6),
               child: Text('Telaffuz (IPA): /${word.ipa}/'),
             ),
-          listDetail('Eş anlamlılar', word.synonyms),
-          listDetail('Zıt anlamlılar', word.antonyms),
-          listDetail('Yaygın kelime birliktelikleri', word.collocations),
-          listDetail('Kelime ailesi', word.wordFamily),
+          if (relationships.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text('Kelime bağlantıları',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )),
+            ),
+            for (final relation in relationships)
+              Padding(
+                padding: const EdgeInsets.only(top: 5),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 112,
+                      child: Text(
+                        relationLabels[relation.type]!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.secondary,
+                        ),
+                      ),
+                    ),
+                    Expanded(child: Text(relation.term)),
+                  ],
+                ),
+              ),
+          ],
           if (word.usageNote != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),
