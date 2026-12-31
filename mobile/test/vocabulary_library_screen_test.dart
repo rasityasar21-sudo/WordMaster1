@@ -528,4 +528,34 @@ void main() {
     expect(find.textContaining('Tekrar zamanı gelenleri çalış'), findsNothing);
   });
 
+  testWidgets('opens the lexical map from the compact vocabulary tools menu',
+      (tester) async {
+    const relatedWords = [
+      StudyWord(
+        id: 'bright',
+        word: 'bright',
+        meaning: 'parlak',
+        example: 'A bright light.',
+        translation: 'Parlak bir ışık.',
+        partOfSpeech: 'adjective',
+        synonyms: ['brilliant'],
+      ),
+    ];
+    await tester.pumpWidget(MaterialApp(
+      home: VocabularyLibraryScreen(
+        words: relatedWords,
+        repository: InMemoryProgressRepository(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Kelime araçları'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kelime haritası'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kelime haritası'), findsOneWidget);
+    expect(find.text('bright'), findsOneWidget);
+  });
+
 }
