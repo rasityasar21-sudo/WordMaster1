@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/learning_engine.dart';
+import 'package:wordmaster/models/study_content.dart';
 
 void main() {
   group('WordReviewState', () {
@@ -920,6 +921,131 @@ void main() {
       expect(WordRelationshipEngine.build(), isEmpty);
       expect(
         WordRelationshipEngine.build(synonyms: ['rapid'], limit: 0),
+        isEmpty,
+      );
+    });
+  });
+
+
+  group('ContextualVocabularyExercisePlanner', () {
+    const words = [
+      StudyWord(
+        id: 'en-rapid',
+        word: 'rapid',
+        meaning: 'hızlı',
+        example: 'The rapid growth surprised everyone.',
+        translation: 'Hızlı büyüme herkesi şaşırttı.',
+        partOfSpeech: 'adjective',
+        senses: [
+          StudyWordSense(
+            id: 'rapid-fast',
+            meaning: 'hızlı',
+            partOfSpeech: 'adjective',
+            example: 'The rapid train reached the city early.',
+            translation: 'Hızlı tren şehre erken ulaştı.',
+          ),
+          StudyWordSense(
+            id: 'rapid-steep',
+            meaning: 'ani ve büyük',
+            partOfSpeech: 'adjective',
+            example: 'There was a rapid change in temperature.',
+            translation: 'Sıcaklıkta ani bir değişim oldu.',
+          ),
+        ],
+      ),
+      StudyWord(
+        id: 'en-careful',
+        word: 'careful',
+        meaning: 'dikkatli',
+        example: 'Be careful when crossing the road.',
+        translation: 'Yoldan geçerken dikkatli ol.',
+        partOfSpeech: 'adjective',
+      ),
+      StudyWord(
+        id: 'en-carefully',
+        word: 'carefully',
+        meaning: 'dikkatlice',
+        example: 'Read the instructions carefully.',
+        translation: 'Talimatları dikkatlice oku.',
+        partOfSpeech: 'adverb',
+      ),
+      StudyWord(
+        id: 'en-unmatched',
+        word: 'unmatched',
+        meaning: 'eşsiz',
+        example: 'The result was remarkable.',
+        translation: 'Sonuç dikkat çekiciydi.',
+        partOfSpeech: 'adjective',
+      ),
+    ];
+
+    test('creates one contextual exercise for each curated sense', () {
+      final exercises = ContextualVocabularyExercisePlanner.build(
+        words: words,
+      );
+
+      expect(exercises, hasLength(4));
+      expect(exercises.take(2).map((item) => item.senseId), [
+        'rapid-fast',
+        'rapid-steep',
+      ]);
+      expect(exercises[0].prompt,
+          'The _____ train reached the city early.');
+      expect(exercises[1].prompt,
+          'There was a _____ change in temperature.');
+      expect(exercises[0].translation,
+          'Hızlı tren şehre erken ulaştı.');
+    });
+
+    test('uses only same-part-of-speech distractors', () {
+      final exercises = ContextualVocabularyExercisePlanner.build(
+        words: words,
+      );
+      final rapidChoices = exercises.first.choices;
+
+      expect(rapidChoices.first, 'rapid');
+      expect(rapidChoices, contains('careful'));
+      expect(rapidChoices, isNot(contains('carefully')));
+      expect(rapidChoices, hasLength(2));
+    });
+
+    test('matches target headwords without case sensitivity', () {
+      const word = StudyWord(
+        id: 'en-quiet',
+        word: 'quiet',
+        meaning: 'sessiz',
+        example: 'The QUIET room helped me focus.',
+        translation: 'Sessiz oda odaklanmama yardımcı oldu.',
+        partOfSpeech: 'adjective',
+      );
+      final exercises = ContextualVocabularyExercisePlanner.build(
+        words: [word],
+      );
+
+      expect(exercises.single.prompt, 'The _____ room helped me focus.');
+    });
+
+    test('skips examples that do not contain the target headword', () {
+      final exercises = ContextualVocabularyExercisePlanner.build(
+        words: [words.last],
+      );
+
+      expect(exercises, isEmpty);
+    });
+
+    test('respects limits and returns an immutable list', () {
+      final exercises = ContextualVocabularyExercisePlanner.build(
+        words: words,
+        limit: 1,
+      );
+
+      expect(exercises, hasLength(1));
+      expect(
+        () => exercises.add(exercises.first),
+        throwsUnsupportedError,
+      );
+      expect(
+        ContextualVocabularyExercisePlanner.build(words: words, limit: 0),
         isEmpty,
       );
     });
