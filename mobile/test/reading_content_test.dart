@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/learning_engine.dart';
 import 'package:wordmaster/models/reading_content.dart';
 
 void main() {
