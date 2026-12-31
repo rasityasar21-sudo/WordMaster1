@@ -118,6 +118,29 @@ class _ListeningAudioControlsState extends State<ListeningAudioControls> {
                     ],
                   ),
                 Row(
+                  children: [
+                    const Text('Konuşma hızı'),
+                    const SizedBox(width: 12),
+                    DropdownButton<double>(
+                      value: _controller.playbackSpeed,
+                      underline: const SizedBox.shrink(),
+                      items: ListeningAudioController.supportedPlaybackSpeeds
+                          .map((speed) => DropdownMenuItem<double>(
+                                value: speed,
+                                child: Text('${speed}x'),
+                              ))
+                          .toList(growable: false),
+                      onChanged: !_controller.isLoaded
+                          ? null
+                          : (speed) {
+                              if (speed != null) {
+                                _controller.setPlaybackSpeed(speed);
+                              }
+                            },
+                    ),
+                  ],
+                ),
+                Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(_formatDuration(position)),

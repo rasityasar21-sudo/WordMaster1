@@ -29,6 +29,9 @@ class ListeningAudioController extends ChangeNotifier {
   String? _errorMessage;
   int _playCount = 0;
   int _replayCount = 0;
+  double _playbackSpeed = 1.0;
+
+  static const supportedPlaybackSpeeds = <double>[0.75, 1.0, 1.25];
 
   bool get isLoading => _isLoading;
   bool get isLoaded => _isLoaded;
@@ -37,6 +40,7 @@ class ListeningAudioController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   int get playCount => _playCount;
   int get replayCount => _replayCount;
+  double get playbackSpeed => _playbackSpeed;
   Duration get position => _player.position;
   Duration? get duration => _player.duration;
   Stream<Duration> get positionStream => _player.positionStream;
@@ -104,6 +108,14 @@ class ListeningAudioController extends ChangeNotifier {
       _errorMessage = 'Ses oynatılamadı. Tekrar deneyebilirsin.';
       notifyListeners();
     }
+  }
+
+  Future<void> setPlaybackSpeed(double speed) async {
+    if (!_isLoaded || !supportedPlaybackSpeeds.contains(speed)) return;
+    if (_playbackSpeed == speed) return;
+    await _player.setSpeed(speed);
+    _playbackSpeed = speed;
+    notifyListeners();
   }
 
   Future<void> seek(Duration target) async {
