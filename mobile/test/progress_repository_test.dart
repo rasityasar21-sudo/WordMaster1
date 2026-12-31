@@ -158,6 +158,49 @@ void main() {
       expect(duplicate.statsFor(DateTime(2026, 12, 30)).vocabularyWordsReviewed, 12);
     });
 
+    test('records reading, speaking and listening activity totals', () async {
+      final repository = InMemoryProgressRepository();
+      final reading = await repository.recordLearningResult(
+        sessionId: 'reading-session-1',
+        activity: LearningActivityType.readingLesson,
+        itemsCompleted: 5,
+        correctAnswers: 4,
+        completedAt: DateTime(2026, 12, 31, 17),
+      );
+      final speaking = await repository.recordLearningResult(
+        sessionId: 'speaking-session-1',
+        activity: LearningActivityType.speakingPractice,
+        itemsCompleted: 4,
+        correctAnswers: 0,
+        completedAt: DateTime(2026, 12, 31, 18),
+      );
+      final listening = await repository.recordLearningResult(
+        sessionId: 'listening-session-1',
+        activity: LearningActivityType.listeningLesson,
+        itemsCompleted: 6,
+        correctAnswers: 5,
+        completedAt: DateTime(2026, 12, 31, 19),
+      );
+
+      final stats = listening.statsFor(DateTime(2026, 12, 31));
+      expect(reading.statsFor(DateTime(2026, 12, 31)).readingAccuracy, 0.8);
+      expect(stats.readingQuestionsAnswered, 5);
+      expect(stats.readingCorrectAnswers, 4);
+      expect(stats.readingLessonsCompleted, 1);
+      expect(stats.speakingPromptsCompleted, 4);
+      expect(stats.speakingPracticesCompleted, 1);
+      expect(stats.listeningQuestionsAnswered, 6);
+      expect(stats.listeningCorrectAnswers, 5);
+      expect(stats.listeningLessonsCompleted, 1);
+      expect(stats.listeningAccuracy, closeTo(5 / 6, 0.0001));
+
+      final restored = LearnerProgress.fromJson(listening.toJson())
+          .statsFor(DateTime(2026, 12, 31));
+      expect(restored.readingLessonsCompleted, 1);
+      expect(restored.speakingPracticesCompleted, 1);
+      expect(restored.listeningLessonsCompleted, 1);
+    });
+
     test('records grammar question accuracy for the day', () async {
       final repository = InMemoryProgressRepository();
       final progress = await repository.recordLearningResult(
