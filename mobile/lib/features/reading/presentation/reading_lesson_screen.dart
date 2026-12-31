@@ -27,7 +27,8 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
   final List<ReadingQuestion> _incorrectQuestions = [];
   int _originalQuestionCount = 0;
   bool _isRetryRound = false;
-  int _correct = 0;\n  final Map<ReadingSkill, int> _skillCorrect = {};
+  int _correct = 0;
+  final Map<ReadingSkill, int> _skillCorrect = {};
   bool _saving = false;
   bool _finished = false;
   int _xp = 0;
@@ -121,6 +122,10 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
   @override
   Widget build(BuildContext context) {
     if (_finished) {
+      final skillResults = ReadingSkillResult.summarize(
+        widget.lesson.questions,
+        _skillCorrect,
+      );
       return Scaffold(
         appBar: AppBar(title: const Text('Okuma tamamlandı')),
         body: Center(
@@ -136,7 +141,22 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
                     textAlign: TextAlign.center),
                 const SizedBox(height: 8),
                 Text('${_result.correctAnswers} / ${_result.totalItems} doğru cevap'),
-                Text('Başarı oranı: %${_result.accuracyPercent}'),\n                if (skillResults.isNotEmpty) ...[\n                  const SizedBox(height: 16),\n                  const Text('Okuma becerilerine göre sonuç',\n                      style: TextStyle(fontWeight: FontWeight.w800)),\n                  const SizedBox(height: 8),\n                  ...skillResults.map((item) => Padding(\n                        padding: const EdgeInsets.symmetric(vertical: 3),\n                        child: Row(\n                          children: [\n                            Expanded(child: Text(item.skill.label)),\n                            Text('${item.correct}/${item.total} • %${item.accuracyPercent}'),\n                          ],\n                        ),\n                      )),\n                ],
+                Text('Başarı oranı: %${_result.accuracyPercent}'),
+                if (skillResults.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  const Text('Okuma becerilerine göre sonuç',
+                      style: TextStyle(fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 8),
+                  ...skillResults.map((item) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Row(
+                          children: [
+                            Expanded(child: Text(item.skill.label)),
+                            Text('${item.correct}/${item.total} • %${item.accuracyPercent}'),
+                          ],
+                        ),
+                      )),
+                ],
                 if (_result.isPerfect) const Text('Mükemmel sonuç!'),
                 Text('+$_xp XP • Toplam $_totalXp XP'),
                 const SizedBox(height: 20),
@@ -248,7 +268,8 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  '${PracticeAnswerEvaluator.choice(selectedIndex: _selected, correctIndex: question.correctIndex) ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}\n${question.explanation}',
+                  '${PracticeAnswerEvaluator.choice(selectedIndex: _selected, correctIndex: question.correctIndex) ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}
+${question.explanation}',
                 ),
               ),
             ),
