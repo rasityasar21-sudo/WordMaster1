@@ -1,0 +1,82 @@
+[
+  {
+    "id": "en-tr-a2-used-to",
+    "title": "Used to & Be Used To",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Used to + V1 geçmişte düzenli yapılan fakat artık yapılmayan alışkanlıkları veya geçmişte geçerli olup değişmiş durumları anlatır: I used to play outside. Olumsuz ve soruda did kullanıldığında use to biçimi gelir: didn't use to, Did you use to...? Be used to + isim veya V-ing ise bir şeye alışkın olmak demektir ve geçmiş alışkanlık anlamına gelmez: I'm used to getting up early. Get used to + isim/V-ing alışma sürecini anlatır: She is getting used to her new school. Bu üç yapıyı birbirine karıştırma.",
+    "examples": [
+      "I used to live in a small town. — Eskiden küçük bir kasabada yaşardım.",
+      "He didn't use to drink coffee. — Eskiden kahve içmezdi.",
+      "Are you used to working at night? — Gece çalışmaya alışkın mısın?",
+      "It took me a week to get used to the new timetable. — Yeni programa alışmam bir hafta sürdü."
+    ],
+    "questions": [
+      {"prompt": "We ___ visit our grandparents every summer, but we don't now.", "options": ["use to", "used to", "are used to", "get used"], "correctIndex": 1, "explanation": "Artık yapılmayan geçmiş alışkanlık için used to + V1 kullanılır."},
+      {"prompt": "She didn't ___ live here.", "options": ["used to", "use to", "using to", "uses to"], "correctIndex": 1, "explanation": "Did/didn't sonrasında use to yazılır; used biçimi kullanılmaz."},
+      {"prompt": "I'm used to ___ early, so it isn't difficult for me.", "options": ["wake up", "woke up", "waking up", "wakes up"], "correctIndex": 2, "explanation": "Be used to sonrasında isim veya V-ing gelir: waking up."},
+      {"prompt": "It was strange at first, but I'm getting used to ___ online.", "options": ["study", "studying", "studied", "to study"], "correctIndex": 1, "explanation": "Get used to yapısındaki to edattır; ardından V-ing gelebilir."}
+    ]
+  },
+  {
+    "id": "en-tr-b1-wish",
+    "title": "Wish: Present, Past & Would",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Wish + Past Simple şu anki gerçek dışı veya istenmeyen durumları anlatır: I wish I knew the answer. Be fiiliyle resmî/standart kullanımda tüm öznelerle were tercih edilebilir: I wish I were taller. Wish + Past Perfect geçmişte gerçekleşmiş bir durumdan duyulan pişmanlığı anlatır: I wish I had studied harder. Wish + would + V1 başka bir kişinin davranışının veya bir durumun değişmesini istemek için kullanılır: I wish the bus would come. Kendi kontrolümüzdeki sıradan bir eylem için would genellikle kullanılmaz.",
+    "examples": [
+      "I wish I had more free time. — Keşke daha fazla boş zamanım olsa.",
+      "She wishes she were at home. — Keşke evde olsa.",
+      "I wish I hadn't said that. — Keşke onu söylemeseydim.",
+      "I wish you would listen more carefully. — Keşke daha dikkatli dinlesen."
+    ],
+    "questions": [
+      {"prompt": "I wish I ___ how to solve this problem. (I don't know.)", "options": ["know", "knew", "had known", "will know"], "correctIndex": 1, "explanation": "Şimdiki gerçek dışı durum için wish + Past Simple kullanılır."},
+      {"prompt": "He wishes he ___ the train yesterday. (He missed it.)", "options": ["didn't miss", "wouldn't miss", "hadn't missed", "doesn't miss"], "correctIndex": 2, "explanation": "Geçmişteki pişmanlık için wish + Past Perfect gerekir."},
+      {"prompt": "I wish the neighbours ___ make so much noise. (Their behaviour annoys me.)", "options": ["wouldn't", "didn't have", "haven't", "aren't"], "correctIndex": 0, "explanation": "Değişmesi istenen rahatsız edici davranış için wish + would kullanılır."},
+      {"prompt": "I wish I ___ more confident when I speak English. (I am not confident now.)", "options": ["am", "will be", "were", "have been"], "correctIndex": 2, "explanation": "Şimdiki durumun tersini dile getirirken Past Simple; be fiiliyle were kullanılır."}
+    ]
+  },
+  {
+    "id": "en-tr-b1-in-case",
+    "title": "In Case, In Case Of & Just In Case",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "In case + özne + fiil, olası bir duruma karşı önlem almayı anlatır: Take a jacket in case it gets cold. In case of + isim, '... durumunda' anlamındadır ve özellikle talimatlarda kullanılır: In case of fire, use the stairs. Just in case, ayrıntı vermeden 'ne olur ne olmaz' anlamı katar: I'll save the file, just in case. In case, if ile aynı değildir: if bir koşulun gerçekleşmesine bağlı sonucu anlatırken in case olası bir duruma önceden hazırlık yapmayı vurgular.",
+    "examples": [
+      "I'll take some cash in case the card machine doesn't work. — Kart makinesi çalışmaz diye biraz nakit alacağım.",
+      "In case of emergency, call this number. — Acil durumda bu numarayı ara.",
+      "Write down the address, just in case. — Ne olur ne olmaz adresi yaz.",
+      "I'll wait here in case you need help. — Yardıma ihtiyacın olur diye burada bekleyeceğim."
+    ],
+    "questions": [
+      {"prompt": "Take an umbrella ___ it rains later.", "options": ["in case", "in case of", "unless", "even if"], "correctIndex": 0, "explanation": "Ardından tam cümle geldiği için in case kullanılır."},
+      {"prompt": "___ fire, leave the building immediately.", "options": ["In case", "In case of", "If", "Just"], "correctIndex": 1, "explanation": "In case of sonrasında isim gelir: fire."},
+      {"prompt": "I'll keep your phone number, ___ I need to contact you.", "options": ["in case", "in case of", "because of", "despite"], "correctIndex": 0, "explanation": "I need to contact you tam cümlesi geldiği için in case gerekir."},
+      {"prompt": "I don't think it will rain, but I'll bring a coat ___ .", "options": ["in case of", "just in case", "if case", "unless"], "correctIndex": 1, "explanation": "Just in case, olası bir duruma karşı önlem alma anlamını tamamlar."}
+    ]
+  },
+  {
+    "id": "en-tr-b1-unless-even-if-as-long-as",
+    "title": "Unless, Even If & As Long As",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Unless çoğunlukla if not anlamına gelir: Unless you hurry, you'll miss the bus. Unless zaten olumsuz koşul içerdiğinden aynı yan cümlede genellikle ayrıca not kullanılmaz. Even if, koşul gerçekleşse bile sonucun değişmeyeceğini vurgular: Even if it rains, we'll go. As long as, bir koşul yerine getirildiği sürece anlamındadır: You can borrow it as long as you return it. Geleceğe dönük koşul yan cümlelerinde genellikle Present Simple kullanılır; sonuç cümlesinde will bulunabilir.",
+    "examples": [
+      "Unless you study, you won't pass the exam. — Çalışmazsan sınavı geçemezsin.",
+      "Even if I'm busy, I'll call you. — Meşgul olsam bile seni arayacağım.",
+      "You can stay here as long as you are quiet. — Sessiz olduğun sürece burada kalabilirsin.",
+      "We'll play outside even if it's cold. — Hava soğuk olsa bile dışarıda oynayacağız."
+    ],
+    "questions": [
+      {"prompt": "You won't improve ___ you practise regularly.", "options": ["unless", "even if", "as long as", "because"], "correctIndex": 0, "explanation": "Unless you practise = If you don't practise; düzenli çalışmazsan gelişemezsin."},
+      {"prompt": "___ it snows, the match will continue. The weather won't change the decision.", "options": ["Unless", "Even if", "As long as", "In case"], "correctIndex": 1, "explanation": "Even if, koşul gerçekleşse bile sonucun değişmeyeceğini belirtir."},
+      {"prompt": "You may use my laptop ___ you handle it carefully.", "options": ["unless", "even if", "as long as", "in case of"], "correctIndex": 2, "explanation": "As long as, izin verilen eylemin bağlı olduğu koşulu belirtir."},
+      {"prompt": "Unless we ___ now, we'll miss the train.", "options": ["will leave", "left", "leave", "leaving"], "correctIndex": 2, "explanation": "Unless ile kurulan gelecek koşul yan cümlesinde Present Simple kullanılır."}
+    ]
+  }
+]
