@@ -1455,6 +1455,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         builder: (_) => LearningStatisticsScreen(
           summary: summary,
           level: widget.level,
+          grammarTopics: progress.grammarTopicPerformance.values.toList(),
         ),
       ),
     );
