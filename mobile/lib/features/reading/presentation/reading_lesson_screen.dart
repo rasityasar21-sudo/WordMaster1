@@ -268,8 +268,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  '${PracticeAnswerEvaluator.choice(selectedIndex: _selected, correctIndex: question.correctIndex) ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}
-${question.explanation}',
+                  '${PracticeAnswerEvaluator.choice(selectedIndex: _selected, correctIndex: question.correctIndex) ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}\n${question.explanation}',
                 ),
               ),
             ),
