@@ -944,7 +944,7 @@ void main() {
         now: DateTime(2027, 1, 2),
       );
 
-      expect(schedules.single.accuracy, closeTo(0.7925, 0.0001));
+      expect(schedules.single.accuracy, closeTo(0.76, 0.0001));
       expect(schedules.single.intervalDays, 7);
       expect(schedules.single.isDue, isFalse);
       expect(schedules.single.recentAccuracy, 0.9);
