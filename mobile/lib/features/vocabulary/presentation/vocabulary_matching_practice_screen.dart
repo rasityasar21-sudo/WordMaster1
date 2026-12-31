@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../../models/study_content.dart';
+import '../../../learning_engine.dart';
+import '../../../progress_repository.dart';
 
 class VocabularyMatchingPair {
   const VocabularyMatchingPair({
@@ -52,8 +54,15 @@ class VocabularyMatchingPlanner {
 }
 
 class VocabularyMatchingPracticeScreen extends StatefulWidget {
-  const VocabularyMatchingPracticeScreen({super.key, required this.words});
+  const VocabularyMatchingPracticeScreen({
+    super.key,
+    required this.words,
+    required this.repository,
+    required this.activityId,
+  });
   final List<StudyWord> words;
+  final ProgressRepository repository;
+  final String activityId;
 
   @override
   State<VocabularyMatchingPracticeScreen> createState() =>
@@ -70,6 +79,10 @@ class _VocabularyMatchingPracticeScreenState
   final Map<int, int> _matches = <int, int>{};
   int _correctRounds = 0;
   bool _roundChecked = false;
+  bool _sessionFinished = false;
+  bool _isSaving = false;
+  int _earnedXp = 0;
+  int _totalXp = 0;
 
   @override
   void initState() {
@@ -118,21 +131,46 @@ class _VocabularyMatchingPracticeScreenState
     });
   }
 
-  void _nextRound() {
-    if (!_roundChecked || _roundIndex >= _rounds.length - 1) return;
-    setState(() {
-      _roundIndex++;
-      _selectedLeft = -1;
-      _matches.clear();
-      _roundChecked = false;
-    });
+  Future<void> _nextRound() async {
+    if (!_roundChecked || _isSaving) return;
+    if (_roundIndex < _rounds.length - 1) {
+      setState(() {
+        _roundIndex++;
+        _selectedLeft = -1;
+        _matches.clear();
+        _roundChecked = false;
+      });
+      return;
+    }
+    setState(() => _isSaving = true);
+    try {
+      final completion = await widget.repository.completeActivity(
+        activity: LearningActivityType.vocabularyMatchingPractice,
+        activityId: widget.activityId,
+        completedAt: DateTime.now(),
+      );
+      if (!mounted) return;
+      setState(() {
+        _earnedXp = completion.xpAwarded;
+        _totalXp = completion.progress.totalXp;
+        _sessionFinished = true;
+        _isSaving = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isSaving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('İlerleme kaydedilemedi. Tekrar deneyebilirsin.'),
+        ),
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final finished = _rounds.isNotEmpty &&
-        _roundIndex == _rounds.length - 1 && _roundChecked;
+    final finished = _sessionFinished;
     if (_pairs.length < 2) {
       return Scaffold(
         appBar: AppBar(title: const Text('Kelime eşleştirme')),
@@ -157,6 +195,8 @@ class _VocabularyMatchingPracticeScreenState
             const SizedBox(height: 8),
             Text('Tam doğru turlar: $_correctRounds / ${_rounds.length}',
                 style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text('Kazanılan XP: $_earnedXp • Toplam XP: $_totalXp'),
             const SizedBox(height: 20),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(),
@@ -225,8 +265,13 @@ class _VocabularyMatchingPracticeScreenState
           else
             FilledButton(
               onPressed: _nextRound,
-              child: Text(_roundIndex == _rounds.length - 1
-                  ? 'Sonuçları gör' : 'Sonraki tur')),
+              child: _isSaving
+                  ? const SizedBox(
+                      height: 18, width: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(_roundIndex == _rounds.length - 1
+                      ? 'Çalışmayı bitir' : 'Sonraki tur')),
           TextButton(
             onPressed: _roundChecked ? null : () => setState(() {
               _matches.clear();
