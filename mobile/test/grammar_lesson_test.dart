@@ -116,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // First question is deliberately answered incorrectly.
-    await tester.tap(find.text('Him'));
+    await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sonraki soru'));
     await tester.pumpAndSettle();
@@ -131,9 +131,9 @@ void main() {
     }
 
     expect(find.textContaining('HATA TEKRARI'), findsOneWidget);
-    expect(find.text('Tom likes Anna. ___ likes her.'), findsOneWidget);
+    expect(find.text('She ___ to school every morning.'), findsOneWidget);
 
-    await tester.tap(find.text('He'));
+    await tester.tap(find.text('goes'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tekrarı bitir'));
     await tester.pumpAndSettle();
