@@ -14,6 +14,7 @@ enum LearningActivityType {
   speakingPractice,
   readingLesson,
   collocationPractice,
+  wordFamilyPractice,
 }
 
 class XpPolicy {
@@ -27,6 +28,7 @@ class XpPolicy {
         LearningActivityType.speakingPractice => 20,
         LearningActivityType.readingLesson => 20,
         LearningActivityType.collocationPractice => 15,
+        LearningActivityType.wordFamilyPractice => 15,
       };
 }
 
@@ -917,6 +919,81 @@ class CollocationExercisePlanner {
         wordId: target.wordId,
         headword: target.headword,
         answer: target.phrase,
+        choices: List.unmodifiable(ordered),
+      ));
+    }
+    return List.unmodifiable(exercises.take(limit));
+  }
+}
+
+
+class WordFamilyExercise {
+  const WordFamilyExercise({
+    required this.wordId,
+    required this.headword,
+    required this.answer,
+    required this.choices,
+  });
+
+  final String wordId;
+  final String headword;
+  final String answer;
+  final List<String> choices;
+}
+
+/// Builds word-formation retrieval questions only from curated word-family data.
+class WordFamilyExercisePlanner {
+  const WordFamilyExercisePlanner._();
+
+  static List<WordFamilyExercise> build({
+    required Iterable<StudyWord> words,
+    int limit = 20,
+    int distractorCount = 3,
+  }) {
+    if (limit <= 0 || distractorCount < 1) return const [];
+    final wordList = words.toList(growable: false);
+    final entries = <({String wordId, String headword, String term})>[];
+    final seenTerms = <String>{};
+
+    for (final word in wordList) {
+      for (final raw in word.wordFamily) {
+        final term = raw.trim().replaceAll(RegExp(r'\\s+'), ' ');
+        final key = term.toLowerCase();
+        if (term.isEmpty || key == word.word.trim().toLowerCase() ||
+            !seenTerms.add(key)) {
+          continue;
+        }
+        entries.add((wordId: word.id, headword: word.word, term: term));
+      }
+    }
+    if (entries.length <= 1) return const [];
+
+    final exercises = <WordFamilyExercise>[];
+    for (var index = 0; index < entries.length && exercises.length < limit; index++) {
+      final target = entries[index];
+      final distractors = <String>[];
+      for (var offset = 1;
+          offset < entries.length && distractors.length < distractorCount;
+          offset++) {
+        final candidate = entries[(index + offset) % entries.length];
+        if (candidate.wordId == target.wordId ||
+            candidate.term.toLowerCase() == target.term.toLowerCase() ||
+            distractors.any((item) => item.toLowerCase() == candidate.term.toLowerCase())) {
+          continue;
+        }
+        distractors.add(candidate.term);
+      }
+      if (distractors.isEmpty) continue;
+      final choices = <String>[target.term, ...distractors];
+      final answerIndex = index % choices.length;
+      final ordered = <String>[
+        ...choices.skip(answerIndex),
+        ...choices.take(answerIndex),
+      ];
+      exercises.add(WordFamilyExercise(
+        wordId: target.wordId,
+        headword: target.headword,
+        answer: target.term,
         choices: List.unmodifiable(ordered),
       ));
     }
