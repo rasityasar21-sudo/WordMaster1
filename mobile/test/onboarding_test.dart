@@ -54,6 +54,8 @@ void main() {
 
     final saved = await settingsRepository.load();
     expect(saved?.learningLanguageCode, 'en');
+    expect(saved?.explanationLanguageCode, 'tr');
+    expect(saved?.interfaceLocale, 'tr');
     expect(saved?.level, 'A1');
     expect(saved?.dailyGoalMinutes, 20);
     expect(find.text('Kelime çalışmasına başla'), findsOneWidget);
