@@ -1,0 +1,268 @@
+[
+  {
+    "id": "en-tr-c2-ellipsis-substitution",
+    "title": "Advanced Ellipsis & Substitution",
+    "level": "C2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Advanced Ellipsis and Substitution, anlamı koruyarak tekrar eden kelime veya yapıları düşürme ya da başka bir ifadeyle karşılama yollarıdır. Ellipsis'te bağlamdan anlaşılan bölüm söylenmez: She can play the piano, and he can too (play the piano). Substitution'da one/ones isim öbeklerinin, do so eylem öbeklerinin, so/not ise bazı tamamlayıcı cümlelerin yerini alabilir: I thought so; I hope not. So do I olumlu katılma, neither/nor do I olumsuz katılma bildirir. Yardımcı fiil seçimi önceki cümlenin zamanına ve yapısına uymalıdır. Bu yapılar doğal, akıcı ve tekrar içermeyen ileri düzey anlatım sağlar.",
+    "examples": [
+      "She said she would revise the draft, and she did. — Taslağı gözden geçireceğini söyledi ve yaptı.",
+      "I don't think the proposal will work, but I hope it does. — Teklifin işe yarayacağını sanmıyorum ama umarım yarar.",
+      "Some applicants preferred the online form; others chose the paper one. — Bazı başvuru sahipleri çevrim içi formu, diğerleri basılı olanı seçti.",
+      "He can speak French, and so can his sister. — O Fransızca konuşabiliyor; kız kardeşi de öyle.",
+      "They wanted to leave early, but we didn't. — Erken ayrılmak istediler ama biz istemedik.",
+      "One solution is expensive; the other is even more so. — Bir çözüm pahalı; diğeri daha da pahalı.",
+      "I hope the results arrive today, although I doubt they will. — Sonuçların bugün gelmesini umuyorum, ancak geleceğinden şüpheliyim.",
+      "She hasn't replied, and I suspect she may not. — Cevap vermedi ve sanırım cevap vermeyebilir."
+    ],
+    "questions": [
+      {
+        "prompt": "Maya can drive, and ___ can her brother.",
+        "options": [
+          "so",
+          "neither",
+          "either",
+          "too"
+        ],
+        "correctIndex": 0,
+        "explanation": "Olumlu cümleye katılma için so + yardımcı fiil + özne kullanılır."
+      },
+      {
+        "prompt": "I don't enjoy working late, and ___ does my colleague.",
+        "options": [
+          "so",
+          "neither",
+          "also",
+          "too"
+        ],
+        "correctIndex": 1,
+        "explanation": "Olumsuz katılma için neither + yardımcı fiil + özne kullanılır."
+      },
+      {
+        "prompt": "They promised to investigate the issue, and they eventually ___.",
+        "options": [
+          "did",
+          "were",
+          "have",
+          "do"
+        ],
+        "correctIndex": 0,
+        "explanation": "Did, önceki eylem öbeği olan investigate the issue yerine geçer."
+      },
+      {
+        "prompt": "I thought the meeting would be cancelled, but it wasn't. The word 'wasn't' avoids repeating ___.",
+        "options": [
+          "the meeting",
+          "would be cancelled",
+          "thought",
+          "I"
+        ],
+        "correctIndex": 1,
+        "explanation": "Wasn't, would be cancelled yüklem öbeğinin olumsuz biçimini tekrar etmeden karşılar."
+      },
+      {
+        "prompt": "There are several possible routes. The northern ___ is the shortest.",
+        "options": [
+          "one",
+          "ones",
+          "it",
+          "that"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tekil sayılabilir isim olan route tekrar edilmediğinde one kullanılabilir."
+      },
+      {
+        "prompt": "She hasn't submitted the form, and I don't think she ___.",
+        "options": [
+          "does",
+          "has",
+          "is",
+          "will"
+        ],
+        "correctIndex": 1,
+        "explanation": "Has, hasn't submitted yapısındaki yardımcı fiili karşılar; zaman ve yapı uyumu korunur."
+      },
+      {
+        "prompt": "Which response correctly agrees with 'I would never disclose that information'?",
+        "options": [
+          "So would I.",
+          "Neither would I.",
+          "Neither do I.",
+          "So did I."
+        ],
+        "correctIndex": 1,
+        "explanation": "Never olumsuz anlam taşır; aynı görüşe katılmak için neither + would + özne kullanılır."
+      },
+      {
+        "prompt": "The first report was detailed; the second was even more ___.",
+        "options": [
+          "one",
+          "ones",
+          "so",
+          "that"
+        ],
+        "correctIndex": 2,
+        "explanation": "So, önceki sıfat olan detailed ifadesinin derecesini tekrar etmeden karşılar."
+      },
+      {
+        "prompt": "He said he could finish the work, and he ___, despite the delay.",
+        "options": [
+          "did",
+          "could",
+          "has",
+          "was"
+        ],
+        "correctIndex": 1,
+        "explanation": "Could, önceki could finish the work yapısındaki modal yardımcı fiili tekrar etmeden kullanır."
+      },
+      {
+        "prompt": "Choose the sentence with correct negative agreement.",
+        "options": [
+          "I can't attend, and so can Sam.",
+          "I can't attend, and neither can Sam.",
+          "I can't attend, and neither Sam can.",
+          "I can't attend, and so Sam can't."
+        ],
+        "correctIndex": 1,
+        "explanation": "Standart olumsuz katılma yapısı neither + yardımcı fiil + özne biçimindedir."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-c1-cleft-sentences"
+    ]
+  },
+  {
+    "id": "en-tr-c2-nominalisation",
+    "title": "Nominalisation & Academic Style",
+    "level": "C2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Nominalisation, fiil veya sıfat gibi sözcüklerin isim biçimine dönüştürülerek daha yoğun, resmî ve akademik anlatım kurulmasıdır: decide → decision; analyse → analysis; significant → significance. Bu dönüşüm akademik yazıda bilgi yoğunluğunu artırabilir; ancak gereğinden fazla kullanıldığında cümleleri ağırlaştırır ve eylemi yapan kişiyi belirsizleştirir. Nominalised yapılarda of, in, to ve for gibi edatların doğru seçilmesi gerekir: the implementation of a policy, an increase in demand, the refusal to cooperate. İsimleşmiş fiillerle article, çoğul eki ve sayılamayan isim kurallarına dikkat edilir. Her fiil aynı biçimde isimleşmez; bazıları düzensiz biçim alır.",
+    "examples": [
+      "The committee decided to postpone the vote. → The committee's decision to postpone the vote was unanimous. — Komitenin oylamayı erteleme kararı oy birliğiyle alındı.",
+      "The researchers analysed the data. → The analysis of the data revealed a pattern. — Verilerin analizi bir örüntü ortaya çıkardı.",
+      "Demand increased rapidly. → There was a rapid increase in demand. — Talepte hızlı bir artış oldu.",
+      "They refused to cooperate. → Their refusal to cooperate delayed the process. — İş birliği yapmayı reddetmeleri süreci geciktirdi.",
+      "The company implemented the policy. → The implementation of the policy took six months. — Politikanın uygulanması altı ay sürdü.",
+      "The results were significantly different. → There was a significant difference between the results. — Sonuçlar arasında önemli bir fark vardı.",
+      "The board approved the proposal. → The board's approval of the proposal was announced. — Yönetim kurulunun teklifi onayladığı duyuruldu.",
+      "The system failed unexpectedly. → The unexpected failure of the system caused delays. — Sistemin beklenmedik arızası gecikmelere neden oldu."
+    ],
+    "questions": [
+      {
+        "prompt": "Choose the correct nominalisation of 'decide'.",
+        "options": [
+          "decidingly",
+          "decision",
+          "decisive",
+          "decider"
+        ],
+        "correctIndex": 1,
+        "explanation": "Decide fiilinin yaygın isim biçimi decision'dır."
+      },
+      {
+        "prompt": "The ___ of the new policy took several months.",
+        "options": [
+          "implement",
+          "implementation",
+          "implementing",
+          "implemented"
+        ],
+        "correctIndex": 1,
+        "explanation": "The article sonrasında isim gerekir; implement → implementation."
+      },
+      {
+        "prompt": "There was a sharp ___ in applications this year.",
+        "options": [
+          "increase",
+          "increasing",
+          "increased",
+          "increasement"
+        ],
+        "correctIndex": 0,
+        "explanation": "Increase hem fiil hem isim olarak kullanılabilir; burada a sharp sonrasında isimdir."
+      },
+      {
+        "prompt": "The report emphasised the importance ___ transparency.",
+        "options": [
+          "for",
+          "of",
+          "at",
+          "by"
+        ],
+        "correctIndex": 1,
+        "explanation": "Importance of + noun/gerund standart edat kalıbıdır."
+      },
+      {
+        "prompt": "Their ___ to provide evidence weakened the argument.",
+        "options": [
+          "refuse",
+          "refusal",
+          "refusingly",
+          "refused"
+        ],
+        "correctIndex": 1,
+        "explanation": "Refuse fiilinin isim biçimi refusal'dır."
+      },
+      {
+        "prompt": "Which sentence uses nominalisation appropriately in an academic context?",
+        "options": [
+          "The team investigated why the system failed.",
+          "The investigation into the system failure identified three causes.",
+          "The team was doing an investigation of failing.",
+          "The system did a failure investigation."
+        ],
+        "correctIndex": 1,
+        "explanation": "Investigation ve failure isimleri, akademik bağlamda eylem ve olayı yoğun biçimde adlandırır."
+      },
+      {
+        "prompt": "The ___ of the results was unexpected.",
+        "options": [
+          "significant",
+          "significance",
+          "significantly",
+          "signify"
+        ],
+        "correctIndex": 1,
+        "explanation": "The article ve of tamlayıcısı öncesinde isim olan significance gerekir."
+      },
+      {
+        "prompt": "Choose the correct noun phrase.",
+        "options": [
+          "the analysis the findings",
+          "the analysis of the findings",
+          "the analyse of findings",
+          "the analysing of the findings"
+        ],
+        "correctIndex": 1,
+        "explanation": "Analysis of + noun, doğru isimleşmiş tamlama yapısıdır."
+      },
+      {
+        "prompt": "The board gave its ___ to the revised plan.",
+        "options": [
+          "approve",
+          "approval",
+          "approving",
+          "approved"
+        ],
+        "correctIndex": 1,
+        "explanation": "Approve fiilinin isim biçimi approval'dır."
+      },
+      {
+        "prompt": "Which statement about nominalisation is most accurate?",
+        "options": [
+          "It always makes writing clearer.",
+          "It is useful in academic writing but can make prose dense if overused.",
+          "It replaces every verb in formal writing.",
+          "It is only used in spoken English."
+        ],
+        "correctIndex": 1,
+        "explanation": "Nominalisation bilgi yoğunluğunu artırabilir; aşırı kullanım okunabilirliği azaltabilir."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-c1-participle-clauses"
+    ]
+  }
+]
