@@ -91,6 +91,8 @@ class GrammarQuestion {
     required this.explanation,
     this.type = GrammarExerciseType.multipleChoice,
     this.expectedAnswer,
+    this.acceptedAnswers = const [],
+    this.wordTokens = const [],
   });
 
   final String prompt;
@@ -98,7 +100,9 @@ class GrammarQuestion {
   final int correctIndex;
   final String explanation;
   final GrammarExerciseType type;
-  final String? expectedAnswer;\n  final List<String> acceptedAnswers;\n  final List<String> wordTokens;
+  final String? expectedAnswer;
+  final List<String> acceptedAnswers;
+  final List<String> wordTokens;
 
   factory GrammarQuestion.fromJson(Map<String, dynamic> json) {
     final prompt = (json['prompt'] as String? ?? '').trim();
@@ -116,13 +120,17 @@ class GrammarQuestion {
         .map((item) => (item as String).trim()).toList(growable: false);
     final isMcq = type == GrammarExerciseType.multipleChoice;
     final normalizedOptions = options.map((item) => item.toLowerCase()).toSet();
+
     if (prompt.isEmpty || explanation.isEmpty ||
         (isMcq && (options.length < 2 || options.any((item) => item.isEmpty) ||
-          normalizedOptions.length != options.length || correctIndex < 0 || correctIndex >= options.length)) ||
+          normalizedOptions.length != options.length ||
+          correctIndex < 0 || correctIndex >= options.length)) ||
         (!isMcq && expectedAnswer.isEmpty) ||
-        (type == GrammarExerciseType.wordOrder && wordTokens.any((item) => item.isEmpty))) {
+        (type == GrammarExerciseType.wordOrder && wordTokens.isEmpty) ||
+        wordTokens.any((item) => item.isEmpty)) {
       throw FormatException('Invalid grammar question: $prompt');
     }
+
     return GrammarQuestion(
       prompt: prompt,
       options: List.unmodifiable(options),
@@ -140,9 +148,8 @@ class GrammarQuestion {
           .contains(_normalise(value));
 
   static String _normalise(String value) => value.trim()
-      .replaceAll(RegExp(r'\\s+'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
       .replaceAll(RegExp(r'[.!?]+$'), '').toLowerCase();
-
 }
 
 /// Determines which curated grammar lessons are available from completed work.
