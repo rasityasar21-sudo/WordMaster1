@@ -9,6 +9,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     required this.summary,
     required this.level,
     this.grammarTopics = const [],
+    this.readingSkills = const [],
     this.grammarMasteries = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
@@ -18,6 +19,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final WeeklyLearningSummary summary;
   final String level;
   final List<GrammarTopicPerformance> grammarTopics;
+  final List<GrammarTopicPerformance> readingSkills;
   final List<GrammarTopicMastery> grammarMasteries;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
@@ -41,6 +43,14 @@ class LearningStatisticsScreen extends StatelessWidget {
           day.studySeconds > maximum ? day.studySeconds : maximum,
     );
     final theme = Theme.of(context);
+    final rankedReadingSkills = readingSkills
+        .where((skill) =>
+            skill.topicId.trim().isNotEmpty &&
+            skill.attempts > 0 &&
+            skill.correct >= 0 &&
+            skill.correct <= skill.attempts)
+        .toList()
+      ..sort((a, b) => a.accuracy!.compareTo(b.accuracy!));
     final masteryByTopic = {
       for (final mastery in grammarMasteries) mastery.topicId: mastery,
     };
@@ -158,6 +168,74 @@ class LearningStatisticsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 18),
+          Text(
+            'Okuma becerileri performansı',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (rankedReadingSkills.isEmpty)
+            const Card(
+              elevation: 0,
+              child: Padding(
+                padding: EdgeInsets.all(14),
+                child: Text(
+                  'Henüz okuma becerisi verisi yok. Okuma derslerini tamamladıkça ana fikir, detay, çıkarım ve diğer becerilerdeki gelişimini burada görebilirsin.',
+                ),
+              ),
+            )
+          else
+            ...rankedReadingSkills.map((skill) {
+              const labels = {
+                'detail': 'Detayları anlama',
+                'mainIdea': 'Ana fikri bulma',
+                'inference': 'Çıkarım yapma',
+                'vocabularyInContext': 'Bağlamdan kelime anlama',
+                'authorPurposeAndTone': 'Yazarın amacı ve tutumu',
+              };
+              final accuracy = skill.accuracy!;
+              return Card(
+                elevation: 0,
+                margin: const EdgeInsets.only(bottom: 8),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              labels[skill.topicId] ?? skill.topicId,
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          Text(
+                            '${(accuracy * 100).round()}%',
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: accuracy,
+                          minHeight: 7,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${skill.correct}/${skill.attempts} toplam doğru yanıt',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
           const SizedBox(height: 18),
           Text(
             'Konu bazında gramer performansı',

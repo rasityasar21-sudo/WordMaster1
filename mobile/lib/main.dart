@@ -1980,6 +1980,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         builder: (_) => LearningStatisticsScreen(
           summary: summary,
           level: widget.level,
+          readingSkills: progress.readingSkillPerformance.values
+              .toList(growable: false),
           grammarTopics: progress.grammarTopicPerformance.values
               .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
               .toList(growable: false),
