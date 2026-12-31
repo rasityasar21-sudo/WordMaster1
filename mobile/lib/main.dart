@@ -969,10 +969,20 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         );
       }
     }
-    final grammarRecommendations = GrammarTopicPlanner.prioritize(
+    final grammarMasteries = progress.grammarTopicMasteryAt(DateTime.now());
+    final grammarMasteryRoute = GrammarMasteryRoutePlanner.build(
       topics: grammarTopicTotals.values,
+      masteries: grammarMasteries,
       limit: 5,
     );
+    final grammarRecommendations = grammarMasteryRoute
+        .map((item) => GrammarPracticeRecommendation(
+              topicId: item.topicId,
+              accuracy: item.accuracy,
+              attempts: item.attempts,
+              priority: ((1 - item.accuracy) * 100).round(),
+            ))
+        .toList(growable: false);
     final grammarLastPracticed = <String, DateTime>{};
     for (final entry in progress.dailyLearningStats.entries) {
       final date = DateTime.tryParse(entry.key);
@@ -984,11 +994,26 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         }
       }
     }
+    final grammarMasteryByTopic = {
+      for (final mastery in grammarMasteries) mastery.topicId: mastery,
+    };
     final grammarSchedules = GrammarTopicSchedulePlanner.build(
       topics: grammarTopicTotals.values,
       lastPracticedAt: grammarLastPracticed,
+      masteryByTopic: grammarMasteryByTopic,
       now: DateTime.now(),
       limit: 5,
+    );
+    final reviewedWordIds = progress.reviewStates.keys.toSet();
+    final unseenWordCount = words.where((word) {
+      return !reviewedWordIds.contains(word.id) &&
+          !word.senses.any((sense) => reviewedWordIds.contains(sense.id));
+    }).length;
+    final dailyStudyRoute = AdaptiveStudyRoutePlanner.build(
+      remainingMinutes: remainingMinutes,
+      dueReviewCount: dueCount,
+      unseenWordCount: unseenWordCount,
+      grammarRecommendations: grammarRecommendations,
     );
     final priorityStates = WordPracticePlanner.select(
       states: progress.reviewStates.values,
@@ -1186,6 +1211,68 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   : 'Şu an daha fazla pratik önerilen alan: ${learningProfile.recommendedFocus!.domain == LearningDomain.vocabulary ? 'Kelime' : 'Gramer'}.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
+            if (dailyStudyRoute.steps.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              const Text(
+                'Bugünkü kişisel çalışma rotan',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                dailyStudyRoute.focus,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              ...dailyStudyRoute.steps.map((step) {
+                final grammarStep =
+                    step.activity == StudyRouteActivity.grammarPractice;
+                final topicId = grammarRecommendations.isEmpty
+                    ? null
+                    : grammarRecommendations.first.topicId;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        grammarStep
+                            ? Icons.menu_book_outlined
+                            : step.activity == StudyRouteActivity.vocabularyReview
+                                ? Icons.replay_rounded
+                                : Icons.auto_stories_outlined,
+                        size: 19,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${step.title} • ${step.minutes} dk',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              '${step.targetCount > 0 ? step.targetCount : 'Serbest'} görev • ${step.reason}',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            if (grammarStep && topicId != null)
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: TextButton(
+                                  onPressed: () => _openGrammarTopic(topicId),
+                                  child: const Text('Bu gramer konusunu çalış'),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ],
             if (grammarTopicTotals.isNotEmpty) ...[
               const SizedBox(height: 14),
               const Text(
