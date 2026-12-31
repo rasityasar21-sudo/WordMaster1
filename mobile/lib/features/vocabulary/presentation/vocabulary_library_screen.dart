@@ -6,6 +6,7 @@ import '../../../data/study_content_repository.dart';
 import '../../../progress_repository.dart';
 import '../../../learning_engine.dart';
 import '../../learning/presentation/vocabulary_session_screen.dart';
+import 'contextual_vocabulary_practice_screen.dart';
 
 /// Searchable catalogue for the vocabulary content currently bundled in the app.
 class VocabularyLibraryScreen extends StatefulWidget {
@@ -69,6 +70,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     final preferences = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() => _favoriteIds = preferences.getStringList(_favoritesKey)?.toSet() ?? <String>{});
+  }
+
+  Future<void> _startContextPractice(List<StudyWord> words) async {
+    if (words.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ContextualVocabularyPracticeScreen(words: words),
+      ),
+    );
   }
 
   Future<void> _startFavoriteSession() async {
@@ -634,6 +644,11 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
       appBar: AppBar(
         title: const Text('Kelime kütüphanesi'),
         actions: [
+          IconButton(
+            tooltip: 'Bağlam alıştırması',
+            onPressed: results.isEmpty ? null : () => _startContextPractice(results),
+            icon: const Icon(Icons.quiz_outlined),
+          ),
           IconButton(
             tooltip: _showFavoritesOnly ? 'Tüm kelimeleri göster' : 'Favorileri göster',
             onPressed: () => setState(() => _showFavoritesOnly = !_showFavoritesOnly),
