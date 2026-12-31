@@ -26,6 +26,8 @@ import 'data/grammar_content_repository.dart';
 import 'data/user_settings_repository.dart';
 import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
+import 'models/reading_content.dart';
+import 'features/reading/presentation/reading_lesson_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
 import 'features/vocabulary/presentation/vocabulary_library_screen.dart';
@@ -877,6 +879,78 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Gramer dersi yüklenemedi.')),
+      );
+    }
+  }
+
+  Future<void> _openReadingLesson() async {
+    try {
+      final lessons = await const ReadingContentRepository().loadLessons();
+      if (!mounted) return;
+      if (lessons.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Henüz okuma dersi bulunmuyor.')),
+        );
+        return;
+      }
+      final selected = await showModalBottomSheet<ReadingLesson>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (sheetContext) => SafeArea(
+          child: SizedBox(
+            height: MediaQuery.of(sheetContext).size.height * 0.65,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: Text(
+                    'Okuma kütüphanesi',
+                    style: Theme.of(sheetContext).textTheme.headlineSmall,
+                  ),
+                ),
+                Expanded(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: lessons.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final lesson = lessons[index];
+                      return Card(
+                        elevation: 0,
+                        child: ListTile(
+                          leading: CircleAvatar(child: Text(lesson.level)),
+                          title: Text(lesson.title),
+                          subtitle: Text('${lesson.questions.length} anlama sorusu'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.of(sheetContext).pop(lesson),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      if (selected == null || !mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ReadingLessonScreen(
+            lesson: selected,
+            repository: _activeRepository,
+          ),
+        ),
+      );
+      if (!mounted) return;
+      setState(() => _progressFuture = _activeRepository.load());
+      await _runAutomaticSync();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Okuma dersi yüklenemedi.')),
       );
     }
   }
@@ -1895,6 +1969,48 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           icon: const Icon(Icons.play_circle_outline),
                           label: const Text('Gramer dersine başla'),
                         ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.chrome_reader_mode_outlined),
+                          SizedBox(width: 9),
+                          Text(
+                            'Okuma çalışması',
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Kısa metinleri oku, anlama sorularını çöz ve ilerlemeni kaydet.',
+                      ),
+                      const SizedBox(height: 14),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: _openReadingLesson,
+                          icon: const Icon(Icons.menu_book_outlined),
+                          label: const Text('Okuma dersini aç'),
+                        ),
+                      ),
+                      const Text(
+                        'A1 pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
+                        style: TextStyle(fontSize: 11),
                       ),
                     ],
                   ),
