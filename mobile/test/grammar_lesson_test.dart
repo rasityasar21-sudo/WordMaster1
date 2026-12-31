@@ -611,4 +611,48 @@ void main() {
     expect(stats.grammarTopicStats['mixed-test']?.correct, 1);
   });
 
+  test('grammar curriculum prerequisites reference existing lessons and are acyclic', () async {
+    final lessons = await const GrammarContentRepository().loadLessons();
+    final lessonsById = {for (final lesson in lessons) lesson.id: lesson};
+
+    for (final lesson in lessons) {
+      for (final prerequisiteId in lesson.prerequisiteIds) {
+        expect(
+          lessonsById.containsKey(prerequisiteId),
+          isTrue,
+          reason: '${lesson.id} references missing prerequisite $prerequisiteId.',
+        );
+        expect(
+          prerequisiteId,
+          isNot(lesson.id),
+          reason: '${lesson.id} cannot depend on itself.',
+        );
+      }
+    }
+
+    final visiting = <String>{};
+    final visited = <String>{};
+
+    void visit(String lessonId) {
+      if (visited.contains(lessonId)) return;
+      expect(
+        visiting.contains(lessonId),
+        isFalse,
+        reason: 'Grammar prerequisite cycle detected at $lessonId.',
+      );
+      visiting.add(lessonId);
+      for (final prerequisiteId
+          in lessonsById[lessonId]!.prerequisiteIds) {
+        visit(prerequisiteId);
+      }
+      visiting.remove(lessonId);
+      visited.add(lessonId);
+    }
+
+    for (final lessonId in lessonsById.keys) {
+      visit(lessonId);
+    }
+    expect(visited, hasLength(lessons.length));
+  });
+
 }
