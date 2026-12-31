@@ -122,6 +122,49 @@ void main() {
     expect(find.text('house'), findsNothing);
   });
 
+  testWidgets('learner can filter by mastery level', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'apple',
+        correctCount: 8,
+        repetitions: 8,
+        dueAt: DateTime.now().add(const Duration(days: 5)),
+      ),
+    );
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'house',
+        correctCount: 1,
+        againCount: 3,
+        dueAt: DateTime.now().add(const Duration(minutes: 10)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Öğrenildi'));
+    await tester.pumpAndSettle();
+    expect(find.text('apple'), findsOneWidget);
+    expect(find.text('house'), findsNothing);
+    expect(find.text('1 kelime'), findsOneWidget);
+
+    await tester.tap(find.text('Filtreleri temizle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ek pratik gerekli'));
+    await tester.pumpAndSettle();
+    expect(find.text('house'), findsOneWidget);
+    expect(find.text('apple'), findsNothing);
+  });
+
   testWidgets('learner can filter new words separately from reviewed words',
       (tester) async {
     final repository = InMemoryProgressRepository();
