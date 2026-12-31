@@ -832,7 +832,7 @@ class WordRelationshipEngine {
 
     void add(Iterable<String> terms, LexicalRelationType type) {
       for (final raw in terms) {
-        final term = raw.trim();
+        final term = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
         if (term.isEmpty) continue;
         final key = term.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
         if (seen.add(key)) {
