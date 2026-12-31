@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
 import '../../../models/writing_content.dart';
+import '../../../models/writing_draft_analysis.dart';
 import '../../../progress_repository.dart';
 
 class WritingPracticeScreen extends StatefulWidget {
@@ -35,6 +36,9 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
     if (text.isEmpty) return 0;
     return text.split(RegExp(r'\s+')).where((word) => word.isNotEmpty).length;
   }
+
+  WritingDraftAnalysis get _draftAnalysis =>
+      WritingDraftAnalysis.fromText(_controller.text);
 
   bool get _meetsTarget =>
       _wordCount >= widget.task.minimumWords && _wordCount <= widget.task.maximumWords;
@@ -193,6 +197,40 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
               alignLabelWithHint: true,
               labelText: 'İngilizce metnini buraya yaz',
               hintText: 'Start writing here...',
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Metin analizi', style: TextStyle(fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 14,
+                    runSpacing: 8,
+                    children: [
+                      Text('Cümle: ${_draftAnalysis.sentenceCount}'),
+                      Text('Paragraf: ${_draftAnalysis.paragraphCount}'),
+                      Text('Farklı kelime: ${_draftAnalysis.uniqueWordCount}'),
+                      Text('Kelime çeşitliliği: ${(_draftAnalysis.lexicalVariety * 100).round()}%'),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ..._draftAnalysis.suggestions.map((suggestion) => Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text('• $suggestion'),
+                  )),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Bu göstergeler metnin yapısını inceler; dil bilgisi puanı veya otomatik not değildir.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 8),

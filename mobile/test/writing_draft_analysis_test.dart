@@ -1,0 +1,43 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/models/writing_draft_analysis.dart';
+
+void main() {
+  group('WritingDraftAnalysis', () {
+    test('returns zero metrics for an empty draft', () {
+      final analysis = WritingDraftAnalysis.fromText('  ');
+      expect(analysis.wordCount, 0);
+      expect(analysis.uniqueWordCount, 0);
+      expect(analysis.sentenceCount, 0);
+      expect(analysis.paragraphCount, 0);
+    });
+
+    test('counts words, unique words, sentences and paragraphs', () {
+      final analysis = WritingDraftAnalysis.fromText(
+        "I like learning English. I study every day!\n\n"
+        "My friend studies with me?",
+      );
+      expect(analysis.wordCount, 11);
+      expect(analysis.uniqueWordCount, 9);
+      expect(analysis.sentenceCount, 3);
+      expect(analysis.paragraphCount, 2);
+    });
+
+    test('handles apostrophes and avoids claiming grammar accuracy', () {
+      final analysis = WritingDraftAnalysis.fromText(
+        "I'm happy. I'm learning.",
+      );
+      expect(analysis.wordCount, 4);
+      expect(analysis.uniqueWordCount, 3);
+      expect(analysis.lexicalVariety, closeTo(0.75, 0.001));
+      expect(analysis.suggestions, isNotEmpty);
+    });
+
+    test('provides structural suggestions for a long single paragraph', () {
+      final analysis = WritingDraftAnalysis.fromText(
+        List.filled(22, 'learning').join(' '),
+      );
+      expect(analysis.suggestions.join(' '), contains('paragraflara'));
+      expect(analysis.suggestions.join(' '), contains('eş anlamlılar'));
+    });
+  });
+}
