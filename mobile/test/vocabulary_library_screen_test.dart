@@ -398,6 +398,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Öğrenme özeti'), findsOneWidget);
+    expect(find.text('Bugünkü önerilen rota'), findsOneWidget);
+    expect(find.textContaining('Yeni kelimeler'), findsOneWidget);
     expect(find.text('1/3'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
     expect(find.text('4 öz değerlendirmeye dayanır; ölçüm, uygulamadaki tekrar yanıtlarından hesaplanır.'), findsOneWidget);
