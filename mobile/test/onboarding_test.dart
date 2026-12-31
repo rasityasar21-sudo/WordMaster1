@@ -13,6 +13,8 @@ void main() {
     expect(find.text('Hangi dili öğrenmek istiyorsun?'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
     expect(find.text('Devam et'), findsOneWidget);
+    expect(find.text('German'), findsNothing);
+    expect(find.text('Deutsch'), findsNothing);
   });
 
   testWidgets('user can move from language selection to level selection',
@@ -86,6 +88,31 @@ void main() {
     expect(find.text('achieve'), findsOneWidget);
     final saved = await settingsRepository.load();
     expect(saved?.level, 'B1');
+  });
+
+  testWidgets('learner can select C2 from the manifest and open its vocabulary pack',
+      (tester) async {
+    final settingsRepository = InMemoryUserSettingsRepository();
+
+    await tester.pumpWidget(
+      WordMasterApp(settingsRepository: settingsRepository),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('English'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('C2'));
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Öğrenmeye başla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('C2 kelime havuzu'), findsOneWidget);
+    final saved = await settingsRepository.load();
+    expect(saved?.level, 'C2');
   });
 
   testWidgets('home shows progress toward the saved daily study goal',
