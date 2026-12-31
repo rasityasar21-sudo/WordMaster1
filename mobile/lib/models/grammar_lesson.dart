@@ -135,3 +135,70 @@ class GrammarCurriculumPlanner {
         completedLessonIds: completedLessonIds,
       )));
 }
+
+
+/// A question together with the curriculum context needed by mixed practice.
+class GrammarPracticeItem {
+  const GrammarPracticeItem({
+    required this.lessonId,
+    required this.lessonTitle,
+    required this.level,
+    required this.question,
+  });
+
+  final String lessonId;
+  final String lessonTitle;
+  final String level;
+  final GrammarQuestion question;
+}
+
+/// Builds a topic-balanced mixed quiz from lessons the learner can access.
+class GrammarMixedPracticePlanner {
+  const GrammarMixedPracticePlanner._();
+
+  static List<GrammarPracticeItem> build({
+    required Iterable<GrammarLesson> lessons,
+    required Set<String> completedLessonIds,
+    String? level,
+    int limit = 20,
+  }) {
+    if (limit <= 0) return const [];
+
+    final eligible = lessons
+        .where((lesson) =>
+            (level == null || lesson.level.toLowerCase() == level.toLowerCase()) &&
+            GrammarCurriculumPlanner.isUnlocked(
+              lesson: lesson,
+              completedLessonIds: completedLessonIds,
+            ))
+        .toList(growable: false);
+    final result = <GrammarPracticeItem>[];
+    final seenPrompts = <String>{};
+    final maxQuestions = eligible.fold<int>(
+      0,
+      (maximum, lesson) =>
+          lesson.questions.length > maximum ? lesson.questions.length : maximum,
+    );
+
+    // Take one question per lesson per round to avoid over-representing
+    // lessons that happen to contain more questions.
+    for (var questionIndex = 0;
+        questionIndex < maxQuestions && result.length < limit;
+        questionIndex++) {
+      for (final lesson in eligible) {
+        if (questionIndex >= lesson.questions.length) continue;
+        final question = lesson.questions[questionIndex];
+        final promptKey = question.prompt.trim().toLowerCase();
+        if (promptKey.isEmpty || !seenPrompts.add(promptKey)) continue;
+        result.add(GrammarPracticeItem(
+          lessonId: lesson.id,
+          lessonTitle: lesson.title,
+          level: lesson.level,
+          question: question,
+        ));
+        if (result.length == limit) break;
+      }
+    }
+    return List.unmodifiable(result);
+  }
+}

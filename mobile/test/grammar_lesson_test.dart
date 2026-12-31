@@ -322,3 +322,75 @@ void main() {
   });
 
 }
+
+
+  test('mixed grammar practice balances topics and respects level and unlocks', () {
+    const q1 = GrammarQuestion(
+      prompt: 'First topic question?',
+      options: ['A', 'B'],
+      correctIndex: 0,
+      explanation: 'A.',
+    );
+    const q2 = GrammarQuestion(
+      prompt: 'Second topic question?',
+      options: ['A', 'B'],
+      correctIndex: 1,
+      explanation: 'B.',
+    );
+    const first = GrammarLesson(
+      id: 'mixed-a1-first',
+      title: 'First',
+      level: 'A1',
+      status: 'prototype_draft',
+      reviewRequiredBeforePublication: true,
+      explanation: 'First.',
+      examples: [],
+      questions: [q1, q2],
+    );
+    const second = GrammarLesson(
+      id: 'mixed-a1-second',
+      title: 'Second',
+      level: 'A1',
+      status: 'prototype_draft',
+      reviewRequiredBeforePublication: true,
+      explanation: 'Second.',
+      examples: [],
+      questions: [q1, q2],
+    );
+    const locked = GrammarLesson(
+      id: 'mixed-a1-locked',
+      title: 'Locked',
+      level: 'A1',
+      status: 'prototype_draft',
+      reviewRequiredBeforePublication: true,
+      explanation: 'Locked.',
+      examples: [],
+      questions: [q1],
+      prerequisiteIds: ['missing-completion'],
+    );
+    const otherLevel = GrammarLesson(
+      id: 'mixed-b1-topic',
+      title: 'B1',
+      level: 'B1',
+      status: 'prototype_draft',
+      reviewRequiredBeforePublication: true,
+      explanation: 'B1.',
+      examples: [],
+      questions: [q1],
+    );
+
+    final items = GrammarMixedPracticePlanner.build(
+      lessons: [first, second, locked, otherLevel],
+      completedLessonIds: const {},
+      level: 'A1',
+      limit: 10,
+    );
+
+    expect(items.map((item) => item.lessonId), ['mixed-a1-first', 'mixed-a1-second']);
+    expect(items.map((item) => item.question.prompt).toSet(), hasLength(1));
+    expect(GrammarMixedPracticePlanner.build(
+      lessons: [first, second],
+      completedLessonIds: const {},
+      limit: 0,
+    ), isEmpty);
+  });
