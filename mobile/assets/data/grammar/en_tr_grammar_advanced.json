@@ -1,0 +1,362 @@
+[
+  {
+    "id": "en-tr-b2-past-perfect",
+    "title": "Past Perfect",
+    "level": "B2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Past Perfect, geçmişteki iki olaydan daha önce gerçekleşeni vurgular. Yapı: had + V3. Daha sonra gerçekleşen olay çoğunlukla Past Simple ile anlatılır. By the time, before ve already gibi ifadeler bağlamı belirginleştirebilir. Olayların sırası zaten açıksa Past Perfect kullanmak her zaman zorunlu değildir; anlatımda zaman ilişkisini netleştirmek için kullanılır.",
+    "examples": [
+      "When I arrived, the film had started. — Ben vardığımda film başlamıştı.",
+      "She had finished her work before the meeting began. — Toplantı başlamadan önce işini bitirmişti.",
+      "Had they left before you called? — Sen aramadan önce ayrılmışlar mıydı?",
+      "I hadn't seen the email, so I missed the update. — E-postayı görmemiştim, bu yüzden güncellemeyi kaçırdım."
+    ],
+    "questions": [
+      {
+        "prompt": "By the time we got to the station, the train ___.",
+        "options": [
+          "left",
+          "has left",
+          "had left",
+          "was leaving"
+        ],
+        "correctIndex": 2,
+        "explanation": "Trenin ayrılması varışımızdan önce gerçekleştiği için had left kullanılır."
+      },
+      {
+        "prompt": "She ___ dinner before her guests arrived.",
+        "options": [
+          "prepared",
+          "had prepared",
+          "has prepared",
+          "prepares"
+        ],
+        "correctIndex": 1,
+        "explanation": "Yemek hazırlama, misafirlerin gelmesinden önce tamamlanmıştı."
+      },
+      {
+        "prompt": "Which structure forms the Past Perfect?",
+        "options": [
+          "have/has + V3",
+          "had + V3",
+          "was/were + V-ing",
+          "did + V1"
+        ],
+        "correctIndex": 1,
+        "explanation": "Past Perfect yapısı bütün öznelerle had + past participle (V3) şeklindedir."
+      },
+      {
+        "prompt": "I couldn't open the door because I ___ my key.",
+        "options": [
+          "lose",
+          "have lost",
+          "had lost",
+          "was losing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Anahtarı kaybetme, kapıyı açamama anından önce gerçekleşmişti."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b2-present-perfect-continuous",
+    "title": "Present Perfect Continuous",
+    "level": "B2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Present Perfect Continuous, geçmişte başlayıp şimdiye kadar devam eden veya etkisi şu anda görülen eylemleri vurgular. Yapı: have/has been + V-ing. For süreyi, since başlangıç noktasını belirtir. Present Perfect Simple çoğunlukla tamamlanma veya sonuç miktarını; Continuous ise süreç ve süreyi öne çıkarır. Durum fiilleri (know, believe, own gibi) genellikle continuous biçimde kullanılmaz.",
+    "examples": [
+      "I have been studying for two hours. — İki saattir ders çalışıyorum.",
+      "It has been raining since morning. — Sabahtan beri yağmur yağıyor.",
+      "She is tired because she has been working all day. — Bütün gün çalıştığı için yorgun.",
+      "How long have you been learning English? — Ne zamandır İngilizce öğreniyorsun?"
+    ],
+    "questions": [
+      {
+        "prompt": "He ___ for the bus for thirty minutes.",
+        "options": [
+          "waits",
+          "has been waiting",
+          "is waited",
+          "waited"
+        ],
+        "correctIndex": 1,
+        "explanation": "Geçmişte başlayıp şimdiye kadar süren bekleme için has been + V-ing kullanılır."
+      },
+      {
+        "prompt": "We have been friends ___ 2020.",
+        "options": [
+          "for",
+          "since",
+          "during",
+          "from"
+        ],
+        "correctIndex": 1,
+        "explanation": "2020 bir başlangıç noktasıdır; since kullanılır."
+      },
+      {
+        "prompt": "Which sentence emphasizes the ongoing activity?",
+        "options": [
+          "I have read three books.",
+          "I have been reading all afternoon.",
+          "I read yesterday.",
+          "I had read the book."
+        ],
+        "correctIndex": 1,
+        "explanation": "Have been reading eylemin sürecini ve devam eden etkinliği vurgular."
+      },
+      {
+        "prompt": "She ___ English for five years.",
+        "options": [
+          "has been learning",
+          "is learn",
+          "have learned",
+          "learn"
+        ],
+        "correctIndex": 0,
+        "explanation": "She ile has been + V-ing yapısı kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b2-reported-speech",
+    "title": "Reported Speech",
+    "level": "B2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Reported Speech, bir kişinin sözlerini doğrudan alıntılamadan aktarmaktır. Aktarma fiili geçmiş zamandaysa zaman çoğunlukla bir derece geriye kayar: Present Simple → Past Simple; Present Continuous → Past Continuous; will → would; can → could. Zamirler ve zaman/yer ifadeleri bağlama göre değişir. Genel doğrular ve hâlâ geçerli bilgilerde zaman kayması her zaman gerekli değildir. Yes/no sorularında if veya whether kullanılır; dolaylı soruda düz cümle sırası korunur.",
+    "examples": [
+      "Direct: “I am busy.” → She said (that) she was busy. — Meşgul olduğunu söyledi.",
+      "“We will call you.” → They said they would call me. — Beni arayacaklarını söylediler.",
+      "He asked, “Do you live here?” → He asked if I lived there. — Orada yaşayıp yaşamadığımı sordu.",
+      "She said, “I can swim.” → She said she could swim. — Yüzebildiğini söyledi."
+    ],
+    "questions": [
+      {
+        "prompt": "Direct: “I am tired.” → He said that he ___ tired.",
+        "options": [
+          "is",
+          "was",
+          "has been",
+          "will be"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aktarma fiili said geçmiş zamanda olduğu için am çoğunlukla was olur."
+      },
+      {
+        "prompt": "Direct: “We will help.” → They said they ___ help.",
+        "options": [
+          "will",
+          "would",
+          "can",
+          "are"
+        ],
+        "correctIndex": 1,
+        "explanation": "Reported Speech'te will genellikle would olur."
+      },
+      {
+        "prompt": "She asked me, “Do you know him?” → She asked me ___ I knew him.",
+        "options": [
+          "that",
+          "what",
+          "if",
+          "which"
+        ],
+        "correctIndex": 2,
+        "explanation": "Evet/hayır soruları aktarılırken if veya whether kullanılır."
+      },
+      {
+        "prompt": "Choose the correct reported question.",
+        "options": [
+          "He asked where did I live.",
+          "He asked where I lived.",
+          "He asked where do I live.",
+          "He asked where lived I."
+        ],
+        "correctIndex": 1,
+        "explanation": "Dolaylı sorularda özne + fiil sırası kullanılır; soru devrikliği yapılmaz."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b2-second-conditional",
+    "title": "Second Conditional",
+    "level": "B2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Second Conditional, şu an veya gelecekle ilgili hayalî, düşük olasılıklı ya da gerçek dışı durumları anlatır. Temel yapı: If + Past Simple, would + V1. Buradaki Past Simple geçmiş zaman anlamı taşımaz; varsayımsal uzaklığı gösterir. Resmî ve dikkatli kullanımda bütün öznelerle were tercih edilebilir: If I were you... Sonuç bölümünde could veya might da kullanılabilir.",
+    "examples": [
+      "If I had more time, I would learn another language. — Daha fazla zamanım olsa başka bir dil öğrenirdim.",
+      "If I were you, I would talk to the teacher. — Senin yerinde olsam öğretmenle konuşurdum.",
+      "We could travel more if we had a bigger budget. — Daha büyük bütçemiz olsa daha çok seyahat edebilirdik.",
+      "If she knew the answer, she might tell us. — Cevabı bilse belki bize söylerdi."
+    ],
+    "questions": [
+      {
+        "prompt": "If I ___ rich, I would travel around the world.",
+        "options": [
+          "am",
+          "were",
+          "will be",
+          "have been"
+        ],
+        "correctIndex": 1,
+        "explanation": "Varsayımsal durum için if bölümünde Past Simple kullanılır; be fiilinin geleneksel biçimi were'dür."
+      },
+      {
+        "prompt": "If he studied harder, he ___ better results.",
+        "options": [
+          "gets",
+          "got",
+          "would get",
+          "will get"
+        ],
+        "correctIndex": 2,
+        "explanation": "Second Conditional sonuç bölümünde would + V1 kullanılır."
+      },
+      {
+        "prompt": "Which sentence describes an unreal present situation?",
+        "options": [
+          "If it rains, we will stay home.",
+          "If I had a car, I would drive to work.",
+          "If she calls, tell me.",
+          "If they arrive, we will start."
+        ],
+        "correctIndex": 1,
+        "explanation": "Araba sahibi olma varsayımsal bir şimdiki durumdur."
+      },
+      {
+        "prompt": "If I were you, I ___ apologise.",
+        "options": [
+          "will",
+          "would",
+          "am",
+          "have"
+        ],
+        "correctIndex": 1,
+        "explanation": "If I were you kalıbı tavsiye verir; sonuçta would + V1 kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-c1-inversion",
+    "title": "Inversion for Emphasis",
+    "level": "C1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Inversion, özellikle olumsuz veya sınırlayıcı bir ifade cümlenin başına getirildiğinde yardımcı fiilin özneden önce kullanılmasıdır. Never, rarely, seldom, little, not only, under no circumstances ve only after gibi ifadeler vurgu oluşturabilir. Örnek: Never have I seen...; Not only did she..., but she also... Past Simple'da do/does/did desteği gerekir ve ana fiil yalın hâle döner. Only ile başlayan zaman/koşul ifadelerinde devriklik ana cümlede görülür.",
+    "examples": [
+      "Never have I heard such a convincing explanation. — Hiç bu kadar ikna edici bir açıklama duymadım.",
+      "Rarely does he make careless mistakes. — Nadiren dikkatsiz hatalar yapar.",
+      "Not only did they finish early, but they also helped us. — Erken bitirmekle kalmadılar, bize de yardım ettiler.",
+      "Only after the meeting did I understand the decision. — Kararı ancak toplantıdan sonra anladım."
+    ],
+    "questions": [
+      {
+        "prompt": "Never ___ such a beautiful view.",
+        "options": [
+          "I have seen",
+          "have I seen",
+          "I saw",
+          "did I saw"
+        ],
+        "correctIndex": 1,
+        "explanation": "Never başa geldiğinde yardımcı fiil özneden önce gelir: have I seen."
+      },
+      {
+        "prompt": "Rarely ___ late for class.",
+        "options": [
+          "she is",
+          "is she",
+          "does she be",
+          "she does"
+        ],
+        "correctIndex": 1,
+        "explanation": "Be fiili devrik yapıda özneden önce gelir: is she."
+      },
+      {
+        "prompt": "Not only ___ the report, but she also presented it.",
+        "options": [
+          "she wrote",
+          "did she write",
+          "did she wrote",
+          "wrote she"
+        ],
+        "correctIndex": 1,
+        "explanation": "Past Simple devrik yapıda did + özne + V1 kullanılır."
+      },
+      {
+        "prompt": "Only after the exam ___ how difficult it was.",
+        "options": [
+          "I realised",
+          "did I realise",
+          "I did realised",
+          "realised I"
+        ],
+        "correctIndex": 1,
+        "explanation": "Only after baştaysa ana cümlede devriklik gerekir: did I realise."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-c1-subjunctive",
+    "title": "Formal Subjunctive",
+    "level": "C1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Formal Subjunctive, özellikle resmî İngilizcede öneri, talep, zorunluluk veya önem bildiren ifadelerden sonra that-clause içinde kullanılır. Fiil özneye göre değişmeden yalın biçimde kalır: They recommended that he attend. Be fiili de bütün öznelerle be olur: It is essential that she be informed. İngiliz İngilizcesinde should + V1 alternatifi de yaygındır. Bu yapı günlük konuşmada daha az, resmî yazı ve kurumsal dilde daha çok görülür.",
+    "examples": [
+      "The doctor recommended that he rest. — Doktor onun dinlenmesini önerdi.",
+      "It is essential that every applicant be informed. — Her başvuru sahibinin bilgilendirilmesi esastır.",
+      "They requested that she submit the form. — Formu teslim etmesini talep ettiler.",
+      "The committee insisted that the rule remain unchanged. — Komite kuralın değişmeden kalmasında ısrar etti."
+    ],
+    "questions": [
+      {
+        "prompt": "The manager suggested that he ___ earlier.",
+        "options": [
+          "arrives",
+          "arrive",
+          "arrived",
+          "arriving"
+        ],
+        "correctIndex": 1,
+        "explanation": "Suggest that yapısındaki formal subjunctive fiilin yalın hâlini kullanır."
+      },
+      {
+        "prompt": "It is important that she ___ present.",
+        "options": [
+          "is",
+          "was",
+          "be",
+          "being"
+        ],
+        "correctIndex": 2,
+        "explanation": "Formal subjunctive'de be fiili yalın biçimde be olarak kalır."
+      },
+      {
+        "prompt": "They demanded that the report ___ submitted today.",
+        "options": [
+          "is",
+          "be",
+          "was",
+          "being"
+        ],
+        "correctIndex": 1,
+        "explanation": "Demand that sonrasında formal subjunctive: be submitted."
+      },
+      {
+        "prompt": "Which sentence uses the formal subjunctive correctly?",
+        "options": [
+          "They insisted that he leaves.",
+          "They insisted that he leave.",
+          "They insisted that he lefts.",
+          "They insisted he leaving."
+        ],
+        "correctIndex": 1,
+        "explanation": "Insist that sonrasında özneye göre çekimlenmeyen yalın fiil kullanılır."
+      }
+    ]
+  }
+]
