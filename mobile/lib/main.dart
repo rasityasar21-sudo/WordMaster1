@@ -894,7 +894,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _openGrammarLesson() async {
     try {
-      final lessons = await const GrammarContentRepository().loadLessons(level: widget.level);
+      final allLessons = await const GrammarContentRepository().loadLessons();
+      final lessons = allLessons
+          .where((lesson) => lesson.level == widget.level)
+          .toList(growable: false);
       final progress = await _activeRepository.load();
       final completedLessonIds =
           GrammarCurriculumPlanner.completedLessonIdsFromActivityKeys(
@@ -945,8 +948,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                       final completed = completedLessonIds.contains(lesson.id);
                       final prerequisiteTitles = lesson.prerequisiteIds
                           .where((id) => !completedLessonIds.contains(id))
-                          .map((id) => lessons.where((item) => item.id == id).isNotEmpty
-                              ? lessons.firstWhere((item) => item.id == id).title
+                          .map((id) => allLessons.where((item) => item.id == id).isNotEmpty
+                              ? allLessons.firstWhere((item) => item.id == id).title
                               : id)
                           .toList(growable: false);
                       final subtitle = completed
