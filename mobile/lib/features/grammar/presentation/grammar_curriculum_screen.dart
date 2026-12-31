@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+
+import '../../../models/grammar_lesson.dart';
+
+/// A level-scoped curriculum overview with prerequisite-aware lesson states.
+class GrammarCurriculumScreen extends StatelessWidget {
+  const GrammarCurriculumScreen({
+    super.key,
+    required this.level,
+    required this.lessons,
+    required this.allLessons,
+    required this.completedLessonIds,
+    required this.onOpenLesson,
+  });
+
+  final String level;
+  final List<GrammarLesson> lessons;
+  final List<GrammarLesson> allLessons;
+  final Set<String> completedLessonIds;
+  final ValueChanged<GrammarLesson> onOpenLesson;
+
+  @override
+  Widget build(BuildContext context) {
+    final completed = lessons
+        .where((lesson) => completedLessonIds.contains(lesson.id))
+        .length;
+    final unlocked = lessons
+        .where((lesson) => GrammarCurriculumPlanner.isUnlocked(
+              lesson: lesson,
+              completedLessonIds: completedLessonIds,
+            ))
+        .length;
+    final locked = lessons.length - unlocked;
+    final nextLesson = lessons.where((lesson) =>
+        !completedLessonIds.contains(lesson.id) &&
+        GrammarCurriculumPlanner.isUnlocked(
+          lesson: lesson,
+          completedLessonIds: completedLessonIds,
+        )).firstOrNull;
+    final progress = lessons.isEmpty ? 0.0 : completed / lessons.length;
+
+    return Scaffold(
+      appBar: AppBar(title: Text('$level gramer müfredatı')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+        children: [
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('$level öğrenme yolculuğu',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          )),
+                  const SizedBox(height: 6),
+                  Text('$completed / ${lessons.length} ders tamamlandı'),
+                  const SizedBox(height: 10),
+                  LinearProgressIndicator(value: progress, minHeight: 8),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      Expanded(child: _CurriculumMetric(value: '$completed', label: 'Tamamlandı')),
+                      Expanded(child: _CurriculumMetric(value: '${unlocked - completed}', label: 'Açık')),
+                      Expanded(child: _CurriculumMetric(value: '$locked', label: 'Kilitli')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          if (nextLesson != null)
+            Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('SIRADAKİ ÖNERİ',
+                        style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 0.7)),
+                    const SizedBox(height: 6),
+                    Text(nextLesson.title,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            )),
+                    const SizedBox(height: 4),
+                    Text('${nextLesson.questions.length} alıştırma • Açıklama ve örnekler'),
+                    const SizedBox(height: 10),
+                    FilledButton.icon(
+                      onPressed: () => onOpenLesson(nextLesson),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: const Text('Derse başla'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else if (completed == lessons.length)
+            const Card(
+              child: ListTile(
+                leading: Icon(Icons.emoji_events_outlined),
+                title: Text('Bu seviyedeki gramer derslerini tamamladın.'),
+                subtitle: Text('Bir sonraki seviyeye geçmeye hazırsın.'),
+              ),
+            ),
+          const SizedBox(height: 8),
+          Text('Ders sırası',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )),
+          const SizedBox(height: 8),
+          ...lessons.asMap().entries.map((entry) {
+            final index = entry.key;
+            final lesson = entry.value;
+            final isCompleted = completedLessonIds.contains(lesson.id);
+            final isUnlocked = GrammarCurriculumPlanner.isUnlocked(
+              lesson: lesson,
+              completedLessonIds: completedLessonIds,
+            );
+            final missing = lesson.prerequisiteIds
+                .where((id) => !completedLessonIds.contains(id))
+                .map((id) => allLessons.where((item) => item.id == id).isEmpty
+                    ? id
+                    : allLessons.firstWhere((item) => item.id == id).title)
+                .toList(growable: false);
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Card(
+                elevation: 0,
+                child: ListTile(
+                  enabled: isUnlocked,
+                  leading: CircleAvatar(
+                    backgroundColor: isCompleted
+                        ? Theme.of(context).colorScheme.tertiaryContainer
+                        : null,
+                    child: isCompleted
+                        ? const Icon(Icons.check_rounded)
+                        : isUnlocked
+                            ? Text('${index + 1}')
+                            : const Icon(Icons.lock_outline),
+                  ),
+                  title: Text(lesson.title,
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(isCompleted
+                      ? 'Tamamlandı • ${lesson.questions.length} alıştırma'
+                      : isUnlocked
+                          ? '${lesson.questions.length} alıştırma • Başlamaya hazır'
+                          : 'Önce tamamla: ${missing.join(', ')}'),
+                  trailing: Icon(isCompleted
+                      ? Icons.check_circle_outline
+                      : isUnlocked
+                          ? Icons.chevron_right
+                          : Icons.lock_outline),
+                  onTap: isUnlocked ? () => onOpenLesson(lesson) : null,
+                ),
+              ),
+            );
+          }),
+          const SizedBox(height: 8),
+          Text(
+            'Not: Bazı gramer içerikleri hâlen editoryal inceleme gerektiren taslak durumundadır.',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CurriculumMetric extends StatelessWidget {
+  const _CurriculumMetric({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )),
+          Text(label, style: Theme.of(context).textTheme.labelSmall),
+        ],
+      );
+}

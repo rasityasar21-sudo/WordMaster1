@@ -28,6 +28,7 @@ import 'data/learning_content_catalog_repository.dart';
 import 'data/user_settings_repository.dart';
 import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
+import 'features/grammar/presentation/grammar_curriculum_screen.dart';
 import 'models/reading_content.dart';
 import 'features/reading/presentation/reading_lesson_screen.dart';
 import 'models/speaking_content.dart';
@@ -910,86 +911,23 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         );
         return;
       }
-      final selectedLesson = await showModalBottomSheet<GrammarLesson>(
-        context: context,
-        isScrollControlled: true,
-        showDragHandle: true,
-        builder: (sheetContext) => SafeArea(
-          child: SizedBox(
-            height: MediaQuery.of(sheetContext).size.height * 0.72,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                  child: Text(
-                    'Gramer kütüphanesi',
-                    style: Theme.of(sheetContext).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: Text('Bir konu seç. Önce açıklamayı öğren, sonra sorularla pekiştir.'),
-                ),
-                const SizedBox(height: 12),
-                Expanded(
-                  child: ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-                    itemCount: lessons.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 8),
-                    itemBuilder: (context, index) {
-                      final lesson = lessons[index];
-                      final unlocked = GrammarCurriculumPlanner.isUnlocked(
-                        lesson: lesson,
-                        completedLessonIds: completedLessonIds,
-                      );
-                      final completed = completedLessonIds.contains(lesson.id);
-                      final prerequisiteTitles = lesson.prerequisiteIds
-                          .where((id) => !completedLessonIds.contains(id))
-                          .map((id) => allLessons.where((item) => item.id == id).isNotEmpty
-                              ? allLessons.firstWhere((item) => item.id == id).title
-                              : id)
-                          .toList(growable: false);
-                      final subtitle = completed
-                          ? 'Tamamlandı • ${lesson.questions.length} alıştırma'
-                          : unlocked
-                              ? '${lesson.questions.length} alıştırma • Açıklama ve örnekler'
-                              : 'Kilitli • Önce: ${prerequisiteTitles.join(', ')}';
-                      return Card(
-                        elevation: 0,
-                        child: ListTile(
-                          enabled: unlocked,
-                          leading: CircleAvatar(
-                            child: Text(lesson.level),
-                          ),
-                          title: Text(lesson.title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text(subtitle),
-                          trailing: Icon(completed
-                              ? Icons.check_circle
-                              : unlocked
-                                  ? Icons.chevron_right
-                                  : Icons.lock_outline),
-                          onTap: unlocked
-                              ? () => Navigator.of(sheetContext).pop(lesson)
-                              : null,
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-      if (selectedLesson == null || !mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => GrammarLessonScreen(
-            lesson: selectedLesson,
-            repository: _activeRepository,
+          builder: (_) => GrammarCurriculumScreen(
+            level: widget.level,
+            lessons: lessons,
+            allLessons: allLessons,
+            completedLessonIds: completedLessonIds,
+            onOpenLesson: (lesson) async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => GrammarLessonScreen(
+                    lesson: lesson,
+                    repository: _activeRepository,
+                  ),
+                ),
+              );
+            },
           ),
         ),
       );
@@ -998,7 +936,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gramer dersi yüklenemedi.')),
+        const SnackBar(content: Text('Gramer müfredatı yüklenemedi.')),
       );
     }
   }
