@@ -90,13 +90,45 @@ class WritingContentRepository {
   const WritingContentRepository();
 
   Future<List<WritingTask>> loadTasks({String? level}) async {
-    final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
     const assetPath = 'assets/data/writing/en_tr_writing.json';
     final source = await rootBundle.loadString(assetPath);
-    final decoded = jsonDecode(source) as Map<String, dynamic>;
+    return parseTasks(source, level: level);
+  }
+
+  /// Parses and validates the complete content pack before filtering by level.
+  ///
+  /// Keeping validation independent from [rootBundle] makes malformed-pack
+  /// and duplicate-ID behaviour straightforward to test.
+  static List<WritingTask> parseTasks(String source, {String? level}) {
+    final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
+    const supportedLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
+    if (!supportedLevels.contains(normalizedLevel)) {
+      return const [];
+    }
+
+    final decoded = jsonDecode(source);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Writing content root must be an object.');
+    }
     final rawTasks = decoded['tasks'];
-    if (rawTasks is! List) throw const FormatException('Writing tasks must be a list.');
-    final tasks = rawTasks.map((item) => WritingTask.fromJson(item as Map<String, dynamic>));
-    return List.unmodifiable(tasks.where((task) => task.level == normalizedLevel));
+    if (rawTasks is! List) {
+      throw const FormatException('Writing tasks must be a list.');
+    }
+
+    final tasks = <WritingTask>[];
+    final ids = <String>{};
+    for (final item in rawTasks) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Every writing task must be an object.');
+      }
+      final task = WritingTask.fromJson(item);
+      if (!ids.add(task.id)) {
+        throw FormatException('Duplicate writing task id: ${task.id}');
+      }
+      tasks.add(task);
+    }
+    return List.unmodifiable(
+      tasks.where((task) => task.level == normalizedLevel),
+    );
   }
 }
