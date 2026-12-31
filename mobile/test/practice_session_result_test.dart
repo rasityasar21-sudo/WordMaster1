@@ -2,6 +2,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/learning_engine.dart';
 
 void main() {
+  group('PracticeAnswerEvaluator', () {
+    test('checks selected choice safely', () {
+      expect(PracticeAnswerEvaluator.choice(selectedIndex: null, correctIndex: 2), isFalse);
+      expect(PracticeAnswerEvaluator.choice(selectedIndex: 1, correctIndex: 2), isFalse);
+      expect(PracticeAnswerEvaluator.choice(selectedIndex: 2, correctIndex: 2), isTrue);
+    });
+    test('normalizes accepted text answers', () {
+      expect(PracticeAnswerEvaluator.text(answer: '  I have   finished. ', acceptedAnswers: ['I have finished']), isTrue);
+      expect(PracticeAnswerEvaluator.text(answer: 'unfinished', acceptedAnswers: ['finished']), isFalse);
+    });
+    test('checks word order token by token', () {
+      expect(PracticeAnswerEvaluator.wordOrder(selectedTokens: ['She', 'is', 'ready'], expectedTokens: ['she', 'is', 'ready']), isTrue);
+      expect(PracticeAnswerEvaluator.wordOrder(selectedTokens: ['is', 'she', 'ready'], expectedTokens: ['she', 'is', 'ready']), isFalse);
+      expect(PracticeAnswerEvaluator.wordOrder(selectedTokens: ['she'], expectedTokens: ['she', 'is']), isFalse);
+    });
+    test('requires every matching pair to be correct', () {
+      expect(PracticeAnswerEvaluator.matching(selections: {0: 0, 1: 1, 2: 2}, pairCount: 3), isTrue);
+      expect(PracticeAnswerEvaluator.matching(selections: {0: 0, 1: 2, 2: 1}, pairCount: 3), isFalse);
+      expect(PracticeAnswerEvaluator.matching(selections: {0: 0, 1: 1}, pairCount: 3), isFalse);
+      expect(PracticeAnswerEvaluator.matching(selections: {}, pairCount: 0), isFalse);
+    });
+  });
+
   group('PracticeSessionResult', () {
     test('calculates accuracy and incorrect answers', () {
       const result = PracticeSessionResult(
