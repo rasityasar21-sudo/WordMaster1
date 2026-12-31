@@ -13,17 +13,34 @@ class SharedPreferencesUserSettingsRepository
     implements UserSettingsRepository {
   SharedPreferencesUserSettingsRepository(this._preferences);
 
-  static const _storageKey = 'wordmaster.user_settings.v1';
+  static const _storageKey = 'wordmaster.user_settings.v2';
+  static const _legacyStorageKey = 'wordmaster.user_settings.v1';
   final SharedPreferences _preferences;
 
   @override
   Future<UserLearningSettings?> load() async {
-    final raw = _preferences.getString(_storageKey);
-    if (raw == null) return null;
+    final current = _preferences.getString(_storageKey);
+    if (current != null) {
+      try {
+        return UserLearningSettings.fromJson(
+          jsonDecode(current) as Map<String, dynamic>,
+        );
+      } on FormatException {
+        return null;
+      } on TypeError {
+        return null;
+      }
+    }
+
+    // Upgrade existing v1 settings without discarding the learner's choices.
+    final legacy = _preferences.getString(_legacyStorageKey);
+    if (legacy == null) return null;
     try {
-      return UserLearningSettings.fromJson(
-        jsonDecode(raw) as Map<String, dynamic>,
+      final settings = UserLearningSettings.fromJson(
+        jsonDecode(legacy) as Map<String, dynamic>,
       );
+      await save(settings);
+      return settings;
     } on FormatException {
       return null;
     } on TypeError {
