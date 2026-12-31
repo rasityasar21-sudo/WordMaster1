@@ -63,6 +63,39 @@ class ReadingQuestion {
   }
 }
 
+class ReadingSkillResult {
+  const ReadingSkillResult({
+    required this.skill,
+    required this.total,
+    required this.correct,
+  });
+
+  final ReadingSkill skill;
+  final int total;
+  final int correct;
+
+  int get accuracyPercent => total == 0 ? 0 : (correct * 100 / total).round();
+
+  static List<ReadingSkillResult> summarize(
+    Iterable<ReadingQuestion> questions,
+    Map<ReadingSkill, int> correctBySkill,
+  ) {
+    final totals = <ReadingSkill, int>{};
+    for (final question in questions) {
+      totals.update(question.skill, (value) => value + 1, ifAbsent: () => 1);
+    }
+    return List.unmodifiable(
+      totals.entries.map(
+        (entry) => ReadingSkillResult(
+          skill: entry.key,
+          total: entry.value,
+          correct: (correctBySkill[entry.key] ?? 0).clamp(0, entry.value),
+        ),
+      ),
+    );
+  }
+}
+
 class ReadingLesson {
   const ReadingLesson({
     required this.id,

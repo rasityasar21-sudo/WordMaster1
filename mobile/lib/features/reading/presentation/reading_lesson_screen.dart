@@ -27,7 +27,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
   final List<ReadingQuestion> _incorrectQuestions = [];
   int _originalQuestionCount = 0;
   bool _isRetryRound = false;
-  int _correct = 0;
+  int _correct = 0;\n  final Map<ReadingSkill, int> _skillCorrect = {};
   bool _saving = false;
   bool _finished = false;
   int _xp = 0;

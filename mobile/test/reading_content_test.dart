@@ -66,6 +66,48 @@ void main() {
     expect(b1, hasLength(3));
     expect(b1.every((lesson) => lesson.level == 'B1'), isTrue);
   });
+  test('summarizes first-pass accuracy by reading skill', () {
+    const questions = [
+      ReadingQuestion(
+        prompt: 'Detail?', options: ['A', 'B'], correctIndex: 0,
+        explanation: 'Text detail.', skill: ReadingSkill.detail,
+      ),
+      ReadingQuestion(
+        prompt: 'Main idea?', options: ['A', 'B'], correctIndex: 1,
+        explanation: 'Central idea.', skill: ReadingSkill.mainIdea,
+      ),
+      ReadingQuestion(
+        prompt: 'Another detail?', options: ['A', 'B'], correctIndex: 1,
+        explanation: 'Text detail.', skill: ReadingSkill.detail,
+      ),
+    ];
+    final results = ReadingSkillResult.summarize(
+      questions,
+      {ReadingSkill.detail: 1, ReadingSkill.mainIdea: 1},
+    );
+    expect(results, hasLength(2));
+    expect(results.first.skill, ReadingSkill.detail);
+    expect(results.first.total, 2);
+    expect(results.first.correct, 1);
+    expect(results.first.accuracyPercent, 50);
+    expect(results.last.accuracyPercent, 100);
+  });
+
+  test('clamps skill correct counts to available questions', () {
+    const questions = [
+      ReadingQuestion(
+        prompt: 'Detail?', options: ['A', 'B'], correctIndex: 0,
+        explanation: 'Text detail.', skill: ReadingSkill.detail,
+      ),
+    ];
+    final result = ReadingSkillResult.summarize(
+      questions,
+      {ReadingSkill.detail: 8},
+    ).single;
+    expect(result.correct, 1);
+    expect(result.accuracyPercent, 100);
+  });
+
   test('parses a reading lesson and keeps questions immutable', () {
     final lesson = ReadingLesson.fromJson({
       'id': 'a1-routine', 'title': 'A Routine', 'level': 'A1',
