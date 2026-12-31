@@ -12,6 +12,8 @@ class SpeakingPrompt {
     required this.instruction,
     required this.questions,
     required this.usefulPhrases,
+    this.sampleAnswer,
+    this.answerTips = const [],
   });
 
   final String id;
@@ -20,6 +22,8 @@ class SpeakingPrompt {
   final String instruction;
   final List<String> questions;
   final List<String> usefulPhrases;
+  final String? sampleAnswer;
+  final List<String> answerTips;
 
   factory SpeakingPrompt.fromJson(Map<String, dynamic> json) {
     final id = (json['id'] as String? ?? '').trim();
@@ -28,6 +32,8 @@ class SpeakingPrompt {
     final instruction = (json['instruction'] as String? ?? '').trim();
     final rawQuestions = json['questions'];
     final rawPhrases = json['usefulPhrases'];
+    final rawSampleAnswer = json['sampleAnswer'];
+    final rawAnswerTips = json['answerTips'] ?? const [];
 
     if (id.isEmpty ||
         title.isEmpty ||
@@ -35,7 +41,10 @@ class SpeakingPrompt {
         instruction.isEmpty ||
         rawQuestions is! List ||
         rawQuestions.isEmpty ||
-        rawPhrases is! List) {
+        rawPhrases is! List ||
+        (rawSampleAnswer != null &&
+            (rawSampleAnswer is! String || rawSampleAnswer.trim().isEmpty)) ||
+        rawAnswerTips is! List) {
       throw FormatException('Invalid speaking prompt: $id');
     }
 
@@ -57,6 +66,8 @@ class SpeakingPrompt {
       instruction: instruction,
       questions: parseNonEmptyStrings(rawQuestions, 'questions'),
       usefulPhrases: parseNonEmptyStrings(rawPhrases, 'usefulPhrases'),
+      sampleAnswer: (rawSampleAnswer as String?)?.trim(),
+      answerTips: parseNonEmptyStrings(rawAnswerTips, 'answerTips'),
     );
   }
 }
