@@ -33,7 +33,22 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: LearningStatisticsScreen(summary: summary, level: 'B1'),
+        home: LearningStatisticsScreen(
+          summary: summary,
+          level: 'B1',
+          grammarTopics: const [
+            GrammarTopicPerformance(
+              topicId: 'present-perfect',
+              attempts: 10,
+              correct: 7,
+            ),
+            GrammarTopicPerformance(
+              topicId: 'passive-voice',
+              attempts: 8,
+              correct: 3,
+            ),
+          ],
+        ),
       ),
     );
 
@@ -42,9 +57,14 @@ void main() {
     expect(find.text('Doğru kelime yanıtı'), findsOneWidget);
     expect(find.text('8'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
+    expect(find.text('Konu bazında gramer performansı'), findsOneWidget);
+    expect(find.text('passive voice'), findsOneWidget);
+    expect(find.text('present perfect'), findsOneWidget);
+    expect(find.text('38%'), findsOneWidget);
+    expect(find.text('70%'), findsOneWidget);
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
     expect(find.textContaining('Perşembe • 31.12'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsNWidgets(7));
+    expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
   });
 
   testWidgets('shows an honest empty state when no data exists', (tester) async {
