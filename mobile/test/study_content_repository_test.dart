@@ -24,6 +24,31 @@ void main() {
     expect(a1Packs.single.status, 'draft');
   });
 
+  test('keeps all six CEFR vocabulary packs globally unique', () async {
+    final packs = await repository.loadContentPacks(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+    );
+    final headwords = <String>{};
+    var totalWords = 0;
+
+    for (final pack in packs) {
+      final words = await repository.loadWordsForPack(pack);
+      totalWords += words.length;
+      for (final word in words) {
+        expect(
+          headwords.add(word.word.trim().toLowerCase()),
+          isTrue,
+          reason: 'Duplicate CEFR headword found in the content catalogue.',
+        );
+      }
+    }
+
+    expect(packs.map((pack) => pack.level).toSet(),
+        {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'});
+    expect(totalWords, 508);
+  });
+
   test('loads the A2 pack through its manifest descriptor', () async {
     final packs = await repository.loadContentPacks(
       learningLanguage: 'en', explanationLanguage: 'tr', level: 'A2',
