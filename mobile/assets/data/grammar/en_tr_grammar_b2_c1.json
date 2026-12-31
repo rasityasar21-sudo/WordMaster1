@@ -1,0 +1,82 @@
+[
+  {
+    "id": "en-tr-b2-mixed-conditionals",
+    "title": "Mixed Conditionals",
+    "level": "B2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Mixed conditionals, geçmişteki bir koşulun şimdiki sonucunu veya şimdiki bir durumun geçmişteki sonucunu anlatır. Geçmiş koşul + şimdiki sonuç yapısı: If + Past Perfect, would + V1. Örnek: If I had studied medicine, I would be a doctor now. Şimdiki genel durum + geçmiş sonuç yapısı: If + Past Simple, would have + V3. Örnek: If I were more careful, I wouldn't have made that mistake. Cümlede hangi zamanın koşul, hangi zamanın sonuç olduğunu anlamak önemlidir.",
+    "examples": [
+      "If I had taken that job, I would live in London now. — O işi kabul etmiş olsaydım şimdi Londra'da yaşardım.",
+      "If she were more organised, she wouldn't have missed the deadline. — Daha düzenli biri olsaydı teslim tarihini kaçırmazdı.",
+      "If we had left earlier, we would be there by now. — Daha erken çıkmış olsaydık şimdiye kadar orada olurduk.",
+      "If he knew the area, he wouldn't have got lost yesterday. — Bölgeyi bilseydi dün kaybolmazdı."
+    ],
+    "questions": [
+      {"prompt": "If I ___ harder at school, I would have a better job now.", "options": ["studied", "had studied", "would study", "have studied"], "correctIndex": 1, "explanation": "Geçmişteki koşulun şimdiki sonucunda if bölümünde Past Perfect kullanılır."},
+      {"prompt": "If he were more patient, he ___ that argument yesterday.", "options": ["would avoid", "will avoid", "would have avoided", "had avoided"], "correctIndex": 2, "explanation": "Şimdiki kişilik özelliğinin geçmişteki sonucunda would have + V3 kullanılır."},
+      {"prompt": "If we had booked earlier, we ___ at the hotel now.", "options": ["would be", "would have been", "will be", "are"], "correctIndex": 0, "explanation": "Geçmiş koşulun şimdiki sonucu would + V1 ile kurulur."},
+      {"prompt": "If I ___ the answer, I wouldn't have made that mistake.", "options": ["know", "knew", "had known", "would know"], "correctIndex": 1, "explanation": "Şimdiki bilgi durumunun geçmiş sonucunu anlatan mixed conditional yapısıdır."}
+    ]
+  },
+  {
+    "id": "en-tr-b2-modal-deduction",
+    "title": "Modal Verbs of Deduction",
+    "level": "B2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Modal verbs of deduction, eldeki kanıtlara dayanarak çıkarım yapar. Şimdiki durum için must + V1 güçlü olumlu çıkarım, might/may/could + V1 olasılık, can't + V1 güçlü olumsuz çıkarım belirtir. Geçmiş çıkarımda modal + have + V3 kullanılır: must have forgotten, might have left, can't have seen. Must have geçmişte kesin kanıta dayalı güçlü çıkarımdır; geçmiş zorunluluk anlamındaki had to ile karıştırılmamalıdır.",
+    "examples": [
+      "The lights are on. They must be at home. — Işıklar yanıyor. Evde olmalılar.",
+      "She might be on the bus. — Otobüste olabilir.",
+      "He can't be serious. — Ciddi olamaz.",
+      "They must have missed the train. — Treni kaçırmış olmalılar."
+    ],
+    "questions": [
+      {"prompt": "The ground is wet. It ___ have rained during the night.", "options": ["must", "can't", "shouldn't", "wouldn't"], "correctIndex": 0, "explanation": "Islak zemin güçlü bir kanıt sunduğundan must have + V3 kullanılır."},
+      {"prompt": "He ___ be at work; I just saw him at the library.", "options": ["must", "can't", "has to", "ought"], "correctIndex": 1, "explanation": "Eldeki kanıt, işte olmasının mümkün olmadığını gösteriyor: can't be."},
+      {"prompt": "I am not sure, but they ___ have taken the wrong road.", "options": ["must", "might", "can't", "need"], "correctIndex": 1, "explanation": "Kesin olmayan geçmiş olasılık might have + V3 ile anlatılır."},
+      {"prompt": "She isn't answering. She ___ have gone to bed already.", "options": ["might", "can't to", "must to", "should to"], "correctIndex": 0, "explanation": "Geçmişle ilgili olasılık için might have gone kullanılır."}
+    ]
+  },
+  {
+    "id": "en-tr-c1-cleft-sentences",
+    "title": "Cleft Sentences for Emphasis",
+    "level": "C1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Cleft sentences, cümlenin belirli bir bölümünü vurgulamak için kullanılan yapılardır. It-cleft kalıbı It is/was + vurgulanan bölüm + that/who + kalan bölüm şeklindedir: It was John who called me. What-cleft kalıbı What + clause + be + vurgulanan bölüm biçimindedir: What I need is a break. Kişiler için who, nesneler ve durumlar için that kullanılabilir. Zaman ve vurguya göre is/was seçilir. Bu yapılar özellikle ileri düzey yazı ve konuşmada bilgi odağını belirginleştirir.",
+    "examples": [
+      "It was Maya who solved the problem. — Problemi çözen Maya'ydı.",
+      "It is patience that you need. — İhtiyacın olan şey sabır.",
+      "What I want is a clear explanation. — İstediğim şey açık bir açıklama.",
+      "What surprised me was his reaction. — Beni şaşırtan şey onun tepkisiydi."
+    ],
+    "questions": [
+      {"prompt": "___ who introduced me to the team.", "options": ["It was Lena", "What Lena", "That Lena was", "There Lena"], "correctIndex": 0, "explanation": "Kişiyi vurgulayan it-cleft yapısı It was Lena who... şeklindedir."},
+      {"prompt": "What we need ___ a better plan.", "options": ["are", "be", "is", "being"], "correctIndex": 2, "explanation": "What-clause tekil bir fikir olarak değerlendirilir; is kullanılır."},
+      {"prompt": "It was the final chapter ___ changed my opinion.", "options": ["who", "where", "that", "whose"], "correctIndex": 2, "explanation": "Vurgulanan nesne veya durum için that kullanılır."},
+      {"prompt": "___ I disliked most was the lack of preparation.", "options": ["It", "What", "That what", "Which it"], "correctIndex": 1, "explanation": "What-cleft cümlesi What + clause ile başlar."}
+    ]
+  },
+  {
+    "id": "en-tr-c1-participle-clauses",
+    "title": "Participle Clauses",
+    "level": "C1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Participle clauses, yan cümleleri daha kısa ve yoğun biçimde ifade etmeye yarar. Active anlamda V-ing kullanılır: Walking home, I saw an old friend. Passive anlamda V3 kullanılabilir: Built in 1900, the house is still standing. Having + V3, ana eylemden önce tamamlanmış bir eylemi vurgular: Having finished the report, she went home. Participle clause ile ana cümlenin öznesi mantıksal olarak aynı olmalıdır; aksi hâlde dangling participle hatası oluşabilir.",
+    "examples": [
+      "Feeling tired, he went to bed early. — Yorgun hissederek erkenden yattı.",
+      "Built in the nineteenth century, the bridge attracts visitors. — On dokuzuncu yüzyılda inşa edilen köprü ziyaretçileri çeker.",
+      "Having checked the figures, she sent the report. — Rakamları kontrol ettikten sonra raporu gönderdi.",
+      "Not knowing what to say, I remained silent. — Ne söyleyeceğimi bilmediğim için sessiz kaldım."
+    ],
+    "questions": [
+      {"prompt": "___ finished the assignment, Tom went out.", "options": ["Having", "Have", "Has", "To have been"], "correctIndex": 0, "explanation": "Önce tamamlanan eylem için Having + V3 kullanılır."},
+      {"prompt": "___ in 1880, the building is now a museum.", "options": ["Building", "Built", "Having build", "To build"], "correctIndex": 1, "explanation": "Edilgen anlamdaki participle clause için V3 kullanılır."},
+      {"prompt": "___ along the river, we found a quiet café.", "options": ["Walk", "Walked", "Walking", "Having walk"], "correctIndex": 2, "explanation": "Etken ve eş zamanlı eylem V-ing ile kısaltılır."},
+      {"prompt": "___ the instructions, she assembled the device correctly.", "options": ["Follow", "Following", "Followed", "Having followed"], "correctIndex": 3, "explanation": "Talimatları izleme ana eylemden önce tamamlandığı için Having followed uygundur."}
+    ]
+  }
+]
