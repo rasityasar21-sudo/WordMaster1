@@ -24,6 +24,14 @@
       "level": "B1",
       "assetPath": "assets/data/content/en_tr_b1_core.json",
       "status": "draft"
+    },
+    {
+      "contentId": "en-tr-b2-core-v1",
+      "learningLanguage": "en",
+      "explanationLanguage": "tr",
+      "level": "B2",
+      "assetPath": "assets/data/content/en_tr_b2_core.json",
+      "status": "draft"
     }
   ]
 }
