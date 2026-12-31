@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/models/listening_content.dart';
 
@@ -29,6 +33,20 @@ Map<String, dynamic> validPack() => {
         },
       ],
     };
+
+
+class _MemoryAssetBundle extends CachingAssetBundle {
+  _MemoryAssetBundle(this.assets);
+
+  final Map<String, Uint8List> assets;
+
+  @override
+  Future<ByteData> load(String key) async {
+    final bytes = assets[key];
+    if (bytes == null) throw FlutterError('Asset not found: $key');
+    return ByteData.sublistView(bytes);
+  }
+}
 
 void main() {
   const validator = ListeningContentValidator();
@@ -107,4 +125,63 @@ void main() {
     expect(result.issues, contains('Exercise greetings-01 has invalid durationSeconds.'));
     expect(result.issues, contains('Exercise greetings-01 needs at least one question.'));
   });
+  test('rejects unsafe audio paths and unsupported durations', () {
+    final pack = validPack();
+    final exercise = pack['exercises'][0] as Map<String, dynamic>;
+    exercise['audioAsset'] = 'assets/audio/en/a1/../../private.mp3';
+    exercise['durationSeconds'] = 900;
+    final result = validator.audit(pack);
+    expect(
+      result.issues,
+      contains('Exercise greetings-01 has an unsafe or unsupported audioAsset path.'),
+    );
+    expect(
+      result.issues,
+      contains('Exercise greetings-01 has invalid durationSeconds.'),
+    );
+  });
+
+  test('loads approved listening content only when bundled audio exists', () async {
+    final pack = validPack();
+    final packPath = 'assets/data/listening/en_tr_listening_a1.json';
+    final audioPath = 'assets/audio/en/a1/greetings_01.mp3';
+    final bundle = _MemoryAssetBundle({
+      packPath: Uint8List.fromList(utf8.encode(jsonEncode(pack))),
+      audioPath: Uint8List.fromList([1, 2, 3, 4]),
+    });
+    final exercises = await ListeningContentRepository(bundle: bundle)
+        .loadExercises(level: ' a1 ');
+    expect(exercises, hasLength(1));
+    expect(exercises.single.id, 'greetings-01');
+    expect(exercises.single.questions, hasLength(1));
+    expect(() => exercises.add(exercises.single), throwsUnsupportedError);
+  });
+
+  test('does not expose a listening exercise when its audio file is absent', () async {
+    final packPath = 'assets/data/listening/en_tr_listening_a1.json';
+    final bundle = _MemoryAssetBundle({
+      packPath: Uint8List.fromList(utf8.encode(jsonEncode(validPack()))),
+    });
+    await expectLater(
+      ListeningContentRepository(bundle: bundle).loadExercises(level: 'A1'),
+      throwsFormatException,
+    );
+  });
+
+  test('does not load draft content even when its audio file exists', () async {
+    final pack = validPack()
+      ..['status'] = 'draft'
+      ..['reviewRequiredBeforePublication'] = true;
+    final packPath = 'assets/data/listening/en_tr_listening_a1.json';
+    final audioPath = 'assets/audio/en/a1/greetings_01.mp3';
+    final bundle = _MemoryAssetBundle({
+      packPath: Uint8List.fromList(utf8.encode(jsonEncode(pack))),
+      audioPath: Uint8List.fromList([1]),
+    });
+    await expectLater(
+      ListeningContentRepository(bundle: bundle).loadExercises(level: 'A1'),
+      throwsFormatException,
+    );
+  });
+
 }

@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+
 /// Curated listening content models and validation.
 library;
 
@@ -47,11 +51,9 @@ class ListeningQuestion {
     return ListeningQuestion(
       id: json['id'] as String,
       prompt: json['prompt'] as String,
-      options: rawOptions
-          .map((item) => ListeningOption.fromJson(
+      options: List.unmodifiable(rawOptions.map((item) => ListeningOption.fromJson(
                 Map<String, dynamic>.from(item as Map),
-              ))
-          .toList(growable: false),
+              ))),
       correctOptionId: json['correctOptionId'] as String,
       explanation: json['explanation'] as String,
     );
@@ -89,11 +91,9 @@ class ListeningExercise {
       audioAsset: json['audioAsset'] as String,
       durationSeconds: (json['durationSeconds'] as num).toInt(),
       transcript: json['transcript'] as String,
-      questions: rawQuestions
-          .map((item) => ListeningQuestion.fromJson(
+      questions: List.unmodifiable(rawQuestions.map((item) => ListeningQuestion.fromJson(
                 Map<String, dynamic>.from(item as Map),
-              ))
-          .toList(growable: false),
+              ))),
     );
   }
 }
@@ -153,8 +153,26 @@ class ListeningContentValidator {
       if (raw['level'] != level) {
         issues.add('Exercise ${id ?? i} level must match pack level.');
       }
+      final audioAsset = raw['audioAsset'];
+      final expectedPrefix = level is String
+          ? 'assets/audio/en/${level.toLowerCase()}/'
+          : '';
+      final safeAudioPath = audioAsset is String &&
+          audioAsset.startsWith(expectedPrefix) &&
+          !audioAsset.contains('..') &&
+          !audioAsset.contains('\\\\') &&
+          (audioAsset.endsWith('.mp3') ||
+              audioAsset.endsWith('.m4a') ||
+              audioAsset.endsWith('.wav'));
+      if (audioAsset is String && audioAsset.isNotEmpty && !safeAudioPath) {
+        issues.add('Exercise ${id ?? i} has an unsafe or unsupported audioAsset path.');
+      }
       final duration = raw['durationSeconds'];
-      if (duration is! num || !duration.isFinite || duration <= 0) {
+      if (duration is! num ||
+          !duration.isFinite ||
+          duration <= 0 ||
+          duration > 600 ||
+          duration != duration.roundToDouble()) {
         issues.add('Exercise ${id ?? i} has invalid durationSeconds.');
       }
       final questions = raw['questions'];
@@ -210,5 +228,65 @@ class ListeningContentValidator {
       }
     }
     return ListeningContentAudit(List.unmodifiable(issues));
+  }
+}
+
+
+/// Loads only expert-approved listening packs with audio assets bundled locally.
+class ListeningContentRepository {
+  ListeningContentRepository({AssetBundle bundle = rootBundle})
+      : _bundle = bundle;
+
+  final AssetBundle _bundle;
+  static const _validator = ListeningContentValidator();
+  static const Map<String, String> _assetPaths = {
+    'A1': 'assets/data/listening/en_tr_listening_a1.json',
+    'A2': 'assets/data/listening/en_tr_listening_a2.json',
+    'B1': 'assets/data/listening/en_tr_listening_b1.json',
+    'B2': 'assets/data/listening/en_tr_listening_b2.json',
+    'C1': 'assets/data/listening/en_tr_listening_c1.json',
+    'C2': 'assets/data/listening/en_tr_listening_c2.json',
+  };
+
+  Future<List<ListeningExercise>> loadExercises({String? level}) async {
+    final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
+    final path = _assetPaths[normalizedLevel];
+    if (path == null) return const [];
+
+    final source = await _bundle.loadString(path);
+    final decoded = jsonDecode(source);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Listening pack must be a JSON object.');
+    }
+    final audit = _validator.audit(decoded);
+    if (!audit.isPublishable) {
+      throw FormatException(
+        'Listening pack is not publishable: ${audit.issues.join(' ')}',
+      );
+    }
+    if (decoded['level'] != normalizedLevel) {
+      throw const FormatException('Listening pack level does not match request.');
+    }
+
+    final rawExercises = decoded['exercises'] as List;
+    final exercises = rawExercises.map((raw) {
+      final exercise = ListeningExercise.fromJson(
+        Map<String, dynamic>.from(raw as Map),
+      );
+      try {
+        final audio = _bundle.load(exercise.audioAsset);
+        return audio.then((bytes) {
+          if (bytes.lengthInBytes == 0) {
+            throw FormatException('Audio asset is empty: ${exercise.audioAsset}');
+          }
+          return exercise;
+        });
+      } catch (_) {
+        throw FormatException('Audio asset is missing: ${exercise.audioAsset}');
+      }
+    }).toList(growable: false);
+
+    final loaded = await Future.wait(exercises);
+    return List.unmodifiable(loaded);
   }
 }
