@@ -27,6 +27,8 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
   int? _selectedIndex;
   String _textAnswer = '';
   final List<String> _orderedTokens = <String>[];
+  final Map<int, int> _matchSelections = <int, int>{};
+  int? _selectedMatchLeft;
   final TextEditingController _answerController = TextEditingController();
   int _correctAnswers = 0;
   bool _finished = false;
@@ -71,13 +73,32 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   GrammarQuestion get _question => _activeQuestions[_questionIndex];
 
-  bool get _answered => _question.type == GrammarExerciseType.multipleChoice
-      ? _selectedIndex != null
-      : _textAnswer.trim().isNotEmpty;
+  bool get _answered {
+    if (_question.type == GrammarExerciseType.multipleChoice) return _selectedIndex != null;
+    if (_question.type == GrammarExerciseType.matching) {
+      return _matchSelections.length == _question.matchingPairs.length;
+    }
+    return _textAnswer.trim().isNotEmpty;
+  }
 
-  bool get _isCorrect => _question.type == GrammarExerciseType.multipleChoice
-      ? _selectedIndex == _question.correctIndex
-      : _question.isCorrectTextAnswer(_textAnswer);
+  bool get _isCorrect {
+    if (_question.type == GrammarExerciseType.multipleChoice) {
+      return _selectedIndex == _question.correctIndex;
+    }
+    if (_question.type == GrammarExerciseType.matching) {
+      return _matchSelections.entries.every((entry) => entry.key == entry.value);
+    }
+    return _question.isCorrectTextAnswer(_textAnswer);
+  }
+
+  void _selectMatchRight(int rightIndex) {
+    final leftIndex = _selectedMatchLeft;
+    if (leftIndex == null || _answered || _isSaving) return;
+    setState(() {
+      _matchSelections[leftIndex] = rightIndex;
+      _selectedMatchLeft = null;
+    });
+  }
 
   void _selectAnswer(int index) {
     if (_answered || _isSaving) return;
@@ -99,6 +120,8 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
         _selectedIndex = null;
         _textAnswer = '';
         _orderedTokens.clear();
+        _matchSelections.clear();
+        _selectedMatchLeft = null;
         _answerController.clear();
       });
     } else if (_reviewingMistakes) {
@@ -295,7 +318,61 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
                 ),
               );
             })
-          else if (_question.type == GrammarExerciseType.wordOrder &&
+          else if (_question.type == GrammarExerciseType.matching) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Text('Eşleştir', style: TextStyle(fontWeight: FontWeight.w700)),
+                      for (var i = 0; i < _question.matchingPairs.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: OutlinedButton(
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: _matchSelections.containsKey(i)
+                                  ? Theme.of(context).colorScheme.primaryContainer
+                                  : _selectedMatchLeft == i
+                                      ? Theme.of(context).colorScheme.secondaryContainer
+                                      : null,
+                            ),
+                            onPressed: _answered || _isSaving ? null : () => setState(() {
+                              _selectedMatchLeft = i;
+                            }),
+                            child: Text(_question.matchingPairs[i].left),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Text('Karşılığı', style: TextStyle(fontWeight: FontWeight.w700)),
+                      for (var i = 0; i < _question.matchingPairs.length; i++)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: OutlinedButton(
+                            onPressed: _answered || _isSaving ? null : () => _selectMatchRight(i),
+                            child: Text(_question.matchingPairs[i].right),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (_matchSelections.isNotEmpty)
+              TextButton(
+                onPressed: _answered || _isSaving ? null : () => setState(() {
+                  _matchSelections.clear();
+                  _selectedMatchLeft = null;
+                }),
+                child: const Text('Eşleştirmeleri sıfırla'),
+              ),
+          ] else if (_question.type == GrammarExerciseType.wordOrder &&
               _question.wordTokens.isNotEmpty) ...[
             Wrap(
               spacing: 8,
@@ -345,6 +422,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
                   GrammarExerciseType.wordOrder => 'Doğru cümleyi yaz',
                   GrammarExerciseType.sentenceCorrection => 'Düzeltilmiş cümle',
                   GrammarExerciseType.multipleChoice => 'Cevabın',
+                  GrammarExerciseType.matching => 'Eşleştirme',
                 },
                 border: const OutlineInputBorder(),
                 prefixIcon: const Icon(Icons.edit_outlined),
