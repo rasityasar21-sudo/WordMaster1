@@ -7,6 +7,7 @@ import '../../../progress_repository.dart';
 import '../../../learning_engine.dart';
 import '../../learning/presentation/vocabulary_session_screen.dart';
 import 'contextual_vocabulary_practice_screen.dart';
+import 'collocation_practice_screen.dart';
 
 /// Searchable catalogue for the vocabulary content currently bundled in the app.
 class VocabularyLibraryScreen extends StatefulWidget {
@@ -77,6 +78,19 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ContextualVocabularyPracticeScreen(words: words),
+      ),
+    );
+  }
+
+
+  Future<void> _startCollocationPractice(List<StudyWord> words) async {
+    final eligible = words
+        .where((word) => word.collocations.isNotEmpty)
+        .toList(growable: false);
+    if (eligible.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CollocationPracticeScreen(words: eligible),
       ),
     );
   }
@@ -648,6 +662,13 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             tooltip: 'Bağlam alıştırması',
             onPressed: results.isEmpty ? null : () => _startContextPractice(results),
             icon: const Icon(Icons.quiz_outlined),
+          ),
+          IconButton(
+            tooltip: 'Kelime birlikteliği alıştırması',
+            onPressed: results.any((word) => word.collocations.isNotEmpty)
+                ? () => _startCollocationPractice(results)
+                : null,
+            icon: const Icon(Icons.link_rounded),
           ),
           IconButton(
             tooltip: _showFavoritesOnly ? 'Tüm kelimeleri göster' : 'Favorileri göster',
