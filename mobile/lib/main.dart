@@ -810,10 +810,62 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         );
         return;
       }
+      final selectedLesson = await showModalBottomSheet<GrammarLesson>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (sheetContext) => SafeArea(
+          child: SizedBox(
+            height: MediaQuery.of(sheetContext).size.height * 0.72,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: Text(
+                    'Gramer kütüphanesi',
+                    style: Theme.of(sheetContext).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: Text('Bir konu seç. Önce açıklamayı öğren, sonra sorularla pekiştir.'),
+                ),
+                const SizedBox(height: 12),
+                Expanded(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+                    itemCount: lessons.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final lesson = lessons[index];
+                      return Card(
+                        elevation: 0,
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            child: Text(lesson.level),
+                          ),
+                          title: Text(lesson.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                          subtitle: Text('${lesson.questions.length} alıştırma • Açıklama ve örnekler'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.of(sheetContext).pop(lesson),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      if (selectedLesson == null || !mounted) return;
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => GrammarLessonScreen(
-            lesson: lessons.first,
+            lesson: selectedLesson,
             repository: _activeRepository,
           ),
         ),
