@@ -122,6 +122,40 @@ void main() {
     expect(find.text('house'), findsNothing);
   });
 
+  testWidgets('learning summary shows mastery distribution', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.saveWordReview(
+      const WordReviewState(
+        wordId: 'apple',
+        correctCount: 8,
+        repetitions: 8,
+      ),
+    );
+    await repository.saveWordReview(
+      const WordReviewState(
+        wordId: 'house',
+        correctCount: 1,
+        againCount: 3,
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: words,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ustalık dağılımı'), findsOneWidget);
+    expect(find.text('Öğrenildi'), findsOneWidget);
+    expect(find.text('Pratik gerekli'), findsOneWidget);
+    expect(find.text('Tanıdık'), findsOneWidget);
+    expect(find.text('Gelişiyor'), findsOneWidget);
+  });
+
   testWidgets('learner can filter by mastery level', (tester) async {
     final repository = InMemoryProgressRepository();
     await repository.saveWordReview(
