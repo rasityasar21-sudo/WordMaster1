@@ -14,6 +14,7 @@ class GrammarCurriculumScreen extends StatefulWidget {
     required this.onOpenLesson,
     required this.onStartMixedPractice,
     this.reviewSchedule = const [],
+    this.onStartTopicReview,
   });
 
   final String level;
@@ -23,6 +24,7 @@ class GrammarCurriculumScreen extends StatefulWidget {
   final Future<Set<String>> Function(GrammarLesson lesson) onOpenLesson;
   final VoidCallback onStartMixedPractice;
   final List<GrammarTopicSchedule> reviewSchedule;
+  final ValueChanged<String>? onStartTopicReview;
 
   @override
   State<GrammarCurriculumScreen> createState() => _GrammarCurriculumScreenState();
@@ -182,6 +184,15 @@ class _GrammarCurriculumScreenState extends State<GrammarCurriculumScreen> {
                             LinearProgressIndicator(value: schedule.accuracy.clamp(0.0, 1.0)),
                             const SizedBox(height: 3),
                             Text('$dueLabel • ${schedule.attempts} soru', style: Theme.of(context).textTheme.bodySmall),
+                            if (widget.onStartTopicReview != null)
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: TextButton.icon(
+                                  onPressed: () => widget.onStartTopicReview!(schedule.topicId),
+                                  icon: const Icon(Icons.replay_rounded, size: 18),
+                                  label: const Text('Bu konuyu tekrar et'),
+                                ),
+                              ),
                           ],
                         ),
                       );

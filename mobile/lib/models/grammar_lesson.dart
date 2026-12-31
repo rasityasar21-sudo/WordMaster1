@@ -201,4 +201,27 @@ class GrammarMixedPracticePlanner {
     }
     return List.unmodifiable(result);
   }
+
+  /// Creates a focused practice set containing questions from one weak topic.
+  static List<GrammarPracticeItem> buildForTopic({
+    required Iterable<GrammarLesson> lessons,
+    required String topicId,
+    String? level,
+    int limit = 10,
+  }) {
+    if (limit <= 0 || topicId.trim().isEmpty) return const [];
+    final matches = lessons.where((lesson) =>
+        lesson.id == topicId &&
+        (level == null || lesson.level.toLowerCase() == level.toLowerCase()));
+    if (matches.isEmpty) return const [];
+    final lesson = matches.first;
+    return List.unmodifiable(lesson.questions.take(limit).map((question) =>
+        GrammarPracticeItem(
+          lessonId: lesson.id,
+          lessonTitle: lesson.title,
+          level: lesson.level,
+          question: question,
+        )));
+  }
+
 }

@@ -173,6 +173,7 @@ void main() {
             isDue: true,
           ),
         ],
+        onStartTopicReview: (_) {},
         onStartMixedPractice: () {},
         onOpenLesson: (lesson) async => {'curriculum-first'},
       ),
@@ -335,6 +336,39 @@ void main() {
     expect(progress.statsFor(DateTime.now()).grammarQuestionsAnswered, 4);
   });
 
+
+  test('targeted grammar practice contains questions from the requested topic only', () {
+    const firstQuestion = GrammarQuestion(
+      prompt: 'First topic only?', options: ['A', 'B'], correctIndex: 0, explanation: 'A.',
+    );
+    const secondQuestion = GrammarQuestion(
+      prompt: 'Second topic only?', options: ['A', 'B'], correctIndex: 1, explanation: 'B.',
+    );
+    const otherQuestion = GrammarQuestion(
+      prompt: 'Other topic?', options: ['A', 'B'], correctIndex: 0, explanation: 'A.',
+    );
+    const target = GrammarLesson(
+      id: 'target-topic', title: 'Target', level: 'A1',
+      status: 'prototype_draft', reviewRequiredBeforePublication: true,
+      explanation: 'Target.', examples: [], questions: [firstQuestion, secondQuestion],
+    );
+    const other = GrammarLesson(
+      id: 'other-topic', title: 'Other', level: 'A1',
+      status: 'prototype_draft', reviewRequiredBeforePublication: true,
+      explanation: 'Other.', examples: [], questions: [otherQuestion],
+    );
+    final items = GrammarMixedPracticePlanner.buildForTopic(
+      lessons: [target, other], topicId: 'target-topic', limit: 10,
+    );
+    expect(items, hasLength(2));
+    expect(items.every((item) => item.lessonId == 'target-topic'), isTrue);
+    expect(GrammarMixedPracticePlanner.buildForTopic(
+      lessons: [target, other], topicId: 'missing-topic',
+    ), isEmpty);
+    expect(GrammarMixedPracticePlanner.buildForTopic(
+      lessons: [target], topicId: 'target-topic', level: 'B2',
+    ), isEmpty);
+  });
 
   test('mixed grammar practice balances topics and respects level and unlocks', () {
     const q1 = GrammarQuestion(

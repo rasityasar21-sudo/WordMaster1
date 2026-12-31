@@ -934,6 +934,27 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
             allLessons: allLessons,
             completedLessonIds: completedLessonIds,
             reviewSchedule: reviewSchedule,
+            onStartTopicReview: (topicId) {
+              final items = GrammarMixedPracticePlanner.buildForTopic(
+                lessons: allLessons,
+                topicId: topicId,
+                level: widget.level,
+                limit: 10,
+              );
+              if (items.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Bu konu için tekrar sorusu bulunamadı.')),
+                );
+                return;
+              }
+              Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => GrammarMixedPracticeScreen(
+                  level: widget.level,
+                  items: items,
+                  repository: _activeRepository,
+                ),
+              ));
+            },
             onStartMixedPractice: () {
               final items = GrammarMixedPracticePlanner.build(
                 lessons: allLessons,
