@@ -435,6 +435,45 @@ void main() {
       );
     });
 
+
+    test('uses meaning-level review history when prioritizing a headword', () {
+      const multiSense = StudyWord(
+        id: 'break',
+        word: 'break',
+        meaning: 'kırmak',
+        example: 'Do not break it.',
+        translation: 'Onu kırma.',
+        partOfSpeech: 'verb',
+        senses: [
+          StudyWordSense(
+            id: 'break_pause',
+            meaning: 'ara vermek',
+            partOfSpeech: 'noun',
+            example: 'Take a break.',
+            translation: 'Ara ver.',
+          ),
+        ],
+      );
+      final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+        words: [
+          words.first,
+          multiSense,
+          words.last,
+        ],
+        states: [
+          const WordReviewState(
+            wordId: 'break_pause',
+            correctCount: 1,
+            againCount: 2,
+            dueAt: null,
+          ),
+        ],
+        now: now,
+      );
+
+      expect(selected.first.id, 'break');
+    });
+
     test('treats missing history as unseen rather than low performance', () {
       final selected = AdaptiveVocabularyQuizPlanner.selectWords(
         words: words,
