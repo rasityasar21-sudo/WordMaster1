@@ -328,14 +328,26 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
           ),
           const SizedBox(height: 12),
           ...states.map((state) {
-            final assessment = WordDifficultyAssessment.fromState(state);
-            final label = levelNames[assessment.level] ?? 'Bilinmiyor';
+            final difficulty = WordDifficultyAssessment.fromState(state);
+            final difficultyLabel =
+                levelNames[difficulty.level] ?? 'Bilinmiyor';
+            final mastery = WordMasteryAssessment.fromState(state);
+            final masteryLabel = switch (mastery.level) {
+              WordMasteryLevel.newWord => 'Yeni',
+              WordMasteryLevel.developing => 'Gelişiyor',
+              WordMasteryLevel.familiar => 'Tanıdık',
+              WordMasteryLevel.mastered => 'Öğrenildi',
+              WordMasteryLevel.needsPractice => 'Ek pratik gerekli',
+            };
+            final confidenceLabel =
+                mastery.isReliable ? 'güvenilir örneklem' : 'az veri';
             return ListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
               title: Text(_meaningForReviewState(word, state)),
               subtitle: Text(
-                '$label • ${assessment.score}/100 pratik önceliği\\n'
+                '$masteryLabel • ${mastery.score}/100 • $confidenceLabel\\n'
+                '$difficultyLabel • ${difficulty.score}/100 pratik önceliği\\n'
                 'Son çalışma: ${_formatReviewDate(state.lastReviewedAt)} • '
                 'Sonraki tekrar: ${_formatReviewDate(state.dueAt)}',
               ),
@@ -361,7 +373,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             );
           }),
           const Text(
-            'Pratik önceliği, kayıtlı öz değerlendirmelerden türetilen yardımcı bir göstergedir; seviye veya yeterlilik puanı değildir.',
+            'Ustalık göstergesi tekrar yanıtlarından hesaplanır; az veri varsa güvenilir kabul edilmez. Pratik önceliği ayrı bir çalışma önerisidir. Bu göstergeler resmî dil seviyesi veya yeterlilik puanı değildir.',
             style: TextStyle(fontSize: 12),
           ),
         ],
