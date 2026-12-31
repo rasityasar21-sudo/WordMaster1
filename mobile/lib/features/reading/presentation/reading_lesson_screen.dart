@@ -136,7 +136,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
                     textAlign: TextAlign.center),
                 const SizedBox(height: 8),
                 Text('${_result.correctAnswers} / ${_result.totalItems} doğru cevap'),
-                Text('Başarı oranı: %${_result.accuracyPercent}'),
+                Text('Başarı oranı: %${_result.accuracyPercent}'),\n                if (skillResults.isNotEmpty) ...[\n                  const SizedBox(height: 16),\n                  const Text('Okuma becerilerine göre sonuç',\n                      style: TextStyle(fontWeight: FontWeight.w800)),\n                  const SizedBox(height: 8),\n                  ...skillResults.map((item) => Padding(\n                        padding: const EdgeInsets.symmetric(vertical: 3),\n                        child: Row(\n                          children: [\n                            Expanded(child: Text(item.skill.label)),\n                            Text('${item.correct}/${item.total} • %${item.accuracyPercent}'),\n                          ],\n                        ),\n                      )),\n                ],
                 if (_result.isPerfect) const Text('Mükemmel sonuç!'),
                 Text('+$_xp XP • Toplam $_totalXp XP'),
                 const SizedBox(height: 20),
