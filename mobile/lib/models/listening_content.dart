@@ -160,7 +160,7 @@ class ListeningContentValidator {
       final safeAudioPath = audioAsset is String &&
           audioAsset.startsWith(expectedPrefix) &&
           !audioAsset.contains('..') &&
-          !audioAsset.contains('\\\\') &&
+          !audioAsset.contains(String.fromCharCode(92)) &&
           (audioAsset.endsWith('.mp3') ||
               audioAsset.endsWith('.m4a') ||
               audioAsset.endsWith('.wav'));
@@ -172,7 +172,7 @@ class ListeningContentValidator {
           !duration.isFinite ||
           duration <= 0 ||
           duration > 600 ||
-          duration != duration.roundToDouble()) {
+          duration != duration.toInt()) {
         issues.add('Exercise ${id ?? i} has invalid durationSeconds.');
       }
       final questions = raw['questions'];
