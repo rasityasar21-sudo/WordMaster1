@@ -192,6 +192,22 @@ void main() {
     );
   });
 
+  test('rejects nested, empty-name and uppercase audio asset paths', () {
+    for (final unsafePath in [
+      'assets/audio/en/a1/subfolder/voice.mp3',
+      'assets/audio/en/a1/.mp3',
+      'assets/audio/en/a1/VOICE.MP3',
+    ]) {
+      final pack = validPack();
+      (pack['exercises'][0] as Map<String, dynamic>)['audioAsset'] = unsafePath;
+      expect(
+        validator.audit(pack).issues,
+        contains('Exercise greetings-01 has an unsafe or unsupported audioAsset path.'),
+        reason: unsafePath,
+      );
+    }
+  });
+
   test('loads approved listening content only when bundled audio exists', () async {
     final pack = validPack();
     final packPath = 'assets/data/listening/en_tr_listening_a1.json';
