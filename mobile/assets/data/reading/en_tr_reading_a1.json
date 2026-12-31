@@ -1,0 +1,66 @@
+{
+  "contentId": "en-tr-reading-a1-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "A1",
+  "lessons": [
+    {
+      "id": "en-tr-reading-a1-daily-routine",
+      "title": "A Busy School Day",
+      "level": "A1",
+      "passage": "My name is Emma. I am a student. I get up at seven o’clock every morning. I have breakfast with my family, and then I walk to school. My first lesson starts at nine. At lunch, I eat with my friends. After school, I go home and do my homework. In the evening, I read a book or listen to music. I go to bed at ten o’clock.",
+      "questions": [
+        {
+          "prompt": "What time does Emma get up?",
+          "options": [
+            "At six o’clock",
+            "At seven o’clock",
+            "At eight o’clock"
+          ],
+          "correctIndex": 1,
+          "explanation": "The passage says Emma gets up at seven o’clock."
+        },
+        {
+          "prompt": "How does Emma go to school?",
+          "options": [
+            "By bus",
+            "By car",
+            "On foot"
+          ],
+          "correctIndex": 2,
+          "explanation": "She walks to school, so she goes on foot."
+        },
+        {
+          "prompt": "Who does Emma eat lunch with?",
+          "options": [
+            "Her friends",
+            "Her teachers",
+            "Her family"
+          ],
+          "correctIndex": 0,
+          "explanation": "She eats lunch with her friends."
+        },
+        {
+          "prompt": "What does Emma do after school?",
+          "options": [
+            "She plays tennis",
+            "She does her homework",
+            "She goes shopping"
+          ],
+          "correctIndex": 1,
+          "explanation": "After school, she goes home and does her homework."
+        },
+        {
+          "prompt": "What time does Emma go to bed?",
+          "options": [
+            "At nine",
+            "At ten",
+            "At eleven"
+          ],
+          "correctIndex": 1,
+          "explanation": "The final sentence says she goes to bed at ten o’clock."
+        }
+      ]
+    }
+  ]
+}
