@@ -123,6 +123,8 @@ class LearningSkillRecommendationPlanner {
     var speakingPractices = 0;
     var writingTasks = 0;
     var writingWords = 0;
+    int boundedCorrect(int correct, int attempts) =>
+        attempts <= 0 ? 0 : correct.clamp(0, attempts).toInt();
     for (final entry in dailyLearningStats.entries) {
       final parsedDate = DateTime.tryParse(entry.key);
       if (parsedDate == null) continue;
@@ -133,11 +135,11 @@ class LearningSkillRecommendationPlanner {
       vocabularyReviewed += day.vocabularyWordsReviewed;
       vocabularyKnown += day.vocabularyKnown;
       grammarAttempts += day.grammarQuestionsAnswered;
-      grammarCorrect += day.grammarCorrectAnswers.clamp(0, day.grammarQuestionsAnswered);
+      grammarCorrect += boundedCorrect(day.grammarCorrectAnswers, day.grammarQuestionsAnswered);
       readingAttempts += day.readingQuestionsAnswered;
-      readingCorrect += day.readingCorrectAnswers.clamp(0, day.readingQuestionsAnswered);
+      readingCorrect += boundedCorrect(day.readingCorrectAnswers, day.readingQuestionsAnswered);
       listeningAttempts += day.listeningQuestionsAnswered;
-      listeningCorrect += day.listeningCorrectAnswers.clamp(0, day.listeningQuestionsAnswered);
+      listeningCorrect += boundedCorrect(day.listeningCorrectAnswers, day.listeningQuestionsAnswered);
       speakingPrompts += day.speakingPromptsCompleted;
       speakingPractices += day.speakingPracticesCompleted;
       writingTasks += day.writingTasksCompleted;

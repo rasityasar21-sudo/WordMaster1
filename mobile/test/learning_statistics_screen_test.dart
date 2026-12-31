@@ -175,6 +175,48 @@ void main() {
     expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
   });
 
+  testWidgets('shows a balanced recent profile across all six modules', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(),
+      endDate: DateTime(2027, 1, 14),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(
+          summary: summary,
+          level: 'A2',
+          now: DateTime(2027, 1, 14),
+          dailyLearningStats: const {
+            '2027-01-14': DailyLearningStats(
+              vocabularyWordsReviewed: 12,
+              vocabularyKnown: 9,
+              grammarQuestionsAnswered: 8,
+              grammarCorrectAnswers: 6,
+              readingQuestionsAnswered: 5,
+              readingCorrectAnswers: 4,
+              listeningQuestionsAnswered: 6,
+              listeningCorrectAnswers: 3,
+              speakingPromptsCompleted: 4,
+              speakingPracticesCompleted: 1,
+              writingTasksCompleted: 2,
+              writingWordsWritten: 120,
+            ),
+          },
+        ),
+      ),
+    );
+
+    expect(find.text('Öğrenme profilin • Son 7 gün'), findsOneWidget);
+    await tester.ensureVisible(find.text('12 kelime tekrarlandı • 9 bilinen olarak işaretlendi'));
+    expect(find.text('12 kelime tekrarlandı • 9 bilinen olarak işaretlendi'), findsOneWidget);
+    expect(find.text('6/8 doğru • 75%'), findsOneWidget);
+    expect(find.text('4/5 doğru • 80%'), findsOneWidget);
+    expect(find.text('3/6 doğru • 50%'), findsOneWidget);
+    expect(find.text('1 çalışma • 4 konuşma istemi tamamlandı'), findsOneWidget);
+    expect(find.text('2 görev • 120 kelime yazıldı'), findsOneWidget);
+  });
+
   testWidgets('shows an honest empty state when no data exists', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),
