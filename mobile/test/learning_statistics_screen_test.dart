@@ -48,6 +48,11 @@ void main() {
               correct: 3,
             ),
           ],
+          grammarLastPracticedAt: const {
+            'present-perfect': DateTime(2026, 12, 30),
+            'passive-voice': DateTime(2026, 12, 29),
+          },
+          now: DateTime(2026, 12, 31),
         ),
       ),
     );
@@ -62,6 +67,9 @@ void main() {
     expect(find.text('present perfect'), findsOneWidget);
     expect(find.text('38%'), findsOneWidget);
     expect(find.text('70%'), findsOneWidget);
+    expect(find.text('Akıllı gramer tekrar planı'), findsOneWidget);
+    expect(find.text('2 konu tekrar zamanı geldi'), findsOneWidget);
+    expect(find.text('Tekrar zamanı geldi'), findsNWidgets(2));
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
     expect(find.textContaining('Perşembe • 31.12'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
