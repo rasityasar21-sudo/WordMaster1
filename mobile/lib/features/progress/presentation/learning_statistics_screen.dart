@@ -11,6 +11,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     this.grammarTopics = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
+    this.onOpenGrammarTopic,
   });
 
   final WeeklyLearningSummary summary;
@@ -18,6 +19,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final List<GrammarTopicPerformance> grammarTopics;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
+  final ValueChanged<String>? onOpenGrammarTopic;
 
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
@@ -260,6 +262,14 @@ class LearningStatisticsScreen extends StatelessWidget {
                                     : null,
                               ),
                             ),
+                            if (item.isDue && onOpenGrammarTopic != null)
+                              IconButton(
+                                tooltip: 'Konuyu çalış',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () =>
+                                    onOpenGrammarTopic!(item.topicId),
+                                icon: const Icon(Icons.play_circle_outline),
+                              ),
                           ],
                         ),
                       );
