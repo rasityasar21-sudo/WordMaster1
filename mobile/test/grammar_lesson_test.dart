@@ -256,6 +256,27 @@ void main() {
     }
   });
 
+  test('A2 prepositions lesson covers time and place contrasts', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
+    final lesson = lessons.singleWhere(
+      (item) => item.id == 'en-tr-a2-prepositions-time-place',
+    );
+
+    expect(lesson.questions, hasLength(12));
+    expect(lesson.examples, hasLength(10));
+    expect(lesson.explanation, contains('at 7 o'clock'));
+    expect(lesson.explanation, contains('on the table'));
+    expect(lesson.explanation, contains('in Bursa'));
+    expect(lesson.prerequisiteIds, contains('en-tr-a1-present-simple-v1'));
+    expect(lesson.reviewRequiredBeforePublication, isTrue);
+    expect(lesson.questions.map((question) => question.prompt).toSet(),
+        hasLength(lesson.questions.length));
+    for (final question in lesson.questions) {
+      expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+      expect(question.options.toSet(), hasLength(question.options.length));
+    }
+  });
+
   test('grammar catalogue can be filtered to the learner level', () async {
     final a1 = await const GrammarContentRepository().loadLessons(level: 'A1');
     final b2 = await const GrammarContentRepository().loadLessons(level: 'B2');
