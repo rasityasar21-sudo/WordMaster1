@@ -144,6 +144,8 @@ void main() {
     expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
     expect(find.text('Ana fikri anlama'), findsOneWidget);
     expect(find.text('6/8 toplam doğru yanıt'), findsOneWidget);
+    expect(find.text('Kişisel çalışma önerileri'), findsOneWidget);
+    expect(find.textContaining('Okumada çıkarım yapma'), findsOneWidget);
   });
 
   testWidgets('shows lifetime reading skill performance', (tester) async {

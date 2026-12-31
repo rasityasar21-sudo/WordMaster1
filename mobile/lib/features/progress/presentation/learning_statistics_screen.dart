@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../learning_engine.dart';
+import '../../../learning_recommendation_engine.dart';
 import '../../../progress_repository.dart';
 
 class LearningStatisticsScreen extends StatelessWidget {
@@ -49,6 +50,10 @@ class LearningStatisticsScreen extends StatelessWidget {
         .where((skill) => skill.topicId.trim().isNotEmpty && skill.attempts > 0 && skill.correct >= 0 && skill.correct <= skill.attempts)
         .toList()
       ..sort((a, b) => a.accuracy!.compareTo(b.accuracy!));
+    final skillRecommendations = LearningSkillRecommendationPlanner.build(
+      readingSkills: readingSkills,
+      listeningSkills: listeningSkills,
+    );
     final rankedReadingSkills = readingSkills
         .where((skill) =>
             skill.topicId.trim().isNotEmpty &&
@@ -186,6 +191,58 @@ class LearningStatisticsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 18),
+          Text(
+            'Kişisel çalışma önerileri',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (skillRecommendations.isEmpty)
+            const Card(
+              elevation: 0,
+              child: Padding(
+                padding: EdgeInsets.all(14),
+                child: Text(
+                  'Kişisel öneriler için her beceride en az 3 cevaplık veri gerekir. Okuma ve dinleme çalışmaların arttıkça sana uygun tekrar alanları burada belirecek.',
+                ),
+              ),
+            )
+          else
+            ...skillRecommendations.map((recommendation) => Card(
+                  elevation: 0,
+                  margin: const EdgeInsets.only(bottom: 8),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                recommendation.skillLabel,
+                                style: const TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            Text(
+                              '${(recommendation.accuracy * 100).round()}%',
+                              style: const TextStyle(fontWeight: FontWeight.w800),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(recommendation.guidance),
+                        const SizedBox(height: 6),
+                        Text(
+                          '${recommendation.moduleLabel} • ${recommendation.attempts} cevap',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                )),
           const SizedBox(height: 18),
           Text(
             'Okuma becerileri performansı',
