@@ -12,11 +12,33 @@ void main() {
   test('grammar repository loads the A1 Present Simple lesson', () async {
     final lessons = await const GrammarContentRepository().loadLessons();
 
-    expect(lessons, hasLength(1));
-    expect(lessons.single.id, 'en-tr-a1-present-simple-v1');
-    expect(lessons.single.questions, hasLength(4));
-    expect(lessons.single.status, 'prototype_draft');
-    expect(lessons.single.reviewRequiredBeforePublication, isTrue);
+    expect(lessons.length, greaterThanOrEqualTo(17));
+    final lesson = lessons.singleWhere(
+      (item) => item.id == 'en-tr-a1-present-simple-v1',
+    );
+    expect(lesson.questions, hasLength(4));
+    expect(lesson.status, 'prototype_draft');
+    expect(lesson.reviewRequiredBeforePublication, isTrue);
+    expect(
+      lessons.map((item) => item.id).toSet(),
+      hasLength(lessons.length),
+      reason: 'Grammar lesson IDs must be unique.',
+    );
+    expect(
+      lessons.any((item) => item.id == 'en-tr-c1-inversion'),
+      isTrue,
+    );
+    expect(
+      lessons.any((item) => item.id == 'en-tr-b2-reported-speech'),
+      isTrue,
+    );
+    for (final item in lessons) {
+      expect(item.questions, isNotEmpty, reason: item.id);
+      for (final question in item.questions) {
+        expect(question.options.length, greaterThanOrEqualTo(2));
+        expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+      }
+    }
   });
 
   testWidgets('learner can answer a grammar question and see feedback',
@@ -26,7 +48,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: GrammarLessonScreen(
-          lesson: lessons.single,
+          lesson: lessons.singleWhere((item) => item.id == 'en-tr-a1-present-simple-v1'),
           repository: InMemoryProgressRepository(),
         ),
       ),
