@@ -1456,6 +1456,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           summary: summary,
           level: widget.level,
           grammarTopics: progress.grammarTopicPerformance.values.toList(),
+          grammarLastPracticedAt: progress.grammarTopicLastPracticedAt,
         ),
       ),
     );
