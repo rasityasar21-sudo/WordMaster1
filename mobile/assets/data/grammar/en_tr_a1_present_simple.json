@@ -7,7 +7,12 @@
     "examples": [
       "I study English every day. — Her gün İngilizce çalışırım.",
       "She works at a school. — O bir okulda çalışır.",
-      "Do you like music? — Müzik sever misin?"
+      "Do you like music? — Müzik sever misin?",
+      "I usually walk to school. — Genellikle okula yürüyerek giderim.",
+      "He doesn't watch TV in the morning. — Sabahları televizyon izlemez.",
+      "Does your friend live nearby? — Arkadaşın yakında mı yaşıyor?",
+      "The shop opens at nine. — Dükkân dokuzda açılır.",
+      "We don't eat dinner late. — Akşam yemeğini geç yemeyiz."
     ],
     "questions": [
       {
@@ -53,6 +58,94 @@
         ],
         "correctIndex": 1,
         "explanation": "Genel bir bilimsel gerçek anlatılıyor. Water tekil kabul edildiği için boils kullanılır."
+      },
+      {
+        "prompt": "He ___ TV after dinner.",
+        "options": [
+          "watch",
+          "watching",
+          "watches",
+          "is watch"
+        ],
+        "correctIndex": 2,
+        "explanation": "He üçüncü tekil şahıstır. watch fiiline -es eklenir: watches."
+      },
+      {
+        "prompt": "I ___ get up early on weekends.",
+        "options": [
+          "doesn't",
+          "don't",
+          "am not",
+          "isn't"
+        ],
+        "correctIndex": 1,
+        "explanation": "I ile Present Simple olumsuz cümlede don't kullanılır."
+      },
+      {
+        "prompt": "___ your sister speak French?",
+        "options": [
+          "Do",
+          "Is",
+          "Does",
+          "Are"
+        ],
+        "correctIndex": 2,
+        "explanation": "Your sister üçüncü tekil şahıstır. Soru başında Does kullanılır; ana fiil yalın kalır."
+      },
+      {
+        "prompt": "The train ___ at 8:30 every morning.",
+        "options": [
+          "leave",
+          "leaves",
+          "leaving",
+          "is leave"
+        ],
+        "correctIndex": 1,
+        "explanation": "The train tekil özne olduğu için leave fiili leaves olur."
+      },
+      {
+        "prompt": "They usually ___ lunch at school.",
+        "options": [
+          "has",
+          "having",
+          "have",
+          "haves"
+        ],
+        "correctIndex": 2,
+        "explanation": "They ile Present Simple olumlu cümlede fiilin yalın hâli kullanılır: have."
+      },
+      {
+        "prompt": "My father ___ work on Sundays.",
+        "options": [
+          "don't",
+          "doesn't",
+          "isn't",
+          "aren't"
+        ],
+        "correctIndex": 1,
+        "explanation": "My father üçüncü tekil şahıstır. Olumsuz yardımcı fiil doesn't olur."
+      },
+      {
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "She don't like tea.",
+          "She doesn't likes tea.",
+          "She doesn't like tea.",
+          "She not like tea."
+        ],
+        "correctIndex": 2,
+        "explanation": "Doesn't yardımcı fiilinden sonra ana fiil yalın hâlde gelir: like."
+      },
+      {
+        "prompt": "How often ___ you visit your grandparents?",
+        "options": [
+          "does",
+          "are",
+          "do",
+          "is"
+        ],
+        "correctIndex": 2,
+        "explanation": "You öznesiyle Present Simple soru kalıbında do kullanılır."
       }
     ],
     "status": "prototype_draft",
