@@ -643,6 +643,104 @@ class GrammarTopicMastery {
   }
 
   int get priority => ((1 - effectiveAccuracy) * 100).round();
+
+  GrammarMasteryStage get stage {
+    if (lifetimeAttempts < 3) return GrammarMasteryStage.developing;
+    final recent = recentAccuracy;
+    if (lifetimeAttempts >= 10 &&
+        effectiveAccuracy >= 0.9 &&
+        recentAttempts >= 3 &&
+        recent != null &&
+        recent >= 0.85) {
+      return GrammarMasteryStage.mastered;
+    }
+    if (lifetimeAttempts >= 5 && effectiveAccuracy >= 0.75) {
+      return GrammarMasteryStage.secure;
+    }
+    return GrammarMasteryStage.developing;
+  }
+}
+
+enum GrammarMasteryStage {
+  developing,
+  secure,
+  mastered,
+}
+
+extension GrammarMasteryStageLabels on GrammarMasteryStage {
+  String get label => switch (this) {
+        GrammarMasteryStage.developing => 'Gelişiyor',
+        GrammarMasteryStage.secure => 'İyi öğrenildi',
+        GrammarMasteryStage.mastered => 'Ustalaşıldı',
+      };
+
+  String get nextAction => switch (this) {
+        GrammarMasteryStage.developing =>
+          'Kısa konu tekrarı yap ve farklı soru tipleri çöz.',
+        GrammarMasteryStage.secure =>
+          'Bilgiyi korumak için aralıklı tekrar yap.',
+        GrammarMasteryStage.mastered =>
+          'Şimdilik yeni konuya geç; ileride karma testle kontrol et.',
+      };
+}
+
+class GrammarMasteryRouteItem {
+  const GrammarMasteryRouteItem({
+    required this.topicId,
+    required this.stage,
+    required this.accuracy,
+    required this.attempts,
+    required this.action,
+  });
+
+  final String topicId;
+  final GrammarMasteryStage stage;
+  final double accuracy;
+  final int attempts;
+  final String action;
+}
+
+/// Creates a deterministic topic route from recorded evidence only.
+class GrammarMasteryRoutePlanner {
+  const GrammarMasteryRoutePlanner._();
+
+  static List<GrammarMasteryRouteItem> build({
+    required Iterable<GrammarTopicPerformance> topics,
+    required Iterable<GrammarTopicMastery> masteries,
+    int limit = 8,
+  }) {
+    if (limit <= 0) return const [];
+    final masteryById = {
+      for (final item in masteries) item.topicId: item,
+    };
+    final result = <GrammarMasteryRouteItem>[];
+    final seen = <String>{};
+    for (final topic in topics) {
+      final id = topic.topicId.trim();
+      if (id.isEmpty || !seen.add(id)) continue;
+      final mastery = masteryById[id];
+      final attempts = mastery?.lifetimeAttempts ?? topic.attempts;
+      final accuracy = mastery?.effectiveAccuracy ?? topic.accuracy ?? 0;
+      final stage = mastery?.stage ?? GrammarMasteryStage.developing;
+      result.add(GrammarMasteryRouteItem(
+        topicId: id,
+        stage: stage,
+        accuracy: accuracy.clamp(0.0, 1.0).toDouble(),
+        attempts: attempts < 0 ? 0 : attempts,
+        action: stage.nextAction,
+      ));
+    }
+    result.sort((a, b) {
+      final stageOrder = a.stage.index.compareTo(b.stage.index);
+      if (stageOrder != 0) return stageOrder;
+      final accuracyOrder = a.accuracy.compareTo(b.accuracy);
+      if (accuracyOrder != 0) return accuracyOrder;
+      final attemptOrder = a.attempts.compareTo(b.attempts);
+      if (attemptOrder != 0) return attemptOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(result.take(limit));
+  }
 }
 
 /// Builds transparent topic mastery signals from dated daily aggregates.
