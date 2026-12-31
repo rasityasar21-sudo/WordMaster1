@@ -89,6 +89,9 @@ void main() {
     expect(find.text('83%'), findsOneWidget);
     expect(find.text('Son 14 gün: 4/5 doğru • 80%'), findsOneWidget);
     expect(find.text('Son 14 gün: 9/10 doğru • 90%'), findsOneWidget);
+    expect(find.text('Ustalık aşaması: Gelişiyor'), findsOneWidget);
+    expect(find.text('Ustalık aşaması: İyi öğrenildi'), findsOneWidget);
+    expect(find.text('Kişisel gramer öğrenme rotan'), findsOneWidget);
     expect(find.text('Akıllı gramer tekrar planı'), findsOneWidget);
     expect(find.text('1 konu tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar zamanı geldi'), findsOneWidget);
