@@ -1,20 +1,134 @@
 {
- "contentId":"en-tr-reading-b2-pilot",
- "status":"prototype_draft",
- "reviewRequiredBeforePublication":true,
- "level":"B2",
- "lessons":[
-  {"id":"en-tr-reading-b2-design","title":"Designing Products for Longer Lives","level":"B2","passage":"Circular design asks manufacturers to consider how products can be repaired, upgraded, reused or recycled. This requires cooperation between engineers, suppliers and customers. Planning may cost more initially, but durable products can reduce material use. Recycling alone cannot solve excessive consumption; companies must also provide accessible repair services.","questions":[
-   {"prompt":"What is the central idea?","options":["Replacing products quickly","Keeping products useful for longer","Making production faster"],"correctIndex":1,"explanation":"Circular design extends product life."},
-   {"prompt":"Why is cooperation needed?","options":["Different groups contribute","Only customers recycle","Suppliers set prices"],"correctIndex":0,"explanation":"Different groups have different roles."},
-   {"prompt":"What may cost more initially?","options":["Planning","Disposal","Advertising"],"correctIndex":0,"explanation":"Planning may cost more initially."},
-   {"prompt":"What does recycling alone fail to address?","options":["Excessive consumption","Product colour","Transport"],"correctIndex":0,"explanation":"Consumption must also be addressed."},
-   {"prompt":"What else should companies provide?","options":["More packaging","Repair services","Shorter warranties"],"correctIndex":1,"explanation":"Repair services extend product life."}]},
-  {"id":"en-tr-reading-b2-remote-work","title":"The Changing Shape of Remote Work","level":"B2","passage":"Remote work can reduce commuting and offer flexibility, but its effects depend on communication and expectations. Informal learning and spontaneous problem-solving may become less common. Some companies use hybrid schedules, reserving office days for collaboration and remote days for focused work. Effective arrangements rely on clear goals rather than measuring commitment by online hours.","questions":[
-   {"prompt":"What is the passage mainly about?","options":["Conditions shaping effective remote work","Why offices should close","How to choose a laptop"],"correctIndex":0,"explanation":"It considers benefits and challenges."},
-   {"prompt":"What may become less common?","options":["Informal learning","Commuting","Written reports"],"correctIndex":0,"explanation":"Informal learning may decline."},
-   {"prompt":"Why use hybrid schedules?","options":["To match location to task","To avoid goals","To increase travel"],"correctIndex":0,"explanation":"Different tasks benefit from different settings."},
-   {"prompt":"How should commitment be assessed?","options":["Online hours","Clear goals","Desk location"],"correctIndex":1,"explanation":"The author favours goals over online presence."},
-   {"prompt":"What is key for success?","options":["Clear communication and expectations","No meetings","Constant online activity"],"correctIndex":0,"explanation":"Management practices matter."}]}
- ]
+  "contentId": "en-tr-reading-b2-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "B2",
+  "lessons": [
+    {
+      "id": "en-tr-reading-b2-design",
+      "title": "Designing Products for Longer Lives",
+      "level": "B2",
+      "passage": "Circular design asks manufacturers to consider how products can be repaired, upgraded, reused or recycled. This requires cooperation between engineers, suppliers and customers. Planning may cost more initially, but durable products can reduce material use. Recycling alone cannot solve excessive consumption; companies must also provide accessible repair services.",
+      "questions": [
+        {
+          "prompt": "What is the central idea?",
+          "options": [
+            "Replacing products quickly",
+            "Keeping products useful for longer",
+            "Making production faster"
+          ],
+          "correctIndex": 1,
+          "explanation": "Circular design extends product life.",
+          "skill": "mainIdea"
+        },
+        {
+          "prompt": "Why is cooperation needed?",
+          "options": [
+            "Different groups contribute",
+            "Only customers recycle",
+            "Suppliers set prices"
+          ],
+          "correctIndex": 0,
+          "explanation": "Different groups have different roles.",
+          "skill": "detail"
+        },
+        {
+          "prompt": "What may cost more initially?",
+          "options": [
+            "Planning",
+            "Disposal",
+            "Advertising"
+          ],
+          "correctIndex": 0,
+          "explanation": "Planning may cost more initially.",
+          "skill": "detail"
+        },
+        {
+          "prompt": "What does recycling alone fail to address?",
+          "options": [
+            "Excessive consumption",
+            "Product colour",
+            "Transport"
+          ],
+          "correctIndex": 0,
+          "explanation": "Consumption must also be addressed.",
+          "skill": "detail"
+        },
+        {
+          "prompt": "What else should companies provide?",
+          "options": [
+            "More packaging",
+            "Repair services",
+            "Shorter warranties"
+          ],
+          "correctIndex": 1,
+          "explanation": "Repair services extend product life.",
+          "skill": "detail"
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-b2-remote-work",
+      "title": "The Changing Shape of Remote Work",
+      "level": "B2",
+      "passage": "Remote work can reduce commuting and offer flexibility, but its effects depend on communication and expectations. Informal learning and spontaneous problem-solving may become less common. Some companies use hybrid schedules, reserving office days for collaboration and remote days for focused work. Effective arrangements rely on clear goals rather than measuring commitment by online hours.",
+      "questions": [
+        {
+          "prompt": "What is the passage mainly about?",
+          "options": [
+            "Conditions shaping effective remote work",
+            "Why offices should close",
+            "How to choose a laptop"
+          ],
+          "correctIndex": 0,
+          "explanation": "It considers benefits and challenges.",
+          "skill": "mainIdea"
+        },
+        {
+          "prompt": "What may become less common?",
+          "options": [
+            "Informal learning",
+            "Commuting",
+            "Written reports"
+          ],
+          "correctIndex": 0,
+          "explanation": "Informal learning may decline.",
+          "skill": "detail"
+        },
+        {
+          "prompt": "Why use hybrid schedules?",
+          "options": [
+            "To match location to task",
+            "To avoid goals",
+            "To increase travel"
+          ],
+          "correctIndex": 0,
+          "explanation": "Different tasks benefit from different settings.",
+          "skill": "detail"
+        },
+        {
+          "prompt": "How should commitment be assessed?",
+          "options": [
+            "Online hours",
+            "Clear goals",
+            "Desk location"
+          ],
+          "correctIndex": 1,
+          "explanation": "The author favours goals over online presence.",
+          "skill": "detail"
+        },
+        {
+          "prompt": "What is key for success?",
+          "options": [
+            "Clear communication and expectations",
+            "No meetings",
+            "Constant online activity"
+          ],
+          "correctIndex": 0,
+          "explanation": "Management practices matter.",
+          "skill": "detail"
+        }
+      ]
+    }
+  ]
 }

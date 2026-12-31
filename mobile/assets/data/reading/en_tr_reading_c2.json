@@ -18,7 +18,8 @@
             "Science and technology"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "What does self-validating imply?",
@@ -28,7 +29,8 @@
             "Based on experiments"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "vocabularyInContext"
         },
         {
           "prompt": "Why is rejecting inconvenient expertise criticised?",
@@ -38,7 +40,8 @@
             "It makes risks measurable"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "What role does evidence play?",
@@ -48,7 +51,8 @@
             "It replaces debate"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "What is the conclusion?",
@@ -58,7 +62,8 @@
             "Expertise and deliberation have distinct roles"
           ],
           "correctIndex": 2,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "mainIdea"
         }
       ]
     },
@@ -76,7 +81,8 @@
             "Regional and standard language"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "mainIdea"
         },
         {
           "prompt": "What dual role can conventions play?",
@@ -86,7 +92,8 @@
             "Remove authority"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "detail"
         },
         {
           "prompt": "What should be examined?",
@@ -96,7 +103,8 @@
             "How many letters it has"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "Does context make correctness meaningless?",
@@ -106,7 +114,8 @@
             "Only in speech"
           ],
           "correctIndex": 1,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "What is the approach?",
@@ -116,7 +125,8 @@
             "Humorous"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "mainIdea"
         }
       ]
     }

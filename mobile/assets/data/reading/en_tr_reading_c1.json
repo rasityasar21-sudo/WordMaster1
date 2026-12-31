@@ -18,7 +18,8 @@
             "It always reduces services"
           ],
           "correctIndex": 1,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "detail"
         },
         {
           "prompt": "What does a dashboard do?",
@@ -28,7 +29,8 @@
             "Guarantees equality"
           ],
           "correctIndex": 1,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "detail"
         },
         {
           "prompt": "What is the central challenge?",
@@ -38,7 +40,8 @@
             "Removing averages"
           ],
           "correctIndex": 1,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "mainIdea"
         },
         {
           "prompt": "What is the tone?",
@@ -48,7 +51,8 @@
             "Dismissive"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "authorPurposeAndTone"
         },
         {
           "prompt": "What does shorthand mean?",
@@ -58,7 +62,8 @@
             "A detailed record"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "vocabularyInContext"
         }
       ]
     },
@@ -76,7 +81,8 @@
             "They guarantee neutrality"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "detail"
         },
         {
           "prompt": "What warning is made?",
@@ -86,7 +92,8 @@
             "Models are easy to explain"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "Why might people struggle?",
@@ -96,7 +103,8 @@
             "They cannot use computers"
           ],
           "correctIndex": 0,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "inference"
         },
         {
           "prompt": "What does oversight include?",
@@ -106,7 +114,8 @@
             "Removing explanations"
           ],
           "correctIndex": 1,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "detail"
         },
         {
           "prompt": "What is the main position?",
@@ -116,7 +125,8 @@
             "Historical data should be ignored"
           ],
           "correctIndex": 1,
-          "explanation": "The correct answer is supported by the passage."
+          "explanation": "The correct answer is supported by the passage.",
+          "skill": "mainIdea"
         }
       ]
     }
