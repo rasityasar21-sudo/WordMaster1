@@ -220,6 +220,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         await widget.settingsRepository.save(
           UserLearningSettings(
             learningLanguageCode: _selectedCode!,
+            explanationLanguageCode: _explanationLanguageCode,
             contentLocale: language.locale,
             level: _selectedLevel!,
             dailyGoalMinutes: _dailyGoal,
@@ -239,6 +240,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         MaterialPageRoute<void>(
           builder: (_) => LearningHomeScreen(
             language: language,
+            explanationLanguageCode: _explanationLanguageCode,
             level: _selectedLevel!,
             dailyGoal: _dailyGoal,
             repository: widget.repository,
@@ -475,6 +477,7 @@ class LearningHomeScreen extends StatefulWidget {
   const LearningHomeScreen({
     super.key,
     required this.language,
+    this.explanationLanguageCode = 'tr',
     required this.level,
     required this.dailyGoal,
     required this.repository,
@@ -483,6 +486,7 @@ class LearningHomeScreen extends StatefulWidget {
   });
 
   final LearningLanguage language;
+  final String explanationLanguageCode;
   final String level;
   final int dailyGoal;
   final ProgressRepository repository;
@@ -573,7 +577,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     final contentRepository = const StudyContentRepository();
     final packs = await contentRepository.loadContentPacks(
       learningLanguage: widget.language.code,
-      explanationLanguage: 'tr',
+      explanationLanguage: widget.explanationLanguageCode,
       level: widget.level,
     );
     if (packs.isEmpty) {
