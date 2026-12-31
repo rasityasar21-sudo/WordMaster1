@@ -8,7 +8,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const repository = StudyContentRepository();
 
-  test('C2 pack loads 30 unique advanced entries with complete metadata', () async {
+  test('C2 pack loads 59 unique advanced entries with complete metadata', () async {
     final packs = await repository.loadContentPacks(
       learningLanguage: 'en',
       explanationLanguage: 'tr',
@@ -18,9 +18,9 @@ void main() {
     expect(packs.single.contentId, 'en-tr-c2-core-v1');
 
     final words = await repository.loadWordsForPack(packs.single);
-    expect(words, hasLength(30));
-    expect(words.map((word) => word.id).toSet(), hasLength(30));
-    expect(words.map((word) => word.word.toLowerCase()).toSet(), hasLength(30));
+    expect(words, hasLength(59));
+    expect(words.map((word) => word.id).toSet(), hasLength(59));
+    expect(words.map((word) => word.word.toLowerCase()).toSet(), hasLength(59));
     expect(words.every((word) =>
       word.cefrLevel == 'C2' &&
       word.ipa?.isNotEmpty == true &&
@@ -56,7 +56,7 @@ void main() {
     final pack = jsonDecode(source) as Map<String, dynamic>;
     final audit = repository.auditContentPack(pack);
 
-    expect(audit.wordCount, 30);
+    expect(audit.wordCount, 59);
     expect(audit.issues, hasLength(2));
     expect(audit.issues, contains('Content pack must have approved status.'));
     expect(
