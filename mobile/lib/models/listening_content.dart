@@ -269,21 +269,19 @@ class ListeningContentRepository {
     }
 
     final rawExercises = decoded['exercises'] as List;
-    final exercises = rawExercises.map((raw) {
+    final exercises = rawExercises.map((raw) async {
       final exercise = ListeningExercise.fromJson(
         Map<String, dynamic>.from(raw as Map),
       );
       try {
-        final audio = _bundle.load(exercise.audioAsset);
-        return audio.then((bytes) {
-          if (bytes.lengthInBytes == 0) {
-            throw FormatException('Audio asset is empty: ${exercise.audioAsset}');
-          }
-          return exercise;
-        });
+        final audio = await _bundle.load(exercise.audioAsset);
+        if (audio.lengthInBytes == 0) {
+          throw FormatException('Audio asset is empty: ${exercise.audioAsset}');
+        }
       } catch (_) {
-        throw FormatException('Audio asset is missing: ${exercise.audioAsset}');
+        throw FormatException('Audio asset is missing or empty: ${exercise.audioAsset}');
       }
+      return exercise;
     }).toList(growable: false);
 
     final loaded = await Future.wait(exercises);
