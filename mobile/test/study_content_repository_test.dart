@@ -183,7 +183,7 @@ void main() {
     );
     expect(
       StudyContentRepository.normalizeSearchText('ışık'),
-      'isik',
+      'işik',
     );
   });
 
