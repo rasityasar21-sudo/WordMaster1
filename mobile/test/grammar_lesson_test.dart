@@ -109,6 +109,22 @@ void main() {
     expect(() => lesson.prerequisiteIds.add('other'), throwsUnsupportedError);
   });
 
+  test('completed grammar lesson IDs are recovered from persisted activity keys', () {
+    final completed = GrammarCurriculumPlanner.completedLessonIdsFromActivityKeys([
+      'grammarLesson:en-tr-a1-present-simple-v1:2027-01-01',
+      'grammarLesson:en-tr-b1-wish:2027-01-02',
+      'vocabularySession:word-pack:2027-01-02',
+      'grammarLesson::2027-01-03',
+      'grammarLesson:en-tr-b1-wish:2027-01-04',
+    ]);
+
+    expect(completed, {
+      'en-tr-a1-present-simple-v1',
+      'en-tr-b1-wish',
+    });
+    expect(() => completed.add('other'), throwsUnsupportedError);
+  });
+
   test('grammar curriculum unlocks lessons only after all prerequisites', () async {
     final lessons = await const GrammarContentRepository().loadLessons();
     final wish = lessons.singleWhere((item) => item.id == 'en-tr-b1-wish');

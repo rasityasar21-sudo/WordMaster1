@@ -112,6 +112,21 @@ class GrammarCurriculumPlanner {
     required Set<String> completedLessonIds,
   }) => lesson.prerequisiteIds.every(completedLessonIds.contains);
 
+  /// Extracts lesson IDs from the persisted activity keys.
+  /// Keys are stored as grammarLesson:<lessonId>:<yyyy-mm-dd>.
+  static Set<String> completedLessonIdsFromActivityKeys(
+    Iterable<String> activityKeys,
+  ) {
+    final completed = <String>{};
+    for (final key in activityKeys) {
+      final parts = key.split(':');
+      if (parts.length < 3 || parts.first != 'grammarLesson') continue;
+      final lessonId = parts[1].trim();
+      if (lessonId.isNotEmpty) completed.add(lessonId);
+    }
+    return Set.unmodifiable(completed);
+  }
+
   static List<GrammarLesson> availableLessons({
     required Iterable<GrammarLesson> lessons,
     required Set<String> completedLessonIds,

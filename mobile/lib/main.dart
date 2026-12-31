@@ -895,6 +895,11 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Future<void> _openGrammarLesson() async {
     try {
       final lessons = await const GrammarContentRepository().loadLessons(level: widget.level);
+      final progress = await _activeRepository.load();
+      final completedLessonIds =
+          GrammarCurriculumPlanner.completedLessonIdsFromActivityKeys(
+        progress.completedActivityKeys,
+      );
       if (!mounted) return;
       if (lessons.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -933,16 +938,39 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                     separatorBuilder: (_, __) => const SizedBox(height: 8),
                     itemBuilder: (context, index) {
                       final lesson = lessons[index];
+                      final unlocked = GrammarCurriculumPlanner.isUnlocked(
+                        lesson: lesson,
+                        completedLessonIds: completedLessonIds,
+                      );
+                      final completed = completedLessonIds.contains(lesson.id);
+                      final prerequisiteTitles = lesson.prerequisiteIds
+                          .where((id) => !completedLessonIds.contains(id))
+                          .map((id) => lessons.where((item) => item.id == id).isNotEmpty
+                              ? lessons.firstWhere((item) => item.id == id).title
+                              : id)
+                          .toList(growable: false);
+                      final subtitle = completed
+                          ? 'Tamamlandı • ${lesson.questions.length} alıştırma'
+                          : unlocked
+                              ? '${lesson.questions.length} alıştırma • Açıklama ve örnekler'
+                              : 'Kilitli • Önce: ${prerequisiteTitles.join(', ')}';
                       return Card(
                         elevation: 0,
                         child: ListTile(
+                          enabled: unlocked,
                           leading: CircleAvatar(
                             child: Text(lesson.level),
                           ),
                           title: Text(lesson.title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text('${lesson.questions.length} alıştırma • Açıklama ve örnekler'),
-                          trailing: const Icon(Icons.chevron_right),
-                          onTap: () => Navigator.of(sheetContext).pop(lesson),
+                          subtitle: Text(subtitle),
+                          trailing: Icon(completed
+                              ? Icons.check_circle
+                              : unlocked
+                                  ? Icons.chevron_right
+                                  : Icons.lock_outline),
+                          onTap: unlocked
+                              ? () => Navigator.of(sheetContext).pop(lesson)
+                              : null,
                         ),
                       );
                     },
@@ -1755,6 +1783,11 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   Future<void> _openGrammarTopic(String topicId) async {
     try {
       final lessons = await const GrammarContentRepository().loadLessons(level: widget.level);
+      final progress = await _activeRepository.load();
+      final completedLessonIds =
+          GrammarCurriculumPlanner.completedLessonIdsFromActivityKeys(
+        progress.completedActivityKeys,
+      );
       if (!mounted) return;
       final matches = lessons.where((lesson) => lesson.id == topicId);
       if (matches.isEmpty) {
@@ -1762,6 +1795,15 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           const SnackBar(
             content: Text('Bu gramer konusu şu anda ders kataloğunda bulunamadı.'),
           ),
+        );
+        return;
+      }
+      if (!GrammarCurriculumPlanner.isUnlocked(
+        lesson: matches.first,
+        completedLessonIds: completedLessonIds,
+      )) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Bu konuya geçmeden önce ön koşul derslerini tamamla.')),
         );
         return;
       }
