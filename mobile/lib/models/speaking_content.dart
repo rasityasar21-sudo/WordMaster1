@@ -53,6 +53,9 @@ class SpeakingContentRepository {
     final assetPath = switch (level) {
       'A2' => 'assets/data/speaking/en_tr_speaking_a2.json',
       'B1' => 'assets/data/speaking/en_tr_speaking_b1.json',
+      'B2' => 'assets/data/speaking/en_tr_speaking_b2.json',
+      'C1' => 'assets/data/speaking/en_tr_speaking_c1.json',
+      'C2' => 'assets/data/speaking/en_tr_speaking_c2.json',
       _ => 'assets/data/speaking/en_tr_speaking_a1.json',
     };
     final source = await rootBundle.loadString(assetPath);

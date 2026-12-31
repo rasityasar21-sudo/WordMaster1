@@ -1,0 +1,48 @@
+{
+  "contentId": "en-tr-speaking-b2-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "B2",
+  "prompts": [
+    {
+      "id": "en-tr-speaking-b2-transport",
+      "title": "Rethinking Public Transport",
+      "level": "B2",
+      "instruction": "Evaluate how public transport could be improved in a growing city. Compare solutions and justify your priorities.",
+      "questions": [
+        "Which problems discourage people from using public transport?",
+        "Should cities prioritise lower fares, frequency or coverage?",
+        "How can accessibility be improved?",
+        "What role could technology play?",
+        "Which change would have the greatest long-term effect?"
+      ],
+      "usefulPhrases": [
+        "A key issue is ...",
+        "One trade-off is ...",
+        "This would benefit ...",
+        "Compared with ...",
+        "In the long term ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-b2-online-info",
+      "title": "Trusting Information Online",
+      "level": "B2",
+      "instruction": "Discuss how people can assess online information and explain the responsibilities of platforms and users.",
+      "questions": [
+        "What signs suggest a source is unreliable?",
+        "How can people check a claim before sharing it?",
+        "Should platforms be responsible for misleading content?",
+        "How can schools teach digital literacy?",
+        "Can too much caution create problems?"
+      ],
+      "usefulPhrases": [
+        "It is important to distinguish ...",
+        "A reliable source should ...",
+        "Responsibility should be shared ...",
+        "One way to verify this is ...",
+        "There is a risk that ..."
+      ]
+    }
+  ]
+}

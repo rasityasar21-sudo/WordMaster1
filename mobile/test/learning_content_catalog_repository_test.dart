@@ -53,6 +53,24 @@ void main() {
     expect(catalog['speaking']!.itemCount, 3);
   });
 
+  test('catalogue exposes B2 reading and speaking', () async {
+    final catalog = await repository.load(learningLanguage: 'en', explanationLanguage: 'tr', level: 'B2');
+    expect(catalog['reading']!.itemCount, 2);
+    expect(catalog['speaking']!.itemCount, 2);
+  });
+
+  test('catalogue exposes C1 reading and speaking', () async {
+    final catalog = await repository.load(learningLanguage: 'en', explanationLanguage: 'tr', level: 'C1');
+    expect(catalog['reading']!.itemCount, 2);
+    expect(catalog['speaking']!.itemCount, 2);
+  });
+
+  test('catalogue exposes C2 reading and speaking', () async {
+    final catalog = await repository.load(learningLanguage: 'en', explanationLanguage: 'tr', level: 'C2');
+    expect(catalog['reading']!.itemCount, 2);
+    expect(catalog['speaking']!.itemCount, 2);
+  });
+
   test('unknown language pair produces no falsely available modules', () async {
     final catalog = await repository.load(
       learningLanguage: 'de',

@@ -23,6 +23,24 @@ void main() {
     expect(prompts.every((prompt) => prompt.level == 'B1'), isTrue);
   });
 
+  test('loads B2 speaking pack', () async {
+    final prompts = await const SpeakingContentRepository().loadPrompts(level: 'B2');
+    expect(prompts, hasLength(2));
+    expect(prompts.every((prompt) => prompt.level == 'B2'), isTrue);
+  });
+
+  test('loads C1 speaking pack', () async {
+    final prompts = await const SpeakingContentRepository().loadPrompts(level: 'C1');
+    expect(prompts, hasLength(2));
+    expect(prompts.every((prompt) => prompt.level == 'C1'), isTrue);
+  });
+
+  test('loads C2 speaking pack', () async {
+    final prompts = await const SpeakingContentRepository().loadPrompts(level: 'C2');
+    expect(prompts, hasLength(2));
+    expect(prompts.every((prompt) => prompt.level == 'C2'), isTrue);
+  });
+
   test('filters speaking prompts by the requested CEFR level', () async {
     final a1 = await const SpeakingContentRepository().loadPrompts(level: 'A1');
     final b1 = await const SpeakingContentRepository().loadPrompts(level: 'B1');

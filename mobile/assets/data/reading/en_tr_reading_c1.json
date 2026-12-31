@@ -1,0 +1,124 @@
+{
+  "contentId": "en-tr-reading-c1-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "C1",
+  "lessons": [
+    {
+      "id": "en-tr-reading-c1-progress",
+      "title": "What Counts as Progress?",
+      "level": "C1",
+      "passage": "Economic growth is often treated as a shorthand for social progress. Yet a single indicator can conceal differences in health, security, environmental quality and opportunity. Average income may rise while some communities experience stagnant wages or declining services. A dashboard of measures does not remove political disagreement; it makes underlying choices more visible. The challenge is deciding whose experiences should shape the definition of improvement.",
+      "questions": [
+        {
+          "prompt": "What limitation of economic growth is emphasised?",
+          "options": [
+            "It is impossible to measure",
+            "It can hide unequal outcomes",
+            "It always reduces services"
+          ],
+          "correctIndex": 1,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What does a dashboard do?",
+          "options": [
+            "Eliminates disagreement",
+            "Makes priorities visible",
+            "Guarantees equality"
+          ],
+          "correctIndex": 1,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What is the central challenge?",
+          "options": [
+            "Collecting endless data",
+            "Choosing whose experiences inform progress",
+            "Removing averages"
+          ],
+          "correctIndex": 1,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What is the tone?",
+          "options": [
+            "Analytical and qualified",
+            "Celebratory",
+            "Dismissive"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What does shorthand mean?",
+          "options": [
+            "A simplified substitute",
+            "A legal document",
+            "A detailed record"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-c1-algorithms",
+      "title": "When Algorithms Make Decisions",
+      "level": "C1",
+      "passage": "Automated systems allocate resources, rank applications and identify patterns. Their apparent consistency attracts institutions processing large volumes of information. Nevertheless, consistency should not be confused with neutrality. Systems trained on historical records may reproduce exclusion, while complex models can make outcomes difficult to challenge. Meaningful oversight requires explaining a system's purpose, monitoring effects and providing human review.",
+      "questions": [
+        {
+          "prompt": "Why are automated systems attractive?",
+          "options": [
+            "They process large volumes consistently",
+            "They remove accountability",
+            "They guarantee neutrality"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What warning is made?",
+          "options": [
+            "Consistency does not guarantee neutrality",
+            "Historical records are always accurate",
+            "Models are easy to explain"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "Why might people struggle?",
+          "options": [
+            "They may not understand or challenge outcomes",
+            "They must train models",
+            "They cannot use computers"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What does oversight include?",
+          "options": [
+            "Only a technical audit",
+            "Purpose, monitoring and human review",
+            "Removing explanations"
+          ],
+          "correctIndex": 1,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What is the main position?",
+          "options": [
+            "Automation should never be used",
+            "Technical performance needs responsibility",
+            "Historical data should be ignored"
+          ],
+          "correctIndex": 1,
+          "explanation": "The correct answer is supported by the passage."
+        }
+      ]
+    }
+  ]
+}

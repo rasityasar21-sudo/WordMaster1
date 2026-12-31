@@ -1,0 +1,48 @@
+{
+  "contentId": "en-tr-speaking-c1-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "C1",
+  "prompts": [
+    {
+      "id": "en-tr-speaking-c1-assessment",
+      "title": "Rethinking Educational Assessment",
+      "level": "C1",
+      "instruction": "Critically evaluate whether traditional examinations provide a fair picture of student learning. Address counterarguments.",
+      "questions": [
+        "What abilities do examinations measure well?",
+        "Which forms of learning might they overlook?",
+        "Could project-based assessment introduce other biases?",
+        "How should feedback influence assessment?",
+        "What would a balanced system include?"
+      ],
+      "usefulPhrases": [
+        "A distinction needs to be made ...",
+        "This is persuasive insofar as ...",
+        "A counterargument is ...",
+        "The evidence would need to ...",
+        "A balanced approach would ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-c1-city",
+      "title": "Who Shapes the Future of Cities?",
+      "level": "C1",
+      "instruction": "Analyse competing interests in urban development and propose an inclusive decision-making framework.",
+      "questions": [
+        "Whose interests are prioritised in development?",
+        "How can residents be consulted meaningfully?",
+        "What tensions exist between housing and heritage?",
+        "How should conflicting evidence be handled?",
+        "What principles should guide an inclusive process?"
+      ],
+      "usefulPhrases": [
+        "The issue is more nuanced ...",
+        "A recurring tension concerns ...",
+        "Meaningful consultation requires ...",
+        "It would be short-sighted to ...",
+        "Ultimately ..."
+      ]
+    }
+  ]
+}

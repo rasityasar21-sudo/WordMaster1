@@ -1,0 +1,48 @@
+{
+  "contentId": "en-tr-speaking-c2-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "C2",
+  "prompts": [
+    {
+      "id": "en-tr-speaking-c2-ethics",
+      "title": "Ethics and Technological Innovation",
+      "level": "C2",
+      "instruction": "Construct a nuanced argument about governing emerging technologies when evidence is incomplete and consequences are unevenly distributed.",
+      "questions": [
+        "How should decision-makers weigh uncertain benefits and harms?",
+        "Who should bear responsibility for unpredictable impacts?",
+        "Can precaution discourage beneficial innovation?",
+        "How should affected communities participate?",
+        "What principles could make regulation adaptable?"
+      ],
+      "usefulPhrases": [
+        "The difficulty lies not merely in ...",
+        "A defensible framework would ...",
+        "It would be premature to assume ...",
+        "The distribution of risk ...",
+        "A proportionate response might ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-c2-discourse",
+      "title": "The Quality of Public Discourse",
+      "level": "C2",
+      "instruction": "Evaluate when disagreement can strengthen democratic decision-making rather than undermine it.",
+      "questions": [
+        "What distinguishes productive disagreement from polarisation?",
+        "How do institutions shape public debate?",
+        "Can neutrality conceal assumptions?",
+        "What responsibilities do participants have when evidence is disputed?",
+        "How can societies preserve disagreement and trust?"
+      ],
+      "usefulPhrases": [
+        "A useful distinction is ...",
+        "This should not be conflated with ...",
+        "The institutional context matters ...",
+        "One cannot reasonably infer ...",
+        "The aim should not be consensus at any cost ..."
+      ]
+    }
+  ]
+}

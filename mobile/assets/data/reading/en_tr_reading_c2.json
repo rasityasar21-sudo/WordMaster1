@@ -1,0 +1,124 @@
+{
+  "contentId": "en-tr-reading-c2-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "C2",
+  "lessons": [
+    {
+      "id": "en-tr-reading-c2-expertise",
+      "title": "The Limits of Expertise",
+      "level": "C2",
+      "passage": "Expertise is indispensable for technically complex problems, but its authority is neither unlimited nor self-validating. Specialists can clarify causal mechanisms and estimate uncertainty. They cannot determine by technical competence alone which risks a community should tolerate or how values should be reconciled. Dismissing expertise whenever conclusions are inconvenient confuses provisional knowledge with its absence. Evidence constrains responsible choices, while democratic deliberation determines legitimate trade-offs.",
+      "questions": [
+        {
+          "prompt": "What distinction structures the argument?",
+          "options": [
+            "Evidence-informed analysis and value-based choices",
+            "Experts and students",
+            "Science and technology"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What does self-validating imply?",
+          "options": [
+            "Automatically justified by status",
+            "Open to inspection",
+            "Based on experiments"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "Why is rejecting inconvenient expertise criticised?",
+          "options": [
+            "It confuses provisional knowledge with no knowledge",
+            "It encourages research",
+            "It makes risks measurable"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What role does evidence play?",
+          "options": [
+            "It constrains responsible choices",
+            "It determines every priority",
+            "It replaces debate"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What is the conclusion?",
+          "options": [
+            "Experts should govern alone",
+            "Public opinion overrides evidence",
+            "Expertise and deliberation have distinct roles"
+          ],
+          "correctIndex": 2,
+          "explanation": "The correct answer is supported by the passage."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-c2-language",
+      "title": "Language, Change and Identity",
+      "level": "C2",
+      "passage": "Arguments about linguistic change oscillate between two extremes: every innovation signals decline, or all usage is beyond criticism because language evolves. Neither position accounts for the social work performed by standards. Shared conventions facilitate communication, yet may privilege groups whose speech carries institutional authority. A productive account asks who establishes a norm, where it serves a purpose, and what follows when it is enforced. Correctness remains meaningful, but its criteria are contextual and open to scrutiny.",
+      "questions": [
+        {
+          "prompt": "Which extremes are rejected?",
+          "options": [
+            "Decline narratives and uncritical acceptance",
+            "Writing and speaking",
+            "Regional and standard language"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What dual role can conventions play?",
+          "options": [
+            "Aid communication but privilege groups",
+            "Prevent all change",
+            "Remove authority"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What should be examined?",
+          "options": [
+            "Who sets a norm, where and with what effects",
+            "How old a word is",
+            "How many letters it has"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "Does context make correctness meaningless?",
+          "options": [
+            "Yes",
+            "No, criteria become open to scrutiny",
+            "Only in speech"
+          ],
+          "correctIndex": 1,
+          "explanation": "The correct answer is supported by the passage."
+        },
+        {
+          "prompt": "What is the approach?",
+          "options": [
+            "Context-sensitive and critical",
+            "Nostalgic and absolute",
+            "Humorous"
+          ],
+          "correctIndex": 0,
+          "explanation": "The correct answer is supported by the passage."
+        }
+      ]
+    }
+  ]
+}
