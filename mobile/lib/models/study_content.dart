@@ -8,16 +8,20 @@ class LearningLanguage {
     required this.nativeName,
     required this.englishName,
     required this.textDirection,
-  });
+    String? locale,
+  }) : locale = locale ?? code;
 
   final String code;
+  final String locale;
   final String nativeName;
   final String englishName;
   final TextDirection textDirection;
 
   factory LearningLanguage.fromJson(Map<String, dynamic> json) {
+    final code = json['code'] as String;
     return LearningLanguage(
-      code: json['code'] as String,
+      code: code,
+      locale: json['locale'] as String? ?? code,
       nativeName: json['nativeName'] as String,
       englishName: json['englishName'] as String,
       textDirection: json['textDirection'] == 'rtl'
