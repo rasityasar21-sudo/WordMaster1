@@ -657,31 +657,31 @@
       }
     },
     {
-      "id": "en-c1-substantial",
-      "word": "substantial",
-      "meaning": "önemli ölçüde; kayda değer",
-      "example": "The revised method led to a substantial improvement in accuracy.",
-      "translation": "Revize edilen yöntem doğrulukta kayda değer bir iyileşme sağladı.",
+      "id": "en-c1-intrinsic",
+      "word": "intrinsic",
+      "meaning": "özünde bulunan; içsel; doğasından gelen",
+      "example": "Curiosity is an intrinsic part of scientific research.",
+      "translation": "Merak, bilimsel araştırmanın doğasında bulunan bir parçasıdır.",
       "partOfSpeech": "adjective",
-      "category": "descriptions",
+      "category": "education",
       "cefrLevel": "C1",
-      "ipa": "səbˈstænʃəl",
+      "ipa": "ɪnˈtrɪn.zɪk",
       "synonyms": [
-        "considerable",
-        "significant"
+        "inherent",
+        "innate"
       ],
       "antonyms": [
-        "minor",
-        "negligible"
+        "extrinsic",
+        "external"
       ],
       "collocations": [
-        "substantial evidence",
-        "substantial increase"
+        "intrinsic value",
+        "intrinsic motivation"
       ],
       "wordFamily": [
-        "substance"
+        "intrinsically"
       ],
-      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+      "usageNote": "Describes a quality or value that belongs naturally to something, rather than coming from an outside source."
     },
     {
       "id": "en-c1-undergo",
