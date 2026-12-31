@@ -2,6 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/features/listening/application/listening_audio_controller.dart';
 
 void main() {
+  test('offers accessible listening playback speeds', () {
+    expect(
+      ListeningAudioController.supportedPlaybackSpeeds,
+      equals([0.75, 1.0, 1.25]),
+    );
+  });
+
   group('ListeningAudioController audio path validation', () {
     test('accepts a bundled audio file for its matching CEFR level', () {
       expect(
