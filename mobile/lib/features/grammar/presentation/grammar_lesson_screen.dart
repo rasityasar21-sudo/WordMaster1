@@ -438,7 +438,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  '${_isCorrect ? 'Doğru!' : _question.type == GrammarExerciseType.multipleChoice ? 'Doğru cevap: ${_question.options[_question.correctIndex]}' : 'Beklenen cevap: ${_question.expectedAnswer}'}\\n${_question.explanation}',
+                  '${_isCorrect ? 'Doğru!' : _question.type == GrammarExerciseType.multipleChoice ? 'Doğru cevap: ${_question.options[_question.correctIndex]}' : 'Beklenen cevap: ${_question.expectedAnswer}'}\n${_question.explanation}',
                   style: const TextStyle(height: 1.4),
                 ),
               ),
