@@ -248,6 +248,24 @@ class LearnerProgress {
     return Map.unmodifiable(totals);
   }
 
+  /// Lifetime reading comprehension performance grouped by skill.
+  Map<String, GrammarTopicPerformance> get readingSkillPerformance {
+    final totals = <String, GrammarTopicPerformance>{};
+    for (final daily in dailyLearningStats.values) {
+      for (final entry in daily.readingSkillStats.entries) {
+        final id = entry.key.trim();
+        if (id.isEmpty) continue;
+        final previous = totals[id];
+        totals[id] = GrammarTopicPerformance(
+          topicId: id,
+          attempts: (previous?.attempts ?? 0) + entry.value.attempts,
+          correct: (previous?.correct ?? 0) + entry.value.correct,
+        );
+      }
+    }
+    return Map.unmodifiable(totals);
+  }
+
   /// Topic mastery combines lifetime and recent dated performance.
   List<GrammarTopicMastery> grammarTopicMasteryAt(
     DateTime now, {
