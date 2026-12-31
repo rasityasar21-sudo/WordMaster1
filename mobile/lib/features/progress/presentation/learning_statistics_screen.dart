@@ -129,6 +129,21 @@ class LearningStatisticsScreen extends StatelessWidget {
                         : '${(summary.grammarAccuracy * 100).round()}%',
                     icon: Icons.fact_check_outlined,
                   ),
+                  _MetricRow(
+                    label: 'Okuma dersleri',
+                    value: '${summary.readingLessonsCompleted}',
+                    icon: Icons.chrome_reader_mode_outlined,
+                  ),
+                  _MetricRow(
+                    label: 'Konuşma çalışmaları',
+                    value: '${summary.speakingPracticesCompleted}',
+                    icon: Icons.record_voice_over_outlined,
+                  ),
+                  _MetricRow(
+                    label: 'Dinleme dersleri',
+                    value: '${summary.listeningLessonsCompleted}',
+                    icon: Icons.headphones_outlined,
+                  ),
                 ],
               ),
             ),
@@ -440,7 +455,10 @@ class LearningStatisticsScreen extends StatelessWidget {
                     Text(
                       'Kelime: ${day.vocabularyWordsReviewed} tekrar • '
                       'Gramer: ${day.grammarCorrectAnswers}/'
-                      '${day.grammarQuestionsAnswered} doğru',
+                      '${day.grammarQuestionsAnswered} doğru\\n'
+                      'Okuma: ${day.readingLessonsCompleted} • '
+                      'Konuşma: ${day.speakingPracticesCompleted} • '
+                      'Dinleme: ${day.listeningLessonsCompleted}',
                       style: theme.textTheme.bodySmall,
                     ),
                   ],
