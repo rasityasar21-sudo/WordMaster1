@@ -15,6 +15,8 @@ void main() {
       instruction: 'Answer the questions aloud using simple sentences.',
       questions: ['What is your name?', 'Where are you from?'],
       usefulPhrases: ['My name is ...', 'I am from ...'],
+      sampleAnswer: 'Hello, my name is Alex.',
+      answerTips: ['Give a greeting.', 'Add a personal detail.'],
     ),
     SpeakingPrompt(
       id: 'a1-daily-routine',
