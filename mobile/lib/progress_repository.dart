@@ -103,7 +103,8 @@ class DailyLearningStats {
     final isGrammar = activity == LearningActivityType.grammarLesson ||
         activity == LearningActivityType.grammarMixedPractice;
     final isVocabulary = activity == LearningActivityType.vocabularyLesson ||
-        activity == LearningActivityType.vocabularyReview;
+        activity == LearningActivityType.vocabularyReview ||
+        activity == LearningActivityType.vocabularyMatchingPractice;
     final isReading = activity == LearningActivityType.readingLesson;
     final isSpeaking = activity == LearningActivityType.speakingPractice;
     final isListening = activity == LearningActivityType.listeningLesson;
