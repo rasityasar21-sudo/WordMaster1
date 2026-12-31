@@ -859,6 +859,10 @@ void main() {
       XpPolicy.pointsFor(LearningActivityType.collocationPractice),
       15,
     );
+    expect(
+      XpPolicy.pointsFor(LearningActivityType.wordFamilyPractice),
+      15,
+    );
   });
 
   test('recall rate remains separate from XP', () {
