@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+const _supportedSpeakingLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
+
 class SpeakingPrompt {
   const SpeakingPrompt({
     required this.id,
@@ -22,26 +24,39 @@ class SpeakingPrompt {
   factory SpeakingPrompt.fromJson(Map<String, dynamic> json) {
     final id = (json['id'] as String? ?? '').trim();
     final title = (json['title'] as String? ?? '').trim();
-    final level = (json['level'] as String? ?? '').trim();
+    final level = (json['level'] as String? ?? '').trim().toUpperCase();
     final instruction = (json['instruction'] as String? ?? '').trim();
-    final questions = json['questions'];
-    final phrases = json['usefulPhrases'];
+    final rawQuestions = json['questions'];
+    final rawPhrases = json['usefulPhrases'];
+
     if (id.isEmpty ||
         title.isEmpty ||
-        level.isEmpty ||
+        !_supportedSpeakingLevels.contains(level) ||
         instruction.isEmpty ||
-        questions is! List ||
-        questions.isEmpty ||
-        phrases is! List) {
+        rawQuestions is! List ||
+        rawQuestions.isEmpty ||
+        rawPhrases is! List) {
       throw FormatException('Invalid speaking prompt: $id');
     }
+
+    List<String> parseNonEmptyStrings(List<dynamic> values, String field) {
+      final parsed = <String>[];
+      for (final value in values) {
+        if (value is! String || value.trim().isEmpty) {
+          throw FormatException('Invalid $field in speaking prompt: $id');
+        }
+        parsed.add(value.trim());
+      }
+      return List.unmodifiable(parsed);
+    }
+
     return SpeakingPrompt(
       id: id,
       title: title,
       level: level,
       instruction: instruction,
-      questions: List.unmodifiable(questions.map((value) => value as String)),
-      usefulPhrases: List.unmodifiable(phrases.map((value) => value as String)),
+      questions: parseNonEmptyStrings(rawQuestions, 'questions'),
+      usefulPhrases: parseNonEmptyStrings(rawPhrases, 'usefulPhrases'),
     );
   }
 }
@@ -68,11 +83,27 @@ class SpeakingContentRepository {
     if (rawPrompts is! List) {
       throw const FormatException('Speaking prompts must be a list.');
     }
-    final prompts = rawPrompts.map(
-      (item) => SpeakingPrompt.fromJson(item as Map<String, dynamic>),
-    );
-    return List.unmodifiable(
-      prompts.where((prompt) => prompt.level == normalizedLevel),
-    );
+
+    final prompts = rawPrompts.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Speaking prompt must be an object.');
+      }
+      final prompt = SpeakingPrompt.fromJson(item);
+      if (prompt.level != normalizedLevel) {
+        throw FormatException(
+          'Speaking prompt ${prompt.id} has level ${prompt.level}; '
+          'expected $normalizedLevel.',
+        );
+      }
+      return prompt;
+    }).toList(growable: false);
+
+    final ids = <String>{};
+    for (final prompt in prompts) {
+      if (!ids.add(prompt.id)) {
+        throw FormatException('Duplicate speaking prompt id: ${prompt.id}');
+      }
+    }
+    return List.unmodifiable(prompts);
   }
 }
