@@ -63,13 +63,20 @@ class ListeningAudioController extends ChangeNotifier {
   }
 
   Future<void> load(String assetPath, {required String level}) async {
+    // Every request supersedes the previous one, including rejected paths.
+    // Otherwise an older in-flight load could mark itself ready after an
+    // invalid newer request has already been received.
+    final requestId = ++_loadRequestId;
     if (!isSafeBundledAudioPath(assetPath, level: level)) {
+      _isLoading = false;
+      _isLoaded = false;
+      _isPlaying = false;
+      _isCompleted = false;
       _errorMessage = 'Ses dosyası yolu geçersiz.';
       notifyListeners();
       return;
     }
 
-    final requestId = ++_loadRequestId;
     _isLoading = true;
     _isLoaded = false;
     _isPlaying = false;
