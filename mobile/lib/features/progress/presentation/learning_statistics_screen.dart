@@ -255,7 +255,6 @@ class LearningStatisticsScreen extends StatelessWidget {
               );
             }),
           const SizedBox(height: 18),
-          const SizedBox(height: 18),
           Text('Dinleme becerileri performansı', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           if (rankedListeningSkills.isEmpty)

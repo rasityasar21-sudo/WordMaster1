@@ -307,6 +307,8 @@ void main() {
     expect(session.submitAnswer(), isTrue);
     expect(session.correctAnswers, 1,
         reason: 'Retry answers must not inflate first-pass score.');
+    expect(session.skillResults.single.correct, 0,
+        reason: 'A retry must not change first-pass skill accuracy.');
     expect(session.advance(), isFalse);
     expect(session.isComplete, isTrue);
     expect(session.accuracyPercent, 50);
