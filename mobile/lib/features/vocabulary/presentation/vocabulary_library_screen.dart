@@ -131,6 +131,13 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   Widget _buildLearningSummary() {
     final analytics = _catalogueAnalytics;
     final recall = analytics.recallRate;
+    final masteryCounts = <WordMasteryLevel, int>{
+      for (final level in WordMasteryLevel.values) level: 0,
+    };
+    for (final state in _catalogueReviewStates) {
+      final level = WordMasteryAssessment.fromState(state).level;
+      masteryCounts[level] = masteryCounts[level]! + 1;
+    }
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 10, 16, 2),
       child: Padding(
@@ -162,6 +169,36 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                     label: 'Zorlanan anlam',
                     value: '${analytics.wordsNeedingPractice}',
                   ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'Ustalık dağılımı',
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 16,
+              runSpacing: 8,
+              children: [
+                _SummaryMetric(
+                  label: 'Öğrenildi',
+                  value: '${masteryCounts[WordMasteryLevel.mastered]}',
+                ),
+                _SummaryMetric(
+                  label: 'Tanıdık',
+                  value: '${masteryCounts[WordMasteryLevel.familiar]}',
+                ),
+                _SummaryMetric(
+                  label: 'Gelişiyor',
+                  value: '${masteryCounts[WordMasteryLevel.developing]}',
+                ),
+                _SummaryMetric(
+                  label: 'Pratik gerekli',
+                  value: '${masteryCounts[WordMasteryLevel.needsPractice]}',
                 ),
               ],
             ),
