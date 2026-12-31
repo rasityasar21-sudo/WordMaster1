@@ -662,6 +662,7 @@ class GrammarTopicMastery {
 }
 
 enum GrammarMasteryStage {
+  newlyLearned,
   developing,
   secure,
   mastered,
@@ -669,12 +670,15 @@ enum GrammarMasteryStage {
 
 extension GrammarMasteryStageLabels on GrammarMasteryStage {
   String get label => switch (this) {
+        GrammarMasteryStage.newlyLearned => 'Yeni öğrenildi',
         GrammarMasteryStage.developing => 'Gelişiyor',
         GrammarMasteryStage.secure => 'İyi öğrenildi',
         GrammarMasteryStage.mastered => 'Ustalaşıldı',
       };
 
   String get nextAction => switch (this) {
+        GrammarMasteryStage.newlyLearned =>
+          'Temel açıklamayı öğren ve ilk kısa alıştırmayı tamamla.',
         GrammarMasteryStage.developing =>
           'Kısa konu tekrarı yap ve farklı soru tipleri çöz.',
         GrammarMasteryStage.secure =>
@@ -721,7 +725,10 @@ class GrammarMasteryRoutePlanner {
       final mastery = masteryById[id];
       final attempts = mastery?.lifetimeAttempts ?? topic.attempts;
       final accuracy = mastery?.effectiveAccuracy ?? topic.accuracy ?? 0;
-      final stage = mastery?.stage ?? GrammarMasteryStage.developing;
+      final stage = mastery?.stage ??
+          (attempts <= 0
+              ? GrammarMasteryStage.newlyLearned
+              : GrammarMasteryStage.developing);
       result.add(GrammarMasteryRouteItem(
         topicId: id,
         stage: stage,
