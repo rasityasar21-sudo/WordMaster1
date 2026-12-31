@@ -272,6 +272,20 @@ class LearningStatisticsScreen extends StatelessWidget {
                                   item.action,
                                   style: theme.textTheme.bodySmall,
                                 ),
+                                if (onOpenGrammarTopic != null &&
+                                    item.stage != GrammarMasteryStage.mastered)
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextButton.icon(
+                                      onPressed: () =>
+                                          onOpenGrammarTopic!(item.topicId),
+                                      icon: const Icon(
+                                        Icons.play_arrow_rounded,
+                                        size: 18,
+                                      ),
+                                      label: const Text('Konuyu çalış'),
+                                    ),
+                                  ),
                               ],
                             ),
                           );
