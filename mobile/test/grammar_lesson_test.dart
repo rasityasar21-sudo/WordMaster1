@@ -308,6 +308,37 @@ void main() {
         contains('be + V3'));
   });
 
+  test('B2 and C1 advanced grammar lessons have complete practice coverage', () async {
+    final lessons = await const GrammarContentRepository().loadLessons();
+    const ids = [
+      'en-tr-b2-past-perfect',
+      'en-tr-b2-present-perfect-continuous',
+      'en-tr-b2-reported-speech',
+      'en-tr-b2-second-conditional',
+      'en-tr-b2-mixed-conditionals',
+      'en-tr-b2-modal-deduction',
+      'en-tr-c1-inversion',
+      'en-tr-c1-subjunctive',
+      'en-tr-c1-cleft-sentences',
+      'en-tr-c1-participle-clauses',
+    ];
+    for (final id in ids) {
+      final lesson = lessons.singleWhere((item) => item.id == id);
+      expect(lesson.questions, hasLength(10), reason: id);
+      expect(lesson.examples, hasLength(8), reason: id);
+      expect(lesson.questions.map((question) => question.prompt).toSet(),
+          hasLength(lesson.questions.length), reason: id);
+      expect(lesson.reviewRequiredBeforePublication, isTrue, reason: id);
+      for (final question in lesson.questions) {
+        expect(question.options.toSet(), hasLength(question.options.length),
+            reason: question.prompt);
+        expect(question.correctIndex,
+            inInclusiveRange(0, question.options.length - 1));
+        expect(question.explanation.trim(), isNotEmpty);
+      }
+    }
+  });
+
   test('A2 quantifiers lesson covers countable and uncountable usage', () async {
     final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
     final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-quantifiers');
