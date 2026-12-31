@@ -41,35 +41,35 @@
     },
     {
       "id": "en-b2-adapt",
-      "word": "adapt",
-      "meaning": "uyum sağlamak; uyarlamak",
-      "example": "Students must adapt to different learning methods.",
-      "translation": "Öğrenciler farklı öğrenme yöntemlerine uyum sağlamalıdır.",
+      "word": "allocate",
+      "meaning": "ayırmak; tahsis etmek",
+      "example": "The school allocated extra time for speaking practice.",
+      "translation": "Okul konuşma pratiği için ek zaman ayırdı.",
       "partOfSpeech": "verb",
       "category": "education",
       "verbForms": {
-        "thirdPersonSingular": "adapts",
-        "pastSimple": "adapted",
-        "pastParticiple": "adapted"
+        "thirdPersonSingular": "allocates",
+        "pastSimple": "allocated",
+        "pastParticiple": "allocated"
       },
       "cefrLevel": "B2",
-      "ipa": "əˈdæpt",
+      "ipa": "ˈæləkeɪt",
       "synonyms": [
-        "adjust",
-        "modify"
+        "assign",
+        "distribute"
       ],
       "antonyms": [
-        "preserve"
+        "withhold"
       ],
       "collocations": [
-        "adapt to change",
-        "adapt a method"
+        "allocate resources",
+        "allocate time"
       ],
       "wordFamily": [
-        "adaptation",
-        "adaptable"
+        "allocation",
+        "allocator"
       ],
-      "usageNote": "Use adapt to when describing becoming suitable for a new situation."
+      "usageNote": "Often used with resources, money, time, and responsibilities."
     },
     {
       "id": "en-b2-anticipate",
@@ -232,35 +232,35 @@
     },
     {
       "id": "en-b2-contribute",
-      "word": "contribute",
-      "meaning": "katkıda bulunmak",
-      "example": "Regular practice contributes to long-term improvement.",
-      "translation": "Düzenli pratik uzun vadeli gelişime katkıda bulunur.",
+      "word": "compensate",
+      "meaning": "telafi etmek; karşılığını ödemek",
+      "example": "Extra practice can compensate for a lack of experience.",
+      "translation": "Ek pratik deneyim eksikliğini telafi edebilir.",
       "partOfSpeech": "verb",
       "category": "education",
       "verbForms": {
-        "thirdPersonSingular": "contributes",
-        "pastSimple": "contributed",
-        "pastParticiple": "contributed"
+        "thirdPersonSingular": "compensates",
+        "pastSimple": "compensated",
+        "pastParticiple": "compensated"
       },
       "cefrLevel": "B2",
-      "ipa": "kənˈtrɪbjuːt",
+      "ipa": "ˈkɒmpenseɪt",
       "synonyms": [
-        "add",
-        "help"
+        "make up for",
+        "repay"
       ],
       "antonyms": [
-        "hinder"
+        "penalize"
       ],
       "collocations": [
-        "contribute to a project",
-        "contribute ideas"
+        "compensate for a loss",
+        "compensate employees"
       ],
       "wordFamily": [
-        "contribution",
-        "contributor"
+        "compensation",
+        "compensatory"
       ],
-      "usageNote": "Use contribute to, not contribute for, in this meaning."
+      "usageNote": "Use compensate for when identifying what is being made up for."
     },
     {
       "id": "en-b2-demonstrate",
@@ -550,34 +550,36 @@
     },
     {
       "id": "en-b2-maintain",
-      "word": "maintain",
-      "meaning": "sürdürmek; korumak",
-      "example": "It is important to maintain a regular study routine.",
-      "translation": "Düzenli bir çalışma rutinini sürdürmek önemlidir.",
+      "word": "distinguish",
+      "meaning": "ayırt etmek; farklılığını anlamak",
+      "example": "It is important to distinguish facts from opinions.",
+      "translation": "Gerçekleri fikirlerden ayırt etmek önemlidir.",
       "partOfSpeech": "verb",
       "category": "daily_actions",
       "verbForms": {
-        "thirdPersonSingular": "maintains",
-        "pastSimple": "maintained",
-        "pastParticiple": "maintained"
+        "thirdPersonSingular": "distinguishes",
+        "pastSimple": "distinguished",
+        "pastParticiple": "distinguished"
       },
       "cefrLevel": "B2",
-      "ipa": "meɪnˈteɪn",
+      "ipa": "dɪˈstɪŋɡwɪʃ",
       "synonyms": [
-        "preserve",
-        "sustain"
+        "differentiate",
+        "tell apart"
       ],
       "antonyms": [
-        "abandon"
+        "confuse"
       ],
       "collocations": [
-        "maintain contact",
-        "maintain standards"
+        "distinguish between",
+        "clearly distinguish"
       ],
       "wordFamily": [
-        "maintenance"
+        "distinction",
+        "distinct",
+        "distinctive"
       ],
-      "usageNote": "Can mean continue, keep in good condition, or state firmly."
+      "usageNote": "Use distinguish between A and B, or distinguish A from B."
     },
     {
       "id": "en-b2-pursue",
@@ -644,31 +646,37 @@
     },
     {
       "id": "en-b2-approach",
-      "word": "approach",
-      "meaning": "yaklaşım; yöntem",
-      "example": "A flexible approach can make learning more effective.",
-      "translation": "Esnek bir yaklaşım öğrenmeyi daha etkili hâle getirebilir.",
+      "word": "facilitate",
+      "meaning": "kolaylaştırmak; yardımcı olmak",
+      "example": "Visual examples facilitate the understanding of complex ideas.",
+      "translation": "Görsel örnekler karmaşık fikirlerin anlaşılmasını kolaylaştırır.",
       "partOfSpeech": "noun",
       "category": "education",
       "countability": "countable",
       "pluralForm": "approaches",
       "cefrLevel": "B2",
-      "ipa": "əˈprəʊtʃ",
+      "ipa": "fəˈsɪlɪteɪt",
       "synonyms": [
-        "method",
-        "way"
+        "ease",
+        "assist"
       ],
       "antonyms": [
-        "avoidance"
+        "hinder"
       ],
       "collocations": [
-        "a practical approach",
-        "take an approach"
+        "facilitate communication",
+        "facilitate learning"
       ],
       "wordFamily": [
-        "approach"
+        "facilitation",
+        "facilitator"
       ],
-      "usageNote": "Approach can be a noun or a verb."
+      "usageNote": "A formal verb commonly used in education, business, and research.",
+      "verbForms": {
+        "thirdPersonSingular": "facilitates",
+        "pastSimple": "facilitated",
+        "pastParticiple": "facilitated"
+      }
     },
     {
       "id": "en-b2-barrier",
@@ -1218,84 +1226,92 @@
     },
     {
       "id": "en-b2-effective",
-      "word": "effective",
-      "meaning": "etkili; sonuç veren",
-      "example": "Short, focused sessions can be an effective way to revise.",
-      "translation": "Kısa ve odaklı oturumlar tekrar yapmak için etkili bir yol olabilir.",
+      "word": "interpret",
+      "meaning": "yorumlamak; anlamlandırmak",
+      "example": "Different readers may interpret the same sentence in different ways.",
+      "translation": "Farklı okuyucular aynı cümleyi farklı şekillerde yorumlayabilir.",
       "partOfSpeech": "adjective",
       "category": "education",
       "cefrLevel": "B2",
-      "ipa": "ɪˈfektɪv",
+      "ipa": "ɪnˈtɜːprɪt",
       "synonyms": [
-        "successful",
-        "productive"
+        "explain",
+        "understand"
       ],
       "antonyms": [
-        "ineffective"
+        "misinterpret"
       ],
       "collocations": [
-        "effective method",
-        "highly effective"
+        "interpret results",
+        "interpret a statement"
       ],
       "wordFamily": [
-        "effect",
-        "effectiveness"
+        "interpretation",
+        "interpreter",
+        "interpretive"
       ],
-      "usageNote": "Effective describes something that produces the intended result."
+      "usageNote": "Can refer to explaining meaning or translating spoken language.",
+      "verbForms": {
+        "thirdPersonSingular": "interprets",
+        "pastSimple": "interpreted",
+        "pastParticiple": "interpreted"
+      }
     },
     {
       "id": "en-b2-essential",
-      "word": "essential",
-      "meaning": "gerekli; temel; vazgeçilmez",
-      "example": "A reliable dictionary is essential for advanced learners.",
-      "translation": "Güvenilir bir sözlük ileri seviye öğrenciler için gereklidir.",
-      "partOfSpeech": "adjective",
+      "word": "objective",
+      "meaning": "amaç; hedef",
+      "example": "The main objective is to improve communication skills.",
+      "translation": "Temel amaç iletişim becerilerini geliştirmektir.",
+      "partOfSpeech": "noun",
       "category": "education",
       "cefrLevel": "B2",
-      "ipa": "ɪˈsenʃəl",
+      "ipa": "əbˈdʒektɪv",
       "synonyms": [
-        "necessary",
-        "vital"
+        "goal",
+        "aim"
       ],
-      "antonyms": [
-        "optional"
-      ],
+      "antonyms": [],
       "collocations": [
-        "essential skill",
-        "essential information"
+        "main objective",
+        "achieve an objective"
       ],
       "wordFamily": [
-        "essence",
-        "essentially"
+        "object",
+        "objective",
+        "objectively"
       ],
-      "usageNote": "Essential for is a common pattern."
+      "usageNote": "As a noun, objective means a goal; as an adjective, it means unbiased.",
+      "countability": "countable",
+      "pluralForm": "objectives"
     },
     {
       "id": "en-b2-independent",
-      "word": "independent",
-      "meaning": "bağımsız; kendi başına",
-      "example": "Independent learners take responsibility for their progress.",
-      "translation": "Bağımsız öğrenenler kendi gelişimlerinin sorumluluğunu alır.",
+      "word": "substantial",
+      "meaning": "önemli ölçüde; kayda değer",
+      "example": "The revised course requires a substantial amount of practice.",
+      "translation": "Gözden geçirilmiş kurs kayda değer miktarda pratik gerektiriyor.",
       "partOfSpeech": "adjective",
-      "category": "education",
+      "category": "descriptions",
       "cefrLevel": "B2",
-      "ipa": "ˌɪndɪˈpendənt",
+      "ipa": "səbˈstænʃəl",
       "synonyms": [
-        "autonomous",
-        "self-reliant"
+        "considerable",
+        "significant"
       ],
       "antonyms": [
-        "dependent"
+        "minor",
+        "insignificant"
       ],
       "collocations": [
-        "independent study",
-        "independent decision"
+        "substantial amount",
+        "substantial evidence"
       ],
       "wordFamily": [
-        "independence",
-        "independently"
+        "substance",
+        "substantially"
       ],
-      "usageNote": "Use independent of to mean not influenced or controlled by."
+      "usageNote": "Substantial often describes a large amount, degree, or important change."
     },
     {
       "id": "en-b2-initial",
