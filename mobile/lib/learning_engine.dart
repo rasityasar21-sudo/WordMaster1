@@ -797,3 +797,49 @@ class LearnerLevel {
     );
   }
 }
+
+
+enum LexicalRelationType { synonym, antonym, wordFamily, collocation }
+
+class LexicalRelation {
+  const LexicalRelation({required this.term, required this.type});
+  final String term;
+  final LexicalRelationType type;
+}
+
+/// Builds a stable, de-duplicated relationship map for a vocabulary entry.
+/// The result is a learning aid, not a claim that related terms are
+/// interchangeable in every context.
+class WordRelationshipEngine {
+  const WordRelationshipEngine._();
+
+  static List<LexicalRelation> build({
+    Iterable<String> synonyms = const [],
+    Iterable<String> antonyms = const [],
+    Iterable<String> wordFamily = const [],
+    Iterable<String> collocations = const [],
+    int limit = 24,
+  }) {
+    if (limit <= 0) return const [];
+    final result = <LexicalRelation>[];
+    final seen = <String>{};
+
+    void add(Iterable<String> terms, LexicalRelationType type) {
+      for (final raw in terms) {
+        final term = raw.trim();
+        if (term.isEmpty) continue;
+        final key = term.toLowerCase().replaceAll(RegExp(r'\\s+'), ' ');
+        if (seen.add(key)) {
+          result.add(LexicalRelation(term: term, type: type));
+          if (result.length >= limit) return;
+        }
+      }
+    }
+
+    add(synonyms, LexicalRelationType.synonym);
+    if (result.length < limit) add(antonyms, LexicalRelationType.antonym);
+    if (result.length < limit) add(wordFamily, LexicalRelationType.wordFamily);
+    if (result.length < limit) add(collocations, LexicalRelationType.collocation);
+    return List.unmodifiable(result.take(limit));
+  }
+}
