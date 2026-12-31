@@ -447,6 +447,69 @@ void main() {
     ), isEmpty);
   });
 
+  testWidgets('mixed practice retries wrong answers without inflating the original score', (tester) async {
+    const wrongFirst = GrammarQuestion(
+      prompt: 'Retry this question?',
+      options: ['right', 'wrong'],
+      correctIndex: 0,
+      explanation: 'The first option is correct.',
+    );
+    const correctSecond = GrammarQuestion(
+      prompt: 'Second question?',
+      options: ['yes', 'no'],
+      correctIndex: 0,
+      explanation: 'Yes.',
+    );
+    const items = [
+      GrammarPracticeItem(
+        lessonId: 'retry-topic',
+        lessonTitle: 'Retry topic',
+        level: 'A1',
+        question: wrongFirst,
+      ),
+      GrammarPracticeItem(
+        lessonId: 'retry-topic',
+        lessonTitle: 'Retry topic',
+        level: 'A1',
+        question: correctSecond,
+      ),
+    ];
+    final repository = InMemoryProgressRepository();
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarMixedPracticeScreen(
+        level: 'A1',
+        items: items,
+        repository: repository,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('wrong'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sonraki soru'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('yes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yanlışları tekrar et'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('HATA TEKRARI • İlk turda yanlış cevaplanan sorular'), findsOneWidget);
+    expect(find.text('Retry this question?'), findsOneWidget);
+    await tester.tap(find.text('right'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sonucu kaydet ve bitir'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('50%'), findsOneWidget);
+    expect(find.text(' 1 / 2 doğru cevap'), findsOneWidget);
+    final progress = await repository.load();
+    final stats = progress.statsFor(DateTime.now());
+    expect(stats.grammarQuestionsAnswered, 2);
+    expect(stats.grammarCorrectAnswers, 1);
+    expect(stats.grammarTopicStats['retry-topic']?.attempts, 2);
+    expect(stats.grammarTopicStats['retry-topic']?.correct, 1);
+  });
+
   testWidgets('mixed grammar practice shows feedback and final score', (tester) async {
     const question = GrammarQuestion(
       prompt: 'Choose the correct answer.',
