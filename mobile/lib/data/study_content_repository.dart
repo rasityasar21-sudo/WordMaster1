@@ -42,6 +42,26 @@ class VocabularyEnrichmentCoverage {
       ? 0
       : (ipa + senses + synonyms + antonyms + collocations +
           wordFamily + usageNotes) / (totalWords * 7);
+
+  /// Editorial target for broad metadata coverage. Falling short is advisory,
+  /// not a publication blocker: some words do not naturally have every field.
+  static const double enrichmentTargetRate = 0.8;
+
+  Map<String, double> get dimensionRates => Map.unmodifiable({
+        'IPA': ipaRate,
+        'multiple senses': sensesRate,
+        'synonyms': synonymsRate,
+        'antonyms': antonymsRate,
+        'collocations': collocationsRate,
+        'word family': wordFamilyRate,
+        'usage notes': usageNotesRate,
+      });
+
+  List<String> get dimensionsBelowTarget => List.unmodifiable(
+        dimensionRates.entries
+            .where((entry) => entry.value < enrichmentTargetRate)
+            .map((entry) => entry.key),
+      );
 }
 
 class StudyContentAudit {
