@@ -77,6 +77,16 @@ void main() {
     expect(parsed.speakers.first.voiceId, 'en_gb_warm_01');
   });
 
+  test('keeps legacy exercises compatible with default voice settings', () {
+    final exercise = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+
+    expect(exercise.accent, 'en-US');
+    expect(exercise.speechRate, 'normal');
+    expect(exercise.speakers, isEmpty);
+  });
+
   test('rejects unsupported voice settings and duplicate speaker ids', () {
     final pack = validPack();
     final exercise = pack['exercises'][0] as Map<String, dynamic>;
