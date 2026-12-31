@@ -74,6 +74,22 @@ class ListeningAudioController extends ChangeNotifier {
       _isCompleted = false;
       _errorMessage = 'Ses dosyası yolu geçersiz.';
       notifyListeners();
+
+      // Stop any previously loaded exercise as part of the same serialized
+      // queue. An invalid replacement must never leave old audio playing.
+      final stopOperation = _loadQueue.then((_) async {
+        if (_disposed || requestId != _loadRequestId) return;
+        await _player.stop();
+      });
+      _loadQueue = stopOperation.then<void>(
+        (_) {},
+        onError: (Object _) {},
+      );
+      try {
+        await stopOperation;
+      } catch (_) {
+        // The invalid-path error remains the most useful message to display.
+      }
       return;
     }
 
