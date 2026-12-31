@@ -667,6 +667,7 @@ class GrammarTopicMasteryPlanner {
       final parsed = DateTime.tryParse(dayEntry.key);
       if (parsed == null) continue;
       final day = DateTime(parsed.year, parsed.month, parsed.day);
+      if (day.isAfter(today)) continue;
       for (final topicEntry in dayEntry.value.entries) {
         final id = topicEntry.key.trim();
         final value = topicEntry.value;
