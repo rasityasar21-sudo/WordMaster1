@@ -46,7 +46,7 @@ void main() {
   test('grammar repository loads the A1 Present Simple lesson', () async {
     final lessons = await const GrammarContentRepository().loadLessons();
 
-    expect(lessons.length, greaterThanOrEqualTo(17));
+    expect(lessons.length, greaterThanOrEqualTo(21));
     final lesson = lessons.singleWhere(
       (item) => item.id == 'en-tr-a1-present-simple-v1',
     );
@@ -65,6 +65,15 @@ void main() {
     expect(
       lessons.any((item) => item.id == 'en-tr-b2-reported-speech'),
       isTrue,
+    );
+    expect(
+      lessons.map((item) => item.id).toSet(),
+      containsAll([
+        'en-tr-a2-used-to',
+        'en-tr-b1-wish',
+        'en-tr-b1-in-case',
+        'en-tr-b1-unless-even-if-as-long-as',
+      ]),
     );
     for (final item in lessons) {
       expect(item.questions, isNotEmpty, reason: item.id);
