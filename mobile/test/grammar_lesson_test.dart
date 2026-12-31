@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/data/grammar_content_repository.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_lesson_screen.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_curriculum_screen.dart';
+import 'package:wordmaster/features/grammar/presentation/grammar_mixed_practice_screen.dart';
 import 'package:wordmaster/models/grammar_lesson.dart';
 import 'package:wordmaster/progress_repository.dart';
 
@@ -162,6 +163,7 @@ void main() {
         lessons: const [first, second],
         allLessons: const [first, second],
         completedLessonIds: const {},
+        onStartMixedPractice: () {},
         onOpenLesson: (lesson) async => {'curriculum-first'},
       ),
     ));
@@ -398,4 +400,35 @@ void main() {
       limit: 0,
     ), isEmpty);
   });
+
+  testWidgets('mixed grammar practice shows feedback and final score', (tester) async {
+    const question = GrammarQuestion(
+      prompt: 'Choose the correct answer.',
+      options: ['correct', 'wrong'],
+      correctIndex: 0,
+      explanation: 'The first option is correct.',
+    );
+    const item = GrammarPracticeItem(
+      lessonId: 'mixed-test',
+      lessonTitle: 'Present Simple',
+      level: 'A1',
+      question: question,
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarMixedPracticeScreen(level: 'A1', items: const [item]),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('correct'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('The first option is correct.'), findsOneWidget);
+    await tester.tap(find.text('Sonucu gör'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text(' 1 / 1 doğru cevap'), findsOneWidget);
+    expect(find.textContaining('XP veya ders tamamlama'), findsOneWidget);
+  });
+
 }
