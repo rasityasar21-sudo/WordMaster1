@@ -59,6 +59,26 @@ class ListeningQuestion {
   }
 }
 
+class ListeningVoiceProfile {
+  const ListeningVoiceProfile({
+    required this.id,
+    required this.label,
+    required this.voiceId,
+  });
+
+  final String id;
+  final String label;
+  final String voiceId;
+
+  factory ListeningVoiceProfile.fromJson(Map<String, dynamic> json) {
+    return ListeningVoiceProfile(
+      id: json['id'] as String,
+      label: json['label'] as String,
+      voiceId: json['voiceId'] as String,
+    );
+  }
+}
+
 class ListeningExercise {
   const ListeningExercise({
     required this.id,
@@ -173,6 +193,42 @@ class ListeningContentValidator {
           duration > 600 ||
           duration != duration.toInt()) {
         issues.add('Exercise ${id ?? i} has invalid durationSeconds.');
+      }
+      final voice = raw['voice'];
+      if (voice != null) {
+        if (voice is! Map) {
+          issues.add('Exercise ${id ?? i} voice metadata must be an object.');
+        } else {
+          final accent = voice['accent'];
+          if (accent != null && !const {'en-US', 'en-GB', 'en-INTL'}.contains(accent)) {
+            issues.add('Exercise ${id ?? i} has an unsupported voice accent.');
+          }
+          final speechRate = voice['speechRate'];
+          if (speechRate != null && !const {'slow', 'normal', 'fast'}.contains(speechRate)) {
+            issues.add('Exercise ${id ?? i} has an unsupported speech rate.');
+          }
+          final speakers = voice['speakers'];
+          if (speakers != null && speakers is! List) {
+            issues.add('Exercise ${id ?? i} voice speakers must be a list.');
+          } else if (speakers is List) {
+            final speakerIds = <String>{};
+            for (final speaker in speakers) {
+              if (speaker is! Map ||
+                  speaker['id'] is! String ||
+                  (speaker['id'] as String).trim().isEmpty ||
+                  speaker['label'] is! String ||
+                  (speaker['label'] as String).trim().isEmpty ||
+                  speaker['voiceId'] is! String ||
+                  (speaker['voiceId'] as String).trim().isEmpty) {
+                issues.add('Exercise ${id ?? i} has an incomplete voice speaker profile.');
+                continue;
+              }
+              if (!speakerIds.add((speaker['id'] as String).trim())) {
+                issues.add('Exercise ${id ?? i} has duplicate speaker ids.');
+              }
+            }
+          }
+        }
       }
       final questions = raw['questions'];
       if (questions is! List || questions.isEmpty) {
