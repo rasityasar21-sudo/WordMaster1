@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../models/grammar_lesson.dart';
 
 /// A level-scoped curriculum overview with prerequisite-aware lesson states.
-class GrammarCurriculumScreen extends StatelessWidget {
+class GrammarCurriculumScreen extends StatefulWidget {
   const GrammarCurriculumScreen({
     super.key,
     required this.level,
@@ -17,10 +17,33 @@ class GrammarCurriculumScreen extends StatelessWidget {
   final List<GrammarLesson> lessons;
   final List<GrammarLesson> allLessons;
   final Set<String> completedLessonIds;
-  final ValueChanged<GrammarLesson> onOpenLesson;
+  final Future<Set<String>> Function(GrammarLesson lesson) onOpenLesson;
+
+  @override
+  State<GrammarCurriculumScreen> createState() => _GrammarCurriculumScreenState();
+}
+
+class _GrammarCurriculumScreenState extends State<GrammarCurriculumScreen> {
+  late Set<String> _completedLessonIds;
+
+  @override
+  void initState() {
+    super.initState();
+    _completedLessonIds = Set.of(widget.completedLessonIds);
+  }
+
+  Future<void> _openLesson(GrammarLesson lesson) async {
+    final updated = await widget.onOpenLesson(lesson);
+    if (!mounted) return;
+    setState(() => _completedLessonIds = Set.of(updated));
+  }
 
   @override
   Widget build(BuildContext context) {
+    final level = widget.level;
+    final lessons = widget.lessons;
+    final allLessons = widget.allLessons;
+    final completedLessonIds = _completedLessonIds;
     final completed = lessons
         .where((lesson) => completedLessonIds.contains(lesson.id))
         .length;
@@ -93,7 +116,7 @@ class GrammarCurriculumScreen extends StatelessWidget {
                     Text('${nextLesson.questions.length} alıştırma • Açıklama ve örnekler'),
                     const SizedBox(height: 10),
                     FilledButton.icon(
-                      onPressed: () => onOpenLesson(nextLesson),
+                      onPressed: () => _openLesson(nextLesson),
                       icon: const Icon(Icons.play_arrow_rounded),
                       label: const Text('Derse başla'),
                     ),
@@ -157,7 +180,7 @@ class GrammarCurriculumScreen extends StatelessWidget {
                       : isUnlocked
                           ? Icons.chevron_right
                           : Icons.lock_outline),
-                  onTap: isUnlocked ? () => onOpenLesson(lesson) : null,
+                  onTap: isUnlocked ? () => _openLesson(lesson) : null,
                 ),
               ),
             );

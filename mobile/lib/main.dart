@@ -927,6 +927,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               );
+              final latestProgress = await _activeRepository.load();
+              return GrammarCurriculumPlanner.completedLessonIdsFromActivityKeys(
+                latestProgress.completedActivityKeys,
+              );
             },
           ),
         ),
