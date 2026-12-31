@@ -150,10 +150,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Ustalık dağılımı'), findsOneWidget);
-    expect(find.text('Öğrenildi'), findsOneWidget);
+    expect(find.text('Öğrenildi'), findsNWidgets(2));
     expect(find.text('Pratik gerekli'), findsOneWidget);
-    expect(find.text('Tanıdık'), findsOneWidget);
-    expect(find.text('Gelişiyor'), findsOneWidget);
+    expect(find.text('Tanıdık'), findsNWidgets(2));
+    expect(find.text('Gelişiyor'), findsNWidgets(2));
   });
 
   testWidgets('learner can filter by mastery level', (tester) async {
@@ -185,7 +185,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Öğrenildi'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Öğrenildi'));
     await tester.pumpAndSettle();
     expect(find.text('apple'), findsOneWidget);
     expect(find.text('house'), findsNothing);
@@ -193,7 +193,7 @@ void main() {
 
     await tester.tap(find.text('Filtreleri temizle'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ek pratik gerekli'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Ek pratik gerekli'));
     await tester.pumpAndSettle();
     expect(find.text('house'), findsOneWidget);
     expect(find.text('apple'), findsNothing);
