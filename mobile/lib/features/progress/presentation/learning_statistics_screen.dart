@@ -10,14 +10,14 @@ class LearningStatisticsScreen extends StatelessWidget {
     required this.level,
     this.grammarTopics = const [],
     this.grammarLastPracticedAt = const {},
-    DateTime? now,
-  }) : now = now ?? DateTime.now();
+    this.now,
+  });
 
   final WeeklyLearningSummary summary;
   final String level;
   final List<GrammarTopicPerformance> grammarTopics;
   final Map<String, DateTime> grammarLastPracticedAt;
-  final DateTime now;
+  final DateTime? now;
 
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
@@ -40,7 +40,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     final grammarSchedule = GrammarTopicSchedulePlanner.build(
       topics: grammarTopics,
       lastPracticedAt: grammarLastPracticedAt,
-      now: now,
+      now: now ?? DateTime.now(),
       minimumAttempts: 3,
       limit: 8,
     );
