@@ -84,7 +84,7 @@ class ListeningAudioController extends ChangeNotifier {
     }
     if (_isCompleted) await _player.seek(Duration.zero);
     _playCount++;
-    unawaited(_player.play());
+    unawaited(_startPlayback());
   }
 
   Future<void> replay() async {
@@ -92,7 +92,18 @@ class ListeningAudioController extends ChangeNotifier {
     if (_playCount > 0) _replayCount++;
     await _player.seek(Duration.zero);
     _playCount++;
-    unawaited(_player.play());
+    unawaited(_startPlayback());
+  }
+
+
+  Future<void> _startPlayback() async {
+    try {
+      await _player.play();
+    } catch (_) {
+      _isPlaying = false;
+      _errorMessage = 'Ses oynatılamadı. Tekrar deneyebilirsin.';
+      notifyListeners();
+    }
   }
 
   Future<void> seek(Duration target) async {
