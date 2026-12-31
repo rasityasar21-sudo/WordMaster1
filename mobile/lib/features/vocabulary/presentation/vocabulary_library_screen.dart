@@ -8,6 +8,7 @@ import '../../../learning_engine.dart';
 import '../../learning/presentation/vocabulary_session_screen.dart';
 import 'contextual_vocabulary_practice_screen.dart';
 import 'collocation_practice_screen.dart';
+import 'vocabulary_map_screen.dart';
 
 /// Searchable catalogue for the vocabulary content currently bundled in the app.
 class VocabularyLibraryScreen extends StatefulWidget {
@@ -95,6 +96,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
           repository: widget.repository,
           activityId: 'collocation_${DateTime.now().microsecondsSinceEpoch}',
         ),
+      ),
+    );
+  }
+
+
+  Future<void> _openVocabularyMap(List<StudyWord> words) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularyMapScreen(words: words),
       ),
     );
   }
@@ -666,6 +676,11 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             tooltip: 'Bağlam alıştırması',
             onPressed: results.isEmpty ? null : () => _startContextPractice(results),
             icon: const Icon(Icons.quiz_outlined),
+          ),
+          IconButton(
+            tooltip: 'Kelime haritası',
+            onPressed: results.isEmpty ? null : () => _openVocabularyMap(results),
+            icon: const Icon(Icons.hub_outlined),
           ),
           IconButton(
             tooltip: 'Kelime birlikteliği alıştırması',
