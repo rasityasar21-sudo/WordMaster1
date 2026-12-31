@@ -56,7 +56,8 @@ class ListeningAudioController extends ChangeNotifier {
     final safePath = RegExp(
       r'^assets/audio/en/' +
           normalizedLevel +
-          r'/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)
+          r'/[a-z0-9][a-z0-9_-]*\.(mp3|m4a|wav)$',
+    );
     return safePath.hasMatch(path);
   }
 
