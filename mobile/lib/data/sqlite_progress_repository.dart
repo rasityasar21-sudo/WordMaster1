@@ -579,6 +579,7 @@ class SqliteProgressRepository implements ProgressRepository {
     required int correctAnswers,
     required DateTime completedAt,
     String? grammarTopicId,
+    Map<String, GrammarTopicPerformance> readingSkillResults = const {},
   }) async {
     return _serializeWrite(() async {
     final before = await _delegate.load();
@@ -587,6 +588,7 @@ class SqliteProgressRepository implements ProgressRepository {
         sessionId: sessionId, activity: activity,
         itemsCompleted: itemsCompleted, correctAnswers: correctAnswers,
         completedAt: completedAt, grammarTopicId: grammarTopicId,
+        readingSkillResults: readingSkillResults,
       );
       if (!before.recordedLearningSessionIds.contains(sessionId) &&
           result.recordedLearningSessionIds.contains(sessionId)) {
@@ -597,6 +599,11 @@ class SqliteProgressRepository implements ProgressRepository {
           'correctAnswers': correctAnswers,
           if (grammarTopicId != null && grammarTopicId.trim().isNotEmpty)
             'grammarTopicId': grammarTopicId.trim(),
+          if (readingSkillResults.isNotEmpty)
+            'readingSkillResults': readingSkillResults.map((key, value) => MapEntry(
+              key,
+              {'attempts': value.attempts, 'correct': value.correct},
+            )),
           'completedAt': completedAt.toUtc().toIso8601String(),
           'localDateKey': _localDayKey(completedAt),
         });
