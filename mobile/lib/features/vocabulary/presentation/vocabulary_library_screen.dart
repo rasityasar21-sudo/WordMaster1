@@ -310,8 +310,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
       final text = <String>[
         word.word, word.meaning, word.example, word.translation,
         word.partOfSpeech,
+        word.cefrLevel ?? '',
+        word.ipa ?? '',
+        word.usageNote ?? '',
         word.countability ?? '',
         word.pluralForm ?? '',
+        ...word.synonyms,
+        ...word.antonyms,
+        ...word.collocations,
+        ...word.wordFamily,
         ...word.verbForms.entries.expand((entry) => [entry.key, entry.value]),
         ...word.senses.expand((sense) => [
           sense.meaning, sense.partOfSpeech, sense.example, sense.translation,
