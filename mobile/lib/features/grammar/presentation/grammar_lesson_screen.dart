@@ -98,6 +98,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
         _questionIndex++;
         _selectedIndex = null;
         _textAnswer = '';
+        _orderedTokens.clear();
         _answerController.clear();
       });
     } else if (_reviewingMistakes) {
