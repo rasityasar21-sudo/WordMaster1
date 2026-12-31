@@ -24,7 +24,10 @@ class GrammarLessonScreen extends StatefulWidget {
 class _GrammarLessonScreenState extends State<GrammarLessonScreen>
     with WidgetsBindingObserver {
   int _questionIndex = 0;
-  int? _selectedIndex;\n  String _textAnswer = '';\n  final List<String> _orderedTokens = <String>[];\n  final TextEditingController _answerController = TextEditingController();
+  int? _selectedIndex;
+  String _textAnswer = '';
+  final List<String> _orderedTokens = <String>[];
+  final TextEditingController _answerController = TextEditingController();
   int _correctAnswers = 0;
   bool _finished = false;
   bool _isSaving = false;
@@ -68,7 +71,13 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   GrammarQuestion get _question => _activeQuestions[_questionIndex];
 
-  bool get _answered => _question.type == GrammarExerciseType.multipleChoice\n      ? _selectedIndex != null\n      : _textAnswer.trim().isNotEmpty;\n\n  bool get _isCorrect => _question.type == GrammarExerciseType.multipleChoice\n      ? _selectedIndex == _question.correctIndex\n      : _question.isCorrectTextAnswer(_textAnswer);
+  bool get _answered => _question.type == GrammarExerciseType.multipleChoice
+      ? _selectedIndex != null
+      : _textAnswer.trim().isNotEmpty;
+
+  bool get _isCorrect => _question.type == GrammarExerciseType.multipleChoice
+      ? _selectedIndex == _question.correctIndex
+      : _question.isCorrectTextAnswer(_textAnswer);
 
   void _selectAnswer(int index) {
     if (_answered || _isSaving) return;
