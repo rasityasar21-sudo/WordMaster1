@@ -283,6 +283,37 @@ class StudyContentRepository {
         .toList(growable: false);
   }
 
+  /// Returns only learning languages with a registered content pack for the
+  /// selected explanation language. The manifest remains the source of truth.
+  Future<List<LearningLanguage>> loadAvailableLearningLanguages({
+    required String explanationLanguage,
+  }) async {
+    final languages = await loadLanguages();
+    final packs = await loadContentPacks(
+      explanationLanguage: explanationLanguage,
+    );
+    final availableCodes = packs.map((pack) => pack.learningLanguage).toSet();
+    return List.unmodifiable(
+      languages.where((language) => availableCodes.contains(language.code)),
+    );
+  }
+
+  /// Returns CEFR levels that have a matching pack, in canonical order.
+  Future<List<String>> loadAvailableLevels({
+    required String learningLanguage,
+    required String explanationLanguage,
+  }) async {
+    final packs = await loadContentPacks(
+      learningLanguage: learningLanguage,
+      explanationLanguage: explanationLanguage,
+    );
+    final available = packs.map((pack) => pack.level).toSet();
+    const orderedLevels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    return List.unmodifiable(
+      orderedLevels.where((level) => available.contains(level)),
+    );
+  }
+
   /// Loads words from a manifest descriptor, keeping CEFR packs independent.
   Future<List<StudyWord>> loadWordsForPack(
     StudyContentPackDescriptor pack,
