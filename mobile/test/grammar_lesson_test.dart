@@ -73,7 +73,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: GrammarLessonScreen(
-          lesson: lessons.single,
+          lesson: lessons.singleWhere((item) => item.id == 'en-tr-a1-present-simple-v1'),
           repository: repository,
         ),
       ),
