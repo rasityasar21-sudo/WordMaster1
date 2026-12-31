@@ -68,8 +68,9 @@ void main() {
     expect(find.text('38%'), findsOneWidget);
     expect(find.text('70%'), findsOneWidget);
     expect(find.text('Akıllı gramer tekrar planı'), findsOneWidget);
-    expect(find.text('2 konu tekrar zamanı geldi'), findsOneWidget);
-    expect(find.text('Tekrar zamanı geldi'), findsNWidgets(2));
+    expect(find.text('1 konu tekrar zamanı geldi'), findsOneWidget);
+    expect(find.text('Tekrar zamanı geldi'), findsOneWidget);
+    expect(find.text('Tekrar: 06.01.2027'), findsOneWidget);
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
     expect(find.textContaining('Perşembe • 31.12'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
