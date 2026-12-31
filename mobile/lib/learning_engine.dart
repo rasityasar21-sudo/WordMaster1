@@ -612,6 +612,116 @@ class GrammarTopicPerformance {
       : correct.clamp(0, attempts) / attempts;
 }
 
+class GrammarTopicMastery {
+  const GrammarTopicMastery({
+    required this.topicId,
+    required this.lifetimeAttempts,
+    required this.lifetimeCorrect,
+    required this.recentAttempts,
+    required this.recentCorrect,
+    required this.lastPracticedAt,
+  });
+
+  final String topicId;
+  final int lifetimeAttempts;
+  final int lifetimeCorrect;
+  final int recentAttempts;
+  final int recentCorrect;
+  final DateTime? lastPracticedAt;
+
+  double get lifetimeAccuracy =>
+      lifetimeAttempts <= 0 ? 0 : lifetimeCorrect / lifetimeAttempts;
+
+  double? get recentAccuracy =>
+      recentAttempts <= 0 ? null : recentCorrect / recentAttempts;
+
+  /// Recent evidence is weighted more heavily only after three observations.
+  double get effectiveAccuracy {
+    final recent = recentAccuracy;
+    if (recent == null || recentAttempts < 3) return lifetimeAccuracy;
+    return (recent * 0.65) + (lifetimeAccuracy * 0.35);
+  }
+
+  int get priority => ((1 - effectiveAccuracy) * 100).round();
+}
+
+/// Builds transparent topic mastery signals from dated daily aggregates.
+class GrammarTopicMasteryPlanner {
+  const GrammarTopicMasteryPlanner._();
+
+  static List<GrammarTopicMastery> build({
+    required Map<String, Map<String, GrammarTopicPerformance>> dailyTopicStats,
+    required DateTime now,
+    int recentWindowDays = 14,
+    int minimumLifetimeAttempts = 1,
+    int limit = 100,
+  }) {
+    if (limit <= 0) return const [];
+    final window = recentWindowDays.clamp(1, 365);
+    final minimum = minimumLifetimeAttempts < 1 ? 1 : minimumLifetimeAttempts;
+    final today = DateTime(now.year, now.month, now.day);
+    final cutoff = today.subtract(Duration(days: window - 1));
+    final totals = <String, _GrammarTopicMasteryTotals>{};
+
+    for (final dayEntry in dailyTopicStats.entries) {
+      final parsed = DateTime.tryParse(dayEntry.key);
+      if (parsed == null) continue;
+      final day = DateTime(parsed.year, parsed.month, parsed.day);
+      for (final topicEntry in dayEntry.value.entries) {
+        final id = topicEntry.key.trim();
+        final value = topicEntry.value;
+        if (id.isEmpty ||
+            value.attempts <= 0 ||
+            value.correct < 0 ||
+            value.correct > value.attempts) {
+          continue;
+        }
+        final total = totals.putIfAbsent(id, () => _GrammarTopicMasteryTotals());
+        total.lifetimeAttempts += value.attempts;
+        total.lifetimeCorrect += value.correct;
+        if (!day.isBefore(cutoff) && !day.isAfter(today)) {
+          total.recentAttempts += value.attempts;
+          total.recentCorrect += value.correct;
+        }
+        if (total.lastPracticedAt == null ||
+            day.isAfter(total.lastPracticedAt!)) {
+          total.lastPracticedAt = day;
+        }
+      }
+    }
+
+    final result = <GrammarTopicMastery>[];
+    for (final entry in totals.entries) {
+      final value = entry.value;
+      if (value.lifetimeAttempts < minimum) continue;
+      result.add(GrammarTopicMastery(
+        topicId: entry.key,
+        lifetimeAttempts: value.lifetimeAttempts,
+        lifetimeCorrect: value.lifetimeCorrect,
+        recentAttempts: value.recentAttempts,
+        recentCorrect: value.recentCorrect,
+        lastPracticedAt: value.lastPracticedAt,
+      ));
+    }
+    result.sort((a, b) {
+      final priorityOrder = b.priority.compareTo(a.priority);
+      if (priorityOrder != 0) return priorityOrder;
+      final sampleOrder = b.lifetimeAttempts.compareTo(a.lifetimeAttempts);
+      if (sampleOrder != 0) return sampleOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(result.take(limit));
+  }
+}
+
+class _GrammarTopicMasteryTotals {
+  int lifetimeAttempts = 0;
+  int lifetimeCorrect = 0;
+  int recentAttempts = 0;
+  int recentCorrect = 0;
+  DateTime? lastPracticedAt;
+}
+
 class GrammarPracticeRecommendation {
   const GrammarPracticeRecommendation({
     required this.topicId,
