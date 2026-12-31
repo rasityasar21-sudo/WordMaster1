@@ -56,10 +56,11 @@ void main() {
     expect(VocabularyMatchingPlanner.build(duplicate), hasLength(1));
   });
   testWidgets('learner can complete a full matching round', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
+    final repository = InMemoryProgressRepository();
+    await tester.pumpWidget(MaterialApp(
       home: VocabularyMatchingPracticeScreen(
         words: words,
-        repository: InMemoryProgressRepository(),
+        repository: repository,
         activityId: 'matching-widget-test',
       ),
     ));
@@ -88,6 +89,10 @@ void main() {
     expect(find.text('Çalışma tamamlandı'), findsOneWidget);
     expect(find.text('Tam doğru turlar: 1 / 1'), findsOneWidget);
     expect(find.textContaining('Kazanılan XP: 10'), findsOneWidget);
+    final progress = await repository.load();
+    final stats = progress.statsFor(DateTime.now());
+    expect(stats.vocabularyWordsReviewed, 3);
+    expect(stats.vocabularyKnown, 3);
   });
 
 }
