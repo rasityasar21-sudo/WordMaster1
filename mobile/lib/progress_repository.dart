@@ -100,7 +100,8 @@ class DailyLearningStats {
     required int correctAnswers,
     String? grammarTopicId,
   }) {
-    final isGrammar = activity == LearningActivityType.grammarLesson;
+    final isGrammar = activity == LearningActivityType.grammarLesson ||
+        activity == LearningActivityType.grammarMixedPractice;
     final isVocabulary = activity == LearningActivityType.vocabularyLesson ||
         activity == LearningActivityType.vocabularyReview;
     final isReading = activity == LearningActivityType.readingLesson;
@@ -129,7 +130,7 @@ class DailyLearningStats {
       vocabularySessionsCompleted: vocabularySessionsCompleted +
           (isVocabulary ? 1 : 0),
       grammarLessonsCompleted: grammarLessonsCompleted +
-          (isGrammar ? 1 : 0),
+          (activity == LearningActivityType.grammarLesson ? 1 : 0),
       readingQuestionsAnswered: readingQuestionsAnswered +
           (isReading ? itemsCompleted : 0),
       readingCorrectAnswers: readingCorrectAnswers +

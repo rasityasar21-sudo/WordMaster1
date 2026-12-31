@@ -930,6 +930,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 builder: (_) => GrammarMixedPracticeScreen(
                   level: widget.level,
                   items: items,
+                  repository: _activeRepository,
                 ),
               ));
             },

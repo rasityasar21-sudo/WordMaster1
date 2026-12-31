@@ -416,7 +416,11 @@ void main() {
     );
 
     await tester.pumpWidget(MaterialApp(
-      home: GrammarMixedPracticeScreen(level: 'A1', items: const [item]),
+      home: GrammarMixedPracticeScreen(
+        level: 'A1',
+        items: const [item],
+        repository: InMemoryProgressRepository(),
+      ),
     ));
     await tester.pumpAndSettle();
 

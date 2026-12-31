@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/grammar_lesson.dart';
+import '../../../learning_engine.dart';
+import '../../../progress_repository.dart';
 
-/// A non-scored mixed practice session. It does not alter lesson completion or XP.
+/// A mixed practice session that stores topic accuracy without awarding XP.
 class GrammarMixedPracticeScreen extends StatefulWidget {
   const GrammarMixedPracticeScreen({
     super.key,
     required this.level,
     required this.items,
+    required this.repository,
   });
 
   final String level;
   final List<GrammarPracticeItem> items;
+  final ProgressRepository repository;
 
   @override
   State<GrammarMixedPracticeScreen> createState() =>
@@ -23,6 +27,9 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   int _correct = 0;
   int? _selected;
   bool _finished = false;
+  bool _saving = false;
+  String? _saveError;
+  late final String _sessionId = 'grammar-mixed-${DateTime.now().microsecondsSinceEpoch}';
   final Map<String, int> _topicCorrect = {};
   final Map<String, int> _topicTotal = {};
 
@@ -42,10 +49,32 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
     });
   }
 
+  Future<void> _finish() async {
+    if (_saving || _finished) return;
+    setState(() { _saving = true; _saveError = null; });
+    try {
+      for (final entry in _topicTotal.entries) {
+        await widget.repository.recordLearningResult(
+          sessionId: '$_sessionId-${entry.key}',
+          activity: LearningActivityType.grammarMixedPractice,
+          itemsCompleted: entry.value,
+          correctAnswers: _topicCorrect[entry.key] ?? 0,
+          completedAt: DateTime.now(),
+          grammarTopicId: entry.key,
+        );
+      }
+      if (!mounted) return;
+      setState(() { _finished = true; _saving = false; });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() { _saving = false; _saveError = 'Sonuçlar kaydedilemedi. Tekrar deneyebilirsin.'; });
+    }
+  }
+
   void _next() {
     if (!_answered) return;
     if (_index + 1 == widget.items.length) {
-      setState(() => _finished = true);
+      _finish();
     } else {
       setState(() {
         _index++;
@@ -119,7 +148,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
                   );
                 }),
                 const SizedBox(height: 8),
-                const Text('Bu çalışma XP veya ders tamamlama kaydı oluşturmaz.'),
+                const Text('Konu başarıların ilerlemene kaydedildi. Bu çalışma XP veya ders tamamlama kaydı oluşturmaz.'),
                 const SizedBox(height: 20),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(),
@@ -192,11 +221,17 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
             ),
           ],
           const SizedBox(height: 14),
+          if (_saveError != null) ...[
+            const SizedBox(height: 8),
+            Text(_saveError!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ],
           FilledButton(
-            onPressed: _answered ? _next : null,
-            child: Text(_index + 1 == widget.items.length
-                ? 'Sonucu gör'
-                : 'Sonraki soru'),
+            onPressed: _answered && !_saving ? _next : null,
+            child: Text(_saving
+                ? 'Kaydediliyor...'
+                : _index + 1 == widget.items.length
+                    ? 'Sonucu kaydet ve bitir'
+                    : 'Sonraki soru'),
           ),
         ],
       ),
