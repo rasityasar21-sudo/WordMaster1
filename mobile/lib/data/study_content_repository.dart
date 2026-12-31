@@ -6,14 +6,54 @@ import '../models/study_content.dart';
 
 
 /// Quality gate for draft learning packs before they can be published.
+class VocabularyEnrichmentCoverage {
+  const VocabularyEnrichmentCoverage({
+    required this.totalWords,
+    required this.ipa,
+    required this.senses,
+    required this.synonyms,
+    required this.antonyms,
+    required this.collocations,
+    required this.wordFamily,
+    required this.usageNotes,
+  });
+
+  final int totalWords;
+  final int ipa;
+  final int senses;
+  final int synonyms;
+  final int antonyms;
+  final int collocations;
+  final int wordFamily;
+  final int usageNotes;
+
+  double get ipaRate => _rate(ipa);
+  double get sensesRate => _rate(senses);
+  double get synonymsRate => _rate(synonyms);
+  double get antonymsRate => _rate(antonyms);
+  double get collocationsRate => _rate(collocations);
+  double get wordFamilyRate => _rate(wordFamily);
+  double get usageNotesRate => _rate(usageNotes);
+
+  double _rate(int count) => totalWords == 0 ? 0 : count / totalWords;
+
+  /// Coverage across seven useful enrichment dimensions, not a quality grade.
+  double get overallRate => totalWords == 0
+      ? 0
+      : (ipa + senses + synonyms + antonyms + collocations +
+          wordFamily + usageNotes) / (totalWords * 7);
+}
+
 class StudyContentAudit {
   const StudyContentAudit({
     required this.wordCount,
     required this.issues,
+    required this.enrichment,
   });
 
   final int wordCount;
   final List<String> issues;
+  final VocabularyEnrichmentCoverage enrichment;
 
   bool get isPublishable => issues.isEmpty;
 }
@@ -42,7 +82,14 @@ class StudyContentRepository {
     }
     if (rawWords is! List) {
       issues.add('words must be a list.');
-      return StudyContentAudit(wordCount: 0, issues: List.unmodifiable(issues));
+      return StudyContentAudit(
+        wordCount: 0,
+        issues: List.unmodifiable(issues),
+        enrichment: const VocabularyEnrichmentCoverage(
+          totalWords: 0, ipa: 0, senses: 0, synonyms: 0, antonyms: 0,
+          collocations: 0, wordFamily: 0, usageNotes: 0,
+        ),
+      );
     }
 
     const supportedLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
@@ -58,6 +105,13 @@ class StudyContentRepository {
     };
     final ids = <String>{};
     final words = <String>{};
+    var ipaCount = 0;
+    var sensesCount = 0;
+    var synonymsCount = 0;
+    var antonymsCount = 0;
+    var collocationsCount = 0;
+    var wordFamilyCount = 0;
+    var usageNotesCount = 0;
     for (var index = 0; index < rawWords.length; index++) {
       final item = rawWords[index];
       if (item is! Map) {
@@ -132,6 +186,7 @@ class StudyContentRepository {
         issues.add('Word at index $index has verbForms but is not a verb.');
       }
       final rawSenses = item['senses'];
+      if (rawSenses is List && rawSenses.isNotEmpty) sensesCount++;
       if (rawSenses != null) {
         if (rawSenses is! List || rawSenses.isEmpty) {
           issues.add('Word at index $index has invalid senses; provide a non-empty list.');
@@ -162,6 +217,7 @@ class StudyContentRepository {
         issues.add('Word at index $index has invalid cefrLevel: $cefrLevel.');
       }
       final ipa = item['ipa'];
+      if (ipa is String && ipa.trim().isNotEmpty) ipaCount++;
       if (ipa != null && (ipa is! String || ipa.trim().isEmpty)) {
         issues.add('Word at index $index has invalid ipa.');
       }
@@ -169,6 +225,14 @@ class StudyContentRepository {
         'synonyms', 'antonyms', 'collocations', 'wordFamily',
       ]) {
         final values = item[field];
+        if (values is List && values.isNotEmpty) {
+          switch (field) {
+            case 'synonyms': synonymsCount++;
+            case 'antonyms': antonymsCount++;
+            case 'collocations': collocationsCount++;
+            case 'wordFamily': wordFamilyCount++;
+          }
+        }
         if (values != null &&
             (values is! List ||
                 values.any((value) => value is! String || value.trim().isEmpty))) {
@@ -176,6 +240,7 @@ class StudyContentRepository {
         }
       }
       final usageNote = item['usageNote'];
+      if (usageNote is String && usageNote.trim().isNotEmpty) usageNotesCount++;
       if (usageNote != null &&
           (usageNote is! String || usageNote.trim().isEmpty)) {
         issues.add('Word at index $index has invalid usageNote.');
@@ -194,6 +259,16 @@ class StudyContentRepository {
     return StudyContentAudit(
       wordCount: rawWords.length,
       issues: List.unmodifiable(issues),
+      enrichment: VocabularyEnrichmentCoverage(
+        totalWords: rawWords.length,
+        ipa: ipaCount,
+        senses: sensesCount,
+        synonyms: synonymsCount,
+        antonyms: antonymsCount,
+        collocations: collocationsCount,
+        wordFamily: wordFamilyCount,
+        usageNotes: usageNotesCount,
+      ),
     );
   }
 
