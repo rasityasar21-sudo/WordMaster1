@@ -306,6 +306,96 @@ class ReviewQueuePlanner {
 }
 
 
+
+/// Orders vocabulary for an adaptive session using only recorded review data.
+/// Priority is: repeated lapses, due reviews, unseen words, then other words.
+/// Missing history is treated as unseen, never as poor performance.
+class AdaptiveVocabularyQuizPlanner {
+  const AdaptiveVocabularyQuizPlanner._();
+
+  static List<StudyWord> selectWords({
+    required Iterable<StudyWord> words,
+    required Iterable<WordReviewState> states,
+    required DateTime now,
+    int limit = 10,
+  }) {
+    if (limit <= 0) return const [];
+    final stateById = <String, WordReviewState>{
+      for (final state in states) state.wordId: state,
+    };
+    final candidates = <({
+      StudyWord word,
+      int priority,
+      int difficulty,
+      DateTime? dueAt,
+      int attempts,
+    })>[];
+
+    final seenIds = <String>{};
+    for (final word in words) {
+      if (!seenIds.add(word.id)) continue;
+      final relatedIds = <String>{word.id, ...word.senses.map((sense) => sense.id)};
+      final relatedStates = relatedIds
+          .map((id) => stateById[id])
+          .whereType<WordReviewState>()
+          .toList(growable: false);
+      final attempts = relatedStates.fold<int>(
+        0,
+        (sum, state) => sum + state.correctCount + state.againCount,
+      );
+      final repeatedLapses = relatedStates.any(
+        (state) => state.correctCount + state.againCount >= 3 &&
+            state.againCount >= 2,
+      );
+      final dueStates = relatedStates.where((state) => state.isDueAt(now));
+      final dueAt = dueStates
+          .map((state) => state.dueAt)
+          .whereType<DateTime>()
+          .fold<DateTime?>(null, (earliest, date) =>
+              earliest == null || date.isBefore(earliest) ? date : earliest);
+      final difficulty = relatedStates.isEmpty
+          ? 0
+          : relatedStates
+              .map((state) => WordDifficultyAssessment.fromState(state).score)
+              .fold<int>(0, (highest, score) => score > highest ? score : highest);
+      final priority = repeatedLapses
+          ? 0
+          : dueAt != null || relatedStates.any((state) => state.dueAt == null)
+              ? 1
+              : attempts == 0
+                  ? 2
+                  : 3;
+      candidates.add((
+        word: word,
+        priority: priority,
+        difficulty: difficulty,
+        dueAt: dueAt,
+        attempts: attempts,
+      ));
+    }
+
+    candidates.sort((a, b) {
+      final priorityOrder = a.priority.compareTo(b.priority);
+      if (priorityOrder != 0) return priorityOrder;
+      final difficultyOrder = b.difficulty.compareTo(a.difficulty);
+      if (difficultyOrder != 0) return difficultyOrder;
+      if (a.dueAt != null && b.dueAt != null) {
+        final dueOrder = a.dueAt!.compareTo(b.dueAt!);
+        if (dueOrder != 0) return dueOrder;
+      } else if (a.dueAt == null && b.dueAt != null) {
+        return 1;
+      } else if (a.dueAt != null && b.dueAt == null) {
+        return -1;
+      }
+      final attemptsOrder = a.attempts.compareTo(b.attempts);
+      if (attemptsOrder != 0) return attemptsOrder;
+      return a.word.id.compareTo(b.word.id);
+    });
+
+    return List.unmodifiable(candidates.take(limit).map((item) => item.word));
+  }
+}
+
 /// Selects repeatedly difficult words for a focused practice session.
 class WordPracticePlanner {
   const WordPracticePlanner._();
