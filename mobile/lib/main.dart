@@ -2139,7 +2139,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                             label: const Text('Okuma dersini aç'),
                           ),
                         ),
-                        const Text(
+                        Text(
                           '${widget.level} pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
                           style: TextStyle(fontSize: 11),
                         ),
@@ -2183,7 +2183,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           label: const Text('Konuşma çalışmasını başlat'),
                         ),
                       ),
-                      const Text(
+                      Text(
                         '${widget.level} pilot içeriği • Ses kaydı ve otomatik telaffuz puanı yok',
                         style: TextStyle(fontSize: 11),
                       ),
