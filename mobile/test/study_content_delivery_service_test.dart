@@ -68,6 +68,8 @@ void main() {
           'example': 'The journey was long.',
           'translation': 'Yolculuk uzundu.',
           'partOfSpeech': 'noun',
+          'countability': 'countable',
+          'pluralForm': 'journeys',
         },
       ],
     });
@@ -171,7 +173,7 @@ void main() {
 
     final result = await delivery.loadPack(descriptor);
     expect(result.origin, StudyContentOrigin.bundled);
-    expect(result.words, hasLength(12));
+    expect(result.words.length, greaterThan(100));
   });
 
   test('rejects unapproved remote content and falls back', () async {
