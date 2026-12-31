@@ -1,0 +1,98 @@
+{
+  "contentId": "en-tr-speaking-a1-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "A1",
+  "prompts": [
+    {
+      "id": "en-tr-speaking-a1-about-me",
+      "title": "Introduce Yourself",
+      "level": "A1",
+      "instruction": "Introduce yourself in 5–7 simple English sentences.",
+      "questions": [
+        "What is your name?",
+        "Where are you from?",
+        "How old are you?",
+        "What do you like doing in your free time?"
+      ],
+      "usefulPhrases": [
+        "My name is ...",
+        "I am from ...",
+        "I am ... years old.",
+        "In my free time, I like ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-a1-daily-life",
+      "title": "My Daily Routine",
+      "level": "A1",
+      "instruction": "Describe a normal day from morning to evening.",
+      "questions": [
+        "What time do you get up?",
+        "What do you do in the morning?",
+        "What do you do after school?",
+        "When do you go to bed?"
+      ],
+      "usefulPhrases": [
+        "I usually get up at ...",
+        "First, I ...",
+        "After that, I ...",
+        "In the evening, I ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-a1-favourites",
+      "title": "Things I Like",
+      "level": "A1",
+      "instruction": "Talk about your favourite things and explain why you like them.",
+      "questions": [
+        "What is your favourite food?",
+        "What kind of music do you enjoy?",
+        "What is your favourite school subject?",
+        "Why do you like these things?"
+      ],
+      "usefulPhrases": [
+        "My favourite ... is ...",
+        "I really enjoy ...",
+        "I like it because ...",
+        "I think it is ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-a1-last-weekend",
+      "title": "My Last Weekend",
+      "level": "A1",
+      "instruction": "Talk about your last weekend using simple past tense.",
+      "questions": [
+        "Where did you go?",
+        "Who did you spend time with?",
+        "What did you do?",
+        "Did you enjoy your weekend?"
+      ],
+      "usefulPhrases": [
+        "Last weekend, I ...",
+        "I went to ...",
+        "I spent time with ...",
+        "It was ... because ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-a1-future-plans",
+      "title": "My Future Plans",
+      "level": "A1",
+      "instruction": "Talk about one or two plans for the near future.",
+      "questions": [
+        "What are you going to do this weekend?",
+        "Who will you meet?",
+        "What would you like to learn?",
+        "Why is this plan important to you?"
+      ],
+      "usefulPhrases": [
+        "I am going to ...",
+        "I will probably ...",
+        "I would like to ...",
+        "I hope to ..."
+      ]
+    }
+  ]
+}
