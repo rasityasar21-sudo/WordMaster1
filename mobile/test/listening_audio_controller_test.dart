@@ -25,6 +25,10 @@ void main() {
         'assets/audio/en/a1/../../private.mp3',
         'assets/audio/en/a2/wrong-level.mp3',
         'assets/audio/en/a1/recording.exe',
+        'assets/audio/en/a1/subfolder/hidden.mp3',
+        'assets/audio/en/a1/../private.mp3',
+        'assets/audio/en/a1/.mp3',
+        'assets/audio/en/a1/UPPERCASE.MP3',
         r'assets\audio\en\a1\recording.mp3',
       ]) {
         expect(

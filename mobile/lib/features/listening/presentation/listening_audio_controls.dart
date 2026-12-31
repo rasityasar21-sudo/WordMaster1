@@ -27,6 +27,18 @@ class _ListeningAudioControlsState extends State<ListeningAudioControls> {
   }
 
   @override
+  void didUpdateWidget(covariant ListeningAudioControls oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.exercise.audioAsset != widget.exercise.audioAsset ||
+        oldWidget.exercise.level != widget.exercise.level) {
+      _controller.load(
+        widget.exercise.audioAsset,
+        level: widget.exercise.level,
+      );
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();
