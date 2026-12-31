@@ -25,6 +25,10 @@ class GrammarMixedPracticeScreen extends StatefulWidget {
 class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen> {
   int _index = 0;
   int _correct = 0;
+  int _originalItemCount = 0;
+  bool _isRetryRound = false;
+  late List<GrammarPracticeItem> _sessionItems;
+  final List<GrammarPracticeItem> _incorrectItems = [];
   int? _selected;
   bool _finished = false;
   bool _saving = false;
@@ -33,18 +37,29 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   final Map<String, int> _topicCorrect = {};
   final Map<String, int> _topicTotal = {};
 
-  GrammarPracticeItem get _item => widget.items[_index];
+  GrammarPracticeItem get _item => _sessionItems[_index];
   bool get _answered => _selected != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _sessionItems = List.of(widget.items);
+    _originalItemCount = widget.items.length;
+  }
 
   void _answer(int index) {
     if (_answered) return;
     setState(() {
       _selected = index;
-      final lessonId = _item.lessonId;
-      _topicTotal[lessonId] = (_topicTotal[lessonId] ?? 0) + 1;
-      if (index == _item.question.correctIndex) {
-        _correct++;
-        _topicCorrect[lessonId] = (_topicCorrect[lessonId] ?? 0) + 1;
+      if (!_isRetryRound) {
+        final lessonId = _item.lessonId;
+        _topicTotal[lessonId] = (_topicTotal[lessonId] ?? 0) + 1;
+        if (index == _item.question.correctIndex) {
+          _correct++;
+          _topicCorrect[lessonId] = (_topicCorrect[lessonId] ?? 0) + 1;
+        } else {
+          _incorrectItems.add(_item);
+        }
       }
     });
   }
@@ -73,26 +88,38 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
 
   void _next() {
     if (!_answered) return;
-    if (_index + 1 == widget.items.length) {
-      _finish();
-    } else {
+    if (_index + 1 < _sessionItems.length) {
       setState(() {
         _index++;
         _selected = null;
       });
+      return;
     }
+    if (!_isRetryRound && _incorrectItems.isNotEmpty) {
+      setState(() {
+        _sessionItems = List.of(_incorrectItems);
+        _incorrectItems.clear();
+        _index = 0;
+        _selected = null;
+        _isRetryRound = true;
+      });
+      return;
+    }
+    _finish();
   }
 
   @override
   Widget build(BuildContext context) {
     if (widget.items.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Karma gramer sınavı')),
+        appBar: AppBar(title: Text(_isRetryRound ? 'Hata tekrarı' : 'Karma gramer sınavı')),
         body: const Center(child: Text('Bu seviyede açık soru bulunmuyor.')),
       );
     }
     if (_finished) {
-      final percent = (_correct * 100 / widget.items.length).round();
+      final percent = _originalItemCount == 0
+          ? 0
+          : (_correct * 100 / _originalItemCount).round();
       return Scaffold(
         appBar: AppBar(title: const Text('Sınav sonucu')),
         body: Center(
@@ -104,7 +131,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
                 const Icon(Icons.assessment_outlined, size: 58),
                 const SizedBox(height: 16),
                 Text('$percent%', style: Theme.of(context).textTheme.displaySmall),
-                Text(' $_correct / ${widget.items.length} doğru cevap'),
+                Text(' $_correct / $_originalItemCount doğru cevap'),
                 const SizedBox(height: 18),
                 Align(
                   alignment: Alignment.centerLeft,
@@ -173,11 +200,16 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
                 fontWeight: FontWeight.w700,
               )),
           const SizedBox(height: 12),
-          Text('Soru ${_index + 1} / ${widget.items.length}',
+          if (_isRetryRound)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 8),
+              child: Text('HATA TEKRARI • İlk turda yanlış cevaplanan sorular'),
+            ),
+          Text('Soru ${_index + 1} / ${_sessionItems.length}',
               style: const TextStyle(fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           LinearProgressIndicator(
-            value: (_index + (_answered ? 1 : 0)) / widget.items.length,
+            value: (_index + (_answered ? 1 : 0)) / _sessionItems.length,
           ),
           const SizedBox(height: 22),
           Text(question.prompt,
@@ -229,9 +261,11 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
             onPressed: _answered && !_saving ? _next : null,
             child: Text(_saving
                 ? 'Kaydediliyor...'
-                : _index + 1 == widget.items.length
-                    ? 'Sonucu kaydet ve bitir'
-                    : 'Sonraki soru'),
+                : !_isRetryRound && _index + 1 == _sessionItems.length && _incorrectItems.isNotEmpty
+                    ? 'Yanlışları tekrar et'
+                    : _index + 1 == _sessionItems.length
+                        ? 'Sonucu kaydet ve bitir'
+                        : 'Sonraki soru'),
           ),
         ],
       ),
