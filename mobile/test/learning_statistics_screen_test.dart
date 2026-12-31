@@ -208,6 +208,8 @@ void main() {
     );
 
     expect(find.text('Öğrenme profilin • Son 7 gün'), findsOneWidget);
+    expect(find.text('Bu haftanın çalışma planı'), findsOneWidget);
+    expect(find.textContaining('Reading'), findsWidgets);
     await tester.ensureVisible(find.text('12 kelime tekrarlandı • 9 bilinen olarak işaretlendi'));
     expect(find.text('12 kelime tekrarlandı • 9 bilinen olarak işaretlendi'), findsOneWidget);
     expect(find.text('6/8 doğru • 75%'), findsOneWidget);

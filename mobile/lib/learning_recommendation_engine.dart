@@ -62,6 +62,31 @@ class LearningModuleSnapshot {
   bool get hasActivity => activityCount > 0;
 }
 
+class WeeklyLearningPlanDay {
+  const WeeklyLearningPlanDay({
+    required this.date,
+    required this.module,
+    required this.focus,
+    required this.reason,
+    required this.durationMinutes,
+  });
+
+  final DateTime date;
+  final LearningModule module;
+  final String focus;
+  final String reason;
+  final int durationMinutes;
+
+  String get moduleLabel => switch (module) {
+        LearningModule.vocabulary => 'Vocabulary',
+        LearningModule.grammar => 'Grammar',
+        LearningModule.reading => 'Reading',
+        LearningModule.listening => 'Listening',
+        LearningModule.speaking => 'Speaking',
+        LearningModule.writing => 'Writing',
+      };
+}
+
 class _SkillWindow {
   const _SkillWindow(this.attempts, this.correct);
   final int attempts;
@@ -185,6 +210,98 @@ class LearningSkillRecommendationPlanner {
             : '$writingTasks görev • $writingWords kelime yazıldı',
       ),
     ]);
+  }
+
+  /// Builds a balanced seven-day plan from recent activity and scored practice.
+  /// Speaking and writing use practice coverage, not invented accuracy scores.
+  static List<WeeklyLearningPlanDay> buildWeeklyPlan({
+    required Map<String, DailyLearningStats> dailyLearningStats,
+    DateTime? now,
+  }) {
+    final reference = now ?? DateTime.now();
+    final today = DateTime(reference.year, reference.month, reference.day);
+    final attempts = <LearningModule, int>{};
+    final correct = <LearningModule, int>{};
+    final activity = <LearningModule, int>{};
+
+    for (final entry in dailyLearningStats.entries) {
+      final parsed = DateTime.tryParse(entry.key);
+      if (parsed == null) continue;
+      final date = DateTime(parsed.year, parsed.month, parsed.day);
+      final age = today.difference(date).inDays;
+      if (age < 0 || age >= defaultWindowDays) continue;
+      final stats = entry.value;
+
+      void addScore(LearningModule module, int count, int right) {
+        final safeCount = count < 0 ? 0 : count;
+        final safeCorrect = safeCount == 0 ? 0 : right.clamp(0, safeCount).toInt();
+        attempts.update(module, (value) => value + safeCount, ifAbsent: () => safeCount);
+        correct.update(module, (value) => value + safeCorrect, ifAbsent: () => safeCorrect);
+      }
+
+      void addActivity(LearningModule module, int count) {
+        final safeCount = count < 0 ? 0 : count;
+        activity.update(module, (value) => value + safeCount, ifAbsent: () => safeCount);
+      }
+
+      addScore(LearningModule.grammar, stats.grammarQuestionsAnswered, stats.grammarCorrectAnswers);
+      addScore(LearningModule.reading, stats.readingQuestionsAnswered, stats.readingCorrectAnswers);
+      addScore(LearningModule.listening, stats.listeningQuestionsAnswered, stats.listeningCorrectAnswers);
+      addActivity(LearningModule.vocabulary, stats.vocabularyWordsReviewed);
+      addActivity(LearningModule.speaking, stats.speakingPracticesCompleted);
+      addActivity(LearningModule.writing, stats.writingTasksCompleted);
+    }
+
+    final priorities = <LearningModule, double>{};
+    for (final module in [LearningModule.grammar, LearningModule.reading, LearningModule.listening]) {
+      final count = attempts[module] ?? 0;
+      priorities[module] = count >= defaultMinimumAttempts
+          ? 1 - ((correct[module] ?? 0) / count)
+          : 0.45;
+    }
+    for (final module in [LearningModule.vocabulary, LearningModule.speaking, LearningModule.writing]) {
+      priorities[module] = (activity[module] ?? 0) == 0 ? 0.8 : 0.35;
+    }
+
+    final focus = <LearningModule, String>{
+      LearningModule.vocabulary: 'Önceki kelimeleri aralıklı tekrar et; birkaçını cümle içinde kullan.',
+      LearningModule.grammar: 'Zorlandığın gramer konusunu tekrar et ve ardından kısa bir soru seti çöz.',
+      LearningModule.reading: 'Seviyene uygun kısa bir metin oku; ana fikir ve ayrıntıları belirle.',
+      LearningModule.listening: 'Kısa bir dinleme çalışması yap; önce genel anlamı, sonra ayrıntıları yakala.',
+      LearningModule.speaking: 'Bir konuşma sorusuna sesli cevap ver; anlaşılır ve tam cümleler kur.',
+      LearningModule.writing: 'Kısa bir paragraf yaz; giriş, ana fikir ve bağlayıcı ifadeleri kontrol et.',
+    };
+    String reasonFor(LearningModule module) {
+      if (module == LearningModule.grammar ||
+          module == LearningModule.reading ||
+          module == LearningModule.listening) {
+        final count = attempts[module] ?? 0;
+        if (count < defaultMinimumAttempts) {
+          return 'Başarı oranı belirlemek için son 7 günde henüz yeterli cevap yok.';
+        }
+        return 'Son 7 gündeki $count cevap ve doğruluk oranına göre önceliklendirildi.';
+      }
+      if ((activity[module] ?? 0) == 0) {
+        return 'Son 7 günde bu modülde etkinlik kaydı olmadığı için plana eklendi.';
+      }
+      return 'Son 7 günde yapılan çalışmayı düzenli sürdürmek için plana eklendi.';
+    }
+
+    final ordered = LearningModule.values.toList()
+      ..sort((a, b) {
+        final priority = (priorities[b] ?? 0).compareTo(priorities[a] ?? 0);
+        return priority != 0 ? priority : a.index.compareTo(b.index);
+      });
+    return List.unmodifiable(List.generate(7, (index) {
+      final module = ordered[index % ordered.length];
+      return WeeklyLearningPlanDay(
+        date: today.add(Duration(days: index)),
+        module: module,
+        focus: focus[module]!,
+        reason: reasonFor(module),
+        durationMinutes: 20,
+      );
+    }));
   }
 
   static List<LearningSkillRecommendation> build({

@@ -111,6 +111,47 @@ void main() {
     expect(result.first.description, contains('Henüz kelime tekrarı'));
   });
 
+  test('creates a seven-day plan covering all six modules and uses recent weaknesses', () {
+    final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: const {
+        '2027-01-14': DailyLearningStats(
+          vocabularyWordsReviewed: 8,
+          grammarQuestionsAnswered: 8,
+          grammarCorrectAnswers: 7,
+          readingQuestionsAnswered: 8,
+          readingCorrectAnswers: 2,
+          listeningQuestionsAnswered: 8,
+          listeningCorrectAnswers: 6,
+          speakingPracticesCompleted: 1,
+          writingTasksCompleted: 1,
+        ),
+      },
+      now: DateTime(2027, 1, 14),
+    );
+
+    expect(plan, hasLength(7));
+    expect(plan.map((day) => day.module).toSet(), containsAll(LearningModule.values));
+    expect(plan.first.module, LearningModule.reading);
+    expect(plan.first.durationMinutes, 20);
+    expect(plan.first.reason, contains('8 cevap'));
+    expect(plan.first.date, DateTime(2027, 1, 14));
+    expect(plan.last.date, DateTime(2027, 1, 20));
+  });
+
+  test('does not use future or out-of-window records in the weekly plan', () {
+    final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: const {
+        '2027-01-01': DailyLearningStats(readingQuestionsAnswered: 20, readingCorrectAnswers: 0),
+        '2027-01-15': DailyLearningStats(listeningQuestionsAnswered: 20, listeningCorrectAnswers: 0),
+      },
+      now: DateTime(2027, 1, 14),
+    );
+
+    expect(plan, hasLength(7));
+    expect(plan.first.module, LearningModule.vocabulary);
+    expect(plan.first.reason, contains('etkinlik kaydı'));
+  });
+
   test('does not recommend from too little or invalid evidence', () {
     final result = LearningSkillRecommendationPlanner.build(
       readingSkills: const [

@@ -52,6 +52,10 @@ class LearningStatisticsScreen extends StatelessWidget {
         .where((skill) => skill.topicId.trim().isNotEmpty && skill.attempts > 0 && skill.correct >= 0 && skill.correct <= skill.attempts)
         .toList()
       ..sort((a, b) => a.accuracy!.compareTo(b.accuracy!));
+    final weeklyPlan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: dailyLearningStats,
+      now: now,
+    );
     final moduleOverview = LearningSkillRecommendationPlanner.buildModuleOverview(
       dailyLearningStats: dailyLearningStats,
       now: now,
@@ -223,6 +227,36 @@ class LearningStatisticsScreen extends StatelessWidget {
                     trailing: moduleOverview[index].hasActivity
                         ? const Icon(Icons.check_circle_outline, size: 18)
                         : const Icon(Icons.remove_circle_outline, size: 18),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Bu haftanın çalışma planı',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Column(
+              children: [
+                for (var index = 0; index < weeklyPlan.length; index++) ...[
+                  if (index > 0) const Divider(height: 1),
+                  ListTile(
+                    dense: true,
+                    leading: CircleAvatar(
+                      radius: 16,
+                      child: Text('${index + 1}', style: const TextStyle(fontSize: 12)),
+                    ),
+                    title: Text(
+                      '${weeklyPlan[index].date.day.toString().padLeft(2, '0')}.${weeklyPlan[index].date.month.toString().padLeft(2, '0')} • ${weeklyPlan[index].moduleLabel}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text('${weeklyPlan[index].focus}\n${weeklyPlan[index].reason}'),
+                    isThreeLine: true,
+                    trailing: Text('${weeklyPlan[index].durationMinutes} dk'),
                   ),
                 ],
               ],
