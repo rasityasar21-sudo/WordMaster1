@@ -428,6 +428,9 @@ void main() {
 
     expect(find.text('100%'), findsOneWidget);
     expect(find.text(' 1 / 1 doğru cevap'), findsOneWidget);
+    expect(find.text('Konu bazında sonuçlar'), findsOneWidget);
+    expect(find.text('Present Simple'), findsOneWidget);
+    expect(find.text('1 / 1'), findsOneWidget);
     expect(find.textContaining('XP veya ders tamamlama'), findsOneWidget);
   });
 

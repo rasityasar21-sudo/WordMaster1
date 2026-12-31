@@ -23,6 +23,8 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   int _correct = 0;
   int? _selected;
   bool _finished = false;
+  final Map<String, int> _topicCorrect = {};
+  final Map<String, int> _topicTotal = {};
 
   GrammarPracticeItem get _item => widget.items[_index];
   bool get _answered => _selected != null;
@@ -31,7 +33,12 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
     if (_answered) return;
     setState(() {
       _selected = index;
-      if (index == _item.question.correctIndex) _correct++;
+      final lessonId = _item.lessonId;
+      _topicTotal[lessonId] = (_topicTotal[lessonId] ?? 0) + 1;
+      if (index == _item.question.correctIndex) {
+        _correct++;
+        _topicCorrect[lessonId] = (_topicCorrect[lessonId] ?? 0) + 1;
+      }
     });
   }
 
@@ -69,6 +76,48 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
                 const SizedBox(height: 16),
                 Text('$percent%', style: Theme.of(context).textTheme.displaySmall),
                 Text(' $_correct / ${widget.items.length} doğru cevap'),
+                const SizedBox(height: 18),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text('Konu bazında sonuçlar',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          )),
+                ),
+                const SizedBox(height: 8),
+                ..._topicTotal.entries.map((entry) {
+                  final lesson = widget.items.firstWhere(
+                    (item) => item.lessonId == entry.key,
+                  );
+                  final correct = _topicCorrect[entry.key] ?? 0;
+                  final ratio = correct / entry.value;
+                  return Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: Text(lesson.lessonTitle,
+                                  style: const TextStyle(fontWeight: FontWeight.w700))),
+                              Text('$correct / ${entry.value}'),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          LinearProgressIndicator(value: ratio),
+                          const SizedBox(height: 4),
+                          Text(ratio >= 0.8
+                              ? 'İyi düzey'
+                              : ratio >= 0.5
+                                  ? 'Biraz daha tekrar gerekli'
+                                  : 'Bu konuyu yeniden çalış',
+                              style: Theme.of(context).textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
                 const SizedBox(height: 8),
                 const Text('Bu çalışma XP veya ders tamamlama kaydı oluşturmaz.'),
                 const SizedBox(height: 20),
