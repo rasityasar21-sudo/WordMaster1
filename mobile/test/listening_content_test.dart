@@ -56,6 +56,48 @@ void main() {
     expect(result.issues, isEmpty);
   });
 
+  test('accepts and parses explicit AI voice direction metadata', () {
+    final pack = validPack();
+    final exercise = pack['exercises'][0] as Map<String, dynamic>;
+    exercise['voice'] = {
+      'accent': 'en-GB',
+      'speechRate': 'slow',
+      'speakers': [
+        {'id': 'barista', 'label': 'Barista', 'voiceId': 'en_gb_warm_01'},
+        {'id': 'customer', 'label': 'Customer', 'voiceId': 'en_gb_clear_02'},
+      ],
+    };
+
+    expect(validator.audit(pack).isPublishable, isTrue);
+    final parsed = ListeningExercise.fromJson(exercise);
+    expect(parsed.accent, 'en-GB');
+    expect(parsed.speechRate, 'slow');
+    expect(parsed.speakers.map((speaker) => speaker.id),
+        ['barista', 'customer']);
+    expect(parsed.speakers.first.voiceId, 'en_gb_warm_01');
+  });
+
+  test('rejects unsupported voice settings and duplicate speaker ids', () {
+    final pack = validPack();
+    final exercise = pack['exercises'][0] as Map<String, dynamic>;
+    exercise['voice'] = {
+      'accent': 'en-XX',
+      'speechRate': 'ultra',
+      'speakers': [
+        {'id': 'narrator', 'label': 'Narrator', 'voiceId': 'voice_a'},
+        {'id': 'narrator', 'label': 'Second narrator', 'voiceId': 'voice_b'},
+      ],
+    };
+
+    final result = validator.audit(pack);
+    expect(result.issues,
+        contains('Exercise greetings-01 has an unsupported voice accent.'));
+    expect(result.issues,
+        contains('Exercise greetings-01 has an unsupported speech rate.'));
+    expect(result.issues,
+        contains('Exercise greetings-01 has duplicate speaker ids.'));
+  });
+
   test('rejects content that has not passed editorial review', () {
     final pack = validPack()
       ..['status'] = 'draft'
