@@ -30,6 +30,7 @@ void main() {
       await repository.load(),
       endDate: DateTime(2026, 12, 31),
     );
+    String? openedTopic;
 
     await tester.pumpWidget(
       MaterialApp(
@@ -53,6 +54,7 @@ void main() {
             'passive-voice': DateTime(2026, 12, 29),
           },
           now: DateTime(2026, 12, 31),
+          onOpenGrammarTopic: (topicId) => openedTopic = topicId,
         ),
       ),
     );
@@ -71,6 +73,8 @@ void main() {
     expect(find.text('1 konu tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar: 06.01.2027'), findsOneWidget);
+    await tester.tap(find.byTooltip('Konuyu çalış'));
+    expect(openedTopic, 'passive-voice');
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
     expect(find.textContaining('Perşembe • 31.12'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
