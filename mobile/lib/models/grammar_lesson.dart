@@ -130,7 +130,7 @@ class GrammarQuestion {
   bool isCorrectTextAnswer(String value) => _normalise(value) == _normalise(expectedAnswer ?? '');
 
   static String _normalise(String value) => value.trim()
-      .replaceAll(RegExp(r'\\s+'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
       .replaceAll(RegExp(r'[.!?]+$'), '').toLowerCase();
 }
 
