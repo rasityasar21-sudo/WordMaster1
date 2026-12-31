@@ -28,6 +28,8 @@ import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
 import 'models/reading_content.dart';
 import 'features/reading/presentation/reading_lesson_screen.dart';
+import 'models/speaking_content.dart';
+import 'features/speaking/presentation/speaking_practice_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
 import 'features/vocabulary/presentation/vocabulary_library_screen.dart';
@@ -951,6 +953,35 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Okuma dersi yüklenemedi.')),
+      );
+    }
+  }
+
+  Future<void> _openSpeakingPractice() async {
+    try {
+      final prompts = await const SpeakingContentRepository().loadPrompts();
+      if (!mounted) return;
+      if (prompts.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Henüz konuşma konusu bulunmuyor.')),
+        );
+        return;
+      }
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SpeakingPracticeScreen(
+            prompts: prompts,
+            repository: _activeRepository,
+          ),
+        ),
+      );
+      if (!mounted) return;
+      setState(() => _progressFuture = _activeRepository.load());
+      await _runAutomaticSync();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Konuşma konuları yüklenemedi.')),
       );
     }
   }
@@ -2010,6 +2041,48 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                       ),
                       const Text(
                         'A1 pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
+                        style: TextStyle(fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Card(
+                elevation: 0,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Row(
+                        children: [
+                          Icon(Icons.record_voice_over_outlined),
+                          SizedBox(width: 9),
+                          Text(
+                            'Konuşma pratiği',
+                            style: TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'İngilizce soruları sesli cevapla, günlük konularda akıcılığını geliştir.',
+                      ),
+                      const SizedBox(height: 14),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: _openSpeakingPractice,
+                          icon: const Icon(Icons.mic_none_outlined),
+                          label: const Text('Konuşma çalışmasını başlat'),
+                        ),
+                      ),
+                      const Text(
+                        'A1 pilot içeriği • Ses kaydı ve otomatik telaffuz puanı yok',
                         style: TextStyle(fontSize: 11),
                       ),
                     ],
