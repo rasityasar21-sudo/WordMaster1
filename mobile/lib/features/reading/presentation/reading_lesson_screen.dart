@@ -92,6 +92,17 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
         itemsCompleted: widget.lesson.questions.length,
         correctAnswers: _correct,
         completedAt: now,
+        readingSkillResults: {
+          for (final item in ReadingSkillResult.summarize(
+            widget.lesson.questions,
+            _skillCorrect,
+          ))
+            item.skill.name: GrammarTopicPerformance(
+              topicId: item.skill.name,
+              attempts: item.total,
+              correct: item.correct,
+            ),
+        },
       );
       await widget.repository.recordStudyDuration(
         sessionId: _sessionId,

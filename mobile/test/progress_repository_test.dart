@@ -201,6 +201,45 @@ void main() {
       expect(restored.listeningLessonsCompleted, 1);
     });
 
+    test('persists reading skill performance by skill across sessions', () async {
+      final repository = InMemoryProgressRepository();
+      final first = await repository.recordLearningResult(
+        sessionId: 'reading-skills-1',
+        activity: LearningActivityType.readingLesson,
+        itemsCompleted: 3,
+        correctAnswers: 2,
+        completedAt: DateTime(2026, 12, 31, 17),
+        readingSkillResults: {
+          'detail': GrammarTopicPerformance(topicId: 'detail', attempts: 2, correct: 1),
+          'mainIdea': GrammarTopicPerformance(topicId: 'mainIdea', attempts: 1, correct: 1),
+        },
+      );
+      final second = await repository.recordLearningResult(
+        sessionId: 'reading-skills-2',
+        activity: LearningActivityType.readingLesson,
+        itemsCompleted: 2,
+        correctAnswers: 1,
+        completedAt: DateTime(2026, 12, 31, 18),
+        readingSkillResults: {
+          'detail': GrammarTopicPerformance(topicId: 'detail', attempts: 1, correct: 1),
+          'inference': GrammarTopicPerformance(topicId: 'inference', attempts: 1, correct: 0),
+        },
+      );
+
+      final stats = second.statsFor(DateTime(2026, 12, 31));
+      expect(stats.readingSkillStats['detail']?.attempts, 3);
+      expect(stats.readingSkillStats['detail']?.correct, 2);
+      expect(stats.readingSkillStats['mainIdea']?.correct, 1);
+      expect(stats.readingSkillStats['inference']?.attempts, 1);
+
+      final restored = LearnerProgress.fromJson(second.toJson())
+          .statsFor(DateTime(2026, 12, 31));
+      expect(restored.readingSkillStats['detail']?.attempts, 3);
+      expect(restored.readingSkillStats['detail']?.correct, 2);
+      expect(restored.readingSkillStats['inference']?.correct, 0);
+      expect(first.statsFor(DateTime(2026, 12, 31)).readingSkillStats['detail']?.attempts, 2);
+    });
+
     test('records writing task, word and self-review totals once per session', () async {
       final repository = InMemoryProgressRepository();
       final first = await repository.recordLearningResult(

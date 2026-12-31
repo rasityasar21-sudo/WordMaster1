@@ -24,6 +24,7 @@ class DailyLearningStats {
     this.writingWordsWritten = 0,
     this.writingSelfReviewItemsCompleted = 0,
     this.grammarTopicStats = const {},
+    this.readingSkillStats = const {},
   });
 
   final int vocabularyWordsReviewed;
@@ -44,6 +45,7 @@ class DailyLearningStats {
   final int writingWordsWritten;
   final int writingSelfReviewItemsCompleted;
   final Map<String, GrammarTopicPerformance> grammarTopicStats;
+  final Map<String, GrammarTopicPerformance> readingSkillStats;
 
   double get grammarAccuracy => grammarQuestionsAnswered == 0
       ? 0
@@ -77,6 +79,8 @@ class DailyLearningStats {
         'writingSelfReviewItemsCompleted': writingSelfReviewItemsCompleted,
         'grammarTopicStats': grammarTopicStats.map((key, value) =>
             MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
+        'readingSkillStats': readingSkillStats.map((key, value) =>
+            MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
       };
 
   factory DailyLearningStats.fromJson(Map<String, dynamic> json) =>
@@ -104,6 +108,12 @@ class DailyLearningStats {
                   attempts: (value['attempts'] as num?)?.toInt() ?? 0,
                   correct: (value['correct'] as num?)?.toInt() ?? 0,
                 ))),
+        readingSkillStats: (json['readingSkillStats'] as Map<String, dynamic>? ?? const {})
+            .map((key, value) => MapEntry(key, GrammarTopicPerformance(
+                  topicId: key,
+                  attempts: (value['attempts'] as num?)?.toInt() ?? 0,
+                  correct: (value['correct'] as num?)?.toInt() ?? 0,
+                ))),
       );
 
   DailyLearningStats add({
@@ -111,6 +121,7 @@ class DailyLearningStats {
     required int itemsCompleted,
     required int correctAnswers,
     String? grammarTopicId,
+    Map<String, GrammarTopicPerformance> readingSkillResults = const {},
   }) {
     final isGrammar = activity == LearningActivityType.grammarLesson ||
         activity == LearningActivityType.grammarMixedPractice;
@@ -122,6 +133,22 @@ class DailyLearningStats {
     final isListening = activity == LearningActivityType.listeningLesson;
     final isWriting = activity == LearningActivityType.writingPractice;
     final nextGrammarTopics = Map<String, GrammarTopicPerformance>.from(grammarTopicStats);
+    final nextReadingSkills = Map<String, GrammarTopicPerformance>.from(readingSkillStats);
+    if (isReading) {
+      for (final entry in readingSkillResults.entries) {
+        final id = entry.key.trim();
+        if (id.isEmpty) continue;
+        final previous = nextReadingSkills[id] ??
+            GrammarTopicPerformance(topicId: id, attempts: 0, correct: 0);
+        final attempts = entry.value.attempts < 0 ? 0 : entry.value.attempts;
+        final correct = entry.value.correct.clamp(0, attempts).toInt();
+        nextReadingSkills[id] = GrammarTopicPerformance(
+          topicId: id,
+          attempts: previous.attempts + attempts,
+          correct: previous.correct + correct,
+        );
+      }
+    }
     if (isGrammar && grammarTopicId != null && grammarTopicId.trim().isNotEmpty) {
       final id = grammarTopicId.trim();
       final previous = nextGrammarTopics[id] ??
@@ -166,6 +193,7 @@ class DailyLearningStats {
       writingSelfReviewItemsCompleted: writingSelfReviewItemsCompleted +
           (isWriting ? correctAnswers : 0),
       grammarTopicStats: Map.unmodifiable(nextGrammarTopics),
+      readingSkillStats: Map.unmodifiable(nextReadingSkills),
     );
   }
 }
@@ -466,6 +494,7 @@ abstract interface class ProgressRepository {
     required int correctAnswers,
     required DateTime completedAt,
     String? grammarTopicId,
+    Map<String, GrammarTopicPerformance> readingSkillResults = const {},
   });
 
   Future<ActivityCompletion> completeActivity({
@@ -555,6 +584,7 @@ class InMemoryProgressRepository implements ProgressRepository {
     required int correctAnswers,
     required DateTime completedAt,
     String? grammarTopicId,
+    Map<String, GrammarTopicPerformance> readingSkillResults = const {},
   }) async {
     if (_progress.recordedLearningSessionIds.contains(sessionId)) return _progress;
     final itemCount = itemsCompleted < 0 ? 0 : itemsCompleted;
@@ -578,6 +608,7 @@ class InMemoryProgressRepository implements ProgressRepository {
           itemsCompleted: itemCount,
           correctAnswers: correctCount,
           grammarTopicId: grammarTopicId,
+          readingSkillResults: readingSkillResults,
         ),
       },
       recordedLearningSessionIds: {
