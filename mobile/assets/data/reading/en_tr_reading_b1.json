@@ -18,7 +18,8 @@
             "To collect old furniture for a museum"
           ],
           "correctIndex": 1,
-          "explanation": "Residents bring broken items and learn to repair them, reducing waste."
+          "explanation": "Residents bring broken items and learn to repair them, reducing waste.",
+          "skill": "mainIdea"
         },
         {
           "prompt": "Why was Lena nervous?",
@@ -28,7 +29,8 @@
             "She was afraid of speaking in public"
           ],
           "correctIndex": 0,
-          "explanation": "She had only repaired something as simple as a loose button."
+          "explanation": "She had only repaired something as simple as a loose button.",
+          "skill": "detail"
         },
         {
           "prompt": "Who helped Lena?",
@@ -38,7 +40,8 @@
             "An experienced volunteer"
           ],
           "correctIndex": 2,
-          "explanation": "An experienced volunteer showed her how to check the lamp."
+          "explanation": "An experienced volunteer showed her how to check the lamp.",
+          "skill": "detail"
         },
         {
           "prompt": "What did Lena learn besides repairing an item?",
@@ -48,7 +51,8 @@
             "How to design a new lamp"
           ],
           "correctIndex": 1,
-          "explanation": "She saw that practical skills can reduce waste and connect neighbours."
+          "explanation": "She saw that practical skills can reduce waste and connect neighbours.",
+          "skill": "detail"
         },
         {
           "prompt": "Which statement best describes the result of the afternoon?",
@@ -58,7 +62,8 @@
             "Nobody brought anything to repair"
           ],
           "correctIndex": 0,
-          "explanation": "She helped several visitors and learned something useful."
+          "explanation": "She helped several visitors and learned something useful.",
+          "skill": "mainIdea"
         }
       ]
     },
@@ -76,7 +81,8 @@
             "Six months"
           ],
           "correctIndex": 1,
-          "explanation": "The programme lasted six weeks."
+          "explanation": "The programme lasted six weeks.",
+          "skill": "detail"
         },
         {
           "prompt": "What surprised Amira about the lessons?",
@@ -86,7 +92,8 @@
             "Classes were always outside"
           ],
           "correctIndex": 1,
-          "explanation": "Classroom discussion was strongly encouraged."
+          "explanation": "Classroom discussion was strongly encouraged.",
+          "skill": "detail"
         },
         {
           "prompt": "What worried Amira at first?",
@@ -96,7 +103,8 @@
             "Travelling by train"
           ],
           "correctIndex": 0,
-          "explanation": "She was concerned about making mistakes in English."
+          "explanation": "She was concerned about making mistakes in English.",
+          "skill": "detail"
         },
         {
           "prompt": "How did her classmates respond?",
@@ -106,7 +114,8 @@
             "They were patient"
           ],
           "correctIndex": 2,
-          "explanation": "Her classmates were patient, helping her gain confidence."
+          "explanation": "Her classmates were patient, helping her gain confidence.",
+          "skill": "detail"
         },
         {
           "prompt": "What did Amira gain from the programme?",
@@ -116,7 +125,8 @@
             "A permanent job"
           ],
           "correctIndex": 1,
-          "explanation": "She returned with new skills and a better understanding of cultural communication."
+          "explanation": "She returned with new skills and a better understanding of cultural communication.",
+          "skill": "detail"
         }
       ]
     },
@@ -134,7 +144,8 @@
             "Turning them into car parks"
           ],
           "correctIndex": 1,
-          "explanation": "They are transforming unused spaces into community gardens."
+          "explanation": "They are transforming unused spaces into community gardens.",
+          "skill": "detail"
         },
         {
           "prompt": "What benefit do the gardens offer besides vegetables?",
@@ -144,7 +155,8 @@
             "They provide free transport"
           ],
           "correctIndex": 0,
-          "explanation": "They create places for people to meet and share knowledge."
+          "explanation": "They create places for people to meet and share knowledge.",
+          "skill": "detail"
         },
         {
           "prompt": "How many volunteers started the neighbourhood project?",
@@ -154,7 +166,8 @@
             "Sixty"
           ],
           "correctIndex": 0,
-          "explanation": "The project began with six volunteers."
+          "explanation": "The project began with six volunteers.",
+          "skill": "detail"
         },
         {
           "prompt": "Who joined the project later?",
@@ -164,7 +177,8 @@
             "A national sports team"
           ],
           "correctIndex": 1,
-          "explanation": "A nearby school and several businesses became involved."
+          "explanation": "A nearby school and several businesses became involved.",
+          "skill": "detail"
         },
         {
           "prompt": "According to the organisers, what helps the garden succeed?",
@@ -174,7 +188,8 @@
             "Planning, clear roles and patience"
           ],
           "correctIndex": 2,
-          "explanation": "The organisers highlight planning, responsibilities and patience."
+          "explanation": "The organisers highlight planning, responsibilities and patience.",
+          "skill": "inference"
         }
       ]
     }

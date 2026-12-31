@@ -18,7 +18,8 @@
             "At eight o’clock"
           ],
           "correctIndex": 1,
-          "explanation": "The passage says Emma gets up at seven o’clock."
+          "explanation": "The passage says Emma gets up at seven o’clock.",
+          "skill": "detail"
         },
         {
           "prompt": "How does Emma go to school?",
@@ -28,7 +29,8 @@
             "On foot"
           ],
           "correctIndex": 2,
-          "explanation": "She walks to school, so she goes on foot."
+          "explanation": "She walks to school, so she goes on foot.",
+          "skill": "detail"
         },
         {
           "prompt": "Who does Emma eat lunch with?",
@@ -38,7 +40,8 @@
             "Her family"
           ],
           "correctIndex": 0,
-          "explanation": "She eats lunch with her friends."
+          "explanation": "She eats lunch with her friends.",
+          "skill": "detail"
         },
         {
           "prompt": "What does Emma do after school?",
@@ -48,7 +51,8 @@
             "She goes shopping"
           ],
           "correctIndex": 1,
-          "explanation": "After school, she goes home and does her homework."
+          "explanation": "After school, she goes home and does her homework.",
+          "skill": "detail"
         },
         {
           "prompt": "What time does Emma go to bed?",
@@ -58,7 +62,8 @@
             "At eleven"
           ],
           "correctIndex": 1,
-          "explanation": "The final sentence says she goes to bed at ten o’clock."
+          "explanation": "The final sentence says she goes to bed at ten o’clock.",
+          "skill": "detail"
         }
       ]
     },
@@ -76,7 +81,8 @@
             "On Sunday afternoon"
           ],
           "correctIndex": 1,
-          "explanation": "The first sentence says it is Saturday morning."
+          "explanation": "The first sentence says it is Saturday morning.",
+          "skill": "detail"
         },
         {
           "prompt": "Who goes with Ben?",
@@ -86,7 +92,8 @@
             "His mother"
           ],
           "correctIndex": 2,
-          "explanation": "Ben goes to the market with his mother."
+          "explanation": "Ben goes to the market with his mother.",
+          "skill": "detail"
         },
         {
           "prompt": "Which fruit does Ben choose?",
@@ -96,7 +103,8 @@
             "Grapes and lemons"
           ],
           "correctIndex": 0,
-          "explanation": "He chooses apples and bananas."
+          "explanation": "He chooses apples and bananas.",
+          "skill": "detail"
         },
         {
           "prompt": "Where do they meet Mrs Green?",
@@ -106,7 +114,8 @@
             "At the bus stop"
           ],
           "correctIndex": 1,
-          "explanation": "They meet her near the flower shop."
+          "explanation": "They meet her near the flower shop.",
+          "skill": "detail"
         },
         {
           "prompt": "What do they do after shopping?",
@@ -116,7 +125,8 @@
             "Walk home and make lunch"
           ],
           "correctIndex": 2,
-          "explanation": "They walk home and make lunch together."
+          "explanation": "They walk home and make lunch together.",
+          "skill": "detail"
         }
       ]
     },
@@ -134,7 +144,8 @@
             "Emma"
           ],
           "correctIndex": 1,
-          "explanation": "The passage introduces the new student as Sofia."
+          "explanation": "The passage introduces the new student as Sofia.",
+          "skill": "detail"
         },
         {
           "prompt": "Where is Sofia from?",
@@ -144,7 +155,8 @@
             "Brazil"
           ],
           "correctIndex": 0,
-          "explanation": "Sofia is from Spain."
+          "explanation": "Sofia is from Spain.",
+          "skill": "detail"
         },
         {
           "prompt": "Who sits next to Sofia?",
@@ -154,7 +166,8 @@
             "The head teacher"
           ],
           "correctIndex": 1,
-          "explanation": "Sofia sits next to Mia."
+          "explanation": "Sofia sits next to Mia.",
+          "skill": "detail"
         },
         {
           "prompt": "Which subject does Sofia like?",
@@ -164,7 +177,8 @@
             "Science"
           ],
           "correctIndex": 2,
-          "explanation": "Sofia likes science."
+          "explanation": "Sofia likes science.",
+          "skill": "detail"
         },
         {
           "prompt": "What do the girls plan to do?",
@@ -174,7 +188,8 @@
             "Visit a museum"
           ],
           "correctIndex": 1,
-          "explanation": "They agree to work on a class project together."
+          "explanation": "They agree to work on a class project together.",
+          "skill": "detail"
         }
       ]
     },
@@ -192,7 +207,8 @@
             "He is very busy"
           ],
           "correctIndex": 0,
-          "explanation": "The passage says it is raining."
+          "explanation": "The passage says it is raining.",
+          "skill": "detail"
         },
         {
           "prompt": "What does Leo do with his books?",
@@ -202,7 +218,8 @@
             "He takes them outside"
           ],
           "correctIndex": 1,
-          "explanation": "He puts his books on the shelf."
+          "explanation": "He puts his books on the shelf.",
+          "skill": "detail"
         },
         {
           "prompt": "What does Leo help his dad prepare?",
@@ -212,7 +229,8 @@
             "Soup"
           ],
           "correctIndex": 2,
-          "explanation": "He helps his dad prepare soup."
+          "explanation": "He helps his dad prepare soup.",
+          "skill": "detail"
         },
         {
           "prompt": "Who does Leo call?",
@@ -222,7 +240,8 @@
             "His neighbour"
           ],
           "correctIndex": 0,
-          "explanation": "He calls his cousin in the afternoon."
+          "explanation": "He calls his cousin in the afternoon.",
+          "skill": "detail"
         },
         {
           "prompt": "What does Leo do after the rain stops?",
@@ -232,7 +251,8 @@
             "He goes shopping"
           ],
           "correctIndex": 1,
-          "explanation": "He takes the family dog for a short walk."
+          "explanation": "He takes the family dog for a short walk.",
+          "skill": "detail"
         }
       ]
     },
@@ -250,7 +270,8 @@
             "Every Friday"
           ],
           "correctIndex": 1,
-          "explanation": "Nora visits the library every Wednesday."
+          "explanation": "Nora visits the library every Wednesday.",
+          "skill": "detail"
         },
         {
           "prompt": "What does she do first?",
@@ -260,7 +281,8 @@
             "Meets a friend"
           ],
           "correctIndex": 0,
-          "explanation": "First, she returns the books from last week."
+          "explanation": "First, she returns the books from last week.",
+          "skill": "detail"
         },
         {
           "prompt": "What is the new book about?",
@@ -270,7 +292,8 @@
             "Dolphins"
           ],
           "correctIndex": 2,
-          "explanation": "The librarian helps her find a book about dolphins."
+          "explanation": "The librarian helps her find a book about dolphins.",
+          "skill": "detail"
         },
         {
           "prompt": "Where does Nora read?",
@@ -280,7 +303,8 @@
             "At a café"
           ],
           "correctIndex": 0,
-          "explanation": "She sits beside a large window."
+          "explanation": "She sits beside a large window.",
+          "skill": "detail"
         },
         {
           "prompt": "What does Nora write in her notebook?",
@@ -290,7 +314,8 @@
             "A shopping list"
           ],
           "correctIndex": 1,
-          "explanation": "She writes the book's return date in her notebook."
+          "explanation": "She writes the book's return date in her notebook.",
+          "skill": "detail"
         }
       ]
     }

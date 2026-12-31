@@ -18,7 +18,8 @@
             "A school trip"
           ],
           "correctIndex": 1,
-          "explanation": "The group prepared a project about an important invention."
+          "explanation": "The group prepared a project about an important invention.",
+          "skill": "detail"
         },
         {
           "prompt": "Where did the group find information?",
@@ -28,7 +29,8 @@
             "On a train"
           ],
           "correctIndex": 0,
-          "explanation": "They visited the school library."
+          "explanation": "They visited the school library.",
+          "skill": "detail"
         },
         {
           "prompt": "What did the narrator prepare?",
@@ -38,7 +40,8 @@
             "The pictures"
           ],
           "correctIndex": 2,
-          "explanation": "The narrator was responsible for the pictures."
+          "explanation": "The narrator was responsible for the pictures.",
+          "skill": "detail"
         },
         {
           "prompt": "How many times did they practise?",
@@ -48,7 +51,8 @@
             "Three times"
           ],
           "correctIndex": 1,
-          "explanation": "They practised twice before the presentation."
+          "explanation": "They practised twice before the presentation.",
+          "skill": "detail"
         },
         {
           "prompt": "What did the teacher praise?",
@@ -58,7 +62,8 @@
             "Their handwriting"
           ],
           "correctIndex": 0,
-          "explanation": "The teacher said their teamwork was excellent."
+          "explanation": "The teacher said their teamwork was excellent.",
+          "skill": "detail"
         }
       ]
     },
@@ -76,7 +81,8 @@
             "Yesterday"
           ],
           "correctIndex": 1,
-          "explanation": "The trip happened two weeks ago."
+          "explanation": "The trip happened two weeks ago.",
+          "skill": "detail"
         },
         {
           "prompt": "Where was the hotel?",
@@ -86,7 +92,8 @@
             "Next to the airport"
           ],
           "correctIndex": 0,
-          "explanation": "They stayed at a hotel near the beach."
+          "explanation": "They stayed at a hotel near the beach.",
+          "skill": "detail"
         },
         {
           "prompt": "What did they do on Saturday morning?",
@@ -96,7 +103,8 @@
             "Went shopping"
           ],
           "correctIndex": 1,
-          "explanation": "They walked along the coast and took photographs."
+          "explanation": "They walked along the coast and took photographs.",
+          "skill": "detail"
         },
         {
           "prompt": "Why was the restaurant difficult to visit?",
@@ -106,7 +114,8 @@
             "It was very busy"
           ],
           "correctIndex": 2,
-          "explanation": "The passage says the restaurant was very busy."
+          "explanation": "The passage says the restaurant was very busy.",
+          "skill": "detail"
         },
         {
           "prompt": "What did they do before driving home?",
@@ -116,7 +125,8 @@
             "Bought a new car"
           ],
           "correctIndex": 0,
-          "explanation": "They visited a small history museum on Sunday."
+          "explanation": "They visited a small history museum on Sunday.",
+          "skill": "detail"
         }
       ]
     },
@@ -134,7 +144,8 @@
             "Once a month"
           ],
           "correctIndex": 1,
-          "explanation": "Maya decided to help every Saturday."
+          "explanation": "Maya decided to help every Saturday.",
+          "skill": "detail"
         },
         {
           "prompt": "What did Maya think before she started?",
@@ -144,7 +155,8 @@
             "The visitors were unfriendly"
           ],
           "correctIndex": 0,
-          "explanation": "At first, she thought the work would be boring."
+          "explanation": "At first, she thought the work would be boring.",
+          "skill": "detail"
         },
         {
           "prompt": "Who does Maya help choose stories?",
@@ -154,7 +166,8 @@
             "Children"
           ],
           "correctIndex": 2,
-          "explanation": "She helps children choose stories."
+          "explanation": "She helps children choose stories.",
+          "skill": "detail"
         },
         {
           "prompt": "How did she find the space book?",
@@ -164,7 +177,8 @@
             "She bought a new copy"
           ],
           "correctIndex": 1,
-          "explanation": "She checked the computer catalogue."
+          "explanation": "She checked the computer catalogue.",
+          "skill": "detail"
         },
         {
           "prompt": "Why does Maya enjoy volunteering?",
@@ -174,7 +188,8 @@
             "She gets free books"
           ],
           "correctIndex": 1,
-          "explanation": "She enjoys meeting new people and learning useful things."
+          "explanation": "She enjoys meeting new people and learning useful things.",
+          "skill": "detail"
         }
       ]
     }
