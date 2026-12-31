@@ -30,17 +30,45 @@ class WritingTask {
   factory WritingTask.fromJson(Map<String, dynamic> json) {
     final id = (json['id'] as String? ?? '').trim();
     final title = (json['title'] as String? ?? '').trim();
-    final level = (json['level'] as String? ?? '').trim();
+    final level = (json['level'] as String? ?? '').trim().toUpperCase();
     final instruction = (json['instruction'] as String? ?? '').trim();
     final prompt = (json['prompt'] as String? ?? '').trim();
-    final minimumWords = json['minimumWords'] as int? ?? 0;
-    final maximumWords = json['maximumWords'] as int? ?? 0;
-    final outline = (json['outline'] as List?)?.cast<String>() ?? const <String>[];
-    final phrases = (json['usefulPhrases'] as List?)?.cast<String>() ?? const <String>[];
-    final review = (json['selfReview'] as List?)?.cast<String>() ?? const <String>[];
-    if (id.isEmpty || title.isEmpty || level.isEmpty || instruction.isEmpty ||
-        prompt.isEmpty || minimumWords <= 0 || maximumWords < minimumWords ||
-        outline.isEmpty || review.isEmpty) {
+    final rawMinimumWords = json['minimumWords'];
+    final rawMaximumWords = json['maximumWords'];
+
+    List<String> parseStringList(String field, {bool required = false}) {
+      final raw = json[field];
+      if (raw == null && !required) return const [];
+      if (raw is! List) {
+        throw FormatException('Writing task $id has invalid $field.');
+      }
+      final values = <String>[];
+      for (final value in raw) {
+        if (value is! String || value.trim().isEmpty) {
+          throw FormatException('Writing task $id has an empty or invalid $field item.');
+        }
+        values.add(value.trim());
+      }
+      if (required && values.isEmpty) {
+        throw FormatException('Writing task $id requires $field.');
+      }
+      return List.unmodifiable(values);
+    }
+
+    final outline = parseStringList('outline', required: true);
+    final phrases = parseStringList('usefulPhrases');
+    final review = parseStringList('selfReview', required: true);
+    const supportedLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
+    if (id.isEmpty ||
+        title.isEmpty ||
+        !supportedLevels.contains(level) ||
+        instruction.isEmpty ||
+        prompt.isEmpty ||
+        rawMinimumWords is! int ||
+        rawMaximumWords is! int ||
+        rawMinimumWords <= 0 ||
+        rawMaximumWords < rawMinimumWords ||
+        rawMaximumWords > 1000) {
       throw FormatException('Invalid writing task: $id');
     }
     return WritingTask(
@@ -49,11 +77,11 @@ class WritingTask {
       level: level,
       instruction: instruction,
       prompt: prompt,
-      minimumWords: minimumWords,
-      maximumWords: maximumWords,
-      outline: List.unmodifiable(outline),
-      usefulPhrases: List.unmodifiable(phrases),
-      selfReview: List.unmodifiable(review),
+      minimumWords: rawMinimumWords,
+      maximumWords: rawMaximumWords,
+      outline: outline,
+      usefulPhrases: phrases,
+      selfReview: review,
     );
   }
 }
