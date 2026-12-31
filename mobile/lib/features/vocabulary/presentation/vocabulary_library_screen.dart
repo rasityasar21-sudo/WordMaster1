@@ -90,7 +90,11 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     if (eligible.isEmpty) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => CollocationPracticeScreen(words: eligible),
+        builder: (_) => CollocationPracticeScreen(
+          words: eligible,
+          repository: widget.repository,
+          activityId: 'collocation_${DateTime.now().microsecondsSinceEpoch}',
+        ),
       ),
     );
   }
