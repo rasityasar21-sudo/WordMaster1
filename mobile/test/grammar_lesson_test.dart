@@ -415,11 +415,12 @@ void main() {
       question: question,
     );
 
+    final repository = InMemoryProgressRepository();
     await tester.pumpWidget(MaterialApp(
       home: GrammarMixedPracticeScreen(
         level: 'A1',
         items: const [item],
-        repository: InMemoryProgressRepository(),
+        repository: repository,
       ),
     ));
     await tester.pumpAndSettle();
@@ -427,7 +428,7 @@ void main() {
     await tester.tap(find.text('correct'));
     await tester.pumpAndSettle();
     expect(find.textContaining('The first option is correct.'), findsOneWidget);
-    await tester.tap(find.text('Sonucu gör'));
+    await tester.tap(find.text('Sonucu kaydet ve bitir'));
     await tester.pumpAndSettle();
 
     expect(find.text('100%'), findsOneWidget);
@@ -436,6 +437,14 @@ void main() {
     expect(find.text('Present Simple'), findsOneWidget);
     expect(find.text('1 / 1'), findsOneWidget);
     expect(find.textContaining('XP veya ders tamamlama'), findsOneWidget);
+    final progress = await repository.load();
+    final stats = progress.statsFor(DateTime.now());
+    expect(progress.totalXp, 0);
+    expect(stats.grammarQuestionsAnswered, 1);
+    expect(stats.grammarCorrectAnswers, 1);
+    expect(stats.grammarLessonsCompleted, 0);
+    expect(stats.grammarTopicStats['mixed-test']?.attempts, 1);
+    expect(stats.grammarTopicStats['mixed-test']?.correct, 1);
   });
 
 }
