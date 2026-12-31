@@ -643,7 +643,14 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
             });
           }
           return catalog;
+        })
+        .catchError((Object _) {
+          if (mounted) {
+            setState(() => _availableModuleIds = const {});
+          }
+          return LearningContentCatalog(const []);
         });
+    unawaited(_catalogFuture);
 
     final auth = widget.authRepository;
     if (auth != null) {

@@ -64,6 +64,24 @@ class LearningContentCatalogRepository {
       explanationLanguage: explanationLanguage,
       level: level,
     );
+    if (packs.isEmpty) {
+      return LearningContentCatalog([
+        for (final moduleId in const ['vocabulary', 'grammar', 'reading', 'speaking'])
+          LearningModuleAvailability(
+            moduleId: moduleId,
+            itemCount: 0,
+            requiresEditorialReview: true,
+            unavailableReason: 'No content is registered for this language pair and level.',
+          ),
+        const LearningModuleAvailability(
+          moduleId: 'listening',
+          itemCount: 0,
+          requiresEditorialReview: true,
+          unavailableReason: 'Verified audio assets are not available yet.',
+        ),
+      ]);
+    }
+
     var vocabularyCount = 0;
     for (final pack in packs) {
       vocabularyCount += (await _vocabulary.loadWordsForPack(pack)).length;
