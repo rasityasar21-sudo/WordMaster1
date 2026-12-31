@@ -4,6 +4,25 @@ import 'package:wordmaster/models/speaking_content.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('every CEFR speaking prompt has a model answer and three useful tips', () async {
+    for (final level in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
+      final prompts =
+          await const SpeakingContentRepository().loadPrompts(level: level);
+      expect(prompts, isNotEmpty, reason: 'Missing $level prompts');
+      for (final prompt in prompts) {
+        expect(prompt.sampleAnswer, isNotNull, reason: prompt.id);
+        expect(prompt.sampleAnswer!.trim().split(RegExp(r'\\s+')).length,
+            greaterThanOrEqualTo(25), reason: prompt.id);
+        expect(prompt.answerTips, hasLength(greaterThanOrEqualTo(3)),
+            reason: prompt.id);
+        expect(prompt.questions.length, greaterThanOrEqualTo(3),
+            reason: prompt.id);
+        expect(prompt.usefulPhrases.length, greaterThanOrEqualTo(3),
+            reason: prompt.id);
+      }
+    }
+  });
+
   test('loads the A1 speaking practice catalogue', () async {
     final prompts = await const SpeakingContentRepository().loadPrompts();
     expect(prompts, hasLength(5));
