@@ -54,7 +54,110 @@ class ListeningAudioController extends ChangeNotifier {
     final normalizedLevel = level.trim().toLowerCase();
     if (!RegExp(r'^[a-c][1-2]$').hasMatch(normalizedLevel)) return false;
     final safePath = RegExp(
-      '^assets/audio/en/$normalizedLevel/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)$',
+      r'^assets/audio/en/' +
+          normalizedLevel +
+          r'/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)
+    return safePath.hasMatch(path);
+  }
+
+  Future<void> load(String assetPath, {required String level}) async {
+    if (!isSafeBundledAudioPath(assetPath, level: level)) {
+      _errorMessage = 'Ses dosyası yolu geçersiz.';
+      notifyListeners();
+      return;
+    }
+    final requestId = ++_loadRequestId;
+    _isLoading = true;
+    _isLoaded = false;
+    _isPlaying = false;
+    _isCompleted = false;
+    _playbackSpeed = 1.0;
+    _errorMessage = null;
+    notifyListeners();
+    try {
+      await _player.setSpeed(1.0);
+      await _player.setAsset(assetPath);
+      if (_disposed || requestId != _loadRequestId) return;
+      _isLoaded = true;
+    } catch (_) {
+      if (_disposed || requestId != _loadRequestId) return;
+      _isLoaded = false;
+      _errorMessage = 'Ses dosyası yüklenemedi. Lütfen daha sonra tekrar dene.';
+    } finally {
+      if (!_disposed && requestId == _loadRequestId) {
+        _isLoading = false;
+        notifyListeners();
+      }
+    }
+  }
+
+  Future<void> togglePlayback() async {
+    if (!_isLoaded || _isLoading) return;
+    if (_isPlaying) {
+      await _player.pause();
+      return;
+    }
+    if (_isCompleted) await _player.seek(Duration.zero);
+    _playCount++;
+    unawaited(_startPlayback());
+  }
+
+  Future<void> replay() async {
+    if (!_isLoaded || _isLoading) return;
+    if (_playCount > 0) _replayCount++;
+    await _player.seek(Duration.zero);
+    _playCount++;
+    unawaited(_startPlayback());
+  }
+
+
+  Future<void> _startPlayback() async {
+    try {
+      await _player.play();
+    } catch (_) {
+      _isPlaying = false;
+      _errorMessage = 'Ses oynatılamadı. Tekrar deneyebilirsin.';
+      notifyListeners();
+    }
+  }
+
+  Future<void> setPlaybackSpeed(double speed) async {
+    if (!_isLoaded || !supportedPlaybackSpeeds.contains(speed)) return;
+    if (_playbackSpeed == speed) return;
+    try {
+      await _player.setSpeed(speed);
+      if (_disposed) return;
+      _playbackSpeed = speed;
+      notifyListeners();
+    } catch (_) {
+      if (_disposed) return;
+      _errorMessage = 'Oynatma hızı değiştirilemedi.';
+      notifyListeners();
+    }
+  }
+
+  Future<void> seek(Duration target) async {
+    if (!_isLoaded) return;
+    final maximum = _player.duration ?? Duration.zero;
+    final clamped = target < Duration.zero
+        ? Duration.zero
+        : target > maximum
+            ? maximum
+            : target;
+    await _player.seek(clamped);
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _loadRequestId++;
+    unawaited(_playerStateSubscription.cancel());
+    unawaited(_errorSubscription.cancel());
+    unawaited(_player.dispose());
+    super.dispose();
+  }
+}
+,
     );
     return safePath.hasMatch(path);
   }
