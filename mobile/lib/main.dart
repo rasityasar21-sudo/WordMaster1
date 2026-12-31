@@ -16,6 +16,7 @@ import 'data/progress_event_sync_service.dart';
 import 'data/guest_progress_merge_preview.dart';
 import 'data/guest_progress_merge_service.dart';
 import 'features/account/presentation/account_screen.dart';
+import 'features/settings/presentation/learning_settings_screen.dart';
 
 import 'learning_engine.dart';
 import 'progress_repository.dart';
@@ -244,6 +245,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             level: _selectedLevel!,
             dailyGoal: _dailyGoal,
             repository: widget.repository,
+            settingsRepository: widget.settingsRepository,
             authRepository: widget.authRepository,
             profileSession: widget.profileSession,
           ),
@@ -481,6 +483,7 @@ class LearningHomeScreen extends StatefulWidget {
     required this.level,
     required this.dailyGoal,
     required this.repository,
+    this.settingsRepository,
     this.authRepository,
     this.profileSession,
   });
@@ -490,6 +493,7 @@ class LearningHomeScreen extends StatefulWidget {
   final String level;
   final int dailyGoal;
   final ProgressRepository repository;
+  final UserSettingsRepository? settingsRepository;
   final AuthRepository? authRepository;
   final ActiveProfileSession? profileSession;
 
@@ -545,6 +549,36 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       _withGuestMergeService(
         (service) => service.confirmAndImport(userConfirmed: true),
       );
+
+  Future<void> _openLearningSettings() async {
+    final settingsRepository = widget.settingsRepository;
+    if (settingsRepository == null) return;
+    final current = await settingsRepository.load();
+    if (!mounted || current == null) return;
+    final updated = await Navigator.of(context).push<UserLearningSettings>(
+      MaterialPageRoute(
+        builder: (_) => LearningSettingsScreen(
+          repository: settingsRepository,
+          currentSettings: current,
+        ),
+      ),
+    );
+    if (!mounted || updated == null) return;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningHomeScreen(
+          language: widget.language,
+          explanationLanguageCode: updated.explanationLanguageCode,
+          level: updated.level,
+          dailyGoal: updated.dailyGoalMinutes,
+          repository: _activeRepository,
+          settingsRepository: settingsRepository,
+          authRepository: widget.authRepository,
+          profileSession: widget.profileSession,
+        ),
+      ),
+    );
+  }
 
   Future<int> _syncPendingEvents() async {
     final session = widget.profileSession;
@@ -2118,6 +2152,19 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               ),
+              if (widget.settingsRepository != null) ...[
+                const SizedBox(height: 12),
+                Card(
+                  elevation: 0,
+                  child: ListTile(
+                    leading: const Icon(Icons.tune_rounded),
+                    title: const Text('Öğrenme ayarları'),
+                    subtitle: const Text('Seviye ve günlük çalışma hedefi'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: _openLearningSettings,
+                  ),
+                ),
+              ],
               if (widget.authRepository != null) ...[
                 const SizedBox(height: 12),
                 Card(
