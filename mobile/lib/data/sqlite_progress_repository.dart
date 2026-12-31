@@ -441,6 +441,22 @@ class SqliteProgressRepository implements ProgressRepository {
             throw FormatException('Unknown learning activity: $activityName');
           }
           final activity = matchingActivities.first;
+          Map<String, GrammarTopicPerformance> parseSkillResults(Object? raw) {
+            if (raw is! Map) return const {};
+            final results = <String, GrammarTopicPerformance>{};
+            for (final entry in raw.entries) {
+              if (entry.key is! String || entry.value is! Map) continue;
+              final id = (entry.key as String).trim();
+              if (id.isEmpty) continue;
+              final values = Map<String, dynamic>.from(entry.value as Map);
+              results[id] = GrammarTopicPerformance(
+                topicId: id,
+                attempts: (values['attempts'] as num?)?.toInt() ?? 0,
+                correct: (values['correct'] as num?)?.toInt() ?? 0,
+              );
+            }
+            return results;
+          }
           await nextDelegate.recordLearningResult(
             sessionId: sessionId,
             activity: activity,
@@ -450,6 +466,8 @@ class SqliteProgressRepository implements ProgressRepository {
             grammarTopicId: payload['grammarTopicId'] is String
                 ? payload['grammarTopicId'] as String
                 : null,
+            readingSkillResults: parseSkillResults(payload['readingSkillResults']),
+            listeningSkillResults: parseSkillResults(payload['listeningSkillResults']),
           );
           break;
         case 'activity_completed':

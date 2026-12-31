@@ -50,6 +50,17 @@ class _MemoryAssetBundle extends CachingAssetBundle {
 void main() {
   const validator = ListeningContentValidator();
 
+  test('parses listening comprehension skill metadata', () {
+    final raw = Map<String, dynamic>.from(
+      ((validPack()['exercises'][0] as Map)['questions'] as List).first as Map,
+    )..['skill'] = 'mainIdea';
+    final parsed = ListeningQuestion.fromJson(raw);
+    expect(parsed.skill, ListeningSkill.mainIdea);
+    expect(parsed.skill.label, 'Ana fikri anlama');
+    raw['skill'] = 'unknown';
+    expect(() => ListeningQuestion.fromJson(raw), throwsFormatException);
+  });
+
   test('accepts an approved, complete listening pack', () {
     final result = validator.audit(validPack());
     expect(result.isPublishable, isTrue);

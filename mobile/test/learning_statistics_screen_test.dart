@@ -129,6 +129,9 @@ void main() {
               correct: 2,
             ),
           ],
+          listeningSkills: const [
+            GrammarTopicPerformance(topicId: 'mainIdea', attempts: 8, correct: 6),
+          ],
         ),
       ),
     );
@@ -139,6 +142,8 @@ void main() {
     expect(find.text('80%'), findsOneWidget);
     expect(find.text('40%'), findsOneWidget);
     expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
+    expect(find.text('Ana fikri anlama'), findsOneWidget);
+    expect(find.text('6/8 toplam doğru yanıt'), findsOneWidget);
   });
 
   testWidgets('shows lifetime reading skill performance', (tester) async {
