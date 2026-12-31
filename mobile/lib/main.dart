@@ -20,6 +20,7 @@ import 'features/account/presentation/account_screen.dart';
 import 'learning_engine.dart';
 import 'progress_repository.dart';
 import 'models/study_content.dart';
+import 'models/grammar_lesson.dart';
 import 'data/study_content_repository.dart';
 import 'data/grammar_content_repository.dart';
 import 'data/user_settings_repository.dart';
