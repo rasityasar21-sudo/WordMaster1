@@ -49,7 +49,7 @@ void main() {
               correct: 3,
             ),
           ],
-          grammarMasteries: const [
+          grammarMasteries: [
             GrammarTopicMastery(
               topicId: 'present-perfect',
               lifetimeAttempts: 10,
@@ -67,7 +67,7 @@ void main() {
               lastPracticedAt: DateTime(2026, 12, 29),
             ),
           ],
-          grammarLastPracticedAt: const {
+          grammarLastPracticedAt: {
             'present-perfect': DateTime(2026, 12, 30),
             'passive-voice': DateTime(2026, 12, 29),
           },
