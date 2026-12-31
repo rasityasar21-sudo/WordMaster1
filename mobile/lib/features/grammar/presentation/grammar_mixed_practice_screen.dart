@@ -117,9 +117,11 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
       );
     }
     if (_finished) {
-      final percent = _originalItemCount == 0
-          ? 0
-          : (_correct * 100 / _originalItemCount).round();
+      final sessionResult = PracticeSessionResult(
+        totalItems: _originalItemCount,
+        correctAnswers: _correct,
+      );
+      final percent = sessionResult.accuracyPercent;
       return Scaffold(
         appBar: AppBar(title: const Text('Sınav sonucu')),
         body: Center(
