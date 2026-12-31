@@ -162,15 +162,37 @@ class ListeningAudioController extends ChangeNotifier {
   }
 
   Future<void> setPlaybackSpeed(double speed) async {
-    if (!_isLoaded || !supportedPlaybackSpeeds.contains(speed)) return;
-    if (_playbackSpeed == speed) return;
-    try {
+    if (!_isLoaded ||
+        _isLoading ||
+        !supportedPlaybackSpeeds.contains(speed) ||
+        _playbackSpeed == speed) {
+      return;
+    }
+
+    // Playback-speed changes share the source-operation queue. This prevents
+    // setSpeed from racing with a new setAsset request during fast navigation.
+    final requestId = _loadRequestId;
+    final operation = _loadQueue.then((_) async {
+      if (_disposed ||
+          requestId != _loadRequestId ||
+          !_isLoaded ||
+          _isLoading) {
+        return;
+      }
       await _player.setSpeed(speed);
-      if (_disposed) return;
+      if (_disposed || requestId != _loadRequestId) return;
       _playbackSpeed = speed;
       notifyListeners();
+    });
+    _loadQueue = operation.then<void>(
+      (_) {},
+      onError: (Object _) {},
+    );
+
+    try {
+      await operation;
     } catch (_) {
-      if (_disposed) return;
+      if (_disposed || requestId != _loadRequestId) return;
       _errorMessage = 'Oynatma hızı değiştirilemedi.';
       notifyListeners();
     }
