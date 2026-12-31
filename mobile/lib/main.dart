@@ -1487,6 +1487,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           summary: summary,
           level: widget.level,
           grammarTopics: progress.grammarTopicPerformance.values.toList(),
+          grammarMasteries: progress.grammarTopicMasteryAt(DateTime.now()),
           grammarLastPracticedAt: progress.grammarTopicLastPracticedAt,
           onOpenGrammarTopic: (topicId) {
             Navigator.of(context).pop();
