@@ -507,23 +507,6 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
         word.usageNote != null;
     if (!hasDetails) return const SizedBox.shrink();
 
-    Widget listDetail(String title, List<String> values) {
-      if (values.isEmpty) return const SizedBox.shrink();
-      return Padding(
-        padding: const EdgeInsets.only(top: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: theme.textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w800,
-            )),
-            const SizedBox(height: 4),
-            Text(values.join(' • ')),
-          ],
-        ),
-      );
-    }
-
     final relationships = WordRelationshipEngine.build(
       synonyms: word.synonyms,
       antonyms: word.antonyms,
