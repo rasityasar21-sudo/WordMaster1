@@ -558,4 +558,23 @@ void main() {
     expect(find.text('bright'), findsOneWidget);
   });
 
+  testWidgets('starts adaptive vocabulary review from the tools menu',
+      (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: VocabularyLibraryScreen(
+        words: words,
+        repository: InMemoryProgressRepository(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Kelime araçları'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Akıllı tekrar oturumu'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kelime tekrarı'), findsOneWidget);
+    expect(find.text('apple'), findsOneWidget);
+  });
+
 }
