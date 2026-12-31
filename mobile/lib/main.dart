@@ -1719,7 +1719,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _openGrammarTopic(String topicId) async {
     try {
-      final lessons = await const GrammarContentRepository().loadLessons();
+      final lessons = await const GrammarContentRepository().loadLessons(level: widget.level);
       if (!mounted) return;
       final matches = lessons.where((lesson) => lesson.id == topicId);
       if (matches.isEmpty) {
@@ -1750,7 +1750,12 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _openLearningStatistics() async {
     final progress = await _activeRepository.load();
+    final availableGrammarLessons =
+        await const GrammarContentRepository().loadLessons(level: widget.level);
     if (!mounted) return;
+    final availableGrammarTopicIds =
+        availableGrammarLessons.map((lesson) => lesson.id).toSet();
+    final grammarMasteries = progress.grammarTopicMasteryAt(DateTime.now());
     final summary = WeeklyLearningSummary.fromProgress(
       progress,
       endDate: DateTime.now(),
@@ -1760,9 +1765,19 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         builder: (_) => LearningStatisticsScreen(
           summary: summary,
           level: widget.level,
-          grammarTopics: progress.grammarTopicPerformance.values.toList(),
-          grammarMasteries: progress.grammarTopicMasteryAt(DateTime.now()),
-          grammarLastPracticedAt: progress.grammarTopicLastPracticedAt,
+          grammarTopics: progress.grammarTopicPerformance.values
+              .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
+              .toList(growable: false),
+          grammarMasteries: Map.fromEntries(
+            grammarMasteries.entries.where(
+              (entry) => availableGrammarTopicIds.contains(entry.key),
+            ),
+          ),
+          grammarLastPracticedAt: Map.fromEntries(
+            progress.grammarTopicLastPracticedAt.entries.where(
+              (entry) => availableGrammarTopicIds.contains(entry.key),
+            ),
+          ),
           onOpenGrammarTopic: (topicId) {
             Navigator.of(context).pop();
             unawaited(_openGrammarTopic(topicId));
