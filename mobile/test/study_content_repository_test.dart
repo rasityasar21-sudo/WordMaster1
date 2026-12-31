@@ -156,6 +156,36 @@ void main() {
     expect(languages.any((language) => language.code == 'en'), isTrue);
   });
 
+  test('filters available learning languages from the content manifest', () async {
+    final available = await repository.loadAvailableLearningLanguages(
+      explanationLanguage: 'tr',
+    );
+
+    expect(available.map((language) => language.code), ['en']);
+    expect(
+      await repository.loadAvailableLearningLanguages(
+        explanationLanguage: 'de',
+      ),
+      isEmpty,
+    );
+  });
+
+  test('derives all available CEFR levels from the content manifest', () async {
+    final levels = await repository.loadAvailableLevels(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+    );
+
+    expect(levels, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+    expect(
+      await repository.loadAvailableLevels(
+        learningLanguage: 'de',
+        explanationLanguage: 'tr',
+      ),
+      isEmpty,
+    );
+  });
+
   test('loads the reviewed-shape starter vocabulary data', () async {
     final words = await repository.loadStarterWords();
 
