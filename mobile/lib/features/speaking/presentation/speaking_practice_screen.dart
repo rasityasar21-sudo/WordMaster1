@@ -64,6 +64,13 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
     setState(() => _saving = true);
     try {
       final now = DateTime.now();
+      await widget.repository.recordLearningResult(
+        sessionId: _sessionId,
+        activity: LearningActivityType.speakingPractice,
+        itemsCompleted: widget.prompts.length,
+        correctAnswers: 0,
+        completedAt: now,
+      );
       await widget.repository.recordStudyDuration(
         sessionId: _sessionId,
         duration: _clock.elapsed,
