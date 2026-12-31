@@ -89,7 +89,7 @@ class ReadingSkillResult {
         (entry) => ReadingSkillResult(
           skill: entry.key,
           total: entry.value,
-          correct: (correctBySkill[entry.key] ?? 0).clamp(0, entry.value),
+          correct: (correctBySkill[entry.key] ?? 0).clamp(0, entry.value).toInt(),
         ),
       ),
     );
