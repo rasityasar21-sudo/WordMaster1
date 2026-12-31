@@ -745,6 +745,133 @@ class GrammarTopicPlanner {
   }
 }
 
+
+enum StudyRouteActivity { vocabularyReview, vocabularyNew, grammarPractice }
+
+class StudyRouteStep {
+  const StudyRouteStep({
+    required this.activity,
+    required this.title,
+    required this.targetCount,
+    required this.minutes,
+    required this.reason,
+  });
+
+  final StudyRouteActivity activity;
+  final String title;
+  final int targetCount;
+  final int minutes;
+  final String reason;
+}
+
+class AdaptiveStudyRoute {
+  const AdaptiveStudyRoute({
+    required this.steps,
+    required this.totalMinutes,
+    required this.focus,
+  });
+
+  final List<StudyRouteStep> steps;
+  final int totalMinutes;
+  final String focus;
+}
+
+/// Builds a practical daily route from available work and recorded weaknesses.
+/// It never invents listening/speaking scores when those domains lack data.
+class AdaptiveStudyRoutePlanner {
+  const AdaptiveStudyRoutePlanner._();
+
+  static AdaptiveStudyRoute build({
+    required int remainingMinutes,
+    required int dueReviewCount,
+    required int unseenWordCount,
+    Iterable<GrammarPracticeRecommendation> grammarRecommendations = const [],
+  }) {
+    final budget = remainingMinutes.clamp(0, 180);
+    if (budget == 0) {
+      return const AdaptiveStudyRoute(
+        steps: [],
+        totalMinutes: 0,
+        focus: 'Bugünkü çalışma hedefin tamamlandı.',
+      );
+    }
+
+    final steps = <StudyRouteStep>[];
+    var remaining = budget;
+    final due = dueReviewCount.clamp(0, 10000);
+    final unseen = unseenWordCount.clamp(0, 10000);
+    final grammar = grammarRecommendations.toList(growable: false)
+      ..sort((a, b) {
+        final priorityOrder = b.priority.compareTo(a.priority);
+        if (priorityOrder != 0) return priorityOrder;
+        return a.topicId.compareTo(b.topicId);
+      });
+
+    if (due > 0 && remaining >= 2) {
+      final minutes = remaining >= 8 ? (remaining * 0.4).round().clamp(2, 12) : remaining;
+      final count = due.clamp(1, minutes * 3).toInt();
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.vocabularyReview,
+        title: 'Kelime tekrarı',
+        targetCount: count,
+        minutes: minutes,
+        reason: 'Tekrar zamanı gelen $due kelime var.',
+      ));
+      remaining -= minutes;
+    }
+
+    if (grammar.isNotEmpty && remaining >= 3) {
+      final recommendation = grammar.first;
+      final minutes = remaining >= 8 ? (remaining * 0.35).round().clamp(3, 10) : remaining;
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.grammarPractice,
+        title: 'Gramer pratiği',
+        targetCount: recommendation.attempts.clamp(1, 10).toInt(),
+        minutes: minutes,
+        reason: 'Öncelikli konu: ${recommendation.topicId} (%${(recommendation.accuracy * 100).round()} başarı).',
+      ));
+      remaining -= minutes;
+    }
+
+    if (unseen > 0 && remaining >= 2) {
+      final minutes = remaining;
+      final count = unseen.clamp(1, (minutes * 1.5).ceil()).toInt();
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.vocabularyNew,
+        title: 'Yeni kelimeler',
+        targetCount: count,
+        minutes: minutes,
+        reason: 'Yeni kelime öğrenmek için kalan süreni kullan.',
+      ));
+      remaining = 0;
+    }
+
+    if (steps.isEmpty && remaining > 0) {
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.vocabularyNew,
+        title: 'Serbest kelime çalışması',
+        targetCount: 0,
+        minutes: remaining,
+        reason: 'Hazır tekrar veya gramer görevi bulunamadı.',
+      ));
+    }
+
+    final total = steps.fold<int>(0, (sum, step) => sum + step.minutes);
+    final focus = grammar.isNotEmpty && due > 0
+        ? 'Kelime tekrarını ve zayıf gramer konunu birlikte güçlendir.'
+        : due > 0
+            ? 'Öncelik: zamanında tekrar.'
+            : grammar.isNotEmpty
+                ? 'Öncelik: gelişime açık gramer konusu.'
+                : 'Yeni kelimelerle kelime dağarcığını geliştir.';
+    return AdaptiveStudyRoute(
+      steps: List.unmodifiable(steps),
+      totalMinutes: total,
+      focus: focus,
+    );
+  }
+}
+
 enum LearningDomain { vocabulary, grammar, listening, speaking, reading }
 
 class LearningDomainMetric {
