@@ -875,13 +875,14 @@ class CollocationExercisePlanner {
     if (limit <= 0 || distractorCount < 1) return const [];
     final wordList = words.toList(growable: false);
     final entries = <({String wordId, String headword, String phrase})>[];
+    final seenPhrases = <String>{};
 
     for (final word in wordList) {
       final localSeen = <String>{};
       for (final raw in word.collocations) {
         final phrase = raw.trim().replaceAll(RegExp(r'\\s+'), ' ');
         final key = phrase.toLowerCase();
-        if (phrase.isEmpty || !localSeen.add(key)) continue;
+        if (phrase.isEmpty || !localSeen.add(key) || !seenPhrases.add(key)) continue;
         entries.add((wordId: word.id, headword: word.word, phrase: phrase));
       }
     }
