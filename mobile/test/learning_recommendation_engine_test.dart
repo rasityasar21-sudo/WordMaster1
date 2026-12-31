@@ -59,6 +59,58 @@ void main() {
     expect(result.single.trendLabel, isNull);
   });
 
+  test('builds a balanced six-module overview without inventing proficiency scores', () {
+    final result = LearningSkillRecommendationPlanner.buildModuleOverview(
+      dailyLearningStats: const {
+        '2027-01-14': DailyLearningStats(
+          vocabularyWordsReviewed: 12,
+          vocabularyKnown: 9,
+          grammarQuestionsAnswered: 8,
+          grammarCorrectAnswers: 6,
+          readingQuestionsAnswered: 5,
+          readingCorrectAnswers: 4,
+          listeningQuestionsAnswered: 6,
+          listeningCorrectAnswers: 3,
+          speakingPromptsCompleted: 4,
+          speakingPracticesCompleted: 1,
+          writingTasksCompleted: 2,
+          writingWordsWritten: 120,
+        ),
+        '2027-01-01': DailyLearningStats(
+          vocabularyWordsReviewed: 99,
+          grammarQuestionsAnswered: 99,
+          grammarCorrectAnswers: 99,
+        ),
+      },
+      now: DateTime(2027, 1, 14),
+    );
+
+    expect(result, hasLength(6));
+    expect(result.map((item) => item.label), [
+      'Vocabulary', 'Grammar', 'Reading', 'Listening', 'Speaking', 'Writing',
+    ]);
+    expect(result[0].description, contains('12 kelime tekrarlandı'));
+    expect(result[1].description, '6/8 doğru • 75%');
+    expect(result[2].description, '4/5 doğru • 80%');
+    expect(result[3].description, '3/6 doğru • 50%');
+    expect(result[4].description, contains('4 konuşma istemi'));
+    expect(result[5].description, contains('120 kelime yazıldı'));
+    expect(result[4].description, isNot(contains('%')));
+  });
+
+  test('shows empty module activity honestly when no recent records exist', () {
+    final result = LearningSkillRecommendationPlanner.buildModuleOverview(
+      dailyLearningStats: const {
+        '2027-01-01': DailyLearningStats(vocabularyWordsReviewed: 10),
+      },
+      now: DateTime(2027, 1, 14),
+    );
+
+    expect(result, hasLength(6));
+    expect(result.every((item) => !item.hasActivity), isTrue);
+    expect(result.first.description, contains('Henüz kelime tekrarı'));
+  });
+
   test('does not recommend from too little or invalid evidence', () {
     final result = LearningSkillRecommendationPlanner.build(
       readingSkills: const [

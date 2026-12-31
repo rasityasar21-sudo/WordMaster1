@@ -37,6 +37,31 @@ class LearningSkillRecommendation {
       };
 }
 
+enum LearningModule { vocabulary, grammar, reading, listening, speaking, writing }
+
+class LearningModuleSnapshot {
+  const LearningModuleSnapshot({
+    required this.module,
+    required this.activityCount,
+    required this.description,
+  });
+
+  final LearningModule module;
+  final int activityCount;
+  final String description;
+
+  String get label => switch (module) {
+        LearningModule.vocabulary => 'Vocabulary',
+        LearningModule.grammar => 'Grammar',
+        LearningModule.reading => 'Reading',
+        LearningModule.listening => 'Listening',
+        LearningModule.speaking => 'Speaking',
+        LearningModule.writing => 'Writing',
+      };
+
+  bool get hasActivity => activityCount > 0;
+}
+
 class _SkillWindow {
   const _SkillWindow(this.attempts, this.correct);
   final int attempts;
@@ -75,6 +100,90 @@ class LearningSkillRecommendationPlanner {
     'authorPurposeAndTone': 'Yazarın amacını ve metnin tonunu belirlemek için kelime seçimine ve anlatım biçimine dikkat et.',
     'speakerIntentAndTone': 'Konuşmacının amacını ve tutumunu anlamak için vurguya, kelime seçimine ve konuşma bağlamına dikkat et.',
   };
+
+  /// Builds a seven-day learning overview without treating activity counts
+  /// as proficiency scores for modules that do not have objective scoring.
+  static List<LearningModuleSnapshot> buildModuleOverview({
+    required Map<String, DailyLearningStats> dailyLearningStats,
+    DateTime? now,
+    int windowDays = 7,
+  }) {
+    if (windowDays < 1) return const [];
+    final referenceDate = now ?? DateTime.now();
+    final today = DateTime(referenceDate.year, referenceDate.month, referenceDate.day);
+    var vocabularyReviewed = 0;
+    var vocabularyKnown = 0;
+    var grammarAttempts = 0;
+    var grammarCorrect = 0;
+    var readingAttempts = 0;
+    var readingCorrect = 0;
+    var listeningAttempts = 0;
+    var listeningCorrect = 0;
+    var speakingPrompts = 0;
+    var speakingPractices = 0;
+    var writingTasks = 0;
+    var writingWords = 0;
+    for (final entry in dailyLearningStats.entries) {
+      final parsedDate = DateTime.tryParse(entry.key);
+      if (parsedDate == null) continue;
+      final date = DateTime(parsedDate.year, parsedDate.month, parsedDate.day);
+      final age = today.difference(date).inDays;
+      if (age < 0 || age >= windowDays) continue;
+      final day = entry.value;
+      vocabularyReviewed += day.vocabularyWordsReviewed;
+      vocabularyKnown += day.vocabularyKnown;
+      grammarAttempts += day.grammarQuestionsAnswered;
+      grammarCorrect += day.grammarCorrectAnswers.clamp(0, day.grammarQuestionsAnswered);
+      readingAttempts += day.readingQuestionsAnswered;
+      readingCorrect += day.readingCorrectAnswers.clamp(0, day.readingQuestionsAnswered);
+      listeningAttempts += day.listeningQuestionsAnswered;
+      listeningCorrect += day.listeningCorrectAnswers.clamp(0, day.listeningQuestionsAnswered);
+      speakingPrompts += day.speakingPromptsCompleted;
+      speakingPractices += day.speakingPracticesCompleted;
+      writingTasks += day.writingTasksCompleted;
+      writingWords += day.writingWordsWritten;
+    }
+    String accuracy(int correct, int attempts) =>
+        attempts == 0 ? 'Henüz ölçülebilir cevap yok' : '$correct/$attempts doğru • ${(correct / attempts * 100).round()}%';
+    return List.unmodifiable([
+      LearningModuleSnapshot(
+        module: LearningModule.vocabulary,
+        activityCount: vocabularyReviewed,
+        description: vocabularyReviewed == 0
+            ? 'Henüz kelime tekrarı kaydı yok'
+            : '$vocabularyReviewed kelime tekrarlandı • $vocabularyKnown bilinen olarak işaretlendi',
+      ),
+      LearningModuleSnapshot(
+        module: LearningModule.grammar,
+        activityCount: grammarAttempts,
+        description: accuracy(grammarCorrect, grammarAttempts),
+      ),
+      LearningModuleSnapshot(
+        module: LearningModule.reading,
+        activityCount: readingAttempts,
+        description: accuracy(readingCorrect, readingAttempts),
+      ),
+      LearningModuleSnapshot(
+        module: LearningModule.listening,
+        activityCount: listeningAttempts,
+        description: accuracy(listeningCorrect, listeningAttempts),
+      ),
+      LearningModuleSnapshot(
+        module: LearningModule.speaking,
+        activityCount: speakingPrompts,
+        description: speakingPractices == 0
+            ? 'Henüz konuşma çalışması kaydı yok'
+            : '$speakingPractices çalışma • $speakingPrompts konuşma istemi tamamlandı',
+      ),
+      LearningModuleSnapshot(
+        module: LearningModule.writing,
+        activityCount: writingTasks,
+        description: writingTasks == 0
+            ? 'Henüz yazma görevi kaydı yok'
+            : '$writingTasks görev • $writingWords kelime yazıldı',
+      ),
+    ]);
+  }
 
   static List<LearningSkillRecommendation> build({
     required List<GrammarTopicPerformance> readingSkills,
