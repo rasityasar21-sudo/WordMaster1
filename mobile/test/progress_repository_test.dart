@@ -216,6 +216,16 @@ void main() {
         third.grammarTopicLastPracticedAt['passive-voice'],
         DateTime(2026, 12, 31),
       );
+      final mastery = third.grammarTopicMasteryAt(DateTime(2026, 12, 31));
+      final presentPerfectMastery =
+          mastery.firstWhere((item) => item.topicId == 'present-perfect');
+      expect(presentPerfectMastery.lifetimeAttempts, 14);
+      expect(presentPerfectMastery.recentAttempts, 14);
+      expect(presentPerfectMastery.recentCorrect, 10);
+      expect(
+        presentPerfectMastery.effectiveAccuracy,
+        closeTo(10 / 14, 0.0001),
+      );
 
       final restored = LearnerProgress.fromJson(third.toJson());
       expect(
