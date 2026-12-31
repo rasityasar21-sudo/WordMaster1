@@ -127,9 +127,14 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
+  static const _explanationLanguageCode = 'tr';
+  static const _contentRepository = StudyContentRepository();
+
   late final Future<List<LearningLanguage>> _languages =
-      const StudyContentRepository().loadLanguages();
-  final List<String> _levels = const ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+      _contentRepository.loadAvailableLearningLanguages(
+    explanationLanguage: _explanationLanguageCode,
+  );
+  List<String> _levels = const ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   final List<int> _dailyGoals = const [5, 10, 15, 20, 30];
 
   int _step = 0;
@@ -169,7 +174,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _continue(List<LearningLanguage> languages) async {
     if (_step == 0 && _selectedCode != null) {
-      setState(() => _step = 1);
+      final availableLevels = await _contentRepository.loadAvailableLevels(
+        learningLanguage: _selectedCode!,
+        explanationLanguage: _explanationLanguageCode,
+      );
+      if (availableLevels.isEmpty) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Bu dil için henüz yayımlanabilir bir içerik paketi yok.'),
+          ),
+        );
+        return;
+      }
+      if (!mounted) return;
+      setState(() {
+        _levels = availableLevels;
+        _step = 1;
+      });
       return;
     }
     if (_step == 1 && _selectedLevel != null) {
@@ -177,13 +199,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     if (_step == 2) {
-      if (_selectedCode != 'en' || !const {'A1', 'A2', 'B1'}.contains(_selectedLevel)) {
+      final availablePacks = await _contentRepository.loadContentPacks(
+        learningLanguage: _selectedCode,
+        explanationLanguage: _explanationLanguageCode,
+        level: _selectedLevel,
+      );
+      if (availablePacks.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text(
-              'Şu anda İngilizce A1, A2 ve B1 kelime paketleri kullanılabilir. '
-              'Diğer seviyeler içerikleri tamamlandığında açılacak.',
-            ),
+            content: Text('Seçilen dil ve seviye için içerik paketi bulunamadı.'),
           ),
         );
         return;
