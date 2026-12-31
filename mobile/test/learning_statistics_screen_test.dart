@@ -121,4 +121,48 @@ void main() {
     expect(find.text('Veri yok'), findsNWidgets(2));
     expect(find.textContaining('Henüz bu haftaya ait çalışma kaydın yok'), findsOneWidget);
   });
+  testWidgets('shows reading speaking and listening in weekly report',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.recordLearningResult(
+      sessionId: 'report-reading',
+      activity: LearningActivityType.readingLesson,
+      itemsCompleted: 5,
+      correctAnswers: 4,
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    await repository.recordLearningResult(
+      sessionId: 'report-speaking',
+      activity: LearningActivityType.speakingPractice,
+      itemsCompleted: 4,
+      correctAnswers: 0,
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    await repository.recordLearningResult(
+      sessionId: 'report-listening',
+      activity: LearningActivityType.listeningLesson,
+      itemsCompleted: 6,
+      correctAnswers: 5,
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    final summary = WeeklyLearningSummary.fromProgress(
+      await repository.load(),
+      endDate: DateTime(2026, 12, 31),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(summary: summary, level: 'A1'),
+      ),
+    );
+
+    expect(find.text('Okuma dersleri'), findsOneWidget);
+    expect(find.text('Konuşma çalışmaları'), findsOneWidget);
+    expect(find.text('Dinleme dersleri'), findsOneWidget);
+    expect(summary.readingLessonsCompleted, 1);
+    expect(summary.speakingPracticesCompleted, 1);
+    expect(summary.listeningLessonsCompleted, 1);
+    expect(summary.activeDays, 1);
+  });
+
 }
