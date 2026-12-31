@@ -227,10 +227,18 @@ class StudyContentRepository {
         final values = item[field];
         if (values is List && values.isNotEmpty) {
           switch (field) {
-            case 'synonyms': synonymsCount++;
-            case 'antonyms': antonymsCount++;
-            case 'collocations': collocationsCount++;
-            case 'wordFamily': wordFamilyCount++;
+            case 'synonyms':
+              synonymsCount++;
+              break;
+            case 'antonyms':
+              antonymsCount++;
+              break;
+            case 'collocations':
+              collocationsCount++;
+              break;
+            case 'wordFamily':
+              wordFamilyCount++;
+              break;
           }
         }
         if (values != null &&
