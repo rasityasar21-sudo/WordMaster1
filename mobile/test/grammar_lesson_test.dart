@@ -339,6 +339,37 @@ void main() {
     }
   });
 
+  test('C2 grammar curriculum loads advanced ellipsis and nominalisation lessons', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'C2');
+    expect(lessons, hasLength(2));
+    final ellipsis = lessons.singleWhere(
+      (item) => item.id == 'en-tr-c2-ellipsis-substitution',
+    );
+    final nominalisation = lessons.singleWhere(
+      (item) => item.id == 'en-tr-c2-nominalisation',
+    );
+
+    for (final lesson in [ellipsis, nominalisation]) {
+      expect(lesson.level, 'C2');
+      expect(lesson.questions, hasLength(10), reason: lesson.id);
+      expect(lesson.examples, hasLength(8), reason: lesson.id);
+      expect(lesson.reviewRequiredBeforePublication, isTrue, reason: lesson.id);
+      expect(lesson.prerequisiteIds, isNotEmpty, reason: lesson.id);
+      expect(lesson.questions.map((question) => question.prompt).toSet(),
+          hasLength(lesson.questions.length), reason: lesson.id);
+      for (final question in lesson.questions) {
+        expect(question.options.toSet(), hasLength(question.options.length),
+            reason: question.prompt);
+        expect(question.correctIndex,
+            inInclusiveRange(0, question.options.length - 1));
+        expect(question.explanation.trim(), isNotEmpty);
+      }
+    }
+    expect(ellipsis.prerequisiteIds, contains('en-tr-c1-cleft-sentences'));
+    expect(nominalisation.prerequisiteIds, contains('en-tr-c1-participle-clauses'));
+    expect(nominalisation.explanation, contains('Nominalisation'));
+  });
+
   test('A2 quantifiers lesson covers countable and uncountable usage', () async {
     final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
     final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-quantifiers');
