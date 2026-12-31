@@ -958,26 +958,10 @@ class ContextualVocabularyExercisePlanner {
 
     for (var index = 0; index < wordList.length; index++) {
       final word = wordList[index];
-      final candidates = wordList
-          .where((candidate) =>
-              candidate.partOfSpeech == word.partOfSpeech &&
-              candidate.id != word.id)
-          .map((candidate) => candidate.word)
-          .where((candidate) =>
-              candidate.trim().isNotEmpty &&
-              candidate.toLowerCase() != word.word.toLowerCase())
-          .toList(growable: false);
-      final distractors = <String>[];
-      for (var offset = 0;
-          offset < candidates.length && distractors.length < distractorCount;
-          offset++) {
-        distractors.add(candidates[(index + offset) % candidates.length]);
-      }
-      final choices = List<String>.unmodifiable([word.word, ...distractors]);
-
       void addExercise({
         required String example,
         required String translation,
+        required String partOfSpeech,
         String? senseId,
       }) {
         if (example.trim().isEmpty || translation.trim().isEmpty) return;
@@ -987,6 +971,20 @@ class ContextualVocabularyExercisePlanner {
         );
         if (!pattern.hasMatch(example)) return;
         final prompt = example.replaceFirst(pattern, '_____');
+        final distractors = <String>[];
+        final seen = <String>{word.word.toLowerCase()};
+        for (var offset = 0;
+            offset < wordList.length && distractors.length < distractorCount;
+            offset++) {
+          final candidate = wordList[(index + offset) % wordList.length];
+          if (candidate.id == word.id) continue;
+          final matchesPartOfSpeech = candidate.partOfSpeech == partOfSpeech ||
+              candidate.senses.any((sense) => sense.partOfSpeech == partOfSpeech);
+          final key = candidate.word.trim().toLowerCase();
+          if (!matchesPartOfSpeech || key.isEmpty || !seen.add(key)) continue;
+          distractors.add(candidate.word);
+        }
+        final choices = List<String>.unmodifiable([word.word, ...distractors]);
         exercises.add(ContextualVocabularyExercise(
           wordId: word.id,
           senseId: senseId,
@@ -998,12 +996,17 @@ class ContextualVocabularyExercisePlanner {
       }
 
       if (word.senses.isEmpty) {
-        addExercise(example: word.example, translation: word.translation);
+        addExercise(
+          example: word.example,
+          translation: word.translation,
+          partOfSpeech: word.partOfSpeech,
+        );
       } else {
         for (final sense in word.senses) {
           addExercise(
             example: sense.example,
             translation: sense.translation,
+            partOfSpeech: sense.partOfSpeech,
             senseId: sense.id,
           );
         }
