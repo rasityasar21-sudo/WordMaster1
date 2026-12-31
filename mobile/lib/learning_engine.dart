@@ -19,6 +19,24 @@ enum LearningActivityType {
   vocabularyMatchingPractice,
 }
 
+/// Normalized result model shared by vocabulary, grammar, and future practice modes.
+class PracticeSessionResult {
+  const PracticeSessionResult({
+    required this.totalItems,
+    required this.correctAnswers,
+  })  : assert(totalItems >= 0),
+        assert(correctAnswers >= 0),
+        assert(correctAnswers <= totalItems);
+
+  final int totalItems;
+  final int correctAnswers;
+
+  int get incorrectAnswers => totalItems - correctAnswers;
+  int get accuracyPercent =>
+      totalItems == 0 ? 0 : (correctAnswers * 100 / totalItems).round();
+  bool get isPerfect => totalItems > 0 && correctAnswers == totalItems;
+}
+
 class XpPolicy {
   const XpPolicy._();
 
