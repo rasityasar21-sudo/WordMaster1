@@ -13,6 +13,7 @@ class GrammarContentRepository {
       'assets/data/grammar/en_tr_grammar_expansion.json',
       'assets/data/grammar/en_tr_grammar_advanced.json',
       'assets/data/grammar/en_tr_grammar_conditions_and_wishes.json',
+      'assets/data/grammar/en_tr_grammar_b2_c1.json',
     ];
     final lessons = <GrammarLesson>[];
     for (final path in paths) {
