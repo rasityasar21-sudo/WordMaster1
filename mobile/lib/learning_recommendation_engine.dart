@@ -138,8 +138,8 @@ class LearningSkillRecommendationPlanner {
     add(readingSkills, LearningSkillModule.reading, _readingLabels);
     add(listeningSkills, LearningSkillModule.listening, _listeningLabels);
     recommendations.sort((a, b) {
-      final aPriority = a.accuracy - ((a.trendDelta ?? 0).clamp(-0.3, 0.3) * 0.5);
-      final bPriority = b.accuracy - ((b.trendDelta ?? 0).clamp(-0.3, 0.3) * 0.5);
+      final aPriority = a.accuracy + ((a.trendDelta ?? 0).clamp(-0.3, 0.3) * 0.5);
+      final bPriority = b.accuracy + ((b.trendDelta ?? 0).clamp(-0.3, 0.3) * 0.5);
       final priorityOrder = aPriority.compareTo(bPriority);
       if (priorityOrder != 0) return priorityOrder;
       final accuracyOrder = a.accuracy.compareTo(b.accuracy);
