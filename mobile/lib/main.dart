@@ -1137,7 +1137,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         );
       }
     }
-    final grammarMasteries = progress.grammarTopicMasteryAt(DateTime.now());
+    final grammarMasteries = progress
+        .grammarTopicMasteryAt(DateTime.now())
+        .where((mastery) => availableGrammarTopicIds.contains(mastery.topicId))
+        .toList(growable: false);
     final grammarMasteryRoute = GrammarMasteryRoutePlanner.build(
       topics: grammarTopicTotals.values,
       masteries: grammarMasteries,
@@ -1768,11 +1771,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           grammarTopics: progress.grammarTopicPerformance.values
               .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
               .toList(growable: false),
-          grammarMasteries: Map.fromEntries(
-            grammarMasteries.entries.where(
-              (entry) => availableGrammarTopicIds.contains(entry.key),
-            ),
-          ),
+          grammarMasteries: grammarMasteries,
           grammarLastPracticedAt: Map.fromEntries(
             progress.grammarTopicLastPracticedAt.entries.where(
               (entry) => availableGrammarTopicIds.contains(entry.key),
