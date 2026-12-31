@@ -46,9 +46,6 @@ class _ListeningAudioControlsState extends State<ListeningAudioControls> {
         final duration = _controller.duration ?? Duration.zero;
         final position = _controller.position;
         final maximum = duration.inMilliseconds.toDouble();
-        final current = position.inMilliseconds
-            .clamp(0, duration.inMilliseconds)
-            .toDouble();
         return Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
