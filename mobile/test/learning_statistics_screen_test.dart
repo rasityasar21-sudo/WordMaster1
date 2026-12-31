@@ -165,4 +165,30 @@ void main() {
     expect(summary.activeDays, 1);
   });
 
+  testWidgets('shows writing totals in the weekly report', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.recordLearningResult(
+      sessionId: 'report-writing',
+      activity: LearningActivityType.writingPractice,
+      itemsCompleted: 92,
+      correctAnswers: 3,
+      completedAt: DateTime(2026, 12, 31, 18),
+    );
+    final summary = WeeklyLearningSummary.fromProgress(
+      await repository.load(),
+      endDate: DateTime(2026, 12, 31),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(summary: summary, level: 'A2'),
+      ),
+    );
+
+    expect(find.text('Yazma görevleri'), findsOneWidget);
+    expect(find.text('Yazılan kelime'), findsOneWidget);
+    expect(summary.writingTasksCompleted, 1);
+    expect(summary.writingWordsWritten, 92);
+  });
+
 }
