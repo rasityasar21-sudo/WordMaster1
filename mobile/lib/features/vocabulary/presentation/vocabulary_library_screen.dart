@@ -145,6 +145,28 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     await _loadReviewHistory();
   }
 
+
+  Future<void> _startAdaptiveSession() async {
+    final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+      words: widget.words,
+      states: _catalogueReviewStates,
+      now: DateTime.now(),
+      limit: 10,
+    );
+    if (selected.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularySessionScreen(
+          words: selected,
+          repository: widget.repository,
+          activityId: 'adaptive_vocabulary_${DateTime.now().microsecondsSinceEpoch}',
+          activityType: LearningActivityType.vocabularyReview,
+        ),
+      ),
+    );
+    await _loadReviewHistory();
+  }
+
   Future<void> _startDueSession() async {
     final dueStates = ReviewQueuePlanner.selectDue(
       states: _catalogueReviewStates,
@@ -694,6 +716,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             tooltip: 'Kelime araçları',
             onSelected: (value) {
               switch (value) {
+                case 'adaptive':
+                  _startAdaptiveSession();
                 case 'context':
                   _startContextPractice(results);
                 case 'map':
@@ -705,6 +729,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               }
             },
             itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'adaptive',
+                child: ListTile(
+                  dense: true,
+                  leading: Icon(Icons.auto_awesome_outlined),
+                  title: Text('Akıllı tekrar oturumu'),
+                  subtitle: Text('Geçmişine göre 10 kelime seçer'),
+                ),
+              ),
               const PopupMenuItem(
                 value: 'context',
                 child: ListTile(
