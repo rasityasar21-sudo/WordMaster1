@@ -52,6 +52,7 @@ void main() {
     final unboundPath = p.join(tempDirectory.path, 'unbound.db');
     final database = await openDatabase(
       unboundPath,
+      version: 1,
       onCreate: (db, version) async {
         await db.execute(
           'CREATE TABLE app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)',
