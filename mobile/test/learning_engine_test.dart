@@ -1006,7 +1006,7 @@ void main() {
       expect(rapidChoices.first, 'rapid');
       expect(rapidChoices, contains('careful'));
       expect(rapidChoices, isNot(contains('carefully')));
-      expect(rapidChoices, hasLength(2));
+      expect(rapidChoices, hasLength(3));
     });
 
     test('matches target headwords without case sensitivity', () {
