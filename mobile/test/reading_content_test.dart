@@ -2,6 +2,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/models/reading_content.dart';
 
 void main() {
+  group('Reading lesson exercise evaluation', () {
+    test('reading choices use the shared evaluator', () {
+      expect(PracticeAnswerEvaluator.choice(selectedIndex: 0, correctIndex: 0), isTrue);
+      expect(PracticeAnswerEvaluator.choice(selectedIndex: 1, correctIndex: 0), isFalse);
+    });
+    test('reading session result exposes a useful summary', () {
+      const result = PracticeSessionResult(totalItems: 5, correctAnswers: 4);
+      expect(result.incorrectAnswers, 1);
+      expect(result.accuracyPercent, 80);
+      expect(result.isPerfect, isFalse);
+    });
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('loads the complete A1 reading pilot catalogue', () async {
