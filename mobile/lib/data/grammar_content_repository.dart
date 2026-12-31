@@ -11,6 +11,7 @@ class GrammarContentRepository {
     const paths = [
       'assets/data/grammar/en_tr_a1_present_simple.json',
       'assets/data/grammar/en_tr_grammar_expansion.json',
+      'assets/data/grammar/en_tr_grammar_advanced.json',
     ];
     final lessons = <GrammarLesson>[];
     for (final path in paths) {
