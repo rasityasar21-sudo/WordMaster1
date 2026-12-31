@@ -193,19 +193,31 @@ void main() {
         completedAt: DateTime(2026, 12, 31, 18),
         grammarTopicId: 'passive-voice',
       );
+      final third = await repository.recordLearningResult(
+        sessionId: 'present-perfect-session-2',
+        activity: LearningActivityType.grammarLesson,
+        itemsCompleted: 4,
+        correctAnswers: 3,
+        completedAt: DateTime(2026, 12, 31, 19),
+        grammarTopicId: 'present-perfect',
+      );
 
-      final totals = <String, GrammarTopicPerformance>{};
-      for (final daily in second.dailyLearningStats.values) {
-        for (final entry in daily.grammarTopicStats.entries) {
-          totals[entry.key] = entry.value;
-        }
-      }
-      expect(totals['present-perfect']?.attempts, 10);
-      expect(totals['present-perfect']?.correct, 7);
+      final totals = third.grammarTopicPerformance;
+      expect(totals['present-perfect']?.attempts, 14);
+      expect(totals['present-perfect']?.correct, 10);
+      expect(totals['present-perfect']?.accuracy, closeTo(10 / 14, 0.0001));
       expect(totals['passive-voice']?.attempts, 8);
       expect(totals['passive-voice']?.correct, 3);
+      expect(
+        third.grammarTopicLastPracticedAt['present-perfect'],
+        DateTime(2026, 12, 31),
+      );
+      expect(
+        third.grammarTopicLastPracticedAt['passive-voice'],
+        DateTime(2026, 12, 31),
+      );
 
-      final restored = LearnerProgress.fromJson(second.toJson());
+      final restored = LearnerProgress.fromJson(third.toJson());
       expect(
         restored.dailyLearningStats['2026-12-30']!
             .grammarTopicStats['present-perfect']!.accuracy,
