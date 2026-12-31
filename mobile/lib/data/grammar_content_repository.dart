@@ -7,7 +7,7 @@ import '../models/grammar_lesson.dart';
 class GrammarContentRepository {
   const GrammarContentRepository();
 
-  Future<List<GrammarLesson>> loadLessons() async {
+  Future<List<GrammarLesson>> loadLessons({String? level}) async {
     const paths = [
       'assets/data/grammar/en_tr_a1_present_simple.json',
       'assets/data/grammar/en_tr_grammar_expansion.json',
@@ -23,6 +23,9 @@ class GrammarContentRepository {
         (item) => GrammarLesson.fromJson(item as Map<String, dynamic>),
       ));
     }
-    return List<GrammarLesson>.unmodifiable(lessons);
+    final filtered = level == null
+        ? lessons
+        : lessons.where((lesson) => lesson.level == level).toList();
+    return List<GrammarLesson>.unmodifiable(filtered);
   }
 }

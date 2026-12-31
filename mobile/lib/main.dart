@@ -870,7 +870,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _openGrammarLesson() async {
     try {
-      final lessons = await const GrammarContentRepository().loadLessons();
+      final lessons = await const GrammarContentRepository().loadLessons(level: widget.level);
       if (!mounted) return;
       if (lessons.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -950,7 +950,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _openReadingLesson() async {
     try {
-      final lessons = await const ReadingContentRepository().loadLessons();
+      final lessons = await const ReadingContentRepository().loadLessons(level: widget.level);
       if (!mounted) return;
       if (lessons.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -2054,7 +2054,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         ],
                       ),
                       const SizedBox(height: 6),
-                      const Text('A1 • Present Simple • Konu anlatımı ve 4 soru'),
+                      Text('${widget.level} • Seviyene uygun konu anlatımı ve alıştırmalar'),
                       const SizedBox(height: 14),
                       SizedBox(
                         width: double.infinity,
@@ -2068,17 +2068,18 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
-              Card(
-                elevation: 0,
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Row(
-                        children: [
-                          Icon(Icons.chrome_reader_mode_outlined),
+              if (widget.level == 'A1') ...[
+                const SizedBox(height: 12),
+                Card(
+                  elevation: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.chrome_reader_mode_outlined),
                           SizedBox(width: 9),
                           Text(
                             'Okuma çalışması',
@@ -2089,27 +2090,28 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Kısa metinleri oku, anlama sorularını çöz ve ilerlemeni kaydet.',
-                      ),
-                      const SizedBox(height: 14),
-                      SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton.icon(
-                          onPressed: _openReadingLesson,
-                          icon: const Icon(Icons.menu_book_outlined),
-                          label: const Text('Okuma dersini aç'),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Kısa metinleri oku, anlama sorularını çöz ve ilerlemeni kaydet.',
                         ),
-                      ),
-                      const Text(
-                        'A1 pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
-                        style: TextStyle(fontSize: 11),
-                      ),
-                    ],
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: _openReadingLesson,
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: const Text('Okuma dersini aç'),
+                          ),
+                        ),
+                        const Text(
+                          'A1 pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
+                          style: TextStyle(fontSize: 11),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ],
               const SizedBox(height: 12),
               Card(
                 elevation: 0,

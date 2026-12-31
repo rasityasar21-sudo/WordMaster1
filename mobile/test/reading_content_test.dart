@@ -11,6 +11,14 @@ void main() {
     expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 25);
   });
 
+  test('reading catalogue only returns lessons for the requested level', () async {
+    final a1 = await const ReadingContentRepository().loadLessons(level: 'A1');
+    final b1 = await const ReadingContentRepository().loadLessons(level: 'B1');
+    expect(a1, hasLength(5));
+    expect(a1.every((lesson) => lesson.level == 'A1'), isTrue);
+    expect(b1, isEmpty);
+  });
+
   test('parses a reading lesson and keeps questions immutable', () {
     final lesson = ReadingLesson.fromJson({
       'id': 'a1-routine',

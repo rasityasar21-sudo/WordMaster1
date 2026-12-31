@@ -44,7 +44,7 @@ class ReadingLesson {
 class ReadingContentRepository {
   const ReadingContentRepository();
 
-  Future<List<ReadingLesson>> loadLessons() async {
+  Future<List<ReadingLesson>> loadLessons({String? level}) async {
     final source = await rootBundle.loadString(
       'assets/data/reading/en_tr_reading_a1.json',
     );
@@ -53,8 +53,11 @@ class ReadingContentRepository {
     if (rawLessons is! List) {
       throw const FormatException('Reading lessons must be a list.');
     }
-    return List.unmodifiable(rawLessons.map(
+    final lessons = rawLessons.map(
       (item) => ReadingLesson.fromJson(item as Map<String, dynamic>),
-    ));
+    );
+    return List.unmodifiable(
+      level == null ? lessons : lessons.where((lesson) => lesson.level == level),
+    );
   }
 }

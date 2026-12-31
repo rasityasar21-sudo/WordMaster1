@@ -88,6 +88,15 @@ void main() {
     }
   });
 
+  test('grammar catalogue can be filtered to the learner level', () async {
+    final a1 = await const GrammarContentRepository().loadLessons(level: 'A1');
+    final b2 = await const GrammarContentRepository().loadLessons(level: 'B2');
+    expect(a1, isNotEmpty);
+    expect(a1.every((lesson) => lesson.level == 'A1'), isTrue);
+    expect(b2, isNotEmpty);
+    expect(b2.every((lesson) => lesson.level == 'B2'), isTrue);
+  });
+
   testWidgets('learner can answer a grammar question and see feedback',
       (tester) async {
     final lessons = await const GrammarContentRepository().loadLessons();
