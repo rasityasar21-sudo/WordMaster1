@@ -3,6 +3,7 @@ import 'grammar_content_repository.dart';
 import '../models/reading_content.dart';
 import '../models/speaking_content.dart';
 import '../models/writing_content.dart';
+import '../models/listening_content.dart';
 
 /// Availability of one learning module for a selected language pair and CEFR level.
 class LearningModuleAvailability {
@@ -40,29 +41,40 @@ class LearningContentCatalog {
 }
 
 class LearningContentCatalogRepository {
-  const LearningContentCatalogRepository({
+  LearningContentCatalogRepository({
     StudyContentRepository vocabulary = const StudyContentRepository(),
     GrammarContentRepository grammar = const GrammarContentRepository(),
     ReadingContentRepository reading = const ReadingContentRepository(),
     SpeakingContentRepository speaking = const SpeakingContentRepository(),
     WritingContentRepository writing = const WritingContentRepository(),
+    ListeningContentRepository? listening,
   })  : _vocabulary = vocabulary,
         _grammar = grammar,
         _reading = reading,
         _speaking = speaking,
-        _writing = writing;
+        _writing = writing,
+        _listening = listening ?? ListeningContentRepository();
 
   final StudyContentRepository _vocabulary;
   final GrammarContentRepository _grammar;
   final ReadingContentRepository _reading;
   final SpeakingContentRepository _speaking;
   final WritingContentRepository _writing;
+  final ListeningContentRepository _listening;
 
   Future<LearningContentCatalog> load({
     required String learningLanguage,
     required String explanationLanguage,
     required String level,
   }) async {
+    var listeningExercises = const <ListeningExercise>[];
+    if (learningLanguage == 'en' && explanationLanguage == 'tr') {
+      try {
+        listeningExercises = await _listening.loadExercises(level: level);
+      } catch (_) {
+        // Unavailable or invalid audio packs must never appear as published content.
+      }
+    }
     final packs = await _vocabulary.loadContentPacks(
       learningLanguage: learningLanguage,
       explanationLanguage: explanationLanguage,
@@ -79,9 +91,9 @@ class LearningContentCatalogRepository {
           ),
         const LearningModuleAvailability(
           moduleId: 'listening',
-          itemCount: 0,
+          itemCount: listeningExercises.length,
           requiresEditorialReview: true,
-          unavailableReason: 'Verified audio assets are not available yet.',
+          unavailableReason: listeningExercises.isEmpty ? 'Verified audio assets are not available yet.' : null,
         ),
       ]);
     }
@@ -127,11 +139,11 @@ class LearningContentCatalogRepository {
         requiresEditorialReview: writingTasks.isNotEmpty,
         unavailableReason: writingTasks.isEmpty ? 'No writing tasks for this level.' : null,
       ),
-      const LearningModuleAvailability(
+      LearningModuleAvailability(
         moduleId: 'listening',
-        itemCount: 0,
+        itemCount: listeningExercises.length,
         requiresEditorialReview: true,
-        unavailableReason: 'Verified audio assets are not available yet.',
+        unavailableReason: listeningExercises.isEmpty ? 'Verified audio assets are not available yet.' : null,
       ),
     ]);
   }

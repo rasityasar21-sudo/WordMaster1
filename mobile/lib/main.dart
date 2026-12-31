@@ -636,7 +636,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     _activeRepository = widget.profileSession?.progressRepository ?? widget.repository;
     _wordsFuture = _loadSelectedVocabularyPack();
     _progressFuture = _activeRepository.load();
-    _catalogFuture = const LearningContentCatalogRepository()
+    _catalogFuture = LearningContentCatalogRepository()
         .load(
           learningLanguage: widget.language.code,
           explanationLanguage: widget.explanationLanguageCode,

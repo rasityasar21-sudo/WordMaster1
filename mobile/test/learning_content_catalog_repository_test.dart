@@ -4,7 +4,7 @@ import 'package:wordmaster/data/learning_content_catalog_repository.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const repository = LearningContentCatalogRepository();
+  final repository = LearningContentCatalogRepository();
 
   test('central catalogue reports only modules backed by selected-level content', () async {
     final catalog = await repository.load(
