@@ -210,6 +210,37 @@ void main() {
     expect(audit.isPublishable, isFalse);
   });
 
+  test('audits enrichment coverage across every CEFR vocabulary pack', () async {
+    final packs = await repository.loadContentPacks(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+    );
+    var totalWords = 0;
+    final coverageByLevel = <String, VocabularyEnrichmentCoverage>{};
+
+    for (final descriptor in packs) {
+      final source = await rootBundle.loadString(descriptor.assetPath);
+      final pack = jsonDecode(source) as Map<String, dynamic>;
+      final audit = repository.auditContentPack(pack);
+      totalWords += audit.wordCount;
+      coverageByLevel[descriptor.level] = audit.enrichment;
+      expect(audit.wordCount, greaterThan(0));
+      expect(audit.enrichment.totalWords, audit.wordCount);
+      expect(audit.enrichment.dimensionsBelowTarget, isNotEmpty);
+      expect(audit.isPublishable, isFalse,
+          reason: 'Draft content must not become publishable from metadata coverage alone.');
+    }
+
+    expect(totalWords, 508);
+    expect(coverageByLevel.keys.toSet(), {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'});
+    expect(coverageByLevel['A1']!.ipaRate, 0);
+    expect(coverageByLevel['A2']!.ipaRate, 0);
+    expect(coverageByLevel['B1']!.ipaRate, 0);
+    expect(coverageByLevel['B2']!.ipaRate, 1);
+    expect(coverageByLevel['C1']!.ipaRate, 1);
+    expect(coverageByLevel['C2']!.ipaRate, 1);
+  });
+
   test('loads the language catalogue from bundled assets', () async {
     final languages = await repository.loadLanguages();
 
