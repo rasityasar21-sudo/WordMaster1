@@ -866,3 +866,61 @@ void main() {
     expect(result.selfReportedRecallRate, 0.6);
   });
 }
+
+
+  group('WordRelationshipEngine', () {
+    test('groups lexical relations and removes duplicates ignoring case and spacing', () {
+      final relations = WordRelationshipEngine.build(
+        synonyms: ['rapid', ' swift ', 'RAPID', ''],
+        antonyms: ['slow', ' swift'],
+        wordFamily: ['rapidly', 'rapidity'],
+        collocations: ['rapid growth', 'make rapid progress'],
+      );
+
+      expect(relations.map((item) => item.term).toList(), [
+        'rapid',
+        'swift',
+        'slow',
+        'rapidly',
+        'rapidity',
+        'rapid growth',
+        'make rapid progress',
+      ]);
+      expect(relations.map((item) => item.type).toList(), [
+        LexicalRelationType.synonym,
+        LexicalRelationType.synonym,
+        LexicalRelationType.antonym,
+        LexicalRelationType.wordFamily,
+        LexicalRelationType.wordFamily,
+        LexicalRelationType.collocation,
+        LexicalRelationType.collocation,
+      ]);
+    });
+
+    test('returns immutable results and respects the requested limit', () {
+      final relations = WordRelationshipEngine.build(
+        synonyms: ['a', 'b', 'c'],
+        antonyms: ['d'],
+        limit: 2,
+      );
+
+      expect(relations, hasLength(2));
+      expect(
+        () => relations.add(
+          const LexicalRelation(
+            term: 'e',
+            type: LexicalRelationType.synonym,
+          ),
+        ),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('handles empty data and non-positive limits', () {
+      expect(WordRelationshipEngine.build(), isEmpty);
+      expect(
+        WordRelationshipEngine.build(synonyms: ['rapid'], limit: 0),
+        isEmpty,
+      );
+    });
+  });
