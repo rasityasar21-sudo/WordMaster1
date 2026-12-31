@@ -90,7 +90,11 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     if (VocabularyMatchingPlanner.build(words).length < 2) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => VocabularyMatchingPracticeScreen(words: words),
+        builder: (_) => VocabularyMatchingPracticeScreen(
+          words: words,
+          repository: widget.repository,
+          activityId: 'vocabulary_matching_${DateTime.now().microsecondsSinceEpoch}',
+        ),
       ),
     );
   }
