@@ -122,6 +122,44 @@ class LearnerProgress {
     return dailyLearningStats[key] ?? const DailyLearningStats();
   }
 
+  /// Combines each topic's daily records into lifetime totals. Older saved
+  /// progress remains compatible because missing topic maps simply contribute
+  /// no observations.
+  Map<String, GrammarTopicPerformance> get grammarTopicPerformance {
+    final totals = <String, GrammarTopicPerformance>{};
+    for (final daily in dailyLearningStats.values) {
+      for (final entry in daily.grammarTopicStats.entries) {
+        final id = entry.key.trim();
+        if (id.isEmpty) continue;
+        final previous = totals[id];
+        totals[id] = GrammarTopicPerformance(
+          topicId: id,
+          attempts: (previous?.attempts ?? 0) + entry.value.attempts,
+          correct: (previous?.correct ?? 0) + entry.value.correct,
+        );
+      }
+    }
+    return Map.unmodifiable(totals);
+  }
+
+  /// Last calendar day on which each grammar topic was practiced.
+  Map<String, DateTime> get grammarTopicLastPracticedAt {
+    final latest = <String, DateTime>{};
+    for (final entry in dailyLearningStats.entries) {
+      final date = DateTime.tryParse(entry.key);
+      if (date == null) continue;
+      for (final topicId in entry.value.grammarTopicStats.keys) {
+        final id = topicId.trim();
+        if (id.isEmpty) continue;
+        final previous = latest[id];
+        if (previous == null || date.isAfter(previous)) {
+          latest[id] = DateTime(date.year, date.month, date.day);
+        }
+      }
+    }
+    return Map.unmodifiable(latest);
+  }
+
   int studySecondsFor(DateTime date) {
     final key = '${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
     return dailyStudySeconds[key] ?? 0;
