@@ -787,7 +787,7 @@ class AdaptiveStudyRoutePlanner {
     required int unseenWordCount,
     Iterable<GrammarPracticeRecommendation> grammarRecommendations = const [],
   }) {
-    final budget = remainingMinutes.clamp(0, 180);
+    final budget = remainingMinutes.clamp(0, 180).toInt();
     if (budget == 0) {
       return const AdaptiveStudyRoute(
         steps: [],
@@ -808,7 +808,9 @@ class AdaptiveStudyRoutePlanner {
       });
 
     if (due > 0 && remaining >= 2) {
-      final minutes = remaining >= 8 ? (remaining * 0.4).round().clamp(2, 12) : remaining;
+      final minutes = remaining >= 8
+          ? (remaining * 0.4).round().clamp(2, 12).toInt()
+          : remaining;
       final count = due.clamp(1, minutes * 3).toInt();
       steps.add(StudyRouteStep(
         activity: StudyRouteActivity.vocabularyReview,
@@ -822,7 +824,9 @@ class AdaptiveStudyRoutePlanner {
 
     if (grammar.isNotEmpty && remaining >= 3) {
       final recommendation = grammar.first;
-      final minutes = remaining >= 8 ? (remaining * 0.35).round().clamp(3, 10) : remaining;
+      final minutes = remaining >= 8
+            ? (remaining * 0.35).round().clamp(3, 10).toInt()
+            : remaining;
       steps.add(StudyRouteStep(
         activity: StudyRouteActivity.grammarPractice,
         title: 'Gramer pratiği',
