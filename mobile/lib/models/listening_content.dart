@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 /// Curated listening content models and validation.
-library;
 
 const supportedListeningLevels = <String>{
   'A1',
@@ -234,8 +233,8 @@ class ListeningContentValidator {
 
 /// Loads only expert-approved listening packs with audio assets bundled locally.
 class ListeningContentRepository {
-  ListeningContentRepository({AssetBundle bundle = rootBundle})
-      : _bundle = bundle;
+  ListeningContentRepository({AssetBundle? bundle})
+      : _bundle = bundle ?? rootBundle;
 
   final AssetBundle _bundle;
   static const _validator = ListeningContentValidator();
@@ -286,5 +285,92 @@ class ListeningContentRepository {
 
     final loaded = await Future.wait(exercises);
     return List.unmodifiable(loaded);
+  }
+}
+
+
+/// Deterministic quiz state for a listening exercise, including one retry round.
+class ListeningQuizSession {
+  ListeningQuizSession(this.exercise)
+      : _originalQuestions = List.unmodifiable(exercise.questions),
+        _questions = List.of(exercise.questions) {
+    if (exercise.questions.isEmpty) {
+      throw ArgumentError.value(exercise.questions, 'exercise.questions',
+          'A listening session needs at least one question.');
+    }
+  }
+
+  final ListeningExercise exercise;
+  final List<ListeningQuestion> _originalQuestions;
+  List<ListeningQuestion> _questions;
+  final List<ListeningQuestion> _incorrectQuestions = [];
+  final Set<String> _incorrectQuestionIds = {};
+  int _index = 0;
+  String? _selectedOptionId;
+  bool _answered = false;
+  bool _retryRound = false;
+  bool _complete = false;
+  int _firstPassCorrect = 0;
+
+  ListeningQuestion get currentQuestion => _questions[_index];
+  int get currentIndex => _index;
+  int get questionCount => _questions.length;
+  int get originalQuestionCount => _originalQuestions.length;
+  String? get selectedOptionId => _selectedOptionId;
+  bool get hasAnswered => _answered;
+  bool get isRetryRound => _retryRound;
+  bool get isComplete => _complete;
+  int get correctAnswers => _firstPassCorrect;
+  int get accuracyPercent => originalQuestionCount == 0
+      ? 0
+      : (_firstPassCorrect * 100 / originalQuestionCount).round();
+  bool get isCurrentAnswerCorrect =>
+      _answered && _selectedOptionId == currentQuestion.correctOptionId;
+  String get currentExplanation => _answered ? currentQuestion.explanation : '';
+
+  bool selectOption(String optionId) {
+    if (_complete ||
+        _answered ||
+        !currentQuestion.options.any((option) => option.id == optionId)) {
+      return false;
+    }
+    _selectedOptionId = optionId;
+    return true;
+  }
+
+  bool submitAnswer() {
+    if (_complete || _answered || _selectedOptionId == null) return false;
+    _answered = true;
+    final correct = _selectedOptionId == currentQuestion.correctOptionId;
+    if (!_retryRound) {
+      if (correct) {
+        _firstPassCorrect++;
+      } else if (_incorrectQuestionIds.add(currentQuestion.id)) {
+        _incorrectQuestions.add(currentQuestion);
+      }
+    }
+    return correct;
+  }
+
+  /// Advances to the next question, starts one retry round, or completes.
+  bool advance() {
+    if (_complete || !_answered) return false;
+    if (_index + 1 < _questions.length) {
+      _index++;
+      _selectedOptionId = null;
+      _answered = false;
+      return true;
+    }
+    if (!_retryRound && _incorrectQuestions.isNotEmpty) {
+      _questions = List.of(_incorrectQuestions);
+      _incorrectQuestions.clear();
+      _index = 0;
+      _selectedOptionId = null;
+      _answered = false;
+      _retryRound = true;
+      return true;
+    }
+    _complete = true;
+    return false;
   }
 }

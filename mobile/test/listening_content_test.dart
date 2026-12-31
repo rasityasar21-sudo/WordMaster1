@@ -1,6 +1,5 @@
 import 'dart:convert';
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/models/listening_content.dart';
@@ -182,6 +181,67 @@ void main() {
       ListeningContentRepository(bundle: bundle).loadExercises(level: 'A1'),
       throwsFormatException,
     );
+  });
+
+  test('quiz session scores the first pass and retries missed questions once', () {
+    final pack = validPack();
+    final exercise = ListeningExercise.fromJson(
+      pack['exercises'][0] as Map<String, dynamic>,
+    );
+    final secondQuestion = ListeningQuestion(
+      id: 'q2',
+      prompt: 'What is the speaker name?',
+      options: const [
+        ListeningOption(id: 'a', text: 'Alex'),
+        ListeningOption(id: 'b', text: 'Sam'),
+      ],
+      correctOptionId: 'a',
+      explanation: 'The speaker says their name is Alex.',
+    );
+    final session = ListeningQuizSession(ListeningExercise(
+      id: exercise.id,
+      title: exercise.title,
+      level: exercise.level,
+      audioAsset: exercise.audioAsset,
+      durationSeconds: exercise.durationSeconds,
+      transcript: exercise.transcript,
+      questions: [exercise.questions.single, secondQuestion],
+    ));
+
+    expect(session.selectOption('unknown'), isFalse);
+    expect(session.selectOption('a'), isTrue);
+    expect(session.submitAnswer(), isFalse);
+    expect(session.correctAnswers, 0);
+    expect(session.currentExplanation, isNotEmpty);
+    expect(session.selectOption('b'), isFalse);
+    expect(session.advance(), isTrue);
+
+    expect(session.currentQuestion.id, 'q2');
+    expect(session.selectOption('a'), isTrue);
+    expect(session.submitAnswer(), isTrue);
+    expect(session.correctAnswers, 1);
+    expect(session.advance(), isTrue);
+
+    expect(session.isRetryRound, isTrue);
+    expect(session.currentQuestion.id, exercise.questions.single.id);
+    expect(session.selectOption('b'), isTrue);
+    expect(session.submitAnswer(), isTrue);
+    expect(session.correctAnswers, 1,
+        reason: 'Retry answers must not inflate first-pass score.');
+    expect(session.advance(), isFalse);
+    expect(session.isComplete, isTrue);
+    expect(session.accuracyPercent, 50);
+    expect(session.advance(), isFalse);
+  });
+
+  test('quiz cannot submit or advance without a selected answer', () {
+    final exercise = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+    final session = ListeningQuizSession(exercise);
+    expect(session.submitAnswer(), isFalse);
+    expect(session.advance(), isFalse);
+    expect(session.isComplete, isFalse);
   });
 
 }
