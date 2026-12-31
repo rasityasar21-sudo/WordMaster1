@@ -72,6 +72,50 @@ void main() {
         throwsUnsupportedError);
   });
 
+  test('rejects unsupported CEFR levels', () {
+    expect(
+      () => SpeakingPrompt.fromJson({
+        'id': 'bad-level',
+        'title': 'Bad level',
+        'level': 'D1',
+        'instruction': 'Speak.',
+        'questions': ['Say something.'],
+        'usefulPhrases': [],
+      }),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects blank and non-string questions or phrases', () {
+    for (final questions in [
+      ['   '],
+      [42],
+    ]) {
+      expect(
+        () => SpeakingPrompt.fromJson({
+          'id': 'bad-question',
+          'title': 'Bad question',
+          'level': 'A1',
+          'instruction': 'Speak.',
+          'questions': questions,
+          'usefulPhrases': [],
+        }),
+        throwsFormatException,
+      );
+    }
+    expect(
+      () => SpeakingPrompt.fromJson({
+        'id': 'bad-phrase',
+        'title': 'Bad phrase',
+        'level': 'A1',
+        'instruction': 'Speak.',
+        'questions': ['Say something.'],
+        'usefulPhrases': ['  '],
+      }),
+      throwsFormatException,
+    );
+  });
+
   test('rejects incomplete speaking prompts', () {
     expect(
       () => SpeakingPrompt.fromJson({
