@@ -144,6 +144,16 @@ class LearningStatisticsScreen extends StatelessWidget {
                     value: '${summary.listeningLessonsCompleted}',
                     icon: Icons.headphones_outlined,
                   ),
+                  _MetricRow(
+                    label: 'Yazma görevleri',
+                    value: '${summary.writingTasksCompleted}',
+                    icon: Icons.edit_note_outlined,
+                  ),
+                  _MetricRow(
+                    label: 'Yazılan kelime',
+                    value: '${summary.writingWordsWritten}',
+                    icon: Icons.notes_outlined,
+                  ),
                 ],
               ),
             ),

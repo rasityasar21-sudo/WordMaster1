@@ -39,5 +39,9 @@ void main() {
     expect(find.text('+20 XP • Toplam 20 XP'), findsOneWidget);
     final progress = await repository.load();
     expect(progress.totalXp, 20);
+    final stats = progress.statsFor(DateTime.now());
+    expect(stats.writingTasksCompleted, 1);
+    expect(stats.writingWordsWritten, 7);
+    expect(stats.writingSelfReviewItemsCompleted, 1);
   });
 }

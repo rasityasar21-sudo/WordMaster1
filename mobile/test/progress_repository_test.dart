@@ -201,6 +201,34 @@ void main() {
       expect(restored.listeningLessonsCompleted, 1);
     });
 
+    test('records writing task, word and self-review totals once per session', () async {
+      final repository = InMemoryProgressRepository();
+      final first = await repository.recordLearningResult(
+        sessionId: 'writing-session-1',
+        activity: LearningActivityType.writingPractice,
+        itemsCompleted: 86,
+        correctAnswers: 3,
+        completedAt: DateTime(2026, 12, 30, 20),
+      );
+      final duplicate = await repository.recordLearningResult(
+        sessionId: 'writing-session-1',
+        activity: LearningActivityType.writingPractice,
+        itemsCompleted: 86,
+        correctAnswers: 3,
+        completedAt: DateTime(2026, 12, 30, 20),
+      );
+      final stats = first.statsFor(DateTime(2026, 12, 30));
+      expect(stats.writingTasksCompleted, 1);
+      expect(stats.writingWordsWritten, 86);
+      expect(stats.writingSelfReviewItemsCompleted, 3);
+      expect(duplicate.statsFor(DateTime(2026, 12, 30)).writingTasksCompleted, 1);
+      final restored = LearnerProgress.fromJson(first.toJson())
+          .statsFor(DateTime(2026, 12, 30));
+      expect(restored.writingTasksCompleted, 1);
+      expect(restored.writingWordsWritten, 86);
+      expect(restored.writingSelfReviewItemsCompleted, 3);
+    });
+
     test('records grammar question accuracy for the day', () async {
       final repository = InMemoryProgressRepository();
       final progress = await repository.recordLearningResult(
@@ -348,6 +376,24 @@ void main() {
       expect(summary.grammarCorrectAnswers, 3);
       expect(summary.grammarAccuracy, 0.75);
       expect(summary.activeDays, 2);
+    });
+
+    test('weekly summary includes writing activity and word totals', () async {
+      final repository = InMemoryProgressRepository();
+      await repository.recordLearningResult(
+        sessionId: 'weekly-writing-1',
+        activity: LearningActivityType.writingPractice,
+        itemsCompleted: 125,
+        correctAnswers: 4,
+        completedAt: DateTime(2026, 12, 31, 19),
+      );
+      final summary = WeeklyLearningSummary.fromProgress(
+        await repository.load(),
+        endDate: DateTime(2026, 12, 31),
+      );
+      expect(summary.writingTasksCompleted, 1);
+      expect(summary.writingWordsWritten, 125);
+      expect(summary.activeDays, 1);
     });
 
     test('weekly summary returns zero-safe rates when there is no activity', () {

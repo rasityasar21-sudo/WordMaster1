@@ -73,6 +73,13 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
     setState(() => _saving = true);
     try {
       final now = DateTime.now();
+      await widget.repository.recordLearningResult(
+        sessionId: _sessionId,
+        activity: LearningActivityType.writingPractice,
+        itemsCompleted: _wordCount,
+        correctAnswers: _checkedReviewItems.length,
+        completedAt: now,
+      );
       await widget.repository.recordStudyDuration(
         sessionId: _sessionId,
         duration: _clock.elapsed,

@@ -20,6 +20,9 @@ class DailyLearningStats {
     this.listeningQuestionsAnswered = 0,
     this.listeningCorrectAnswers = 0,
     this.listeningLessonsCompleted = 0,
+    this.writingTasksCompleted = 0,
+    this.writingWordsWritten = 0,
+    this.writingSelfReviewItemsCompleted = 0,
     this.grammarTopicStats = const {},
   });
 
@@ -37,6 +40,9 @@ class DailyLearningStats {
   final int listeningQuestionsAnswered;
   final int listeningCorrectAnswers;
   final int listeningLessonsCompleted;
+  final int writingTasksCompleted;
+  final int writingWordsWritten;
+  final int writingSelfReviewItemsCompleted;
   final Map<String, GrammarTopicPerformance> grammarTopicStats;
 
   double get grammarAccuracy => grammarQuestionsAnswered == 0
@@ -66,6 +72,9 @@ class DailyLearningStats {
         'listeningQuestionsAnswered': listeningQuestionsAnswered,
         'listeningCorrectAnswers': listeningCorrectAnswers,
         'listeningLessonsCompleted': listeningLessonsCompleted,
+        'writingTasksCompleted': writingTasksCompleted,
+        'writingWordsWritten': writingWordsWritten,
+        'writingSelfReviewItemsCompleted': writingSelfReviewItemsCompleted,
         'grammarTopicStats': grammarTopicStats.map((key, value) =>
             MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
       };
@@ -86,6 +95,9 @@ class DailyLearningStats {
         listeningQuestionsAnswered: json['listeningQuestionsAnswered'] as int? ?? 0,
         listeningCorrectAnswers: json['listeningCorrectAnswers'] as int? ?? 0,
         listeningLessonsCompleted: json['listeningLessonsCompleted'] as int? ?? 0,
+        writingTasksCompleted: json['writingTasksCompleted'] as int? ?? 0,
+        writingWordsWritten: json['writingWordsWritten'] as int? ?? 0,
+        writingSelfReviewItemsCompleted: json['writingSelfReviewItemsCompleted'] as int? ?? 0,
         grammarTopicStats: (json['grammarTopicStats'] as Map<String, dynamic>? ?? const {})
             .map((key, value) => MapEntry(key, GrammarTopicPerformance(
                   topicId: key,
@@ -108,6 +120,7 @@ class DailyLearningStats {
     final isReading = activity == LearningActivityType.readingLesson;
     final isSpeaking = activity == LearningActivityType.speakingPractice;
     final isListening = activity == LearningActivityType.listeningLesson;
+    final isWriting = activity == LearningActivityType.writingPractice;
     final nextGrammarTopics = Map<String, GrammarTopicPerformance>.from(grammarTopicStats);
     if (isGrammar && grammarTopicId != null && grammarTopicId.trim().isNotEmpty) {
       final id = grammarTopicId.trim();
@@ -148,6 +161,10 @@ class DailyLearningStats {
           (isListening ? correctAnswers : 0),
       listeningLessonsCompleted: listeningLessonsCompleted +
           (isListening ? 1 : 0),
+      writingTasksCompleted: writingTasksCompleted + (isWriting ? 1 : 0),
+      writingWordsWritten: writingWordsWritten + (isWriting ? itemsCompleted : 0),
+      writingSelfReviewItemsCompleted: writingSelfReviewItemsCompleted +
+          (isWriting ? correctAnswers : 0),
       grammarTopicStats: Map.unmodifiable(nextGrammarTopics),
     );
   }
@@ -310,6 +327,8 @@ class WeeklyLearningSummary {
     required this.readingLessonsCompleted,
     required this.speakingPracticesCompleted,
     required this.listeningLessonsCompleted,
+    required this.writingTasksCompleted,
+    required this.writingWordsWritten,
     required this.activeDays,
   });
 
@@ -322,6 +341,8 @@ class WeeklyLearningSummary {
   final int readingLessonsCompleted;
   final int speakingPracticesCompleted;
   final int listeningLessonsCompleted;
+  final int writingTasksCompleted;
+  final int writingWordsWritten;
   final int activeDays;
 
   double get vocabularyRecallRate => vocabularyWordsReviewed == 0
@@ -350,6 +371,8 @@ class WeeklyLearningSummary {
         readingLessonsCompleted: stats.readingLessonsCompleted,
         speakingPracticesCompleted: stats.speakingPracticesCompleted,
         listeningLessonsCompleted: stats.listeningLessonsCompleted,
+        writingTasksCompleted: stats.writingTasksCompleted,
+        writingWordsWritten: stats.writingWordsWritten,
       );
     }, growable: false);
     return WeeklyLearningSummary(
@@ -369,13 +392,18 @@ class WeeklyLearningSummary {
         0, (sum, day) => sum + day.speakingPracticesCompleted),
       listeningLessonsCompleted: points.fold(
         0, (sum, day) => sum + day.listeningLessonsCompleted),
+      writingTasksCompleted: points.fold(
+        0, (sum, day) => sum + day.writingTasksCompleted),
+      writingWordsWritten: points.fold(
+        0, (sum, day) => sum + day.writingWordsWritten),
       activeDays: points.where((day) =>
         day.studySeconds > 0 ||
         day.vocabularyWordsReviewed > 0 ||
         day.grammarQuestionsAnswered > 0 ||
         day.readingLessonsCompleted > 0 ||
         day.speakingPracticesCompleted > 0 ||
-        day.listeningLessonsCompleted > 0).length,
+        day.listeningLessonsCompleted > 0 ||
+        day.writingTasksCompleted > 0).length,
     );
   }
 }
@@ -391,6 +419,8 @@ class DailyLearningPoint {
     required this.readingLessonsCompleted,
     required this.speakingPracticesCompleted,
     required this.listeningLessonsCompleted,
+    required this.writingTasksCompleted,
+    required this.writingWordsWritten,
   });
 
   final DateTime date;
@@ -402,6 +432,8 @@ class DailyLearningPoint {
   final int readingLessonsCompleted;
   final int speakingPracticesCompleted;
   final int listeningLessonsCompleted;
+  final int writingTasksCompleted;
+  final int writingWordsWritten;
 }
 
 class ActivityCompletion {
