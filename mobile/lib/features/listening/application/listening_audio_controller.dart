@@ -1,0 +1,116 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:just_audio/just_audio.dart';
+
+/// Owns one listening audio source and exposes playback state to the UI.
+class ListeningAudioController extends ChangeNotifier {
+  ListeningAudioController({AudioPlayer? player})
+      : _player = player ?? AudioPlayer() {
+    _playerStateSubscription = _player.playerStateStream.listen((state) {
+      _isPlaying = state.playing;
+      _isCompleted = state.processingState == ProcessingState.completed;
+      notifyListeners();
+    });
+    _errorSubscription = _player.errorStream.listen((error) {
+      _errorMessage = error.message;
+      notifyListeners();
+    });
+  }
+
+  final AudioPlayer _player;
+  late final StreamSubscription<PlayerState> _playerStateSubscription;
+  late final StreamSubscription<PlayerException> _errorSubscription;
+
+  bool _isLoading = false;
+  bool _isLoaded = false;
+  bool _isPlaying = false;
+  bool _isCompleted = false;
+  String? _errorMessage;
+  int _playCount = 0;
+  int _replayCount = 0;
+
+  bool get isLoading => _isLoading;
+  bool get isLoaded => _isLoaded;
+  bool get isPlaying => _isPlaying;
+  bool get isCompleted => _isCompleted;
+  String? get errorMessage => _errorMessage;
+  int get playCount => _playCount;
+  int get replayCount => _replayCount;
+  Duration get position => _player.position;
+  Duration? get duration => _player.duration;
+  Stream<Duration> get positionStream => _player.positionStream;
+  Stream<Duration?> get durationStream => _player.durationStream;
+
+  static bool isSafeBundledAudioPath(String path, {required String level}) {
+    final normalizedLevel = level.trim().toLowerCase();
+    if (!RegExp(r'^[a-c][1-2]$').hasMatch(normalizedLevel)) return false;
+    final prefix = 'assets/audio/en/$normalizedLevel/';
+    return path.startsWith(prefix) &&
+        !path.contains('..') &&
+        !path.contains(String.fromCharCode(92)) &&
+        (path.endsWith('.mp3') ||
+            path.endsWith('.m4a') ||
+            path.endsWith('.wav'));
+  }
+
+  Future<void> load(String assetPath, {required String level}) async {
+    if (!isSafeBundledAudioPath(assetPath, level: level)) {
+      _errorMessage = 'Ses dosyası yolu geçersiz.';
+      notifyListeners();
+      return;
+    }
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+    try {
+      await _player.setAsset(assetPath);
+      _isLoaded = true;
+      _isCompleted = false;
+    } catch (_) {
+      _isLoaded = false;
+      _errorMessage = 'Ses dosyası yüklenemedi. Lütfen daha sonra tekrar dene.';
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> togglePlayback() async {
+    if (!_isLoaded || _isLoading) return;
+    if (_isPlaying) {
+      await _player.pause();
+      return;
+    }
+    if (_isCompleted) await _player.seek(Duration.zero);
+    _playCount++;
+    unawaited(_player.play());
+  }
+
+  Future<void> replay() async {
+    if (!_isLoaded || _isLoading) return;
+    if (_playCount > 0) _replayCount++;
+    await _player.seek(Duration.zero);
+    _playCount++;
+    unawaited(_player.play());
+  }
+
+  Future<void> seek(Duration target) async {
+    if (!_isLoaded) return;
+    final maximum = _player.duration ?? Duration.zero;
+    final clamped = target < Duration.zero
+        ? Duration.zero
+        : target > maximum
+            ? maximum
+            : target;
+    await _player.seek(clamped);
+  }
+
+  @override
+  void dispose() {
+    unawaited(_playerStateSubscription.cancel());
+    unawaited(_errorSubscription.cancel());
+    unawaited(_player.dispose());
+    super.dispose();
+  }
+}
