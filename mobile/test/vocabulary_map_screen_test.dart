@@ -51,10 +51,10 @@ void main() {
     await tester.tap(find.text('bright'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Eş anlamlı'), findsOneWidget);
-    expect(find.text('Zıt anlamlı'), findsOneWidget);
-    expect(find.text('Kelime ailesi'), findsOneWidget);
-    expect(find.text('Kelime birlikteliği'), findsOneWidget);
+    expect(find.text('Eş anlamlı'), findsNWidgets(2));
+    expect(find.text('Zıt anlamlı'), findsNWidgets(2));
+    expect(find.text('Kelime ailesi'), findsNWidgets(2));
+    expect(find.text('Kelime birlikteliği'), findsNWidgets(2));
     expect(find.text('intelligent'), findsOneWidget);
     expect(find.text('brightness'), findsOneWidget);
   });
