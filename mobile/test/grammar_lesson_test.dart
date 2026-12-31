@@ -4,10 +4,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/data/grammar_content_repository.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_lesson_screen.dart';
+import 'package:wordmaster/models/grammar_lesson.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+
+  test('grammar lesson parser rejects duplicate or blank answer options', () {
+    expect(
+      () => GrammarQuestion.fromJson({
+        'prompt': 'Choose the correct form.',
+        'options': ['goes', 'Goes', 'go'],
+        'correctIndex': 0,
+        'explanation': 'Third-person singular takes -es.',
+      }),
+      throwsFormatException,
+    );
+    expect(
+      () => GrammarQuestion.fromJson({
+        'prompt': 'Choose the correct form.',
+        'options': ['goes', ''],
+        'correctIndex': 0,
+        'explanation': 'Third-person singular takes -es.',
+      }),
+      throwsFormatException,
+    );
+  });
+
+  test('grammar question options cannot be mutated after parsing', () {
+    final question = GrammarQuestion.fromJson({
+      'prompt': 'She ___ every day.',
+      'options': ['work', 'works'],
+      'correctIndex': 1,
+      'explanation': 'Use -s with she.',
+    });
+
+    expect(() => question.options.add('working'), throwsUnsupportedError);
+  });
 
   test('grammar repository loads the A1 Present Simple lesson', () async {
     final lessons = await const GrammarContentRepository().loadLessons();
