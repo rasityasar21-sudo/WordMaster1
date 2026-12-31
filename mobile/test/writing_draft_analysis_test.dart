@@ -16,8 +16,8 @@ void main() {
         "I like learning English. I study every day!\n\n"
         "My friend studies with me?",
       );
-      expect(analysis.wordCount, 11);
-      expect(analysis.uniqueWordCount, 9);
+      expect(analysis.wordCount, 13);
+      expect(analysis.uniqueWordCount, 12);
       expect(analysis.sentenceCount, 3);
       expect(analysis.paragraphCount, 2);
     });
@@ -34,7 +34,7 @@ void main() {
 
     test('provides structural suggestions for a long single paragraph', () {
       final analysis = WritingDraftAnalysis.fromText(
-        List.filled(22, 'learning').join(' '),
+        [...List.filled(20, 'learning'), 'is', 'useful'].join(' '),
       );
       expect(analysis.suggestions.join(' '), contains('paragraflara'));
       expect(analysis.suggestions.join(' '), contains('eş anlamlılar'));
