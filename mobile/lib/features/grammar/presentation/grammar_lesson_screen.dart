@@ -28,6 +28,9 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
   int _correctAnswers = 0;
   bool _finished = false;
   bool _isSaving = false;
+  bool _reviewingMistakes = false;
+  final Set<int> _wrongQuestionIndices = <int>{};
+  late final List<GrammarQuestion> _mistakeQuestions;
   int _earnedXp = 0;
   int _totalXp = 0;
   final StudySessionClock _studyClock = StudySessionClock();
@@ -37,6 +40,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
   void initState() {
     super.initState();
     _studySessionId = '${widget.lesson.id}:${DateTime.now().microsecondsSinceEpoch}';
+    _mistakeQuestions = <GrammarQuestion>[];
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
   }
@@ -57,8 +61,11 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
     super.dispose();
   }
 
-  GrammarQuestion get _question =>
-      widget.lesson.questions[_questionIndex];
+  List<GrammarQuestion> get _activeQuestions => _reviewingMistakes
+      ? _mistakeQuestions
+      : widget.lesson.questions;
+
+  GrammarQuestion get _question => _activeQuestions[_questionIndex];
 
   bool get _answered => _selectedIndex != null;
 
@@ -66,17 +73,25 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
     if (_answered || _isSaving) return;
     setState(() {
       _selectedIndex = index;
-      if (index == _question.correctIndex) _correctAnswers++;
+      if (!_reviewingMistakes) {
+        if (index == _question.correctIndex) {
+          _correctAnswers++;
+        } else {
+          _wrongQuestionIndices.add(_questionIndex);
+        }
+      }
     });
   }
 
   void _nextQuestion() {
     if (!_answered || _isSaving) return;
-    if (_questionIndex + 1 < widget.lesson.questions.length) {
+    if (_questionIndex + 1 < _activeQuestions.length) {
       setState(() {
         _questionIndex++;
         _selectedIndex = null;
       });
+    } else if (_reviewingMistakes) {
+      setState(() => _finished = true);
     } else {
       _completeLesson();
     }
@@ -108,8 +123,19 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
       setState(() {
         _earnedXp = completion.xpAwarded;
         _totalXp = completion.progress.totalXp;
-        _finished = true;
         _isSaving = false;
+        if (_wrongQuestionIndices.isEmpty) {
+          _finished = true;
+        } else {
+          _mistakeQuestions
+            ..clear()
+            ..addAll(_wrongQuestionIndices.map(
+              (index) => widget.lesson.questions[index],
+            ));
+          _reviewingMistakes = true;
+          _questionIndex = 0;
+          _selectedIndex = null;
+        }
       });
     } catch (_) {
       if (!mounted) return;
@@ -143,6 +169,10 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
                 ),
                 const SizedBox(height: 8),
                 Text('+$_earnedXp XP  •  Toplam $_totalXp XP'),
+                if (_wrongQuestionIndices.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text('${_wrongQuestionIndices.length} yanlış soru tekrar edildi.'),
+                ],
                 const SizedBox(height: 22),
                 FilledButton(
                   onPressed: () => Navigator.of(context).pop(),
@@ -155,9 +185,9 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
       );
     }
 
+    final activeCount = _activeQuestions.length;
     final questionProgress =
-        (_questionIndex + (_answered ? 1 : 0)) /
-            widget.lesson.questions.length;
+        (_questionIndex + (_answered ? 1 : 0)) / activeCount;
     return Scaffold(
       appBar: AppBar(title: Text(widget.lesson.title)),
       body: ListView(
@@ -171,13 +201,25 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
               letterSpacing: 1,
             ),
           ),
+          if (_reviewingMistakes)
+            Card(
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              child: const Padding(
+                padding: EdgeInsets.all(12),
+                child: Text(
+                  'Hata tekrarı: Yanlış cevapladığın soruları yeniden çöz. Bu tur ek XP veya ikinci bir başarı kaydı oluşturmaz.',
+                ),
+              ),
+            ),
           const SizedBox(height: 12),
-          Text(
-            widget.lesson.explanation,
+          if (!_reviewingMistakes)
+            Text(
+              widget.lesson.explanation,
             style: const TextStyle(fontSize: 16, height: 1.5),
           ),
-          const SizedBox(height: 12),
-          Card(
+          if (!_reviewingMistakes) const SizedBox(height: 12),
+          if (!_reviewingMistakes)
+            Card(
             elevation: 0,
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -199,15 +241,17 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
               ),
             ),
           ),
-          const SizedBox(height: 22),
+          if (!_reviewingMistakes) const SizedBox(height: 22),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'SORU ${_questionIndex + 1} / ${widget.lesson.questions.length}',
+                '${_reviewingMistakes ? 'HATA TEKRARI' : 'SORU'} ${_questionIndex + 1} / $activeCount',
                 style: const TextStyle(fontWeight: FontWeight.w800),
               ),
-              Text('$_correctAnswers doğru'),
+              Text(_reviewingMistakes
+                  ? 'Yanlışları pekiştir'
+                  : '$_correctAnswers doğru'),
             ],
           ),
           const SizedBox(height: 8),
@@ -268,8 +312,8 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
               child: Text(
                 _isSaving
                     ? 'Kaydediliyor...'
-                    : _questionIndex + 1 == widget.lesson.questions.length
-                        ? 'Dersi tamamla'
+                    : _questionIndex + 1 == activeCount
+                        ? (_reviewingMistakes ? 'Tekrarı bitir' : 'Dersi tamamla')
                         : 'Sonraki soru',
               ),
             ),
