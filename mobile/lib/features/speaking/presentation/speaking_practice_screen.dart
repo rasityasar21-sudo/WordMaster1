@@ -59,7 +59,10 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
   Future<void> _next() async {
     if (_saving) return;
     if (_index + 1 < widget.prompts.length) {
-      setState(() {\n        _index++;\n        _spokeCurrentPrompt = false;\n      });
+      setState(() {
+        _index++;
+        _spokeCurrentPrompt = false;
+      });
       return;
     }
     setState(() => _saving = true);
