@@ -1120,7 +1120,7 @@ void main() {
         example: 'I make breakfast.',
         translation: 'Kahvaltı hazırlarım.',
         partOfSpeech: 'verb',
-        collocations: ['make a decision', 'make progress', '  make a decision  '],
+        collocations: ['make a decision', 'make progress', '  make a decision  ', 'make   a decision'],
       ),
       StudyWord(
         id: 'take',
