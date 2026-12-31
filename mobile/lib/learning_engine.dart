@@ -744,6 +744,7 @@ class GrammarTopicSchedule {
     required this.nextReviewAt,
     required this.intervalDays,
     required this.isDue,
+    this.recentAccuracy,
   });
 
   final String topicId;
@@ -752,6 +753,7 @@ class GrammarTopicSchedule {
   final DateTime nextReviewAt;
   final int intervalDays;
   final bool isDue;
+  final double? recentAccuracy;
 }
 
 /// A transparent heuristic schedule. It uses the last recorded practice date
@@ -763,6 +765,7 @@ class GrammarTopicSchedulePlanner {
     required Iterable<GrammarTopicPerformance> topics,
     required Map<String, DateTime> lastPracticedAt,
     required DateTime now,
+    Map<String, GrammarTopicMastery> masteryByTopic = const {},
     int minimumAttempts = 5,
     int limit = 5,
   }) {
@@ -778,8 +781,10 @@ class GrammarTopicSchedulePlanner {
           topic.correct > topic.attempts) {
         continue;
       }
-      final accuracy = topic.accuracy;
-      if (accuracy == null) continue;
+      final lifetimeAccuracy = topic.accuracy;
+      if (lifetimeAccuracy == null) continue;
+      final mastery = masteryByTopic[id];
+      final accuracy = mastery?.effectiveAccuracy ?? lifetimeAccuracy;
       final intervalDays = accuracy < 0.5
           ? 1
           : accuracy < 0.7
@@ -799,6 +804,7 @@ class GrammarTopicSchedulePlanner {
         nextReviewAt: dueAt,
         intervalDays: intervalDays,
         isDue: !dueAt.isAfter(now),
+        recentAccuracy: mastery?.recentAccuracy,
       ));
     }
     schedules.sort((a, b) {
