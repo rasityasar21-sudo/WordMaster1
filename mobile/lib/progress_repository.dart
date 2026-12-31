@@ -142,6 +142,22 @@ class LearnerProgress {
     return Map.unmodifiable(totals);
   }
 
+  /// Topic mastery combines lifetime and recent dated performance.
+  List<GrammarTopicMastery> grammarTopicMasteryAt(
+    DateTime now, {
+    int recentWindowDays = 14,
+  }) {
+    final daily = <String, Map<String, GrammarTopicPerformance>>{};
+    for (final entry in dailyLearningStats.entries) {
+      daily[entry.key] = entry.value.grammarTopicStats;
+    }
+    return GrammarTopicMasteryPlanner.build(
+      dailyTopicStats: daily,
+      now: now,
+      recentWindowDays: recentWindowDays,
+    );
+  }
+
   /// Last calendar day on which each grammar topic was practiced.
   Map<String, DateTime> get grammarTopicLastPracticedAt {
     final latest = <String, DateTime>{};
