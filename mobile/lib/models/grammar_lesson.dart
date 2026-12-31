@@ -107,6 +107,52 @@ class GrammarQuestion {
 class GrammarCurriculumPlanner {
   const GrammarCurriculumPlanner._();
 
+  /// Validates lesson identity, prerequisite references, and acyclic ordering.
+  /// Throws a [FormatException] with the affected lesson IDs on invalid data.
+  static void validateGraph(Iterable<GrammarLesson> source) {
+    final lessons = source.toList(growable: false);
+    final byId = <String, GrammarLesson>{};
+    for (final lesson in lessons) {
+      if (byId.containsKey(lesson.id)) {
+        throw FormatException('Duplicate grammar lesson ID: ${lesson.id}');
+      }
+      byId[lesson.id] = lesson;
+    }
+    for (final lesson in lessons) {
+      for (final prerequisiteId in lesson.prerequisiteIds) {
+        if (!byId.containsKey(prerequisiteId)) {
+          throw FormatException(
+            'Unknown grammar prerequisite $prerequisiteId for ${lesson.id}',
+          );
+        }
+      }
+    }
+
+    // Three-colour depth-first traversal detects cycles, including indirect ones.
+    final state = <String, int>{}; // 1 = visiting, 2 = visited
+    final path = <String>[];
+    void visit(String id) {
+      final current = state[id] ?? 0;
+      if (current == 2) return;
+      if (current == 1) {
+        final start = path.indexOf(id);
+        final cycle = [...path.skip(start), id].join(' -> ');
+        throw FormatException('Cyclic grammar prerequisites: $cycle');
+      }
+      state[id] = 1;
+      path.add(id);
+      for (final prerequisiteId in byId[id]!.prerequisiteIds) {
+        visit(prerequisiteId);
+      }
+      path.removeLast();
+      state[id] = 2;
+    }
+
+    for (final id in byId.keys) {
+      visit(id);
+    }
+  }
+
   static bool isUnlocked({
     required GrammarLesson lesson,
     required Set<String> completedLessonIds,

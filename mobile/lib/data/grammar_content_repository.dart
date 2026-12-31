@@ -24,16 +24,7 @@ class GrammarContentRepository {
         (item) => GrammarLesson.fromJson(item as Map<String, dynamic>),
       ));
     }
-    final ids = lessons.map((lesson) => lesson.id).toSet();
-    for (final lesson in lessons) {
-      for (final prerequisiteId in lesson.prerequisiteIds) {
-        if (!ids.contains(prerequisiteId)) {
-          throw FormatException(
-            'Unknown grammar prerequisite $prerequisiteId for ${lesson.id}',
-          );
-        }
-      }
-    }
+    GrammarCurriculumPlanner.validateGraph(lessons);
     final filtered = level == null
         ? lessons
         : lessons.where((lesson) => lesson.level == level).toList();
