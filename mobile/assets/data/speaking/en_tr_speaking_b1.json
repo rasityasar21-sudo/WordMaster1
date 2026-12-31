@@ -1,0 +1,68 @@
+{
+  "contentId": "en-tr-speaking-b1-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "B1",
+  "prompts": [
+    {
+      "id": "en-tr-speaking-b1-technology-learning",
+      "title": "Technology and Learning",
+      "level": "B1",
+      "instruction": "Discuss how digital tools affect learning. Give examples and explain both benefits and limitations.",
+      "questions": [
+        "Which digital tools do students use most often?",
+        "How can technology make learning more flexible?",
+        "What problems can happen when students depend on devices?",
+        "Do you think online lessons can replace classroom lessons? Why or why not?",
+        "What would an effective balance look like?"
+      ],
+      "usefulPhrases": [
+        "One clear advantage is ...",
+        "A possible drawback is ...",
+        "For example, ...",
+        "It depends on ...",
+        "In my view, the best approach would be ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-b1-community-change",
+      "title": "Improving the Community",
+      "level": "B1",
+      "instruction": "Describe a local issue and propose realistic actions. Support your suggestions with reasons.",
+      "questions": [
+        "What is one issue in your neighbourhood?",
+        "Who is affected by it?",
+        "What could local organisations do?",
+        "How could young people contribute?",
+        "Which solution would be the most realistic in the short term?"
+      ],
+      "usefulPhrases": [
+        "A problem that deserves attention is ...",
+        "This affects ... because ...",
+        "One practical solution would be ...",
+        "Local residents could ...",
+        "This would be realistic because ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-b1-personal-challenge",
+      "title": "A Challenge That Taught Me Something",
+      "level": "B1",
+      "instruction": "Describe a challenging experience and reflect on what you learned. You may use a real or imagined example.",
+      "questions": [
+        "What was the challenge?",
+        "Why was it difficult?",
+        "What steps did you take?",
+        "Did anyone support you?",
+        "What would you do differently next time?"
+      ],
+      "usefulPhrases": [
+        "The main difficulty was ...",
+        "At first, I ...",
+        "I decided to ...",
+        "The experience taught me that ...",
+        "If I faced a similar situation, I would ..."
+      ]
+    }
+  ]
+}

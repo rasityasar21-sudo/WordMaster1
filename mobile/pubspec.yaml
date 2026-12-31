@@ -39,5 +39,7 @@ flutter:
     - assets/data/grammar/en_tr_grammar_b2_c1.json
     - assets/data/reading/en_tr_reading_a1.json
     - assets/data/reading/en_tr_reading_a2.json
+    - assets/data/reading/en_tr_reading_b1.json
     - assets/data/speaking/en_tr_speaking_a1.json
     - assets/data/speaking/en_tr_speaking_a2.json
+    - assets/data/speaking/en_tr_speaking_b1.json

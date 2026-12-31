@@ -41,6 +41,18 @@ void main() {
     expect(catalog.isAvailable('listening'), isFalse);
   });
 
+  test('exposes dedicated B1 reading and speaking packs', () async {
+    final catalog = await repository.load(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'B1',
+    );
+    expect(catalog.isAvailable('reading'), isTrue);
+    expect(catalog['reading']!.itemCount, 3);
+    expect(catalog.isAvailable('speaking'), isTrue);
+    expect(catalog['speaking']!.itemCount, 3);
+  });
+
   test('unknown language pair produces no falsely available modules', () async {
     final catalog = await repository.load(
       learningLanguage: 'de',

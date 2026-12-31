@@ -47,6 +47,7 @@ class ReadingContentRepository {
   Future<List<ReadingLesson>> loadLessons({String? level}) async {
     final assetPath = switch (level) {
       'A2' => 'assets/data/reading/en_tr_reading_a2.json',
+      'B1' => 'assets/data/reading/en_tr_reading_b1.json',
       _ => 'assets/data/reading/en_tr_reading_a1.json',
     };
     final source = await rootBundle.loadString(assetPath);

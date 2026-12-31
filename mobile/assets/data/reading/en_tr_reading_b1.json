@@ -1,0 +1,182 @@
+{
+  "contentId": "en-tr-reading-b1-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "B1",
+  "lessons": [
+    {
+      "id": "en-tr-reading-b1-repair-cafe",
+      "title": "The Repair Café",
+      "level": "B1",
+      "passage": "When the old community centre announced a monthly repair café, Lena decided to volunteer. The idea was simple: instead of throwing away broken household items, residents could bring them in and learn how to repair them. Lena had never repaired anything more complicated than a loose button, so she was nervous at first. An experienced volunteer showed her how to check a desk lamp safely and identify the problem. By the end of the afternoon, Lena had helped several visitors and learned that sharing practical skills could reduce waste and bring neighbours together.",
+      "questions": [
+        {
+          "prompt": "What is the main purpose of the repair café?",
+          "options": [
+            "To sell new household items",
+            "To help people repair things instead of throwing them away",
+            "To collect old furniture for a museum"
+          ],
+          "correctIndex": 1,
+          "explanation": "Residents bring broken items and learn to repair them, reducing waste."
+        },
+        {
+          "prompt": "Why was Lena nervous?",
+          "options": [
+            "She had little repair experience",
+            "She did not know the visitors",
+            "She was afraid of speaking in public"
+          ],
+          "correctIndex": 0,
+          "explanation": "She had only repaired something as simple as a loose button."
+        },
+        {
+          "prompt": "Who helped Lena?",
+          "options": [
+            "A shop owner",
+            "A teacher from school",
+            "An experienced volunteer"
+          ],
+          "correctIndex": 2,
+          "explanation": "An experienced volunteer showed her how to check the lamp."
+        },
+        {
+          "prompt": "What did Lena learn besides repairing an item?",
+          "options": [
+            "How to run a business",
+            "How shared skills can benefit a community",
+            "How to design a new lamp"
+          ],
+          "correctIndex": 1,
+          "explanation": "She saw that practical skills can reduce waste and connect neighbours."
+        },
+        {
+          "prompt": "Which statement best describes the result of the afternoon?",
+          "options": [
+            "Lena gained confidence and helped visitors",
+            "The centre decided to close",
+            "Nobody brought anything to repair"
+          ],
+          "correctIndex": 0,
+          "explanation": "She helped several visitors and learned something useful."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-b1-study-abroad",
+      "title": "A Different Way to Study",
+      "level": "B1",
+      "passage": "After finishing her first year at university, Amira joined a six-week exchange programme in another country. She expected the lessons to be difficult, but she was surprised by how much classroom discussion was encouraged. Students were often asked to explain their opinions and respond to different points of view. At first, Amira worried about making mistakes in English. However, her classmates were patient, and she gradually became more confident. She returned home with new academic skills and a better understanding of how culture can influence communication.",
+      "questions": [
+        {
+          "prompt": "How long was Amira's exchange programme?",
+          "options": [
+            "Six days",
+            "Six weeks",
+            "Six months"
+          ],
+          "correctIndex": 1,
+          "explanation": "The programme lasted six weeks."
+        },
+        {
+          "prompt": "What surprised Amira about the lessons?",
+          "options": [
+            "There was no homework",
+            "Students were encouraged to discuss ideas",
+            "Classes were always outside"
+          ],
+          "correctIndex": 1,
+          "explanation": "Classroom discussion was strongly encouraged."
+        },
+        {
+          "prompt": "What worried Amira at first?",
+          "options": [
+            "Making mistakes in English",
+            "Finding somewhere to live",
+            "Travelling by train"
+          ],
+          "correctIndex": 0,
+          "explanation": "She was concerned about making mistakes in English."
+        },
+        {
+          "prompt": "How did her classmates respond?",
+          "options": [
+            "They ignored her",
+            "They corrected every sentence",
+            "They were patient"
+          ],
+          "correctIndex": 2,
+          "explanation": "Her classmates were patient, helping her gain confidence."
+        },
+        {
+          "prompt": "What did Amira gain from the programme?",
+          "options": [
+            "Only a certificate",
+            "Academic skills and cultural understanding",
+            "A permanent job"
+          ],
+          "correctIndex": 1,
+          "explanation": "She returned with new skills and a better understanding of cultural communication."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-b1-urban-gardens",
+      "title": "Growing Green Spaces",
+      "level": "B1",
+      "passage": "In many crowded cities, residents are turning unused rooftops and empty pieces of land into community gardens. These projects provide more than fresh vegetables. They create places where people of different ages can meet, exchange knowledge and work towards a shared goal. A recent project in our neighbourhood began with only six volunteers. Within a year, a nearby school and several local businesses had joined. The organisers say that keeping the garden successful requires regular planning, clear responsibilities and patience, especially during the colder months.",
+      "questions": [
+        {
+          "prompt": "What are city residents doing with unused spaces?",
+          "options": [
+            "Building shopping centres",
+            "Creating community gardens",
+            "Turning them into car parks"
+          ],
+          "correctIndex": 1,
+          "explanation": "They are transforming unused spaces into community gardens."
+        },
+        {
+          "prompt": "What benefit do the gardens offer besides vegetables?",
+          "options": [
+            "They help people connect",
+            "They reduce school hours",
+            "They provide free transport"
+          ],
+          "correctIndex": 0,
+          "explanation": "They create places for people to meet and share knowledge."
+        },
+        {
+          "prompt": "How many volunteers started the neighbourhood project?",
+          "options": [
+            "Six",
+            "Sixteen",
+            "Sixty"
+          ],
+          "correctIndex": 0,
+          "explanation": "The project began with six volunteers."
+        },
+        {
+          "prompt": "Who joined the project later?",
+          "options": [
+            "Only tourists",
+            "A school and local businesses",
+            "A national sports team"
+          ],
+          "correctIndex": 1,
+          "explanation": "A nearby school and several businesses became involved."
+        },
+        {
+          "prompt": "According to the organisers, what helps the garden succeed?",
+          "options": [
+            "Avoiding all planning",
+            "Changing the project every week",
+            "Planning, clear roles and patience"
+          ],
+          "correctIndex": 2,
+          "explanation": "The organisers highlight planning, responsibilities and patience."
+        }
+      ]
+    }
+  ]
+}
