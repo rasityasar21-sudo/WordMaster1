@@ -40,6 +40,14 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android and iOS platform scaffolds
+        run: |
+          if [ ! -d android ] || [ ! -d ios ]; then
+            flutter create --platforms=android,ios --org com.wordmaster --project-name wordmaster .
+            rm -f test/widget_test.dart
+          fi
+          python3 tooling/configure_speaking_permissions.py
+
       - name: Install dependencies
         run: flutter pub get
 

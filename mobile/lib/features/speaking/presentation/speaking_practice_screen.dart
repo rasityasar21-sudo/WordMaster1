@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'speaking_audio_controls.dart';
+
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
 import '../../../models/speaking_content.dart';
@@ -236,6 +238,8 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
             ),
           ],
           const SizedBox(height: 14),
+          const SpeakingAudioControls(promptId: 'speaking-practice'),
+          const SizedBox(height: 14),
           Card(
             elevation: 0,
             child: Padding(
@@ -245,8 +249,8 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
                 children: [
                   const Text(
                     'Soruları İngilizce ve sesli cevapla. Her soruya tam '
-                    'cümlelerle yanıt vermeye çalış. Bu sürüm sesini kaydetmez '
-                    've telaffuz puanı vermez.',
+                    'cümlelerle yanıt vermeye çalış. Ses kaydı isteğe bağlıdır; '
+                    'telaffuz puanlaması bu sürümde bulunmaz.',
                   ),
                   const SizedBox(height: 12),
                   CheckboxListTile(
