@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/data/grammar_content_repository.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_lesson_screen.dart';
+import 'package:wordmaster/features/grammar/presentation/grammar_curriculum_screen.dart';
 import 'package:wordmaster/models/grammar_lesson.dart';
 import 'package:wordmaster/progress_repository.dart';
 
@@ -123,6 +124,56 @@ void main() {
       'en-tr-b1-wish',
     });
     expect(() => completed.add('other'), throwsUnsupportedError);
+  });
+
+  testWidgets('grammar curriculum refreshes newly unlocked lessons after completion',
+      (tester) async {
+    const question = GrammarQuestion(
+      prompt: 'Choose one.',
+      options: ['A', 'B'],
+      correctIndex: 0,
+      explanation: 'A is correct.',
+    );
+    const first = GrammarLesson(
+      id: 'curriculum-first',
+      title: 'Temel konu',
+      level: 'A1',
+      status: 'reviewed',
+      reviewRequiredBeforePublication: false,
+      explanation: 'First lesson.',
+      examples: [],
+      questions: [question],
+    );
+    const second = GrammarLesson(
+      id: 'curriculum-second',
+      title: 'İleri konu',
+      level: 'A1',
+      status: 'reviewed',
+      reviewRequiredBeforePublication: false,
+      explanation: 'Second lesson.',
+      examples: [],
+      questions: [question],
+      prerequisiteIds: ['curriculum-first'],
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarCurriculumScreen(
+        level: 'A1',
+        lessons: const [first, second],
+        allLessons: const [first, second],
+        completedLessonIds: const {},
+        onOpenLesson: (lesson) async => {'curriculum-first'},
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Önce tamamla: Temel konu'), findsOneWidget);
+    await tester.tap(find.text('Derse başla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Önce tamamla: Temel konu'), findsNothing);
+    expect(find.text('İleri konu'), findsOneWidget);
+    expect(find.text('SIRADAKİ ÖNERİ'), findsOneWidget);
   });
 
   test('grammar curriculum unlocks lessons only after all prerequisites', () async {
