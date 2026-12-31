@@ -364,6 +364,69 @@ void main() {
   });
 
 
+  testWidgets('library reports mastery independently for each meaning',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    const multiSenseWord = StudyWord(
+      id: 'break',
+      word: 'break',
+      meaning: 'kırmak',
+      example: 'Do not break it.',
+      translation: 'Onu kırma.',
+      partOfSpeech: 'verb',
+      senses: [
+        StudyWordSense(
+          id: 'break_verb',
+          meaning: 'kırmak',
+          partOfSpeech: 'verb',
+          example: 'Do not break it.',
+          translation: 'Onu kırma.',
+        ),
+        StudyWordSense(
+          id: 'break_pause',
+          meaning: 'ara vermek',
+          partOfSpeech: 'verb',
+          example: 'Let us take a break.',
+          translation: 'Bir ara verelim.',
+        ),
+      ],
+    );
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'break_verb',
+        correctCount: 8,
+        repetitions: 8,
+        dueAt: DateTime.now().add(const Duration(days: 5)),
+      ),
+    );
+    await repository.saveWordReview(
+      WordReviewState(
+        wordId: 'break_pause',
+        correctCount: 1,
+        againCount: 3,
+        dueAt: DateTime.now().add(const Duration(minutes: 10)),
+      ),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VocabularyLibraryScreen(
+          words: const [multiSenseWord],
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('break').first);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Öğrenildi • 100/100'), findsOneWidget);
+    expect(find.textContaining('Ek pratik gerekli • 25/100'), findsOneWidget);
+    expect(find.text('kırmak'), findsOneWidget);
+    expect(find.text('ara vermek'), findsOneWidget);
+  });
+
   testWidgets('due review button ignores saved words outside this catalogue',
       (tester) async {
     final repository = InMemoryProgressRepository();
