@@ -2,15 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../../../learning_engine.dart';
 import '../../../models/study_content.dart';
+import '../../../progress_repository.dart';
 
 /// Retrieval practice for collocations curated in the vocabulary catalogue.
 class CollocationPracticeScreen extends StatefulWidget {
   const CollocationPracticeScreen({
     super.key,
     required this.words,
+    required this.repository,
+    required this.activityId,
   });
 
   final List<StudyWord> words;
+  final ProgressRepository repository;
+  final String activityId;
 
   @override
   State<CollocationPracticeScreen> createState() =>
@@ -22,6 +27,9 @@ class _CollocationPracticeScreenState extends State<CollocationPracticeScreen> {
   int _index = 0;
   int _correct = 0;
   String? _selected;
+  bool _isSaving = false;
+  int _earnedXp = 0;
+  int _totalXp = 0;
 
   @override
   void initState() {
@@ -42,7 +50,33 @@ class _CollocationPracticeScreenState extends State<CollocationPracticeScreen> {
     });
   }
 
-  void _next() {
+  Future<void> _next() async {
+    if (_isSaving) return;
+    if (_index == _exercises.length - 1) {
+      setState(() => _isSaving = true);
+      try {
+        final completion = await widget.repository.completeActivity(
+          activity: LearningActivityType.collocationPractice,
+          activityId: widget.activityId,
+          completedAt: DateTime.now(),
+        );
+        if (!mounted) return;
+        setState(() {
+          _earnedXp = completion.xpAwarded;
+          _totalXp = completion.progress.totalXp;
+          _index++;
+          _selected = null;
+          _isSaving = false;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() => _isSaving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('İlerleme kaydedilemedi. Tekrar deneyebilirsin.')),
+        );
+      }
+      return;
+    }
     setState(() {
       _index++;
       _selected = null;
@@ -78,6 +112,8 @@ class _CollocationPracticeScreenState extends State<CollocationPracticeScreen> {
                         const SizedBox(height: 8),
                         Text('Doğru cevap: $_correct / ${_exercises.length}',
                             style: theme.textTheme.titleLarge),
+                        const SizedBox(height: 8),
+                        Text('Kazanılan XP: +$_earnedXp • Toplam XP: $_totalXp'),
                         const SizedBox(height: 20),
                         FilledButton(
                           onPressed: () => Navigator.of(context).pop(),
@@ -147,10 +183,16 @@ class _CollocationPracticeScreenState extends State<CollocationPracticeScreen> {
                         const Spacer(),
                         if (_isAnswered)
                           FilledButton(
-                            onPressed: _next,
-                            child: Text(_index == _exercises.length - 1
-                                ? 'Sonuçları gör'
-                                : 'Sonraki soru'),
+                            onPressed: _isSaving ? null : _next,
+                            child: _isSaving
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : Text(_index == _exercises.length - 1
+                                    ? 'Sonuçları gör'
+                                    : 'Sonraki soru'),
                           ),
                       ],
                     ),
