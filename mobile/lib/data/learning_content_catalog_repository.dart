@@ -89,7 +89,7 @@ class LearningContentCatalogRepository {
             requiresEditorialReview: true,
             unavailableReason: 'No content is registered for this language pair and level.',
           ),
-        const LearningModuleAvailability(
+        LearningModuleAvailability(
           moduleId: 'listening',
           itemCount: listeningExercises.length,
           requiresEditorialReview: true,
