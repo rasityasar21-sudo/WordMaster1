@@ -43,7 +43,7 @@ void main() {
     ));
 
     expect(find.text('Kelime haritası'), findsOneWidget);
-    expect(find.text('2 kelime • 7 bağlantı'), findsOneWidget);
+    expect(find.text('2 kelime • 8 bağlantı'), findsOneWidget);
     expect(find.text('bright'), findsOneWidget);
     expect(find.text('decide'), findsOneWidget);
     expect(find.text('empty'), findsNothing);
