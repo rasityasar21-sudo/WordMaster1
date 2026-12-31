@@ -71,7 +71,7 @@ class WritingDraftAnalysis {
     var linkingWordCount = 0;
     for (final phrase in linkingWords) {
       final pattern = RegExp(
-        r'(?<![A-Za-z])' + RegExp.escape(phrase) + r'(?![A-Za-z])',
+        r'\b' + RegExp.escape(phrase) + r'\b',
       );
       final matches = pattern.allMatches(lowerText).length;
       if (matches > 0) {
