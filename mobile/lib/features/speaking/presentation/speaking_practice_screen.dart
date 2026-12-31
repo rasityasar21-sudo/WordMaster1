@@ -195,6 +195,46 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
               ),
             ),
           ),
+          if (_prompt.answerTips.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Card(
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Cevap kontrol listesi',
+                        style: TextStyle(fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 8),
+                    ..._prompt.answerTips.map((tip) => Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          child: Text('• $tip'),
+                        )),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          if (_prompt.sampleAnswer != null) ...[
+            const SizedBox(height: 10),
+            Card(
+              elevation: 0,
+              child: ExpansionTile(
+                leading: const Icon(Icons.lightbulb_outline),
+                title: const Text('Örnek cevap (istersen incele)'),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(_prompt.sampleAnswer!),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 14),
           Card(
             elevation: 0,
