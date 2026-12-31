@@ -22,6 +22,10 @@
         "This would benefit ...",
         "Compared with ...",
         "In the long term ..."
+      ],
+      "sampleAnswer": "Cities should improve public transport by making services more reliable and accessible. Lower fares may attract passengers, but frequent services are equally important because long waits discourage people. Better connections for people with disabilities should also be a priority. In the long term, an integrated network could reduce congestion and make travel more convenient.",
+      "answerTips": [
+        "Compare at least two policy choices, acknowledge a trade-off, and justify a priority."
       ]
     },
     {
@@ -42,6 +46,10 @@
         "Responsibility should be shared ...",
         "One way to verify this is ...",
         "There is a risk that ..."
+      ],
+      "sampleAnswer": "People should check who published a claim, whether evidence is provided, and whether independent sources confirm it. Platforms can reduce the spread of demonstrably false information, but users also need strong media-literacy skills. Responsibility should therefore be shared. Schools can teach students to verify sources before sharing content.",
+      "answerTips": [
+        "Evaluate source credibility, discuss shared responsibility, and propose an educational response."
       ]
     }
   ]
