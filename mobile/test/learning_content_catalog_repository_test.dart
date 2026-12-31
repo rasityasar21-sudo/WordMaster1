@@ -23,8 +23,6 @@ void main() {
     expect(catalog['speaking']!.itemCount, 5);
     expect(catalog.isAvailable('writing'), isTrue);
     expect(catalog['writing']!.itemCount, 2);
-    expect(catalog.isAvailable('writing'), isTrue);
-    expect(catalog['writing']!.itemCount, 2);
     expect(catalog.isAvailable('listening'), isFalse);
     expect(catalog['listening']!.unavailableReason, contains('audio'));
   });
@@ -64,20 +62,20 @@ void main() {
     expect(catalog['reading']!.itemCount, 2);
     expect(catalog['speaking']!.itemCount, 2);
     expect(catalog['writing']!.itemCount, 2);
-    expect(catalog['writing']!.itemCount, 2);
-    expect(catalog['writing']!.itemCount, 2);
   });
 
   test('catalogue exposes C1 reading and speaking', () async {
     final catalog = await repository.load(learningLanguage: 'en', explanationLanguage: 'tr', level: 'C1');
     expect(catalog['reading']!.itemCount, 2);
     expect(catalog['speaking']!.itemCount, 2);
+    expect(catalog['writing']!.itemCount, 2);
   });
 
   test('catalogue exposes C2 reading and speaking', () async {
     final catalog = await repository.load(learningLanguage: 'en', explanationLanguage: 'tr', level: 'C2');
     expect(catalog['reading']!.itemCount, 2);
     expect(catalog['speaking']!.itemCount, 2);
+    expect(catalog['writing']!.itemCount, 2);
   });
 
   test('unknown language pair produces no falsely available modules', () async {
