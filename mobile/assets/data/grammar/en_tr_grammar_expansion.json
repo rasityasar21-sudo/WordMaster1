@@ -893,5 +893,163 @@
       "en-tr-a1-present-simple-v1",
       "en-tr-a1-pronouns"
     ]
+  },
+  {
+    "id": "en-tr-a2-prepositions-time-place",
+    "title": "Prepositions of Time & Place: At, In, On",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "At, in ve on hem zaman hem de yer bildirirken sık kullanılır. Zaman için at belirli saatlerle ve bazı sabit ifadelerle kullanılır: at 7 o'clock, at noon, at night. On günler ve tarihlerle kullanılır: on Monday, on 5 May, on my birthday. In aylar, yıllar, mevsimler ve günün bazı bölümleriyle kullanılır: in July, in 2027, in winter, in the morning. Yer için at belirli bir nokta veya etkinlik konumunu belirtir: at the bus stop, at school. On bir yüzey veya çizgi üzerindeki konumu anlatır: on the table, on the wall, on the second floor. In kapalı alanlar, şehirler, ülkeler ve sınırları olan bölgeler için kullanılır: in the room, in Bursa, in Türkiye. Ulaşımda genellikle on the bus/train/plane, ancak in a car/taxi denir. Bazı kullanımlar kalıplaşmıştır; bağlamı ve anlatılan ilişkiyi dikkate almak gerekir.",
+    "examples": [
+      "The lesson starts at 9 o'clock. — Ders saat dokuzda başlar.",
+      "My birthday is on 12 June. — Doğum günüm 12 Haziran'da.",
+      "We travel in August. — Ağustosta seyahat ederiz.",
+      "She is waiting at the bus stop. — Otobüs durağında bekliyor.",
+      "The keys are on the desk. — Anahtarlar masanın üzerinde.",
+      "They live in Bursa. — Bursa'da yaşıyorlar.",
+      "I usually study in the evening. — Genellikle akşamları ders çalışırım.",
+      "There is a picture on the wall. — Duvarda bir resim var.",
+      "We met at the airport. — Havalimanında buluştuk.",
+      "He is on the train now. — Şu anda trende."
+    ],
+    "questions": [
+      {
+        "prompt": "Our English class begins ___ 10:30.",
+        "options": [
+          "in",
+          "on",
+          "at",
+          "to"
+        ],
+        "correctIndex": 2,
+        "explanation": "Belirli saatlerden önce at kullanılır: at 10:30."
+      },
+      {
+        "prompt": "The school trip is ___ Friday.",
+        "options": [
+          "at",
+          "on",
+          "in",
+          "by"
+        ],
+        "correctIndex": 1,
+        "explanation": "Haftanın günlerinden önce on kullanılır: on Friday."
+      },
+      {
+        "prompt": "My family usually visits us ___ December.",
+        "options": [
+          "at",
+          "on",
+          "in",
+          "to"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ay isimlerinden önce in kullanılır: in December."
+      },
+      {
+        "prompt": "The children are playing ___ the garden.",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "to"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bahçe bir alan olarak düşünüldüğünde in the garden kullanılır."
+      },
+      {
+        "prompt": "Your notebook is ___ the table.",
+        "options": [
+          "in",
+          "at",
+          "on",
+          "under of"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bir yüzeyin üzerinde olma durumunda on kullanılır."
+      },
+      {
+        "prompt": "I'll meet you ___ the entrance.",
+        "options": [
+          "at",
+          "in",
+          "on",
+          "from"
+        ],
+        "correctIndex": 0,
+        "explanation": "Belirli bir buluşma noktası için at the entrance kullanılır."
+      },
+      {
+        "prompt": "We often go skiing ___ winter.",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "by"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mevsimlerden önce in kullanılır: in winter."
+      },
+      {
+        "prompt": "There is a clock ___ the wall.",
+        "options": [
+          "in",
+          "at",
+          "on",
+          "into"
+        ],
+        "correctIndex": 2,
+        "explanation": "Duvar yüzeyine asılı bir nesne için on the wall kullanılır."
+      },
+      {
+        "prompt": "She is travelling ___ the bus.",
+        "options": [
+          "in",
+          "on",
+          "at",
+          "to"
+        ],
+        "correctIndex": 1,
+        "explanation": "Otobüs, tren ve uçak gibi toplu taşıma araçlarıyla on kullanılır."
+      },
+      {
+        "prompt": "My father is ___ work at the moment.",
+        "options": [
+          "in",
+          "on",
+          "at",
+          "to"
+        ],
+        "correctIndex": 2,
+        "explanation": "At work, 'işte/iş yerinde' anlamında kalıplaşmış bir kullanımdır."
+      },
+      {
+        "prompt": "The conference takes place ___ 2027.",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "by"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yıllardan önce in kullanılır: in 2027."
+      },
+      {
+        "prompt": "I left my bag ___ the car.",
+        "options": [
+          "on",
+          "at",
+          "in",
+          "over"
+        ],
+        "correctIndex": 2,
+        "explanation": "Arabanın içindeki konum için in the car kullanılır."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1",
+      "en-tr-a1-pronouns"
+    ]
   }
 ]
