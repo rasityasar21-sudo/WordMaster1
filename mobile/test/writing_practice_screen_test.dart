@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/features/writing/presentation/writing_practice_screen.dart';
+import 'package:wordmaster/models/writing_content.dart';
+import 'package:wordmaster/progress_repository.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('writing practice tracks words, self-review and completion XP', (tester) async {
+    final repository = InMemoryProgressRepository();
+    const task = WritingTask(
+      id: 'writing-widget-test',
+      title: 'Test writing',
+      level: 'A1',
+      instruction: 'Write a short paragraph.',
+      prompt: 'Describe your day.',
+      minimumWords: 5,
+      maximumWords: 12,
+      outline: ['Opening', 'Details', 'Ending'],
+      usefulPhrases: ['I usually...'],
+      selfReview: ['I checked verbs.', 'I checked punctuation.'],
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: WritingPracticeScreen(task: task, repository: repository),
+    ));
+    await tester.enterText(find.byType(TextField), 'I usually get up early every day.');
+    await tester.pump();
+    expect(find.text('Kelime: 7 / 5–12'), findsOneWidget);
+
+    await tester.tap(find.text('I checked verbs.'));
+    await tester.pump();
+    await tester.tap(find.text('Metni tamamla'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Metnini tamamladın!'), findsOneWidget);
+    expect(find.text('7 kelime yazdın.'), findsOneWidget);
+    expect(find.text('+20 XP • Toplam 20 XP'), findsOneWidget);
+    final progress = await repository.load();
+    expect(progress.totalXp, 20);
+  });
+}

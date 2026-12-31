@@ -49,3 +49,4 @@ flutter:
     - assets/data/speaking/en_tr_speaking_c2.json
     - assets/data/speaking/en_tr_speaking_c1.json
     - assets/data/speaking/en_tr_speaking_b2.json
+    - assets/data/writing/en_tr_writing.json

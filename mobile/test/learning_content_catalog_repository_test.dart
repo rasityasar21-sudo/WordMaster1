@@ -21,6 +21,10 @@ void main() {
     expect(catalog['reading']!.itemCount, 5);
     expect(catalog.isAvailable('speaking'), isTrue);
     expect(catalog['speaking']!.itemCount, 5);
+    expect(catalog.isAvailable('writing'), isTrue);
+    expect(catalog['writing']!.itemCount, 2);
+    expect(catalog.isAvailable('writing'), isTrue);
+    expect(catalog['writing']!.itemCount, 2);
     expect(catalog.isAvailable('listening'), isFalse);
     expect(catalog['listening']!.unavailableReason, contains('audio'));
   });
@@ -38,6 +42,7 @@ void main() {
     expect(catalog['reading']!.itemCount, 3);
     expect(catalog.isAvailable('speaking'), isTrue);
     expect(catalog['speaking']!.itemCount, 3);
+    expect(catalog['writing']!.itemCount, 2);
     expect(catalog.isAvailable('listening'), isFalse);
   });
 
@@ -51,12 +56,16 @@ void main() {
     expect(catalog['reading']!.itemCount, 3);
     expect(catalog.isAvailable('speaking'), isTrue);
     expect(catalog['speaking']!.itemCount, 3);
+    expect(catalog['writing']!.itemCount, 2);
   });
 
   test('catalogue exposes B2 reading and speaking', () async {
     final catalog = await repository.load(learningLanguage: 'en', explanationLanguage: 'tr', level: 'B2');
     expect(catalog['reading']!.itemCount, 2);
     expect(catalog['speaking']!.itemCount, 2);
+    expect(catalog['writing']!.itemCount, 2);
+    expect(catalog['writing']!.itemCount, 2);
+    expect(catalog['writing']!.itemCount, 2);
   });
 
   test('catalogue exposes C1 reading and speaking', () async {

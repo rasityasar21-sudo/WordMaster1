@@ -1,0 +1,313 @@
+{
+  "tasks": [
+    {
+      "id": "a1-my-daily-routine",
+      "level": "A1",
+      "title": "My Daily Routine",
+      "instruction": "Write a short paragraph about a normal day. Use the present simple and time expressions.",
+      "prompt": "Describe your daily routine from morning to evening.",
+      "minimumWords": 45,
+      "maximumWords": 70,
+      "outline": [
+        "Say what time you usually wake up and what you do first.",
+        "Describe school or work and your afternoon.",
+        "Explain what you do in the evening and when you go to bed."
+      ],
+      "usefulPhrases": [
+        "I usually...",
+        "After that, ...",
+        "In the afternoon, ...",
+        "At night, ..."
+      ],
+      "selfReview": [
+        "I used the present simple for habits.",
+        "I used capital letters and full stops.",
+        "My ideas are in a clear order."
+      ]
+    },
+    {
+      "id": "a1-a-person-i-admire",
+      "level": "A1",
+      "title": "A Person I Admire",
+      "instruction": "Write simple sentences about someone important to you. Use be, have got and basic adjectives.",
+      "prompt": "Describe a person you admire and explain why you like this person.",
+      "minimumWords": 45,
+      "maximumWords": 70,
+      "outline": [
+        "Introduce the person and your relationship.",
+        "Describe their personality and interests.",
+        "Give one reason why you admire them."
+      ],
+      "usefulPhrases": [
+        "This person is...",
+        "He/She has...",
+        "I admire ... because...",
+        "We often..."
+      ],
+      "selfReview": [
+        "I described the person with clear adjectives.",
+        "I checked he/she and his/her.",
+        "I gave a reason for my opinion."
+      ]
+    },
+    {
+      "id": "a2-a-memorable-weekend",
+      "level": "A2",
+      "title": "A Memorable Weekend",
+      "instruction": "Write about a past event. Use the past simple and time connectors.",
+      "prompt": "Describe a weekend you remember well. Explain what happened and how you felt.",
+      "minimumWords": 70,
+      "maximumWords": 100,
+      "outline": [
+        "Say when and where the weekend happened.",
+        "Describe two or three things you did.",
+        "Explain why you remember it."
+      ],
+      "usefulPhrases": [
+        "Last weekend, ...",
+        "First, ...",
+        "After that, ...",
+        "I felt ... because..."
+      ],
+      "selfReview": [
+        "I used past forms consistently.",
+        "I used time connectors.",
+        "My ending explains why the event mattered."
+      ]
+    },
+    {
+      "id": "a2-an-invitation-email",
+      "level": "A2",
+      "title": "An Invitation Email",
+      "instruction": "Write a friendly email inviting a friend to an event. Include practical details.",
+      "prompt": "Invite a friend to a celebration or activity. Give the date, place, time and a way to reply.",
+      "minimumWords": 70,
+      "maximumWords": 100,
+      "outline": [
+        "Open with a friendly greeting and explain the invitation.",
+        "Give the important details.",
+        "Ask the friend to reply and close the email."
+      ],
+      "usefulPhrases": [
+        "Would you like to...?",
+        "It will be held at...",
+        "The event starts at...",
+        "Let me know if you can come."
+      ],
+      "selfReview": [
+        "I included all important event details.",
+        "My tone is friendly and appropriate.",
+        "I used a greeting and a closing."
+      ]
+    },
+    {
+      "id": "b1-opinion-technology",
+      "level": "B1",
+      "title": "Opinion: Technology in Education",
+      "instruction": "Write a balanced opinion paragraph. Support your view with reasons and examples.",
+      "prompt": "Do digital tools make learning more effective? Give your opinion and support it with examples.",
+      "minimumWords": 110,
+      "maximumWords": 150,
+      "outline": [
+        "Introduce the topic and state your opinion.",
+        "Give two reasons with examples.",
+        "Mention a limitation or different view.",
+        "Finish with a clear conclusion."
+      ],
+      "usefulPhrases": [
+        "In my opinion, ...",
+        "One major advantage is...",
+        "For example, ...",
+        "On the other hand, ...",
+        "To sum up, ..."
+      ],
+      "selfReview": [
+        "My opinion is clear in the introduction.",
+        "Each main point has support or an example.",
+        "I included a relevant contrasting point."
+      ]
+    },
+    {
+      "id": "b1-formal-complaint",
+      "level": "B1",
+      "title": "A Formal Complaint",
+      "instruction": "Write a polite formal email explaining a problem and requesting a reasonable solution.",
+      "prompt": "You bought a product or service that did not meet expectations. Write to the company.",
+      "minimumWords": 110,
+      "maximumWords": 150,
+      "outline": [
+        "State what you bought and when.",
+        "Explain the problem clearly and factually.",
+        "Describe the solution you expect.",
+        "Close politely."
+      ],
+      "usefulPhrases": [
+        "I am writing to complain about...",
+        "Unfortunately, ...",
+        "I would appreciate it if...",
+        "I look forward to your response."
+      ],
+      "selfReview": [
+        "The tone is formal and polite.",
+        "The problem and timeline are clear.",
+        "My requested solution is specific."
+      ]
+    },
+    {
+      "id": "b2-remote-work-essay",
+      "level": "B2",
+      "title": "Essay: The Future of Remote Work",
+      "instruction": "Develop a structured essay with a clear thesis, supported arguments and a measured conclusion.",
+      "prompt": "Remote work offers flexibility but can weaken collaboration. Discuss both sides and give your view.",
+      "minimumWords": 180,
+      "maximumWords": 230,
+      "outline": [
+        "Introduce the debate and state your position.",
+        "Discuss benefits with concrete examples.",
+        "Analyse drawbacks and possible responses.",
+        "Reach a balanced conclusion."
+      ],
+      "usefulPhrases": [
+        "A key consideration is...",
+        "This is particularly evident when...",
+        "Nevertheless, ...",
+        "A balanced approach would..."
+      ],
+      "selfReview": [
+        "My thesis directly addresses the question.",
+        "Paragraphs develop distinct arguments.",
+        "Examples support claims rather than repeat them."
+      ]
+    },
+    {
+      "id": "b2-problem-solution-city",
+      "level": "B2",
+      "title": "Problem and Solution: Urban Transport",
+      "instruction": "Analyse a complex public issue and propose realistic, connected solutions.",
+      "prompt": "Many cities face traffic congestion and unreliable public transport. Explain causes and propose solutions.",
+      "minimumWords": 180,
+      "maximumWords": 230,
+      "outline": [
+        "Define the main transport problems.",
+        "Explain underlying causes.",
+        "Propose practical measures and their effects.",
+        "Conclude by prioritising the most effective action."
+      ],
+      "usefulPhrases": [
+        "One underlying cause is...",
+        "This contributes to...",
+        "A viable measure would be...",
+        "In the long term, ..."
+      ],
+      "selfReview": [
+        "I distinguished causes from symptoms.",
+        "Each solution addresses a stated cause.",
+        "I considered feasibility and likely impact."
+      ]
+    },
+    {
+      "id": "c1-argumentative-ai",
+      "level": "C1",
+      "title": "Argumentative Essay: AI and Critical Thinking",
+      "instruction": "Build a nuanced argument, qualify claims and address counterarguments precisely.",
+      "prompt": "Does widespread access to generative AI strengthen or undermine independent critical thinking?",
+      "minimumWords": 230,
+      "maximumWords": 290,
+      "outline": [
+        "Frame the issue and define the central terms.",
+        "Develop the strongest case for one position.",
+        "Evaluate counterarguments and contextual limits.",
+        "Synthesize the discussion in a qualified conclusion."
+      ],
+      "usefulPhrases": [
+        "The extent to which ... depends on...",
+        "It would be misleading to assume that...",
+        "A more persuasive interpretation is...",
+        "This distinction is consequential because..."
+      ],
+      "selfReview": [
+        "Key terms are used precisely.",
+        "Counterarguments are represented fairly.",
+        "My conclusion follows from the analysis."
+      ]
+    },
+    {
+      "id": "c1-policy-brief",
+      "level": "C1",
+      "title": "Policy Brief: Improving Public Libraries",
+      "instruction": "Write a concise, evidence-conscious policy brief for a decision-making audience.",
+      "prompt": "Recommend how a city should modernise public libraries while maintaining equitable access.",
+      "minimumWords": 230,
+      "maximumWords": 290,
+      "outline": [
+        "State the objective and central recommendation.",
+        "Identify needs and constraints.",
+        "Present prioritised actions and expected outcomes.",
+        "Note implementation risks and evaluation measures."
+      ],
+      "usefulPhrases": [
+        "The evidence suggests that...",
+        "Priority should be given to...",
+        "Implementation would require...",
+        "Success could be evaluated through..."
+      ],
+      "selfReview": [
+        "The recommendation is actionable.",
+        "Trade-offs and constraints are acknowledged.",
+        "The style is concise and audience-appropriate."
+      ]
+    },
+    {
+      "id": "c2-synthesis-essay",
+      "level": "C2",
+      "title": "Synthesis: Language, Identity and Globalisation",
+      "instruction": "Synthesize competing perspectives into an original, coherent argument with precise qualifications.",
+      "prompt": "To what extent does global communication enrich linguistic diversity while accelerating language loss?",
+      "minimumWords": 280,
+      "maximumWords": 350,
+      "outline": [
+        "Establish a nuanced framework for the debate.",
+        "Synthesize cultural, social and institutional perspectives.",
+        "Evaluate tensions and exceptions.",
+        "Offer an original conclusion that reflects the complexity."
+      ],
+      "usefulPhrases": [
+        "This tension is best understood as...",
+        "Such a claim requires qualification...",
+        "The relationship is not simply causal...",
+        "Taken together, these considerations suggest..."
+      ],
+      "selfReview": [
+        "I synthesised perspectives rather than listing them.",
+        "Claims are carefully qualified.",
+        "The conclusion adds insight beyond summarising."
+      ]
+    },
+    {
+      "id": "c2-critical-review",
+      "level": "C2",
+      "title": "Critical Review: A Non-fiction Work",
+      "instruction": "Produce a sophisticated critical review that evaluates argument, evidence, structure and audience.",
+      "prompt": "Review a non-fiction book or long-form article, assessing its central argument and intellectual contribution.",
+      "minimumWords": 280,
+      "maximumWords": 350,
+      "outline": [
+        "Identify the work and its central thesis.",
+        "Assess its reasoning, evidence and structure.",
+        "Discuss limitations and wider significance.",
+        "Give a justified overall evaluation."
+      ],
+      "usefulPhrases": [
+        "The work's central contribution lies in...",
+        "Its argument is less convincing when...",
+        "This limitation does not negate...",
+        "Ultimately, the work is most valuable for..."
+      ],
+      "selfReview": [
+        "I evaluated the argument, not just the topic.",
+        "Strengths and limitations are both supported.",
+        "My judgement is specific and reasoned."
+      ]
+    }
+  ]
+}

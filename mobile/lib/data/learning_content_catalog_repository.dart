@@ -2,6 +2,7 @@ import 'study_content_repository.dart';
 import 'grammar_content_repository.dart';
 import '../models/reading_content.dart';
 import '../models/speaking_content.dart';
+import '../models/writing_content.dart';
 
 /// Availability of one learning module for a selected language pair and CEFR level.
 class LearningModuleAvailability {
@@ -44,15 +45,18 @@ class LearningContentCatalogRepository {
     GrammarContentRepository grammar = const GrammarContentRepository(),
     ReadingContentRepository reading = const ReadingContentRepository(),
     SpeakingContentRepository speaking = const SpeakingContentRepository(),
+    WritingContentRepository writing = const WritingContentRepository(),
   })  : _vocabulary = vocabulary,
         _grammar = grammar,
         _reading = reading,
-        _speaking = speaking;
+        _speaking = speaking,
+        _writing = writing;
 
   final StudyContentRepository _vocabulary;
   final GrammarContentRepository _grammar;
   final ReadingContentRepository _reading;
   final SpeakingContentRepository _speaking;
+  final WritingContentRepository _writing;
 
   Future<LearningContentCatalog> load({
     required String learningLanguage,
@@ -66,7 +70,7 @@ class LearningContentCatalogRepository {
     );
     if (packs.isEmpty) {
       return LearningContentCatalog([
-        for (final moduleId in const ['vocabulary', 'grammar', 'reading', 'speaking'])
+        for (final moduleId in const ['vocabulary', 'grammar', 'reading', 'speaking', 'writing'])
           LearningModuleAvailability(
             moduleId: moduleId,
             itemCount: 0,
@@ -90,6 +94,7 @@ class LearningContentCatalogRepository {
     final grammarLessons = await _grammar.loadLessons(level: level);
     final readingLessons = await _reading.loadLessons(level: level);
     final speakingPrompts = await _speaking.loadPrompts(level: level);
+    final writingTasks = await _writing.loadTasks(level: level);
 
     return LearningContentCatalog([
       LearningModuleAvailability(
@@ -115,6 +120,12 @@ class LearningContentCatalogRepository {
         itemCount: speakingPrompts.length,
         requiresEditorialReview: speakingPrompts.isNotEmpty,
         unavailableReason: speakingPrompts.isEmpty ? 'No speaking prompts for this level.' : null,
+      ),
+      LearningModuleAvailability(
+        moduleId: 'writing',
+        itemCount: writingTasks.length,
+        requiresEditorialReview: writingTasks.isNotEmpty,
+        unavailableReason: writingTasks.isEmpty ? 'No writing tasks for this level.' : null,
       ),
       const LearningModuleAvailability(
         moduleId: 'listening',
