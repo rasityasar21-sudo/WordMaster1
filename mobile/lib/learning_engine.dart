@@ -13,6 +13,7 @@ enum LearningActivityType {
   listeningLesson,
   speakingPractice,
   readingLesson,
+  collocationPractice,
 }
 
 class XpPolicy {
@@ -25,6 +26,7 @@ class XpPolicy {
         LearningActivityType.listeningLesson => 20,
         LearningActivityType.speakingPractice => 20,
         LearningActivityType.readingLesson => 20,
+        LearningActivityType.collocationPractice => 15,
       };
 }
 
