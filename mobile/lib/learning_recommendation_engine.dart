@@ -28,7 +28,7 @@ class LearningSkillRecommendation {
 class LearningSkillRecommendationPlanner {
   const LearningSkillRecommendationPlanner._();
 
-  static const int minimumAttempts = 3;
+  static const int defaultMinimumAttempts = 3;
   static const int defaultLimit = 3;
 
   static const Map<String, String> _readingLabels = {
@@ -48,18 +48,24 @@ class LearningSkillRecommendationPlanner {
   };
 
   static const Map<String, String> _guidance = {
-    'detail': 'Kısa metin veya konuşmalarda kim, ne, nerede ve ne zaman bilgilerini yakalamaya odaklan.',
-    'mainIdea': 'İçeriğin tamamını tek cümleyle özetlemeyi dene; tek tek ayrıntılardan önce ana mesajı bul.',
-    'inference': 'Doğrudan söylenmeyen bilgileri, metindeki veya konuşmadaki ipuçlarından çıkarmaya çalış.',
-    'vocabularyInContext': 'Bilinmeyen kelimeyi hemen çevirmeden önce çevresindeki cümlelerden anlamını tahmin et.',
-    'authorPurposeAndTone': 'Yazarın amacını ve metnin tonunu belirlemek için kelime seçimine ve anlatım biçimine dikkat et.',
-    'speakerIntentAndTone': 'Konuşmacının amacını ve tutumunu anlamak için vurguya, kelime seçimine ve konuşma bağlamına dikkat et.',
+    'detail':
+        'Kısa metin veya konuşmalarda kim, ne, nerede ve ne zaman bilgilerini yakalamaya odaklan.',
+    'mainIdea':
+        'İçeriğin tamamını tek cümleyle özetlemeyi dene; tek tek ayrıntılardan önce ana mesajı bul.',
+    'inference':
+        'Doğrudan söylenmeyen bilgileri, metindeki veya konuşmadaki ipuçlarından çıkarmaya çalış.',
+    'vocabularyInContext':
+        'Bilinmeyen kelimeyi hemen çevirmeden önce çevresindeki cümlelerden anlamını tahmin et.',
+    'authorPurposeAndTone':
+        'Yazarın amacını ve metnin tonunu belirlemek için kelime seçimine ve anlatım biçimine dikkat et.',
+    'speakerIntentAndTone':
+        'Konuşmacının amacını ve tutumunu anlamak için vurguya, kelime seçimine ve konuşma bağlamına dikkat et.',
   };
 
   static List<LearningSkillRecommendation> build({
     required List<GrammarTopicPerformance> readingSkills,
     required List<GrammarTopicPerformance> listeningSkills,
-    int minimumAttempts = minimumAttempts,
+    int minimumAttempts = defaultMinimumAttempts,
     int limit = defaultLimit,
   }) {
     if (minimumAttempts < 1 || limit < 1) return const [];
