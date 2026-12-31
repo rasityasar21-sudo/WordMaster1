@@ -302,6 +302,59 @@ void main() {
     expect(session.advance(), isFalse);
   });
 
+
+  test('all-correct first pass completes without starting a retry round', () {
+    final exercise = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+    final session = ListeningQuizSession(exercise);
+
+    expect(session.selectOption('b'), isTrue);
+    expect(session.submitAnswer(), isTrue);
+    expect(session.correctAnswers, 1);
+    expect(session.advance(), isFalse);
+    expect(session.isComplete, isTrue);
+    expect(session.isRetryRound, isFalse);
+    expect(session.accuracyPercent, 100);
+  });
+
+  test('a missed question is retried only once and does not inflate score', () {
+    final exercise = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+    final session = ListeningQuizSession(exercise);
+
+    expect(session.selectOption('a'), isTrue);
+    expect(session.submitAnswer(), isFalse);
+    expect(session.advance(), isTrue);
+    expect(session.isRetryRound, isTrue);
+    expect(session.questionCount, 1);
+
+    expect(session.selectOption('a'), isTrue);
+    expect(session.submitAnswer(), isFalse);
+    expect(session.advance(), isFalse);
+    expect(session.isComplete, isTrue);
+    expect(session.isRetryRound, isTrue);
+    expect(session.correctAnswers, 0);
+    expect(session.accuracyPercent, 0);
+  });
+
+  test('quiz options and question collections cannot be mutated', () {
+    final exercise = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+    expect(
+      () => exercise.questions.add(exercise.questions.single),
+      throwsUnsupportedError,
+    );
+    expect(
+      () => exercise.questions.single.options.add(
+        const ListeningOption(id: 'c', text: 'Another option'),
+      ),
+      throwsUnsupportedError,
+    );
+  });
+
   test('quiz cannot submit or advance without a selected answer', () {
     final exercise = ListeningExercise.fromJson(
       validPack()['exercises'][0] as Map<String, dynamic>,
