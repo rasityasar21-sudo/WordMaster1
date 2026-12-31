@@ -10,7 +10,11 @@
       "If I had taken that job, I would live in London now. — O işi kabul etmiş olsaydım şimdi Londra'da yaşardım.",
       "If she were more organised, she wouldn't have missed the deadline. — Daha düzenli biri olsaydı teslim tarihini kaçırmazdı.",
       "If we had left earlier, we would be there by now. — Daha erken çıkmış olsaydık şimdiye kadar orada olurduk.",
-      "If he knew the area, he wouldn't have got lost yesterday. — Bölgeyi bilseydi dün kaybolmazdı."
+      "If he knew the area, he wouldn't have got lost yesterday. — Bölgeyi bilseydi dün kaybolmazdı.",
+      "If I had taken that course, I would have a better job now. — O kursu almış olsaydım şimdi daha iyi bir işim olurdu.",
+      "If she were more careful, she wouldn't have made that error. — Daha dikkatli biri olsaydı o hatayı yapmazdı.",
+      "They would be here now if they had caught the earlier train. — Daha erken trene binselerdi şimdi burada olurlardı.",
+      "If he had listened to the advice, he wouldn't be in trouble now. — Tavsiyeyi dinleseydi şimdi başı belada olmazdı."
     ],
     "questions": [
       {
@@ -56,6 +60,72 @@
         ],
         "correctIndex": 1,
         "explanation": "Şimdiki bilgi durumunun geçmiş sonucunu anlatan mixed conditional yapısıdır."
+      },
+      {
+        "prompt": "If she had accepted the job, she ___ in London now.",
+        "options": [
+          "lives",
+          "would live",
+          "would have lived",
+          "will live"
+        ],
+        "correctIndex": 1,
+        "explanation": "Geçmiş koşulun şimdiki sonucu: If + Past Perfect, would + V1."
+      },
+      {
+        "prompt": "If I were more organised, I ___ the deadline yesterday.",
+        "options": [
+          "wouldn't miss",
+          "won't miss",
+          "wouldn't have missed",
+          "didn't miss"
+        ],
+        "correctIndex": 2,
+        "explanation": "Şimdiki özellik geçmiş sonucu etkiler: If + Past Simple, would have + V3."
+      },
+      {
+        "prompt": "He would feel better now if he ___ earlier last night.",
+        "options": [
+          "slept",
+          "had slept",
+          "would sleep",
+          "has slept"
+        ],
+        "correctIndex": 1,
+        "explanation": "Geçmişteki koşul (had slept) şimdiki sonucu etkiliyor."
+      },
+      {
+        "prompt": "If they had taken the map, they ___ lost now.",
+        "options": [
+          "wouldn't be",
+          "won't be",
+          "wouldn't have been",
+          "aren't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Geçmişte haritayı alma koşulunun şimdiki sonucu anlatılır."
+      },
+      {
+        "prompt": "If I ___ more confident, I would have applied for that position.",
+        "options": [
+          "am",
+          "were",
+          "had been",
+          "would be"
+        ],
+        "correctIndex": 1,
+        "explanation": "Şimdiki/genel kişilik özelliği geçmişteki sonucu etkiliyor."
+      },
+      {
+        "prompt": "Which sentence has a past condition and a present result?",
+        "options": [
+          "If I had saved money, I would own a car now.",
+          "If I save money, I will buy a car.",
+          "If I were rich, I would travel.",
+          "If I had saved money, I would have bought a car."
+        ],
+        "correctIndex": 0,
+        "explanation": "Had saved geçmiş koşul; would own now şimdiki sonuçtur."
       }
     ],
     "prerequisiteIds": [
@@ -74,7 +144,11 @@
       "The lights are on. They must be at home. — Işıklar yanıyor. Evde olmalılar.",
       "She might be on the bus. — Otobüste olabilir.",
       "He can't be serious. — Ciddi olamaz.",
-      "They must have missed the train. — Treni kaçırmış olmalılar."
+      "They must have missed the train. — Treni kaçırmış olmalılar.",
+      "The lights are off; they must be asleep. — Işıklar kapalı; uyuyor olmalılar.",
+      "He might have missed the announcement. — Duyuruyu kaçırmış olabilir.",
+      "She can't have finished the task already. — Görevi çoktan bitirmiş olamaz.",
+      "That must have been a difficult decision. — Bu zor bir karar olmuş olmalı."
     ],
     "questions": [
       {
@@ -120,6 +194,72 @@
         ],
         "correctIndex": 0,
         "explanation": "Geçmişle ilgili olasılık için might have gone kullanılır."
+      },
+      {
+        "prompt": "She has a fever and looks exhausted. She ___ be ill.",
+        "options": [
+          "must",
+          "can't",
+          "mustn't",
+          "would"
+        ],
+        "correctIndex": 0,
+        "explanation": "Güçlü olumlu şimdiki çıkarım için must + V1 kullanılır."
+      },
+      {
+        "prompt": "He ___ have forgotten the meeting; he is usually very punctual.",
+        "options": [
+          "must",
+          "can't",
+          "might",
+          "shouldn't"
+        ],
+        "correctIndex": 2,
+        "explanation": "Bağlam kesinlik değil olasılık veriyor; might have + V3 uygundur."
+      },
+      {
+        "prompt": "They ___ have arrived yet; their flight was delayed.",
+        "options": [
+          "must",
+          "can't",
+          "should",
+          "would"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kanıt, henüz varmamış olmalarını güçlü biçimde destekliyor: can't have + V3."
+      },
+      {
+        "prompt": "The lights are on. Someone ___ be inside.",
+        "options": [
+          "must",
+          "can't",
+          "mustn't",
+          "wouldn't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Işıkların açık olması içeride biri olduğuna dair güçlü çıkarımdır."
+      },
+      {
+        "prompt": "She ___ have taken the wrong train, but I'm not certain.",
+        "options": [
+          "must",
+          "might",
+          "can't",
+          "has to"
+        ],
+        "correctIndex": 1,
+        "explanation": "Emin olunmayan geçmiş olasılık için might have + V3 kullanılır."
+      },
+      {
+        "prompt": "Which form expresses a strong deduction about the past?",
+        "options": [
+          "must + V1",
+          "must have + V3",
+          "must to + V1",
+          "had must + V1"
+        ],
+        "correctIndex": 1,
+        "explanation": "Geçmişe yönelik güçlü çıkarım must have + V3 yapısıdır."
       }
     ],
     "prerequisiteIds": [
@@ -137,7 +277,11 @@
       "It was Maya who solved the problem. — Problemi çözen Maya'ydı.",
       "It is patience that you need. — İhtiyacın olan şey sabır.",
       "What I want is a clear explanation. — İstediğim şey açık bir açıklama.",
-      "What surprised me was his reaction. — Beni şaşırtan şey onun tepkisiydi."
+      "What surprised me was his reaction. — Beni şaşırtan şey onun tepkisiydi.",
+      "It was the manager who approved the proposal. — Teklifi onaylayan müdürdü.",
+      "What matters most is the quality of the evidence. — En önemli olan kanıtın kalitesidir.",
+      "It was yesterday that I received the results. — Sonuçları dün aldım.",
+      "What surprised us was how quickly they responded. — Bizi şaşırtan ne kadar hızlı cevap verdikleriydi."
     ],
     "questions": [
       {
@@ -183,6 +327,72 @@
         ],
         "correctIndex": 1,
         "explanation": "What-cleft cümlesi What + clause ile başlar."
+      },
+      {
+        "prompt": "It was my brother ___ fixed the computer.",
+        "options": [
+          "which",
+          "who",
+          "where",
+          "what"
+        ],
+        "correctIndex": 1,
+        "explanation": "It-cleft yapısında kişi vurgulanıyorsa who kullanılabilir."
+      },
+      {
+        "prompt": "What I need ___ a little more time.",
+        "options": [
+          "are",
+          "were",
+          "is",
+          "be"
+        ],
+        "correctIndex": 2,
+        "explanation": "What-cleft yapısında what-clause tekil bir ihtiyaç olarak is ile tamamlanır."
+      },
+      {
+        "prompt": "It was in 2019 ___ they moved to Bursa.",
+        "options": [
+          "who",
+          "where",
+          "that",
+          "what"
+        ],
+        "correctIndex": 2,
+        "explanation": "Zaman ifadesini vurgulayan it-cleft yapısında that kullanılır."
+      },
+      {
+        "prompt": "___ surprised everyone was her calm response.",
+        "options": [
+          "It",
+          "What",
+          "Who",
+          "Which"
+        ],
+        "correctIndex": 1,
+        "explanation": "What-cleft yapısı What + clause + be + vurgulanan bölüm şeklindedir."
+      },
+      {
+        "prompt": "It is the final result ___ matters most.",
+        "options": [
+          "who",
+          "where",
+          "that",
+          "what"
+        ],
+        "correctIndex": 2,
+        "explanation": "Nesne/durum vurgusunda that kullanılabilir."
+      },
+      {
+        "prompt": "Which sentence correctly emphasises the person?",
+        "options": [
+          "It was Maya which called.",
+          "It was Maya who called.",
+          "What Maya called was.",
+          "Maya it was called."
+        ],
+        "correctIndex": 1,
+        "explanation": "Kişiyi vurgulayan doğru it-cleft: It was Maya who called."
       }
     ],
     "prerequisiteIds": [
@@ -200,7 +410,11 @@
       "Feeling tired, he went to bed early. — Yorgun hissederek erkenden yattı.",
       "Built in the nineteenth century, the bridge attracts visitors. — On dokuzuncu yüzyılda inşa edilen köprü ziyaretçileri çeker.",
       "Having checked the figures, she sent the report. — Rakamları kontrol ettikten sonra raporu gönderdi.",
-      "Not knowing what to say, I remained silent. — Ne söyleyeceğimi bilmediğim için sessiz kaldım."
+      "Not knowing what to say, I remained silent. — Ne söyleyeceğimi bilmediğim için sessiz kaldım.",
+      "Having checked the figures, the analyst submitted the report. — Rakamları kontrol ettikten sonra analist raporu sundu.",
+      "Designed for small spaces, the desk folds easily. — Küçük alanlar için tasarlanan masa kolayca katlanır.",
+      "Crossing the bridge, we noticed the old tower. — Köprüden geçerken eski kuleyi fark ettik.",
+      "Having been warned about the delay, they left earlier. — Gecikme konusunda uyarıldıkları için daha erken ayrıldılar."
     ],
     "questions": [
       {
@@ -246,6 +460,72 @@
         ],
         "correctIndex": 3,
         "explanation": "Talimatları izleme ana eylemden önce tamamlandığı için Having followed uygundur."
+      },
+      {
+        "prompt": "___ the report, she sent it to her manager.",
+        "options": [
+          "Having completed",
+          "Completing have",
+          "Have completed",
+          "To completing"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ana eylemden önce biten eylem için Having + V3 kullanılır."
+      },
+      {
+        "prompt": "___ by experts, the painting attracted many visitors.",
+        "options": [
+          "Creating",
+          "Created",
+          "Having create",
+          "Create"
+        ],
+        "correctIndex": 1,
+        "explanation": "Edilgen anlamdaki participle clause için V3 kullanılır."
+      },
+      {
+        "prompt": "___ through the park, I saw an old friend.",
+        "options": [
+          "Walked",
+          "Walking",
+          "Having walk",
+          "To walking"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ana eylemle eş zamanlı aktif eylem V-ing ile kısaltılır."
+      },
+      {
+        "prompt": "Having ___ the email, he turned off his computer.",
+        "options": [
+          "write",
+          "wrote",
+          "written",
+          "writing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Having sonrasında V3 gelir: written."
+      },
+      {
+        "prompt": "___ the instructions carefully, they avoided mistakes.",
+        "options": [
+          "Followed",
+          "Following",
+          "To follow",
+          "Having follow"
+        ],
+        "correctIndex": 1,
+        "explanation": "Talimatları takip eden özne aynı olduğu için aktif V-ing kullanılır."
+      },
+      {
+        "prompt": "Which sentence contains a dangling participle?",
+        "options": [
+          "Walking home, I saw a fox.",
+          "Built in 1900, the house is still used.",
+          "Driving to work, the rain started.",
+          "Having finished dinner, we watched a film."
+        ],
+        "correctIndex": 2,
+        "explanation": "Driving eylemini yapan özne rain olamaz; participle clause ana cümlenin öznesiyle uyuşmuyor."
       }
     ],
     "prerequisiteIds": [
