@@ -83,12 +83,12 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   bool get _isCorrect {
     if (_question.type == GrammarExerciseType.multipleChoice) {
-      return _selectedIndex == _question.correctIndex;
+      return PracticeAnswerEvaluator.choice(selectedIndex: _selectedIndex, correctIndex: _question.correctIndex);
     }
     if (_question.type == GrammarExerciseType.matching) {
-      return _matchSelections.entries.every((entry) => entry.key == entry.value);
+      return PracticeAnswerEvaluator.matching(selections: _matchSelections, pairCount: _question.matchingPairs.length);
     }
-    return _question.isCorrectTextAnswer(_textAnswer);
+    return PracticeAnswerEvaluator.text(answer: _textAnswer, acceptedAnswers: [_question.expectedAnswer ?? '', ..._question.acceptedAnswers]);
   }
 
   void _selectMatchRight(int rightIndex) {
