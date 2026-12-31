@@ -238,6 +238,24 @@ void main() {
         hasLength(lesson.questions.length));
   });
 
+  test('A2 articles lesson distinguishes sound-based a/an, the and zero article', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
+    final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-articles');
+
+    expect(lesson.questions, hasLength(10));
+    expect(lesson.examples, hasLength(8));
+    expect(lesson.explanation, contains('ilk sese göre'));
+    expect(lesson.explanation, contains('the Netherlands'));
+    expect(lesson.prerequisiteIds, contains('en-tr-a1-present-simple-v1'));
+    expect(lesson.reviewRequiredBeforePublication, isTrue);
+    expect(lesson.questions.map((question) => question.prompt).toSet(),
+        hasLength(lesson.questions.length));
+    for (final question in lesson.questions) {
+      expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+      expect(question.options.toSet(), hasLength(question.options.length));
+    }
+  });
+
   test('grammar catalogue can be filtered to the learner level', () async {
     final a1 = await const GrammarContentRepository().loadLessons(level: 'A1');
     final b2 = await const GrammarContentRepository().loadLessons(level: 'B2');
