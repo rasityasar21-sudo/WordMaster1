@@ -192,9 +192,6 @@ class ListeningContentValidator {
         issues.add('Exercise ${id ?? i} level must match pack level.');
       }
       final audioAsset = raw['audioAsset'];
-      final expectedPrefix = level is String
-          ? 'assets/audio/en/${level.toLowerCase()}/'
-          : '';
       final safeAudioPath = audioAsset is String &&
           RegExp(
             '^assets/audio/en/${level is String ? level.toLowerCase() : ''}/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)
