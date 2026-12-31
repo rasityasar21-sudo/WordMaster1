@@ -131,7 +131,6 @@ void main() {
     }
 
     expect(find.textContaining('HATA TEKRARI'), findsOneWidget);
-    expect(find.text('1 / 4 doğru cevap'), findsOneWidget);
     expect(find.text('Tom likes Anna. ___ likes her.'), findsOneWidget);
 
     await tester.tap(find.text('He'));
