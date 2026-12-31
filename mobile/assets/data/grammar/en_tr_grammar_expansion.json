@@ -759,5 +759,139 @@
       "en-tr-a1-present-simple-v1",
       "en-tr-a1-present-continuous"
     ]
+  },
+  {
+    "id": "en-tr-a2-articles",
+    "title": "Articles: A, An, The & Zero Article",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Articles, isimlerden önce gelerek bir şeyin genel mi yoksa belirli mi olduğunu gösterir. A, sessiz harfle başlayan bir sesle başlayan tekil sayılabilir isimlerden önce kullanılır: a book, a university (/juː/ sesi). An, sesli harfle başlayan bir sesle başlayan tekil sayılabilir isimlerden önce gelir: an apple, an hour (h okunmaz). Seçim yazılan harfe değil ilk sese göre yapılır. The, konuşan ve dinleyenin hangi kişi veya şeyi bildiği durumlarda, daha önce bahsedilmiş isimlerde ve tek olan belirli şeylerde kullanılır: I saw a dog. The dog was friendly. Genel anlamda çoğul ve sayılamayan isimler çoğu zaman artikelsiz kullanılır: Dogs need exercise; Water is important. Diller, okul dersleri, yemekler ve çoğu ülke adı genellikle artikelsizdir: speak English, study maths, have breakfast, visit Türkiye. Bazı coğrafi adlarda the kullanılır: the Netherlands, the United States, the Nile. Mesleklerden söz ederken tekil sayılabilir isimle a/an gerekir: She is a pilot.",
+    "examples": [
+      "I saw a bird in the garden. The bird was blue. — Bahçede bir kuş gördüm. Kuş maviydi.",
+      "He is an engineer. — O bir mühendistir.",
+      "She studies English at school. — Okulda İngilizce çalışıyor.",
+      "Water is essential for life. — Su yaşam için gereklidir.",
+      "We visited the United States last year. — Geçen yıl Amerika Birleşik Devletleri'ni ziyaret ettik.",
+      "I need a uniform for school. — Okul için bir üniformaya ihtiyacım var. (uniform /juː/ sesiyle başlar.)",
+      "It took an hour to get there. — Oraya gitmek bir saat sürdü. (hour kelimesinde h okunmaz.)",
+      "The sun is shining. — Güneş parlıyor."
+    ],
+    "questions": [
+      {
+        "prompt": "I saw ___ elephant at the zoo.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 1,
+        "explanation": "Elephant sesli /e/ sesiyle başlar; tekil sayılabilir isimden önce an kullanılır."
+      },
+      {
+        "prompt": "She wants to become ___ doctor.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 0,
+        "explanation": "Meslek adları tekil sayılabilir isimdir. Doctor /d/ sesiyle başladığı için a kullanılır."
+      },
+      {
+        "prompt": "I bought a phone yesterday. ___ phone is already broken.",
+        "options": [
+          "A",
+          "An",
+          "The",
+          "No article"
+        ],
+        "correctIndex": 2,
+        "explanation": "Phone ilk cümlede tanıtıldı; ikinci cümlede artık belirli olduğu için the kullanılır."
+      },
+      {
+        "prompt": "My brother speaks ___ English very well.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 3,
+        "explanation": "Dillerden genel olarak söz ederken article kullanılmaz."
+      },
+      {
+        "prompt": "We usually have ___ breakfast at seven.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 3,
+        "explanation": "Breakfast gibi öğün adları genel anlamda kullanıldığında çoğunlukla articlesızdır."
+      },
+      {
+        "prompt": "It took me ___ hour to finish the task.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hour kelimesindeki h okunmaz; kelime sesli /aʊ/ sesiyle başlar, bu yüzden an kullanılır."
+      },
+      {
+        "prompt": "He studies at ___ university in Ankara.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 0,
+        "explanation": "University /juː/ sesiyle, yani 'y' benzeri sessiz sesle başlar; a kullanılır."
+      },
+      {
+        "prompt": "___ sun is the star at the centre of our solar system.",
+        "options": [
+          "A",
+          "An",
+          "The",
+          "— (no article)"
+        ],
+        "correctIndex": 2,
+        "explanation": "Güneş, bağlamda tek ve belirli kabul edilen gök cismidir; the kullanılır."
+      },
+      {
+        "prompt": "___ water is important for every living thing.",
+        "options": [
+          "A",
+          "An",
+          "The",
+          "— (no article)"
+        ],
+        "correctIndex": 3,
+        "explanation": "Water genel anlamda sayılamayan isim olarak kullanılmıştır; article gerekmez."
+      },
+      {
+        "prompt": "They travelled around ___ Netherlands last summer.",
+        "options": [
+          "a",
+          "an",
+          "the",
+          "— (no article)"
+        ],
+        "correctIndex": 2,
+        "explanation": "Netherlands ülke adının standart kullanımında the bulunur: the Netherlands."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1",
+      "en-tr-a1-pronouns"
+    ]
   }
 ]
