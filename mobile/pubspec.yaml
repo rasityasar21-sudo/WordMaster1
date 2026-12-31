@@ -30,6 +30,7 @@ flutter:
     - assets/data/content/en_tr_a2_core.json
     - assets/data/content/en_tr_b1_core.json
     - assets/data/content/en_tr_b2_core.json
+    - assets/data/content/en_tr_c1_core.json
     - assets/data/grammar/en_tr_a1_present_simple.json
     - assets/data/grammar/en_tr_grammar_expansion.json
     - assets/data/grammar/en_tr_grammar_advanced.json
