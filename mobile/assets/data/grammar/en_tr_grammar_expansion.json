@@ -403,7 +403,11 @@
       "A train is faster than a bus. — Tren otobüsten daha hızlıdır.",
       "This is the most interesting book here. — Buradaki en ilginç kitap bu.",
       "Today is better than yesterday. — Bugün dünden daha iyi.",
-      "She is the tallest student in the class. — Sınıfın en uzun öğrencisi o."
+      "She is the tallest student in the class. — Sınıfın en uzun öğrencisi o.",
+      "My new phone is lighter than my old one. — Yeni telefonum eskisinden daha hafif.",
+      "This is the most useful app on my phone. — Bu, telefonumdaki en kullanışlı uygulama.",
+      "Winter is colder than autumn here. — Burada kış sonbahardan daha soğuktur.",
+      "That was the worst day of my holiday. — Tatilimin en kötü günüydü."
     ],
     "questions": [
       {
@@ -438,6 +442,83 @@
         ],
         "correctIndex": 1,
         "explanation": "Uzun sıfatın comparative biçimi more + adjective'dir."
+      },
+      {
+        "prompt": "My bag is ___ than yours.",
+        "options": [
+          "heavy",
+          "heavier",
+          "heaviest",
+          "the heaviest"
+        ],
+        "correctIndex": 1,
+        "explanation": "İki çanta karşılaştırılıyor; heavy → heavier."
+      },
+      {
+        "prompt": "This is ___ restaurant in our town.",
+        "options": [
+          "better",
+          "the best",
+          "good",
+          "best than"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bir grup içindeki en iyi için the best kullanılır."
+      },
+      {
+        "prompt": "A plane is usually ___ than a train.",
+        "options": [
+          "fast",
+          "faster",
+          "fastest",
+          "the faster"
+        ],
+        "correctIndex": 1,
+        "explanation": "İki ulaşım aracı karşılaştırılıyor: faster than."
+      },
+      {
+        "prompt": "This exercise is ___ difficult than the previous one.",
+        "options": [
+          "most",
+          "more",
+          "the most",
+          "much"
+        ],
+        "correctIndex": 1,
+        "explanation": "Difficult uzun sıfat olduğu için more difficult kullanılır."
+      },
+      {
+        "prompt": "Today is ___ day of the week for me.",
+        "options": [
+          "busy",
+          "busier",
+          "the busiest",
+          "more busy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Busy → busiest; superlative öncesinde the kullanılır."
+      },
+      {
+        "prompt": "Your second answer is ___ than your first answer.",
+        "options": [
+          "good",
+          "better",
+          "best",
+          "the good"
+        ],
+        "correctIndex": 1,
+        "explanation": "Good sıfatının comparative biçimi better'dır."
+      },
+      {
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "This is the more cheap option.",
+          "This is cheaper option.",
+          "This is the cheapest option.",
+          "This is cheapest than that."
+        ],
+        "correctIndex": 2,
+        "explanation": "Cheap kısa sıfattır; superlative biçimi the cheapest olur."
       }
     ],
     "prerequisiteIds": [
@@ -456,7 +537,11 @@
       "I'll answer the phone. — Telefona ben bakarım. (anlık karar)",
       "We are going to visit Bursa. — Bursa'yı ziyaret edeceğiz. (plan)",
       "I think it will rain. — Sanırım yağmur yağacak.",
-      "Look at those clouds! It is going to rain. — Şu bulutlara bak! Yağmur yağacak."
+      "Look at those clouds! It is going to rain. — Şu bulutlara bak! Yağmur yağacak.",
+      "I will call you after school. — Okuldan sonra seni arayacağım.",
+      "We are going to move next month. — Gelecek ay taşınmayı planlıyoruz.",
+      "Will they join us tomorrow? — Yarın bize katılacaklar mı?",
+      "Be careful! You are going to drop that glass. — Dikkat et! O bardağı düşüreceksin."
     ],
     "questions": [
       {
@@ -491,6 +576,83 @@
         ],
         "correctIndex": 0,
         "explanation": "Söz verme için will kullanılır; olumsuzu won't'tur."
+      },
+      {
+        "prompt": "Look at the sky! It ___ snow.",
+        "options": [
+          "will to",
+          "is going to",
+          "going",
+          "does"
+        ],
+        "correctIndex": 1,
+        "explanation": "Görünen kanıta dayalı tahmin için be going to kullanılır."
+      },
+      {
+        "prompt": "I think people ___ live longer in the future.",
+        "options": [
+          "will",
+          "are",
+          "going",
+          "did"
+        ],
+        "correctIndex": 0,
+        "explanation": "Will genel gelecek tahminlerinde kullanılabilir."
+      },
+      {
+        "prompt": "___ you help me with this bag?",
+        "options": [
+          "Are",
+          "Do",
+          "Will",
+          "Did"
+        ],
+        "correctIndex": 2,
+        "explanation": "Will you...? gelecek için rica veya teklif bildirebilir."
+      },
+      {
+        "prompt": "She has already planned everything. She ___ study medicine.",
+        "options": [
+          "will to",
+          "is going to",
+          "going to",
+          "studies"
+        ],
+        "correctIndex": 1,
+        "explanation": "Önceden yapılmış plan için is going to kullanılır."
+      },
+      {
+        "prompt": "They ___ come to the party; they are ill.",
+        "options": [
+          "aren't going to",
+          "doesn't",
+          "not going",
+          "won't to"
+        ],
+        "correctIndex": 0,
+        "explanation": "They ile olumsuz plan: aren't going to + V1."
+      },
+      {
+        "prompt": "Don't worry. I ___ tell anyone your secret.",
+        "options": [
+          "am not",
+          "won't",
+          "don't",
+          "not"
+        ],
+        "correctIndex": 1,
+        "explanation": "Söz verme ve güvence için won't kullanılabilir."
+      },
+      {
+        "prompt": "Which sentence describes a decision made now?",
+        "options": [
+          "I am going to visit Rome next month.",
+          "We booked a hotel yesterday.",
+          "The phone is ringing; I'll answer it.",
+          "She is going to start a course."
+        ],
+        "correctIndex": 2,
+        "explanation": "Konuşma anında verilen karar için will kullanılır."
       }
     ],
     "prerequisiteIds": [
@@ -509,7 +671,11 @@
       "I have visited London twice. — Londra'yı iki kez ziyaret ettim.",
       "She has just arrived. — O az önce geldi.",
       "Have you finished yet? — Henüz bitirdin mi?",
-      "We have lived here for five years. — Beş yıldır burada yaşıyoruz."
+      "We have lived here for five years. — Beş yıldır burada yaşıyoruz.",
+      "Have you ever tried Turkish coffee? — Hiç Türk kahvesi denedin mi?",
+      "I haven't finished my book yet. — Kitabımı henüz bitirmedim.",
+      "She has worked here since May. — Mayıstan beri burada çalışıyor.",
+      "They have just left the office. — Ofisten az önce ayrıldılar."
     ],
     "questions": [
       {
@@ -544,6 +710,83 @@
         ],
         "correctIndex": 2,
         "explanation": "Yesterday belirli bitmiş geçmiş zaman belirtir; Past Simple ile kullanılır."
+      },
+      {
+        "prompt": "She ___ already ___ her homework.",
+        "options": [
+          "has / finished",
+          "have / finish",
+          "did / finished",
+          "is / finish"
+        ],
+        "correctIndex": 0,
+        "explanation": "She ile has + V3 kullanılır; already olumlu cümlede gelebilir."
+      },
+      {
+        "prompt": "Have you ever ___ to Spain?",
+        "options": [
+          "be",
+          "been",
+          "went",
+          "being"
+        ],
+        "correctIndex": 1,
+        "explanation": "Have you ever been to...? deneyim sorusudur; be fiilinin V3 hâli been."
+      },
+      {
+        "prompt": "We haven't received the email ___.",
+        "options": [
+          "already",
+          "just",
+          "yet",
+          "since"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yet, olumsuz cümlelerde henüz anlamıyla kullanılır."
+      },
+      {
+        "prompt": "I have known him ___ 2021.",
+        "options": [
+          "for",
+          "since",
+          "during",
+          "from"
+        ],
+        "correctIndex": 1,
+        "explanation": "2021 başlangıç noktasıdır; since kullanılır."
+      },
+      {
+        "prompt": "They have lived here ___ six months.",
+        "options": [
+          "since",
+          "from",
+          "for",
+          "by"
+        ],
+        "correctIndex": 2,
+        "explanation": "Six months bir süre belirtir; for kullanılır."
+      },
+      {
+        "prompt": "He ___ just ___ home.",
+        "options": [
+          "have / come",
+          "has / come",
+          "has / came",
+          "did / come"
+        ],
+        "correctIndex": 1,
+        "explanation": "He ile has + V3; come fiilinin V3 biçimi come'dur."
+      },
+      {
+        "prompt": "Which sentence uses Present Perfect correctly?",
+        "options": [
+          "I have seen her yesterday.",
+          "She has went home.",
+          "We have finished the project.",
+          "He have lived here for years."
+        ],
+        "correctIndex": 2,
+        "explanation": "We ile have + V3 kullanılır; bitmiş zaman ifadesi yoktur."
       }
     ],
     "prerequisiteIds": [
@@ -561,7 +804,11 @@
       "You must wear a seat belt. — Emniyet kemeri takmalısın.",
       "I have to get up early for school. — Okul için erken kalkmak zorundayım.",
       "You mustn't use your phone here. — Burada telefon kullanmak yasak.",
-      "You should ask your teacher. — Öğretmenine sormalısın."
+      "You should ask your teacher. — Öğretmenine sormalısın.",
+      "You don't have to wait for me. — Beni beklemek zorunda değilsin.",
+      "He has to wear a uniform at work. — İşte üniforma giymek zorunda.",
+      "You mustn't feed the animals. — Hayvanları beslemek yasak.",
+      "We should check the instructions first. — Önce talimatları kontrol etmeliyiz."
     ],
     "questions": [
       {
@@ -596,6 +843,83 @@
         ],
         "correctIndex": 0,
         "explanation": "Tavsiye vermek için should kullanılır."
+      },
+      {
+        "prompt": "Students ___ submit the form by Friday. It is a school rule.",
+        "options": [
+          "has to",
+          "have to",
+          "should to",
+          "mustn't"
+        ],
+        "correctIndex": 1,
+        "explanation": "Students çoğul öznesiyle have to kullanılır."
+      },
+      {
+        "prompt": "You ___ bring food; lunch is provided.",
+        "options": [
+          "mustn't",
+          "don't have to",
+          "should",
+          "have"
+        ],
+        "correctIndex": 1,
+        "explanation": "Don't have to zorunluluk olmadığını belirtir; yasak değildir."
+      },
+      {
+        "prompt": "You ___ touch that wire. It's dangerous.",
+        "options": [
+          "don't have to",
+          "should",
+          "mustn't",
+          "could"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mustn't yasak veya güçlü uyarı bildirir."
+      },
+      {
+        "prompt": "My sister ___ wear glasses to read.",
+        "options": [
+          "have to",
+          "has to",
+          "must to",
+          "should to"
+        ],
+        "correctIndex": 1,
+        "explanation": "My sister üçüncü tekil şahıstır; has to kullanılır."
+      },
+      {
+        "prompt": "You ___ see a dentist if the pain continues.",
+        "options": [
+          "should",
+          "mustn't",
+          "don't have to",
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Should tavsiye verir."
+      },
+      {
+        "prompt": "We ___ be quiet in the library.",
+        "options": [
+          "has to",
+          "have to",
+          "should to",
+          "don't"
+        ],
+        "correctIndex": 1,
+        "explanation": "We ile have to kullanılır; zorunluluk bildirir."
+      },
+      {
+        "prompt": "Which sentence means that something is optional?",
+        "options": [
+          "You mustn't attend.",
+          "You don't have to attend.",
+          "You have to attend.",
+          "You should attend."
+        ],
+        "correctIndex": 1,
+        "explanation": "Don't have to, katılımın zorunlu olmadığını anlatır."
       }
     ],
     "prerequisiteIds": [
@@ -613,7 +937,11 @@
       "If it rains, we will stay home. — Yağmur yağarsa evde kalacağız.",
       "I will call you if I arrive early. — Erken varırsam seni arayacağım.",
       "If you study, you will improve. — Çalışırsan gelişeceksin.",
-      "Unless we hurry, we will miss the bus. — Acele etmezsek otobüsü kaçıracağız."
+      "Unless we hurry, we will miss the bus. — Acele etmezsek otobüsü kaçıracağız.",
+      "If you need help, I will be here. — Yardıma ihtiyacın olursa burada olacağım.",
+      "She will be happy if you visit her. — Onu ziyaret edersen mutlu olacak.",
+      "If we leave now, we will arrive on time. — Şimdi çıkarsak zamanında varacağız.",
+      "Unless it stops raining, we will stay inside. — Yağmur durmazsa içeride kalacağız."
     ],
     "questions": [
       {
@@ -648,6 +976,83 @@
         ],
         "correctIndex": 2,
         "explanation": "Unless = if not; sonuç bölümünde will kullanılır."
+      },
+      {
+        "prompt": "If I ___ enough time, I will help you.",
+        "options": [
+          "will have",
+          "have",
+          "had",
+          "having"
+        ],
+        "correctIndex": 1,
+        "explanation": "First Conditional if bölümünde Present Simple kullanır."
+      },
+      {
+        "prompt": "If they miss the bus, they ___ a taxi.",
+        "options": [
+          "take",
+          "took",
+          "will take",
+          "would take"
+        ],
+        "correctIndex": 2,
+        "explanation": "Gerçekçi gelecek koşulunun sonuç bölümünde will + V1 kullanılır."
+      },
+      {
+        "prompt": "We won't go out if it ___.",
+        "options": [
+          "will rain",
+          "rains",
+          "rained",
+          "raining"
+        ],
+        "correctIndex": 1,
+        "explanation": "If bölümünde gelecek anlamı olsa da Present Simple kullanılır."
+      },
+      {
+        "prompt": "If you don't hurry, you ___ the train.",
+        "options": [
+          "miss",
+          "missed",
+          "will miss",
+          "would miss"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sonuç bölümünde will miss kullanılır."
+      },
+      {
+        "prompt": "Unless she studies, she ___ pass the exam.",
+        "options": [
+          "doesn't",
+          "won't",
+          "wouldn't",
+          "isn't"
+        ],
+        "correctIndex": 1,
+        "explanation": "Unless = if not; sonuç bölümünde won't pass kullanılır."
+      },
+      {
+        "prompt": "If he ___ me, I'll explain the problem.",
+        "options": [
+          "calls",
+          "will call",
+          "called",
+          "calling"
+        ],
+        "correctIndex": 0,
+        "explanation": "He ile Present Simple fiiline -s gelir: calls."
+      },
+      {
+        "prompt": "Which sentence has the correct First Conditional form?",
+        "options": [
+          "If it will rain, we stay home.",
+          "If it rains, we'll stay home.",
+          "If it rained, we'll stay home.",
+          "If it rains, we'd stayed home."
+        ],
+        "correctIndex": 1,
+        "explanation": "If + Present Simple, will + V1 temel yapısıdır."
       }
     ],
     "prerequisiteIds": [
@@ -665,7 +1070,11 @@
       "English is spoken in many countries. — İngilizce birçok ülkede konuşulur.",
       "The bridge was built in 1990. — Köprü 1990'da inşa edildi.",
       "The results will be announced tomorrow. — Sonuçlar yarın açıklanacak.",
-      "The book was written by Orwell. — Kitap Orwell tarafından yazıldı."
+      "The book was written by Orwell. — Kitap Orwell tarafından yazıldı.",
+      "The museum is visited by thousands of people. — Müze binlerce kişi tarafından ziyaret edilir.",
+      "The road was repaired last week. — Yol geçen hafta onarıldı.",
+      "The package will be delivered tomorrow. — Paket yarın teslim edilecek.",
+      "The computer is being checked now. — Bilgisayar şu anda kontrol ediliyor."
     ],
     "questions": [
       {
@@ -700,6 +1109,83 @@
         ],
         "correctIndex": 1,
         "explanation": "Future Passive yapısı will be + V3'tür."
+      },
+      {
+        "prompt": "The letters ___ every morning.",
+        "options": [
+          "deliver",
+          "are delivered",
+          "delivered",
+          "are delivering"
+        ],
+        "correctIndex": 1,
+        "explanation": "Genel ve tekrarlanan eylem için Present Simple Passive: are + V3."
+      },
+      {
+        "prompt": "This building ___ in 2005.",
+        "options": [
+          "builds",
+          "is built",
+          "was built",
+          "has build"
+        ],
+        "correctIndex": 2,
+        "explanation": "2005 geçmiş zaman; Passive yapı was + V3."
+      },
+      {
+        "prompt": "The invitations ___ tomorrow.",
+        "options": [
+          "will send",
+          "will be sent",
+          "are sending",
+          "sent"
+        ],
+        "correctIndex": 1,
+        "explanation": "Future Passive: will be + V3."
+      },
+      {
+        "prompt": "English ___ in many countries.",
+        "options": [
+          "speaks",
+          "is spoken",
+          "spoke",
+          "is speaking"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dilin konuşulması edilgen anlam taşır: is spoken."
+      },
+      {
+        "prompt": "The room ___ at the moment.",
+        "options": [
+          "is cleaning",
+          "is being cleaned",
+          "cleaned",
+          "has cleaning"
+        ],
+        "correctIndex": 1,
+        "explanation": "Şu anda devam eden edilgen eylem: is being + V3."
+      },
+      {
+        "prompt": "The documents have ___ already.",
+        "options": [
+          "sign",
+          "signed",
+          "signing",
+          "been signed"
+        ],
+        "correctIndex": 3,
+        "explanation": "Present Perfect Passive: have/has been + V3."
+      },
+      {
+        "prompt": "Which sentence is passive?",
+        "options": [
+          "The chef prepared dinner.",
+          "Dinner was prepared by the chef.",
+          "The chef is preparing dinner.",
+          "The chef prepares dinner."
+        ],
+        "correctIndex": 1,
+        "explanation": "Özne dinner eylemden etkilenir; was prepared edilgen yapıdır."
       }
     ],
     "prerequisiteIds": [
@@ -717,7 +1203,11 @@
       "I enjoy reading. — Okumaktan hoşlanırım.",
       "They decided to leave. — Ayrılmaya karar verdiler.",
       "She avoids driving at night. — Gece araba kullanmaktan kaçınır.",
-      "He stopped to drink water. — Su içmek için durdu."
+      "He stopped to drink water. — Su içmek için durdu.",
+      "I enjoy learning languages. — Dil öğrenmekten hoşlanırım.",
+      "She promised to help us. — Bize yardım edeceğine söz verdi.",
+      "He suggested going by train. — Trenle gitmeyi önerdi.",
+      "Remember to bring your notebook. — Defterini getirmeyi unutma."
     ],
     "questions": [
       {
@@ -752,6 +1242,83 @@
         ],
         "correctIndex": 2,
         "explanation": "Remember to do, yapılacak bir işi hatırlamak anlamındadır."
+      },
+      {
+        "prompt": "She avoids ___ late.",
+        "options": [
+          "arrive",
+          "to arrive",
+          "arriving",
+          "arrived"
+        ],
+        "correctIndex": 2,
+        "explanation": "Avoid fiilinden sonra gerund (-ing) gelir."
+      },
+      {
+        "prompt": "We hope ___ you soon.",
+        "options": [
+          "see",
+          "seeing",
+          "to see",
+          "saw"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hope fiilinden sonra to + V1 kullanılır."
+      },
+      {
+        "prompt": "He finished ___ the report.",
+        "options": [
+          "write",
+          "to write",
+          "writing",
+          "wrote"
+        ],
+        "correctIndex": 2,
+        "explanation": "Finish fiilinden sonra gerund kullanılır."
+      },
+      {
+        "prompt": "They plan ___ a new house.",
+        "options": [
+          "buy",
+          "buying",
+          "to buy",
+          "bought"
+        ],
+        "correctIndex": 2,
+        "explanation": "Plan fiilinden sonra infinitive gelir."
+      },
+      {
+        "prompt": "Would you mind ___ the window?",
+        "options": [
+          "open",
+          "to open",
+          "opening",
+          "opened"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mind fiilinden sonra gerund kullanılır."
+      },
+      {
+        "prompt": "I decided ___ a short break.",
+        "options": [
+          "take",
+          "taking",
+          "to take",
+          "took"
+        ],
+        "correctIndex": 2,
+        "explanation": "Decide fiilinden sonra to + V1 gelir."
+      },
+      {
+        "prompt": "He stopped ___ because he was tired.",
+        "options": [
+          "to work",
+          "working",
+          "work",
+          "worked"
+        ],
+        "correctIndex": 1,
+        "explanation": "Stop doing, yapılan işi bırakmak anlamındadır; burada çalışmayı bıraktı."
       }
     ],
     "prerequisiteIds": [
