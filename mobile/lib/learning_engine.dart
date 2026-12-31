@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'models/study_content.dart';
+
 enum ReviewRating { again, hard, good, easy }
 
 /// Learning activities earn XP when the complete activity is finished.
@@ -841,5 +843,99 @@ class WordRelationshipEngine {
     if (result.length < limit) add(wordFamily, LexicalRelationType.wordFamily);
     if (result.length < limit) add(collocations, LexicalRelationType.collocation);
     return List.unmodifiable(result.take(limit));
+  }
+}
+
+
+class ContextualVocabularyExercise {
+  const ContextualVocabularyExercise({
+    required this.wordId,
+    required this.prompt,
+    required this.answer,
+    required this.translation,
+    required this.choices,
+    this.senseId,
+  });
+
+  final String wordId;
+  final String? senseId;
+  /// Sentence with the target headword replaced by a blank.
+  final String prompt;
+  final String answer;
+  final String translation;
+  final List<String> choices;
+}
+
+/// Creates sentence-based retrieval practice from curated examples.
+/// Distractors are drawn only from the supplied vocabulary and matched by
+/// part of speech; no invented translations or AI-generated claims are used.
+class ContextualVocabularyExercisePlanner {
+  const ContextualVocabularyExercisePlanner._();
+
+  static List<ContextualVocabularyExercise> build({
+    required Iterable<StudyWord> words,
+    int limit = 20,
+    int distractorCount = 3,
+  }) {
+    if (limit <= 0) return const [];
+    final wordList = words.toList(growable: false);
+    final exercises = <ContextualVocabularyExercise>[];
+
+    for (var index = 0; index < wordList.length; index++) {
+      final word = wordList[index];
+      final candidates = wordList
+          .where((candidate) =>
+              candidate.partOfSpeech == word.partOfSpeech &&
+              candidate.id != word.id)
+          .map((candidate) => candidate.word)
+          .where((candidate) =>
+              candidate.trim().isNotEmpty &&
+              candidate.toLowerCase() != word.word.toLowerCase())
+          .toList(growable: false);
+      final distractors = <String>[];
+      for (var offset = 0;
+          offset < candidates.length && distractors.length < distractorCount;
+          offset++) {
+        distractors.add(candidates[(index + offset) % candidates.length]);
+      }
+      final choices = List<String>.unmodifiable([word.word, ...distractors]);
+
+      void addExercise({
+        required String example,
+        required String translation,
+        String? senseId,
+      }) {
+        if (example.trim().isEmpty || translation.trim().isEmpty) return;
+        final pattern = RegExp(
+          '\\b${RegExp.escape(word.word)}\\b',
+          caseSensitive: false,
+        );
+        if (!pattern.hasMatch(example)) return;
+        final prompt = example.replaceFirst(pattern, '_____');
+        exercises.add(ContextualVocabularyExercise(
+          wordId: word.id,
+          senseId: senseId,
+          prompt: prompt,
+          answer: word.word,
+          translation: translation,
+          choices: choices,
+        ));
+      }
+
+      if (word.senses.isEmpty) {
+        addExercise(example: word.example, translation: word.translation);
+      } else {
+        for (final sense in word.senses) {
+          addExercise(
+            example: sense.example,
+            translation: sense.translation,
+            senseId: sense.id,
+          );
+        }
+      }
+      if (exercises.length >= limit) break;
+    }
+
+    return List.unmodifiable(exercises.take(limit));
   }
 }
