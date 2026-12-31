@@ -1,0 +1,265 @@
+import 'package:flutter/material.dart';
+
+import '../../../learning_engine.dart';
+import '../../../learning_session_clock.dart';
+import '../../../models/listening_content.dart';
+import '../../../progress_repository.dart';
+import 'listening_audio_controls.dart';
+
+typedef ListeningAudioBuilder = Widget Function(ListeningExercise exercise);
+
+class ListeningPracticeScreen extends StatefulWidget {
+  const ListeningPracticeScreen({
+    super.key,
+    required this.exercise,
+    required this.repository,
+    this.audioControlsBuilder,
+  });
+
+  final ListeningExercise exercise;
+  final ProgressRepository repository;
+  final ListeningAudioBuilder? audioControlsBuilder;
+
+  @override
+  State<ListeningPracticeScreen> createState() => _ListeningPracticeScreenState();
+}
+
+class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
+    with WidgetsBindingObserver {
+  late final ListeningQuizSession _session;
+  late final String _sessionId;
+  final StudySessionClock _clock = StudySessionClock();
+  bool _saving = false;
+  bool _finished = false;
+  int _xp = 0;
+  int _totalXp = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _session = ListeningQuizSession(widget.exercise);
+    _sessionId = 'listening:${widget.exercise.id}:${DateTime.now().microsecondsSinceEpoch}';
+    WidgetsBinding.instance.addObserver(this);
+    _clock.start();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _clock.resume();
+    } else {
+      _clock.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _clock.pause();
+    super.dispose();
+  }
+
+  Future<void> _advance() async {
+    if (!_session.hasAnswered || _saving || _finished) return;
+    final advanced = _session.advance();
+    if (advanced) {
+      setState(() {});
+      return;
+    }
+    await _finish();
+  }
+
+  Future<void> _finish() async {
+    setState(() => _saving = true);
+    final now = DateTime.now();
+    try {
+      await widget.repository.recordLearningResult(
+        sessionId: _sessionId,
+        activity: LearningActivityType.listeningLesson,
+        itemsCompleted: _session.originalQuestionCount,
+        correctAnswers: _session.correctAnswers,
+        completedAt: now,
+      );
+      await widget.repository.recordStudyDuration(
+        sessionId: _sessionId,
+        duration: _clock.elapsed,
+        completedAt: now,
+      );
+      final completion = await widget.repository.completeActivity(
+        activity: LearningActivityType.listeningLesson,
+        activityId: widget.exercise.id,
+        completedAt: now,
+      );
+      if (!mounted) return;
+      setState(() {
+        _xp = completion.xpAwarded;
+        _totalXp = completion.progress.totalXp;
+        _saving = false;
+        _finished = true;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _saving = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Dinleme ilerlemesi kaydedilemedi. Tekrar dene.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_finished) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Dinleme tamamlandı')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.emoji_events_outlined, size: 60),
+                const SizedBox(height: 14),
+                const Text(
+                  'Dinleme çalışması tamamlandı',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 8),
+                Text('${_session.correctAnswers} / ${_session.originalQuestionCount} doğru cevap'),
+                Text('Başarı oranı: %${_session.accuracyPercent}'),
+                Text('+$_xp XP • Toplam $_totalXp XP'),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Ana ekrana dön'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final question = _session.currentQuestion;
+    final selectedId = _session.selectedOptionId;
+    final isRetry = _session.isRetryRound;
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.exercise.title)),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text(
+            '${widget.exercise.level} • LISTENING',
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1,
+            ),
+          ),
+          const SizedBox(height: 12),
+          widget.audioControlsBuilder?.call(widget.exercise) ??
+              ListeningAudioControls(exercise: widget.exercise),
+          const SizedBox(height: 18),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${isRetry ? 'HATA TEKRARI • ' : 'SORU '}${_session.currentIndex + 1} / ${_session.questionCount}',
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              Text('${_session.correctAnswers} doğru'),
+            ],
+          ),
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value: (_session.currentIndex + (_session.hasAnswered ? 1 : 0)) /
+                _session.questionCount,
+          ),
+          const SizedBox(height: 18),
+          Text(
+            question.prompt,
+            style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 12),
+          ...question.options.map((option) {
+            final selected = selectedId == option.id;
+            final correct = option.id == question.correctOptionId;
+            final answered = _session.hasAnswered;
+            final color = !answered
+                ? null
+                : correct
+                    ? Colors.green.withValues(alpha: 0.12)
+                    : selected
+                        ? Theme.of(context).colorScheme.errorContainer
+                        : null;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Card(
+                elevation: 0,
+                color: color,
+                child: ListTile(
+                  title: Text(option.text),
+                  trailing: !answered
+                      ? Icon(selected ? Icons.radio_button_checked : Icons.radio_button_off)
+                      : correct
+                          ? const Icon(Icons.check_circle, color: Colors.green)
+                          : selected
+                              ? const Icon(Icons.cancel_outlined)
+                              : null,
+                  onTap: answered
+                      ? null
+                      : () {
+                          setState(() {
+                            _session.selectOption(option.id);
+                            _session.submitAnswer();
+                          });
+                        },
+                ),
+              ),
+            );
+          }),
+          if (_session.hasAnswered) ...[
+            const SizedBox(height: 8),
+            Card(
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Text(
+                  '${_session.isCurrentAnswerCorrect ? 'Doğru!' : 'Doğru cevap: ${question.options.firstWhere((option) => option.id == question.correctOptionId).text}'}\n${_session.currentExplanation}',
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('Dinleme metnini gör'),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: SelectableText(
+                    widget.exercise.transcript,
+                    style: const TextStyle(fontSize: 16, height: 1.5),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 14),
+          FilledButton(
+            onPressed: !_session.hasAnswered || _saving ? null : _advance,
+            child: Text(
+              _saving
+                  ? 'Kaydediliyor...'
+                  : !_session.isRetryRound &&
+                          _session.currentIndex + 1 == _session.questionCount
+                      ? 'Yanlışları tekrar et veya bitir'
+                      : _session.currentIndex + 1 == _session.questionCount
+                          ? 'Dinlemeyi tamamla'
+                          : 'Sonraki soru',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

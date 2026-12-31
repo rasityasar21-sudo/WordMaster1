@@ -35,6 +35,8 @@ import 'features/reading/presentation/reading_lesson_screen.dart';
 import 'models/speaking_content.dart';
 import 'features/speaking/presentation/speaking_practice_screen.dart';
 import 'models/writing_content.dart';
+import 'models/listening_content.dart';
+import 'features/listening/presentation/listening_practice_screen.dart';
 import 'features/writing/presentation/writing_practice_screen.dart';
 import 'shared/widgets/choice_card.dart';
 import 'features/learning/presentation/vocabulary_session_screen.dart';
@@ -1067,6 +1069,77 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Okuma dersi yüklenemedi.')),
+      );
+    }
+  }
+
+
+  Future<void> _openListeningPractice() async {
+    try {
+      final exercises = await ListeningContentRepository().loadExercises(level: widget.level);
+      if (!mounted) return;
+      if (exercises.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Bu seviyede doğrulanmış dinleme içeriği bulunmuyor.')),
+        );
+        return;
+      }
+      final selected = await showModalBottomSheet<ListeningExercise>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (sheetContext) => SafeArea(
+          child: SizedBox(
+            height: MediaQuery.of(sheetContext).size.height * 0.65,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: Text('Dinleme kütüphanesi',
+                      style: Theme.of(sheetContext).textTheme.headlineSmall),
+                ),
+                Expanded(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: exercises.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final exercise = exercises[index];
+                      return Card(
+                        elevation: 0,
+                        child: ListTile(
+                          leading: CircleAvatar(child: Text(exercise.level)),
+                          title: Text(exercise.title),
+                          subtitle: Text('${exercise.questions.length} anlama sorusu • ${exercise.durationSeconds} sn'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.of(sheetContext).pop(exercise),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      if (selected == null || !mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ListeningPracticeScreen(
+            exercise: selected,
+            repository: _activeRepository,
+          ),
+        ),
+      );
+      if (!mounted) return;
+      setState(() => _progressFuture = _activeRepository.load());
+      await _runAutomaticSync();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Dinleme içeriği yüklenemedi.')),
       );
     }
   }
@@ -2221,6 +2294,40 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               ),
+
+              if (_availableModuleIds.contains('listening')) ...[
+                const SizedBox(height: 12),
+                Card(
+                  elevation: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.headphones_outlined),
+                            SizedBox(width: 9),
+                            Text('Dinleme çalışması',
+                                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        const Text('Doğal konuşmaları dinle, anlama sorularını çöz ve yanlışlarını tekrar et.'),
+                        const SizedBox(height: 14),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            onPressed: _openListeningPractice,
+                            icon: const Icon(Icons.play_circle_outline),
+                            label: const Text('Dinleme dersini aç'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               if (_availableModuleIds.contains('reading')) ...[
                 const SizedBox(height: 12),
                 Card(
