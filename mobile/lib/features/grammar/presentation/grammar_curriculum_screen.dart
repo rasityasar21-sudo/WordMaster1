@@ -31,12 +31,14 @@ class GrammarCurriculumScreen extends StatelessWidget {
             ))
         .length;
     final locked = lessons.length - unlocked;
-    final nextLesson = lessons.where((lesson) =>
+    final nextLessons = lessons.where((lesson) =>
         !completedLessonIds.contains(lesson.id) &&
         GrammarCurriculumPlanner.isUnlocked(
           lesson: lesson,
           completedLessonIds: completedLessonIds,
-        )).firstOrNull;
+        )).toList(growable: false);
+    final nextLesson = nextLessons.isEmpty ? null : nextLessons.first;
+    final available = nextLessons.length;
     final progress = lessons.isEmpty ? 0.0 : completed / lessons.length;
 
     return Scaffold(
@@ -63,7 +65,7 @@ class GrammarCurriculumScreen extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(child: _CurriculumMetric(value: '$completed', label: 'Tamamlandı')),
-                      Expanded(child: _CurriculumMetric(value: '${unlocked - completed}', label: 'Açık')),
+                      Expanded(child: _CurriculumMetric(value: '$available', label: 'Açık')),
                       Expanded(child: _CurriculumMetric(value: '$locked', label: 'Kilitli')),
                     ],
                   ),
