@@ -64,8 +64,7 @@
         "adverse"
       ],
       "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
-      "countability": "countable",
-      "pluralForm": "adversities"
+      "countability": "uncountable"
     },
     {
       "id": "en-c2-alacrity",
@@ -90,8 +89,7 @@
       ],
       "wordFamily": [],
       "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
-      "countability": "countable",
-      "pluralForm": "alacrities"
+      "countability": "uncountable"
     },
     {
       "id": "en-c2-ameliorate",
