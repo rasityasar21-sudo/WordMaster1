@@ -1048,4 +1048,90 @@ void main() {
       );
     });
   });
+
+
+  group('CollocationExercisePlanner', () {
+    const words = [
+      StudyWord(
+        id: 'make',
+        word: 'make',
+        meaning: 'yapmak',
+        example: 'I make breakfast.',
+        translation: 'Kahvaltı hazırlarım.',
+        partOfSpeech: 'verb',
+        collocations: ['make a decision', 'make progress', '  make a decision  '],
+      ),
+      StudyWord(
+        id: 'take',
+        word: 'take',
+        meaning: 'almak',
+        example: 'Take a seat.',
+        translation: 'Otur.',
+        partOfSpeech: 'verb',
+        collocations: ['take a break', 'take responsibility'],
+      ),
+      StudyWord(
+        id: 'heavy',
+        word: 'heavy',
+        meaning: 'ağır',
+        example: 'A heavy bag.',
+        translation: 'Ağır bir çanta.',
+        partOfSpeech: 'adjective',
+        collocations: ['heavy rain'],
+      ),
+    ];
+
+    test('creates curated questions with distinct distractors', () {
+      final exercises = CollocationExercisePlanner.build(words: words);
+
+      expect(exercises, hasLength(5));
+      for (final exercise in exercises) {
+        expect(exercise.choices, contains(exercise.answer));
+        expect(exercise.choices.toSet(), hasLength(exercise.choices.length));
+        expect(exercise.choices.length, greaterThan(1));
+        expect(
+          exercise.choices,
+          isNot(containsAll(
+            exercise.answer == 'make a decision'
+                ? ['make progress']
+                : const <String>[],
+          )),
+        );
+      }
+      expect(exercises.first.headword, 'make');
+      expect(exercises.first.answer, 'make a decision');
+    });
+
+    test('removes repeated phrases and returns immutable results', () {
+      final exercises = CollocationExercisePlanner.build(
+        words: words,
+        limit: 2,
+      );
+
+      expect(exercises, hasLength(2));
+      expect(
+        () => exercises.add(exercises.first),
+        throwsUnsupportedError,
+      );
+      expect(
+        exercises.first.choices.toSet(),
+        hasLength(exercises.first.choices.length),
+      );
+    });
+
+    test('handles insufficient data and non-positive limits', () {
+      expect(
+        CollocationExercisePlanner.build(words: [words.first]),
+        isEmpty,
+      );
+      expect(
+        CollocationExercisePlanner.build(words: words, limit: 0),
+        isEmpty,
+      );
+      expect(
+        CollocationExercisePlanner.build(words: words, distractorCount: 0),
+        isEmpty,
+      );
+    });
+  });
 }
