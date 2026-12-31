@@ -919,6 +919,38 @@ void main() {
     });
   });
 
+  group('GrammarTopicSchedulePlanner recent evidence', () {
+    test('uses recent improvement to extend the review interval', () {
+      final mastery = GrammarTopicMastery(
+        topicId: 'articles',
+        lifetimeAttempts: 20,
+        lifetimeCorrect: 10,
+        recentAttempts: 10,
+        recentCorrect: 9,
+        lastPracticedAt: DateTime(2026, 12, 30),
+      );
+      final schedules = GrammarTopicSchedulePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(
+            topicId: 'articles',
+            attempts: 20,
+            correct: 10,
+          ),
+        ],
+        lastPracticedAt: const {
+          'articles': DateTime(2026, 12, 30),
+        },
+        masteryByTopic: {'articles': mastery},
+        now: DateTime(2027, 1, 2),
+      );
+
+      expect(schedules.single.accuracy, closeTo(0.7925, 0.0001));
+      expect(schedules.single.intervalDays, 7);
+      expect(schedules.single.isDue, isFalse);
+      expect(schedules.single.recentAccuracy, 0.9);
+    });
+  });
+
   group('GrammarTopicPlanner', () {
     test('prioritizes topics with the lowest measured accuracy', () {
       final recommendations = GrammarTopicPlanner.prioritize(
