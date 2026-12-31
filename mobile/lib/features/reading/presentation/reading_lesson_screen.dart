@@ -23,6 +23,10 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
     with WidgetsBindingObserver {
   int _index = 0;
   int? _selected;
+  late List<ReadingQuestion> _sessionQuestions;
+  final List<ReadingQuestion> _incorrectQuestions = [];
+  int _originalQuestionCount = 0;
+  bool _isRetryRound = false;
   int _correct = 0;
   bool _saving = false;
   bool _finished = false;
@@ -36,6 +40,8 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
   void initState() {
     super.initState();
     _sessionId = '${widget.lesson.id}:${DateTime.now().microsecondsSinceEpoch}';
+    _sessionQuestions = List.of(widget.lesson.questions);
+    _originalQuestionCount = widget.lesson.questions.length;
     WidgetsBinding.instance.addObserver(this);
     _clock.start();
   }
@@ -58,14 +64,24 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
 
   Future<void> _next() async {
     if (_selected == null || _saving) return;
-    if (_index + 1 < widget.lesson.questions.length) {
+    if (_index + 1 < _sessionQuestions.length) {
       setState(() {
         _index++;
         _selected = null;
       });
       return;
     }
-    _result = PracticeSessionResult(totalItems: widget.lesson.questions.length, correctAnswers: _correct);
+    if (!_isRetryRound && _incorrectQuestions.isNotEmpty) {
+      setState(() {
+        _sessionQuestions = List.of(_incorrectQuestions);
+        _incorrectQuestions.clear();
+        _index = 0;
+        _selected = null;
+        _isRetryRound = true;
+      });
+      return;
+    }
+    _result = PracticeSessionResult(totalItems: _originalQuestionCount, correctAnswers: _correct);
     setState(() => _saving = true);
     try {
       final now = DateTime.now();
@@ -135,7 +151,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
       );
     }
 
-    final question = widget.lesson.questions[_index];
+    final question = _sessionQuestions[_index];
     return Scaffold(
       appBar: AppBar(title: Text(widget.lesson.title)),
       body: ListView(
@@ -160,7 +176,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('SORU ${_index + 1} / ${widget.lesson.questions.length}',
+              Text('${_isRetryRound ? 'HATA TEKRARI • ' : 'SORU '}${_index + 1} / ${_sessionQuestions.length}',
                   style: const TextStyle(fontWeight: FontWeight.w800)),
               Text('$_correct doğru'),
             ],
@@ -168,7 +184,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: (_index + (_selected == null ? 0 : 1)) /
-                widget.lesson.questions.length,
+                _sessionQuestions.length,
           ),
           const SizedBox(height: 16),
           Text(question.prompt,
@@ -202,7 +218,13 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
                       ? null
                       : () => setState(() {
                             _selected = index;
-                            if (correct) _correct++;
+                            if (!_isRetryRound) {
+                              if (correct) {
+                                _correct++;
+                              } else {
+                                _incorrectQuestions.add(question);
+                              }
+                            }
                           }),
                 ),
               ),
@@ -225,9 +247,13 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
             onPressed: _selected == null || _saving ? null : _next,
             child: Text(_saving
                 ? 'Kaydediliyor...'
-                : _index + 1 == widget.lesson.questions.length
-                    ? 'Okumayı tamamla'
-                    : 'Sonraki soru'),
+                : !_isRetryRound &&
+                        _index + 1 == _sessionQuestions.length &&
+                        _incorrectQuestions.isNotEmpty
+                    ? 'Yanlışları tekrar et'
+                    : _index + 1 == _sessionQuestions.length
+                        ? 'Okumayı tamamla'
+                        : 'Sonraki soru'),
           ),
         ],
       ),
