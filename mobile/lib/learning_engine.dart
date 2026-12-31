@@ -875,7 +875,6 @@ class CollocationExercisePlanner {
     if (limit <= 0 || distractorCount < 1) return const [];
     final wordList = words.toList(growable: false);
     final entries = <({String wordId, String headword, String phrase})>[];
-    final globalSeen = <String>{};
 
     for (final word in wordList) {
       final localSeen = <String>{};
@@ -884,7 +883,6 @@ class CollocationExercisePlanner {
         final key = phrase.toLowerCase();
         if (phrase.isEmpty || !localSeen.add(key)) continue;
         entries.add((wordId: word.id, headword: word.word, phrase: phrase));
-        globalSeen.add(key);
       }
     }
     if (entries.length <= 1) return const [];
