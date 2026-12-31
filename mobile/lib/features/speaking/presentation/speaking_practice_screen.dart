@@ -24,6 +24,7 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
   int _index = 0;
   bool _saving = false;
   bool _finished = false;
+  bool _spokeCurrentPrompt = false;
   int _xp = 0;
   int _totalXp = 0;
   late final String _sessionId;
@@ -58,7 +59,7 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
   Future<void> _next() async {
     if (_saving) return;
     if (_index + 1 < widget.prompts.length) {
-      setState(() => _index++);
+      setState(() {\n        _index++;\n        _spokeCurrentPrompt = false;\n      });
       return;
     }
     setState(() => _saving = true);
@@ -192,27 +193,44 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
             ),
           ),
           const SizedBox(height: 14),
-          const Card(
+          Card(
             elevation: 0,
             child: Padding(
-              padding: EdgeInsets.all(14),
-              child: Text(
-                'Şimdi soruları İngilizce ve sesli olarak cevapla. '
-                'Her soruya tam cümlelerle yanıt vermeye çalış. '
-                'Bu sürüm ses kaydı yapmaz veya telaffuz puanı vermez.',
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Soruları İngilizce ve sesli cevapla. Her soruya tam '
+                    'cümlelerle yanıt vermeye çalış. Bu sürüm sesini kaydetmez '
+                    've telaffuz puanı vermez.',
+                  ),
+                  const SizedBox(height: 12),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: _spokeCurrentPrompt,
+                    onChanged: _saving
+                        ? null
+                        : (value) => setState(
+                              () => _spokeCurrentPrompt = value ?? false,
+                            ),
+                    title: const Text('Bu konuyu sesli olarak cevapladım'),
+                    controlAffinity: ListTileControlAffinity.leading,
+                  ),
+                ],
               ),
             ),
           ),
           const SizedBox(height: 18),
           FilledButton.icon(
-            onPressed: _saving ? null : _next,
+            onPressed: _saving || !_spokeCurrentPrompt ? null : _next,
             icon: const Icon(Icons.check_circle_outline),
             label: Text(
               _saving
                   ? 'Kaydediliyor...'
                   : _index + 1 == widget.prompts.length
                       ? 'Çalışmayı tamamla'
-                      : 'Bu konuyu tamamladım',
+                      : 'Sonraki konu',
             ),
           ),
         ],
