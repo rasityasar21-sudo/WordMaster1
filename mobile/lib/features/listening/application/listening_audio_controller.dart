@@ -33,6 +33,7 @@ class ListeningAudioController extends ChangeNotifier {
   int _replayCount = 0;
   double _playbackSpeed = 1.0;
   int _loadRequestId = 0;
+  Future<void> _loadQueue = Future<void>.value();
   bool _disposed = false;
 
   static const supportedPlaybackSpeeds = <double>[0.75, 1.0, 1.25];
@@ -67,6 +68,7 @@ class ListeningAudioController extends ChangeNotifier {
       notifyListeners();
       return;
     }
+
     final requestId = ++_loadRequestId;
     _isLoading = true;
     _isLoaded = false;
@@ -75,11 +77,25 @@ class ListeningAudioController extends ChangeNotifier {
     _playbackSpeed = 1.0;
     _errorMessage = null;
     notifyListeners();
-    try {
+
+    // Serialize source changes: just_audio must not receive overlapping
+    // setAsset calls when a widget switches exercises during an active load.
+    final operation = _loadQueue.then((_) async {
+      if (_disposed || requestId != _loadRequestId) return;
       await _player.setSpeed(1.0);
+      if (_disposed || requestId != _loadRequestId) return;
       await _player.setAsset(assetPath);
       if (_disposed || requestId != _loadRequestId) return;
       _isLoaded = true;
+    });
+
+    _loadQueue = operation.then<void>(
+      (_) {},
+      onError: (Object _) {},
+    );
+
+    try {
+      await operation;
     } catch (_) {
       if (_disposed || requestId != _loadRequestId) return;
       _isLoaded = false;
