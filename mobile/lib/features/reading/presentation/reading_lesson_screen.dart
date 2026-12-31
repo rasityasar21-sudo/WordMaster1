@@ -227,6 +227,11 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
                             if (!_isRetryRound) {
                               if (correct) {
                                 _correct++;
+                                _skillCorrect.update(
+                                  question.skill,
+                                  (value) => value + 1,
+                                  ifAbsent: () => 1,
+                                );
                               } else {
                                 _incorrectQuestions.add(question);
                               }
