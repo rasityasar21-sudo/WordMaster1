@@ -37,3 +37,4 @@ flutter:
     - assets/data/grammar/en_tr_grammar_advanced.json
     - assets/data/grammar/en_tr_grammar_conditions_and_wishes.json
     - assets/data/grammar/en_tr_grammar_b2_c1.json
+    - assets/data/reading/en_tr_reading_a1.json
