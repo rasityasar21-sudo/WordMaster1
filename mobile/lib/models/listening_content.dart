@@ -193,8 +193,11 @@ class ListeningContentValidator {
       }
       final audioAsset = raw['audioAsset'];
       final safeAudioPath = audioAsset is String &&
+          level is String &&
           RegExp(
-            '^assets/audio/en/${level is String ? level.toLowerCase() : ''}/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)
+            '^assets/audio/en/' + level.toLowerCase() +
+                r'/[a-z0-9][a-z0-9_-]*\.(mp3|m4a|wav)$',
+          ).hasMatch(audioAsset);
       if (audioAsset is String && audioAsset.isNotEmpty && !safeAudioPath) {
         issues.add('Exercise ${id ?? i} has an unsafe or unsupported audioAsset path.');
       }

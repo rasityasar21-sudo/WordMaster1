@@ -54,7 +54,9 @@ class ListeningAudioController extends ChangeNotifier {
     final normalizedLevel = level.trim().toLowerCase();
     if (!RegExp(r'^[a-c][1-2]$').hasMatch(normalizedLevel)) return false;
     final safePath = RegExp(
-      '^assets/audio/en/$normalizedLevel/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)
+      '^assets/audio/en/$normalizedLevel/[a-z0-9][a-z0-9_-]*\\.(mp3|m4a|wav)$',
+    );
+    return safePath.hasMatch(path);
   }
 
   Future<void> load(String assetPath, {required String level}) async {
