@@ -1,0 +1,56 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/features/vocabulary/presentation/vocabulary_matching_practice_screen.dart';
+import 'package:wordmaster/models/study_content.dart';
+
+void main() {
+  const words = [
+    StudyWord(id: 'apple', word: 'apple', meaning: 'fruit',
+      example: 'I eat an apple.', translation: 'elma',
+      partOfSpeech: 'noun', category: 'food_drink'),
+    StudyWord(id: 'book', word: 'book', meaning: 'printed work',
+      example: 'I read a book.', translation: 'kitap',
+      partOfSpeech: 'noun', category: 'education'),
+    StudyWord(id: 'run', word: 'run', meaning: 'move quickly',
+      example: 'I run every day.', translation: 'koşmak',
+      partOfSpeech: 'verb', category: 'daily_actions'),
+  ];
+
+  test('planner creates unique English and Turkish pairs', () {
+    final pairs = VocabularyMatchingPlanner.build(words);
+    expect(pairs, hasLength(3));
+    expect(pairs.map((pair) => pair.prompt).toSet(), hasLength(3));
+    expect(pairs.map((pair) => pair.answer).toSet(), hasLength(3));
+    expect(pairs.first.prompt, 'apple');
+    expect(pairs.first.answer, 'elma');
+  });
+
+  test('planner expands individual senses and retains their identity', () {
+    final multiSense = StudyWord(
+      id: 'bank', word: 'bank', meaning: 'financial institution',
+      example: 'I went to the bank.', translation: 'banka',
+      partOfSpeech: 'noun', category: 'work',
+      senses: const [
+        StudyWordSense(id: 'bank-finance',
+          meaning: 'financial institution', partOfSpeech: 'noun',
+          example: 'I went to the bank.', translation: 'banka'),
+        StudyWordSense(id: 'bank-river',
+          meaning: 'land beside a river', partOfSpeech: 'noun',
+          example: 'They sat on the bank.', translation: 'nehir kıyısı'),
+      ],
+    );
+    final pairs = VocabularyMatchingPlanner.build([multiSense]);
+    expect(pairs, hasLength(2));
+    expect(pairs.map((pair) => pair.id), ['bank-finance', 'bank-river']);
+    expect(pairs.last.prompt, 'bank — land beside a river');
+  });
+
+  test('planner excludes duplicate prompts and translations', () {
+    final duplicate = [
+      words[0],
+      StudyWord(id: 'apple-copy', word: 'apple', meaning: 'fruit',
+        example: 'An apple.', translation: 'elma',
+        partOfSpeech: 'noun', category: 'food_drink'),
+    ];
+    expect(VocabularyMatchingPlanner.build(duplicate), hasLength(1));
+  });
+}

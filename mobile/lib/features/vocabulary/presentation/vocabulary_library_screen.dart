@@ -7,6 +7,7 @@ import '../../../progress_repository.dart';
 import '../../../learning_engine.dart';
 import '../../learning/presentation/vocabulary_session_screen.dart';
 import 'contextual_vocabulary_practice_screen.dart';
+import 'vocabulary_matching_practice_screen.dart';
 import 'collocation_practice_screen.dart';
 import 'vocabulary_map_screen.dart';
 import 'word_family_practice_screen.dart';
@@ -84,6 +85,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     );
   }
 
+
+  Future<void> _startMatchingPractice(List<StudyWord> words) async {
+    if (VocabularyMatchingPlanner.build(words).length < 2) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VocabularyMatchingPracticeScreen(words: words),
+      ),
+    );
+  }
 
   Future<void> _startCollocationPractice(List<StudyWord> words) async {
     final eligible = words
@@ -751,6 +761,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                   _startAdaptiveSession();
                 case 'context':
                   _startContextPractice(results);
+                case 'matching':
+                  _startMatchingPractice(results);
                 case 'map':
                   _openVocabularyMap(results);
                 case 'family':
@@ -775,6 +787,16 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                   dense: true,
                   leading: Icon(Icons.quiz_outlined),
                   title: Text('Bağlam alıştırması'),
+                ),
+              ),
+              PopupMenuItem(
+                value: 'matching',
+                enabled: VocabularyMatchingPlanner.build(results).length >= 2,
+                child: const ListTile(
+                  dense: true,
+                  leading: Icon(Icons.compare_arrows_outlined),
+                  title: Text('Kelime eşleştirme'),
+                  subtitle: Text('İngilizce–Türkçe anlam eşleştir'),
                 ),
               ),
               const PopupMenuItem(
