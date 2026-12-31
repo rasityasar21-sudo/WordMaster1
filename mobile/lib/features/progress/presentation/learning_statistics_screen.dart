@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../learning_engine.dart';
 import '../../../progress_repository.dart';
 
 class LearningStatisticsScreen extends StatelessWidget {
@@ -7,10 +8,12 @@ class LearningStatisticsScreen extends StatelessWidget {
     super.key,
     required this.summary,
     required this.level,
+    this.grammarTopics = const [],
   });
 
   final WeeklyLearningSummary summary;
   final String level;
+  final List<GrammarTopicPerformance> grammarTopics;
 
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
@@ -30,6 +33,20 @@ class LearningStatisticsScreen extends StatelessWidget {
           day.studySeconds > maximum ? day.studySeconds : maximum,
     );
     final theme = Theme.of(context);
+    final rankedGrammarTopics = grammarTopics
+        .where((topic) =>
+            topic.topicId.trim().isNotEmpty &&
+            topic.attempts > 0 &&
+            topic.correct >= 0 &&
+            topic.correct <= topic.attempts)
+        .toList()
+      ..sort((a, b) {
+        final accuracyOrder = a.accuracy!.compareTo(b.accuracy!);
+        if (accuracyOrder != 0) return accuracyOrder;
+        final attemptOrder = b.attempts.compareTo(a.attempts);
+        if (attemptOrder != 0) return attemptOrder;
+        return a.topicId.compareTo(b.topicId);
+      });
     return Scaffold(
       appBar: AppBar(title: const Text('Öğrenme raporun')),
       body: ListView(
@@ -89,6 +106,69 @@ class LearningStatisticsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 18),
+          Text(
+            'Konu bazında gramer performansı',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (rankedGrammarTopics.isEmpty)
+            const Card(
+              elevation: 0,
+              child: Padding(
+                padding: EdgeInsets.all(14),
+                child: Text(
+                  'Henüz konu bazında gramer kaydı yok. Bir gramer dersini tamamladığında burada sonuçlarını görebilirsin.',
+                ),
+              ),
+            )
+          else
+            ...rankedGrammarTopics.take(8).map((topic) {
+              final accuracy = topic.accuracy!;
+              final title = topic.topicId
+                  .replaceAll(RegExp(r'[-_]'), ' ');
+              return Card(
+                elevation: 0,
+                margin: const EdgeInsets.only(bottom: 8),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              title,
+                              style: const TextStyle(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          Text(
+                            '${(accuracy * 100).round()}%',
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: accuracy,
+                          minHeight: 7,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${topic.correct}/${topic.attempts} doğru yanıt',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
           const SizedBox(height: 18),
           Text(
             'Günlük çalışma dökümü',
