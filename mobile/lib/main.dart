@@ -1443,6 +1443,37 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     );
   }
 
+  Future<void> _openGrammarTopic(String topicId) async {
+    try {
+      final lessons = await const GrammarContentRepository().loadLessons();
+      if (!mounted) return;
+      final matches = lessons.where((lesson) => lesson.id == topicId);
+      if (matches.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Bu gramer konusu şu anda ders kataloğunda bulunamadı.'),
+          ),
+        );
+        return;
+      }
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => GrammarLessonScreen(
+            lesson: matches.first,
+            repository: _activeRepository,
+          ),
+        ),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Gramer dersi yüklenemedi. Daha sonra tekrar dene.'),
+        ),
+      );
+    }
+  }
+
   Future<void> _openLearningStatistics() async {
     final progress = await _activeRepository.load();
     if (!mounted) return;
@@ -1457,6 +1488,10 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           level: widget.level,
           grammarTopics: progress.grammarTopicPerformance.values.toList(),
           grammarLastPracticedAt: progress.grammarTopicLastPracticedAt,
+          onOpenGrammarTopic: (topicId) {
+            Navigator.of(context).pop();
+            unawaited(_openGrammarTopic(topicId));
+          },
         ),
       ),
     );
