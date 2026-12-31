@@ -2140,7 +2140,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           ),
                         ),
                         const Text(
-                          'A1 pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
+                          '${widget.level} pilot içeriği • Yayın öncesi editoryal inceleme gerekli',
                           style: TextStyle(fontSize: 11),
                         ),
                       ],
@@ -2184,7 +2184,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         ),
                       ),
                       const Text(
-                        'A1 pilot içeriği • Ses kaydı ve otomatik telaffuz puanı yok',
+                        '${widget.level} pilot içeriği • Ses kaydı ve otomatik telaffuz puanı yok',
                         style: TextStyle(fontSize: 11),
                       ),
                       ],
