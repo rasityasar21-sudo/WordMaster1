@@ -9,11 +9,15 @@ class LearningStatisticsScreen extends StatelessWidget {
     required this.summary,
     required this.level,
     this.grammarTopics = const [],
-  });
+    this.grammarLastPracticedAt = const {},
+    DateTime? now,
+  }) : now = now ?? DateTime.now();
 
   final WeeklyLearningSummary summary;
   final String level;
   final List<GrammarTopicPerformance> grammarTopics;
+  final Map<String, DateTime> grammarLastPracticedAt;
+  final DateTime now;
 
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
@@ -33,6 +37,14 @@ class LearningStatisticsScreen extends StatelessWidget {
           day.studySeconds > maximum ? day.studySeconds : maximum,
     );
     final theme = Theme.of(context);
+    final grammarSchedule = GrammarTopicSchedulePlanner.build(
+      topics: grammarTopics,
+      lastPracticedAt: grammarLastPracticedAt,
+      now: now,
+      minimumAttempts: 3,
+      limit: 8,
+    );
+    final dueGrammarTopics = grammarSchedule.where((item) => item.isDue).toList();
     final rankedGrammarTopics = grammarTopics
         .where((topic) =>
             topic.topicId.trim().isNotEmpty &&
@@ -169,6 +181,94 @@ class LearningStatisticsScreen extends StatelessWidget {
                 ),
               );
             }),
+          const SizedBox(height: 18),
+          Text(
+            'Akıllı gramer tekrar planı',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        dueGrammarTopics.isEmpty
+                            ? Icons.event_available_outlined
+                            : Icons.event_repeat_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          dueGrammarTopics.isEmpty
+                              ? 'Şu anda zamanı gelen konu yok'
+                              : '${dueGrammarTopics.length} konu tekrar zamanı geldi',
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    grammarSchedule.isEmpty
+                        ? 'En az 3 soru yanıtlanan gramer konuları burada tekrar takvimine alınır.'
+                        : 'Plan, konu başarı oranına göre 1, 3, 7 veya 14 günlük aralıklar kullanır. Bu basit bir çalışma önerisidir; kesin hafıza ölçümü değildir.',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                  if (grammarSchedule.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    ...grammarSchedule.map((item) {
+                      final topicTitle =
+                          item.topicId.replaceAll(RegExp(r'[-_]'), ' ');
+                      final date = item.nextReviewAt;
+                      final dateText = item.isDue
+                          ? 'Tekrar zamanı geldi'
+                          : 'Tekrar: ${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}.${date.year}';
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Row(
+                          children: [
+                            Icon(
+                              item.isDue
+                                  ? Icons.priority_high_rounded
+                                  : Icons.schedule_rounded,
+                              size: 18,
+                              color: item.isDue
+                                  ? theme.colorScheme.error
+                                  : theme.colorScheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                topicTitle,
+                                style: const TextStyle(fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                            Text(
+                              dateText,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: item.isDue
+                                    ? theme.colorScheme.error
+                                    : null,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+                  ],
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 18),
           Text(
             'Günlük çalışma dökümü',
