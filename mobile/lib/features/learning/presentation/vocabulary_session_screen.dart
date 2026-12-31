@@ -535,7 +535,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 onPressed: () => setState(() => _showMeaning = true),
                 child: const Padding(
                   padding: EdgeInsets.all(14),
-                  child: Text('Anlamı göster'),
+                  child: Text('Anlamını göster'),
                 ),
               )
             else ...[
