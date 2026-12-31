@@ -100,6 +100,8 @@ void main() {
           'example': 'The journey was long.',
           'translation': 'Yolculuk uzundu.',
           'partOfSpeech': 'noun',
+          'countability': 'countable',
+          'pluralForm': 'journeys',
         },
       ],
     };
@@ -147,6 +149,8 @@ void main() {
             'example': 'The journey was long.',
             'translation': 'Yolculuk uzundu.',
             'partOfSpeech': 'noun',
+            'countability': 'countable',
+            'pluralForm': 'journeys',
           },
         ],
       });
@@ -189,6 +193,8 @@ void main() {
           'example': 'A draft.',
           'translation': 'Bir taslak.',
           'partOfSpeech': 'noun',
+          'countability': 'countable',
+          'pluralForm': 'journeys',
         },
       ],
     });
