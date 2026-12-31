@@ -488,6 +488,69 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     );
   }
 
+
+  Widget _buildExtendedWordDetails(StudyWord word, BuildContext sheetContext) {
+    final theme = Theme.of(sheetContext);
+    final hasDetails = word.cefrLevel != null ||
+        word.ipa != null ||
+        word.synonyms.isNotEmpty ||
+        word.antonyms.isNotEmpty ||
+        word.collocations.isNotEmpty ||
+        word.wordFamily.isNotEmpty ||
+        word.usageNote != null;
+    if (!hasDetails) return const SizedBox.shrink();
+
+    Widget listDetail(String title, List<String> values) {
+      if (values.isEmpty) return const SizedBox.shrink();
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: theme.textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            )),
+            const SizedBox(height: 4),
+            Text(values.join(' • ')),
+          ],
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Divider(),
+          Text('Kelime derinlemesine bilgi',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              )),
+          if (word.cefrLevel != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text('Seviye: ${word.cefrLevel}'),
+            ),
+          if (word.ipa != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text('Telaffuz (IPA): /${word.ipa}/'),
+            ),
+          listDetail('Eş anlamlılar', word.synonyms),
+          listDetail('Zıt anlamlılar', word.antonyms),
+          listDetail('Yaygın kelime birliktelikleri', word.collocations),
+          listDetail('Kelime ailesi', word.wordFamily),
+          if (word.usageNote != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text('Kullanım notu: ${word.usageNote}'),
+            ),
+        ],
+      ),
+    );
+  }
+
   void _showDetails(StudyWord word) {
     showModalBottomSheet<void>(
       context: context,
@@ -527,6 +590,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                     ),
                   )),
                 _buildWordFormDetails(word, context),
+                _buildExtendedWordDetails(word, context),
                 _buildWordProgressDetails(word, context),
               ],
             ),
