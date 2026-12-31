@@ -98,7 +98,7 @@ class GrammarQuestion {
   final int correctIndex;
   final String explanation;
   final GrammarExerciseType type;
-  final String? expectedAnswer;
+  final String? expectedAnswer;\n  final List<String> acceptedAnswers;\n  final List<String> wordTokens;
 
   factory GrammarQuestion.fromJson(Map<String, dynamic> json) {
     final prompt = (json['prompt'] as String? ?? '').trim();
@@ -114,7 +114,7 @@ class GrammarQuestion {
     if (prompt.isEmpty || explanation.isEmpty ||
         (isMcq && (options.length < 2 || options.any((item) => item.isEmpty) ||
           normalizedOptions.length != options.length || correctIndex < 0 || correctIndex >= options.length)) ||
-        (!isMcq && expectedAnswer.isEmpty)) {
+        (!isMcq && expectedAnswer.isEmpty) ||\n        acceptedAnswers.any((item) => item.isEmpty) ||\n        (type == GrammarExerciseType.wordOrder && wordTokens.isNotEmpty &&\n          wordTokens.any((item) => item.isEmpty))) {
       throw FormatException('Invalid grammar question: $prompt');
     }
     return GrammarQuestion(
@@ -123,11 +123,11 @@ class GrammarQuestion {
       correctIndex: correctIndex,
       explanation: explanation,
       type: type,
-      expectedAnswer: isMcq ? null : expectedAnswer,
+      expectedAnswer: isMcq ? null : expectedAnswer,\n      acceptedAnswers: List.unmodifiable(acceptedAnswers),\n      wordTokens: List.unmodifiable(wordTokens),
     );
   }
 
-  bool isCorrectTextAnswer(String value) => _normalise(value) == _normalise(expectedAnswer ?? '');
+  bool isCorrectTextAnswer(String value) =>\n      {_normalise(expectedAnswer ?? ''), ...acceptedAnswers.map(_normalise)}\n          .contains(_normalise(value));
 
   static String _normalise(String value) => value.trim()
       .replaceAll(RegExp(r'\s+'), ' ')

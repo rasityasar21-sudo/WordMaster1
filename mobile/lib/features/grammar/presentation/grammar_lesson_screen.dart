@@ -24,7 +24,7 @@ class GrammarLessonScreen extends StatefulWidget {
 class _GrammarLessonScreenState extends State<GrammarLessonScreen>
     with WidgetsBindingObserver {
   int _questionIndex = 0;
-  int? _selectedIndex;\n  String _textAnswer = '';\n  final TextEditingController _answerController = TextEditingController();
+  int? _selectedIndex;\n  String _textAnswer = '';\n  final List<String> _orderedTokens = <String>[];\n  final TextEditingController _answerController = TextEditingController();
   int _correctAnswers = 0;
   bool _finished = false;
   bool _isSaving = false;
@@ -284,7 +284,45 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
                 ),
               );
             })
-          else
+          else if (_question.type == GrammarExerciseType.wordOrder &&
+              _question.wordTokens.isNotEmpty) ...[
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < _question.wordTokens.length; i++)
+                  if (!_orderedTokens.contains('${i}'))
+                    ActionChip(
+                      label: Text(_question.wordTokens[i]),
+                      onPressed: _answered || _isSaving ? null : () => setState(() {
+                        _orderedTokens.add('${i}');
+                        _textAnswer = _orderedTokens
+                            .map((key) => _question.wordTokens[int.parse(key)])
+                            .join(' ');
+                        _answerController.text = _textAnswer;
+                      }),
+                    ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final key in _orderedTokens)
+                  InputChip(
+                    label: Text(_question.wordTokens[int.parse(key)]),
+                    onDeleted: _answered || _isSaving ? null : () => setState(() {
+                      _orderedTokens.remove(key);
+                      _textAnswer = _orderedTokens
+                          .map((item) => _question.wordTokens[int.parse(item)])
+                          .join(' ');
+                      _answerController.text = _textAnswer;
+                    }),
+                  ),
+              ],
+            ),
+          ] else
             TextField(
               controller: _answerController,
               enabled: !_answered && !_isSaving,
