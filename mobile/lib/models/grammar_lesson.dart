@@ -62,35 +62,59 @@ class GrammarLesson {
   }
 }
 
+enum GrammarExerciseType {
+  multipleChoice,
+  fillBlank,
+  wordOrder,
+  sentenceCorrection;
+
+  static GrammarExerciseType parse(Object? value) {
+    switch ((value as String? ?? 'multipleChoice').trim()) {
+      case 'multipleChoice':
+      case 'multiple_choice': return GrammarExerciseType.multipleChoice;
+      case 'fillBlank':
+      case 'fill_blank': return GrammarExerciseType.fillBlank;
+      case 'wordOrder':
+      case 'word_order': return GrammarExerciseType.wordOrder;
+      case 'sentenceCorrection':
+      case 'sentence_correction': return GrammarExerciseType.sentenceCorrection;
+      default: throw FormatException('Unsupported grammar exercise type: $value');
+    }
+  }
+}
+
 class GrammarQuestion {
   const GrammarQuestion({
     required this.prompt,
     required this.options,
     required this.correctIndex,
     required this.explanation,
+    this.type = GrammarExerciseType.multipleChoice,
+    this.expectedAnswer,
   });
 
   final String prompt;
   final List<String> options;
   final int correctIndex;
   final String explanation;
+  final GrammarExerciseType type;
+  final String? expectedAnswer;
 
   factory GrammarQuestion.fromJson(Map<String, dynamic> json) {
     final prompt = (json['prompt'] as String? ?? '').trim();
     final explanation = (json['explanation'] as String? ?? '').trim();
+    final type = GrammarExerciseType.parse(json['exerciseType'] ?? json['type']);
     final options = (json['options'] as List<dynamic>? ?? const [])
-        .map((item) => (item as String).trim())
-        .toList(growable: false);
+        .map((item) => (item as String).trim()).toList(growable: false);
     final correctIndex = json['correctIndex'] as int? ?? -1;
+    final expectedAnswer =
+        (json['expectedAnswer'] as String? ?? json['answer'] as String? ?? '').trim();
+    final isMcq = type == GrammarExerciseType.multipleChoice;
     final normalizedOptions = options.map((item) => item.toLowerCase()).toSet();
-
-    if (prompt.isEmpty ||
-        explanation.isEmpty ||
-        options.length < 2 ||
-        options.any((item) => item.isEmpty) ||
-        normalizedOptions.length != options.length ||
-        correctIndex < 0 ||
-        correctIndex >= options.length) {
+    if (prompt.isEmpty || explanation.isEmpty ||
+        (isMcq && (options.length < 2 || options.any((item) => item.isEmpty) ||
+          normalizedOptions.length != options.length || correctIndex < 0 || correctIndex >= options.length)) ||
+        (!isMcq && expectedAnswer.isEmpty)) {
       throw FormatException('Invalid grammar question: $prompt');
     }
     return GrammarQuestion(
@@ -98,8 +122,16 @@ class GrammarQuestion {
       options: List.unmodifiable(options),
       correctIndex: correctIndex,
       explanation: explanation,
+      type: type,
+      expectedAnswer: isMcq ? null : expectedAnswer,
     );
   }
+
+  bool isCorrectTextAnswer(String value) => _normalise(value) == _normalise(expectedAnswer ?? '');
+
+  static String _normalise(String value) => value.trim()
+      .replaceAll(RegExp(r'\\s+'), ' ')
+      .replaceAll(RegExp(r'[.!?]+$'), '').toLowerCase();
 }
 
 /// Determines which curated grammar lessons are available from completed work.

@@ -24,7 +24,7 @@ class GrammarLessonScreen extends StatefulWidget {
 class _GrammarLessonScreenState extends State<GrammarLessonScreen>
     with WidgetsBindingObserver {
   int _questionIndex = 0;
-  int? _selectedIndex;
+  int? _selectedIndex;\n  String _textAnswer = '';\n  final TextEditingController _answerController = TextEditingController();
   int _correctAnswers = 0;
   bool _finished = false;
   bool _isSaving = false;
@@ -67,7 +67,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   GrammarQuestion get _question => _activeQuestions[_questionIndex];
 
-  bool get _answered => _selectedIndex != null;
+  bool get _answered => _question.type == GrammarExerciseType.multipleChoice\n      ? _selectedIndex != null\n      : _textAnswer.trim().isNotEmpty;\n\n  bool get _isCorrect => _question.type == GrammarExerciseType.multipleChoice\n      ? _selectedIndex == _question.correctIndex\n      : _question.isCorrectTextAnswer(_textAnswer);
 
   void _selectAnswer(int index) {
     if (_answered || _isSaving) return;
@@ -262,35 +262,45 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
             style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 14),
-          ...List.generate(_question.options.length, (index) {
-            final isCorrect = index == _question.correctIndex;
-            final isSelected = index == _selectedIndex;
-            final color = !_answered
-                ? null
-                : isCorrect
-                    ? Colors.green.withValues(alpha: 0.12)
-                    : isSelected
-                        ? Theme.of(context).colorScheme.errorContainer
-                        : null;
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 9),
-              child: Card(
-                elevation: 0,
-                color: color,
-                child: ListTile(
-                  onTap: () => _selectAnswer(index),
-                  title: Text(_question.options[index]),
-                  trailing: !_answered
-                      ? const Icon(Icons.circle_outlined)
-                      : isCorrect
-                          ? const Icon(Icons.check_circle, color: Colors.green)
-                          : isSelected
-                              ? const Icon(Icons.cancel_outlined)
-                              : null,
+          if (_question.type == GrammarExerciseType.multipleChoice)
+            ...List.generate(_question.options.length, (index) {
+              final isCorrect = index == _question.correctIndex;
+              final isSelected = index == _selectedIndex;
+              final color = !_answered ? null : isCorrect
+                  ? Colors.green.withValues(alpha: 0.12)
+                  : isSelected ? Theme.of(context).colorScheme.errorContainer : null;
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 9),
+                child: Card(
+                  elevation: 0,
+                  color: color,
+                  child: ListTile(
+                    onTap: () => _selectAnswer(index),
+                    title: Text(_question.options[index]),
+                    trailing: !_answered ? const Icon(Icons.circle_outlined)
+                        : isCorrect ? const Icon(Icons.check_circle, color: Colors.green)
+                        : isSelected ? const Icon(Icons.cancel_outlined) : null,
+                  ),
                 ),
+              );
+            })
+          else
+            TextField(
+              controller: _answerController,
+              enabled: !_answered && !_isSaving,
+              textInputAction: TextInputAction.done,
+              onChanged: (value) => setState(() => _textAnswer = value),
+              decoration: InputDecoration(
+                labelText: switch (_question.type) {
+                  GrammarExerciseType.fillBlank => 'Boşluğu doldur',
+                  GrammarExerciseType.wordOrder => 'Doğru cümleyi yaz',
+                  GrammarExerciseType.sentenceCorrection => 'Düzeltilmiş cümle',
+                  GrammarExerciseType.multipleChoice => 'Cevabın',
+                },
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.edit_outlined),
               ),
-            );
-          }),
+            ),
           if (_answered) ...[
             const SizedBox(height: 8),
             Card(
@@ -298,7 +308,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  '${_selectedIndex == _question.correctIndex ? 'Doğru!' : 'Doğru cevap: ${_question.options[_question.correctIndex]}'}\n${_question.explanation}',
+                  '${_isCorrect ? 'Doğru!' : _question.type == GrammarExerciseType.multipleChoice ? 'Doğru cevap: ${_question.options[_question.correctIndex]}' : 'Beklenen cevap: ${_question.expectedAnswer}'}\\n${_question.explanation}',
                   style: const TextStyle(height: 1.4),
                 ),
               ),
