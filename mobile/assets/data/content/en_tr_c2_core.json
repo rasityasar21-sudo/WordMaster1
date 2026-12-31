@@ -837,6 +837,801 @@
         "sanguinely"
       ],
       "usageNote": "Formal adjective meaning optimistic, especially about an uncertain outcome; often used with about or over."
+    },
+    {
+      "id": "en-c2-abstruse",
+      "word": "abstruse",
+      "meaning": "anlaşılması güç; karmaşık",
+      "example": "The article contains an abstruse discussion of probability theory.",
+      "translation": "Makale olasılık teorisine dair anlaşılması güç bir tartışma içeriyor.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "əbˈstruːs",
+      "synonyms": [
+        "arcane",
+        "recondite"
+      ],
+      "antonyms": [
+        "clear",
+        "accessible"
+      ],
+      "collocations": [
+        "abstruse theory",
+        "abstruse argument"
+      ],
+      "wordFamily": [
+        "abstruseness"
+      ],
+      "usageNote": "Formal adjective for ideas that are difficult to understand, often because they are highly technical."
+    },
+    {
+      "id": "en-c2-assuage",
+      "word": "assuage",
+      "meaning": "hafifletmek; yatıştırmak",
+      "example": "The spokesperson tried to assuage public concerns with clear information.",
+      "translation": "Sözcü, açık bilgiler vererek kamuoyunun endişelerini yatıştırmaya çalıştı.",
+      "partOfSpeech": "verb",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "əˈsweɪdʒ",
+      "synonyms": [
+        "alleviate",
+        "soothe"
+      ],
+      "antonyms": [
+        "aggravate",
+        "intensify"
+      ],
+      "collocations": [
+        "assuage fears",
+        "assuage concerns"
+      ],
+      "wordFamily": [
+        "assuagement"
+      ],
+      "usageNote": "Often takes emotions or concerns as its object; formal and more literary than calm.",
+      "verbForms": {
+        "thirdPersonSingular": "assuages",
+        "pastSimple": "assuaged",
+        "pastParticiple": "assuaged"
+      }
+    },
+    {
+      "id": "en-c2-bellicose",
+      "word": "bellicose",
+      "meaning": "kavgacı; savaşçı tutumlu",
+      "example": "The leader's bellicose rhetoric alarmed neighbouring countries.",
+      "translation": "Liderin kavgacı söylemi komşu ülkeleri endişelendirdi.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ˈbelɪkəʊs",
+      "synonyms": [
+        "aggressive",
+        "combative"
+      ],
+      "antonyms": [
+        "peaceful",
+        "conciliatory"
+      ],
+      "collocations": [
+        "bellicose attitude",
+        "bellicose rhetoric"
+      ],
+      "wordFamily": [
+        "bellicosity"
+      ],
+      "usageNote": "Usually critical; commonly describes rhetoric, attitudes or political behaviour."
+    },
+    {
+      "id": "en-c2-benign",
+      "word": "benign",
+      "meaning": "zararsız; iyi huylu",
+      "example": "The scan revealed that the growth was benign.",
+      "translation": "Tarama, oluşumun iyi huylu olduğunu ortaya koydu.",
+      "partOfSpeech": "adjective",
+      "category": "body_health",
+      "cefrLevel": "C2",
+      "ipa": "bɪˈnaɪn",
+      "synonyms": [
+        "harmless",
+        "innocuous"
+      ],
+      "antonyms": [
+        "malignant",
+        "harmful"
+      ],
+      "collocations": [
+        "benign condition",
+        "benign influence"
+      ],
+      "wordFamily": [
+        "benignity"
+      ],
+      "usageNote": "In medicine, means non-cancerous; in general use, harmless or kindly."
+    },
+    {
+      "id": "en-c2-capricious",
+      "word": "capricious",
+      "meaning": "değişken; kararsız",
+      "example": "The region's capricious weather makes planning difficult.",
+      "translation": "Bölgenin değişken hava koşulları plan yapmayı zorlaştırıyor.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "kəˈprɪʃəs",
+      "synonyms": [
+        "fickle",
+        "unpredictable"
+      ],
+      "antonyms": [
+        "consistent",
+        "steady"
+      ],
+      "collocations": [
+        "capricious behaviour",
+        "capricious weather"
+      ],
+      "wordFamily": [
+        "capriciously"
+      ],
+      "usageNote": "Suggests sudden, unpredictable changes, often without a clear reason."
+    },
+    {
+      "id": "en-c2-circumspect",
+      "word": "circumspect",
+      "meaning": "ihtiyatlı; dikkatli",
+      "example": "Officials were circumspect in their comments while the inquiry continued.",
+      "translation": "Soruşturma sürerken yetkililer açıklamalarında ihtiyatlı davrandı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ˈsɜːkəmspekt",
+      "synonyms": [
+        "cautious",
+        "prudent"
+      ],
+      "antonyms": [
+        "rash",
+        "reckless"
+      ],
+      "collocations": [
+        "circumspect approach",
+        "remain circumspect"
+      ],
+      "wordFamily": [
+        "circumspection"
+      ],
+      "usageNote": "Formal word for careful judgement, especially where risks or consequences exist."
+    },
+    {
+      "id": "en-c2-clandestine",
+      "word": "clandestine",
+      "meaning": "gizli; gizlice yürütülen",
+      "example": "The investigation uncovered a clandestine network operating across borders.",
+      "translation": "Soruşturma sınır ötesinde faaliyet gösteren gizli bir ağı ortaya çıkardı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "klænˈdestɪn",
+      "synonyms": [
+        "covert",
+        "secret"
+      ],
+      "antonyms": [
+        "open",
+        "public"
+      ],
+      "collocations": [
+        "clandestine operation",
+        "clandestine meeting"
+      ],
+      "wordFamily": [
+        "clandestinely"
+      ],
+      "usageNote": "Often implies secrecy intended to avoid notice or official scrutiny."
+    },
+    {
+      "id": "en-c2-corroborate",
+      "word": "corroborate",
+      "meaning": "doğrulamak; destekleyici kanıt sunmak",
+      "example": "Independent records corroborated the witness's account.",
+      "translation": "Bağımsız kayıtlar tanığın anlatımını doğruladı.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "kəˈrɒbəreɪt",
+      "synonyms": [
+        "confirm",
+        "substantiate"
+      ],
+      "antonyms": [
+        "contradict",
+        "refute"
+      ],
+      "collocations": [
+        "corroborate evidence",
+        "corroborate a claim"
+      ],
+      "wordFamily": [
+        "corroboration"
+      ],
+      "usageNote": "Common in academic, legal and investigative contexts; evidence corroborates a claim.",
+      "verbForms": {
+        "thirdPersonSingular": "corroborates",
+        "pastSimple": "corroborated",
+        "pastParticiple": "corroborated"
+      }
+    },
+    {
+      "id": "en-c2-cursory",
+      "word": "cursory",
+      "meaning": "üstünkörü; yüzeysel",
+      "example": "A cursory inspection failed to identify the underlying problem.",
+      "translation": "Üstünkörü bir inceleme temel sorunu belirleyemedi.",
+      "partOfSpeech": "adjective",
+      "category": "work",
+      "cefrLevel": "C2",
+      "ipa": "ˈkɜːsəri",
+      "synonyms": [
+        "superficial",
+        "perfunctory"
+      ],
+      "antonyms": [
+        "thorough",
+        "detailed"
+      ],
+      "collocations": [
+        "cursory glance",
+        "cursory examination"
+      ],
+      "wordFamily": [
+        "cursorily"
+      ],
+      "usageNote": "Indicates that something was done quickly with insufficient attention."
+    },
+    {
+      "id": "en-c2-didactic",
+      "word": "didactic",
+      "meaning": "öğretici; ders verme amacı taşıyan",
+      "example": "The novel is entertaining without becoming overly didactic.",
+      "translation": "Roman aşırı derecede öğretici bir tona bürünmeden eğlenceli kalıyor.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "daɪˈdæktɪk",
+      "synonyms": [
+        "instructive",
+        "educational"
+      ],
+      "antonyms": [
+        "uninformative"
+      ],
+      "collocations": [
+        "didactic approach",
+        "didactic tone"
+      ],
+      "wordFamily": [
+        "didactically"
+      ],
+      "usageNote": "Can be neutral, but sometimes criticizes writing that is too eager to teach a lesson."
+    },
+    {
+      "id": "en-c2-diffident",
+      "word": "diffident",
+      "meaning": "çekingen; kendine güveni az",
+      "example": "Despite her expertise, she remained diffident during the discussion.",
+      "translation": "Uzmanlığına rağmen tartışma sırasında çekingen kaldı.",
+      "partOfSpeech": "adjective",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "ˈdɪfɪdənt",
+      "synonyms": [
+        "shy",
+        "hesitant"
+      ],
+      "antonyms": [
+        "confident",
+        "assertive"
+      ],
+      "collocations": [
+        "diffident manner",
+        "feel diffident"
+      ],
+      "wordFamily": [
+        "diffidence"
+      ],
+      "usageNote": "Describes lack of self-confidence, not necessarily lack of ability."
+    },
+    {
+      "id": "en-c2-disingenuous",
+      "word": "disingenuous",
+      "meaning": "samimiyetsiz; dürüst görünmeyen",
+      "example": "It would be disingenuous to claim that the decision had no drawbacks.",
+      "translation": "Kararın hiçbir dezavantajı olmadığını iddia etmek samimiyetsizlik olurdu.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ˌdɪsɪnˈdʒenjuəs",
+      "synonyms": [
+        "insincere",
+        "misleading"
+      ],
+      "antonyms": [
+        "candid",
+        "genuine"
+      ],
+      "collocations": [
+        "disingenuous remark",
+        "disingenuous claim"
+      ],
+      "wordFamily": [
+        "disingenuously"
+      ],
+      "usageNote": "Often describes a statement that appears innocent but conceals the speaker's real position."
+    },
+    {
+      "id": "en-c2-efficacious",
+      "word": "efficacious",
+      "meaning": "etkili; sonuç veren",
+      "example": "The trial assessed whether the treatment was efficacious over time.",
+      "translation": "Deneme, tedavinin zaman içinde etkili olup olmadığını değerlendirdi.",
+      "partOfSpeech": "adjective",
+      "category": "body_health",
+      "cefrLevel": "C2",
+      "ipa": "ˌefɪˈkeɪʃəs",
+      "synonyms": [
+        "effective",
+        "successful"
+      ],
+      "antonyms": [
+        "ineffective",
+        "futile"
+      ],
+      "collocations": [
+        "efficacious treatment",
+        "efficacious method"
+      ],
+      "wordFamily": [
+        "efficacy"
+      ],
+      "usageNote": "Formal, especially in medical or scientific writing; efficacy is the related noun."
+    },
+    {
+      "id": "en-c2-ephemeral",
+      "word": "ephemeral",
+      "meaning": "kısa ömürlü; geçici",
+      "example": "Online trends can be ephemeral, disappearing within days.",
+      "translation": "Çevrim içi trendler kısa ömürlü olabilir ve günler içinde kaybolabilir.",
+      "partOfSpeech": "adjective",
+      "category": "time",
+      "cefrLevel": "C2",
+      "ipa": "ɪˈfemərəl",
+      "synonyms": [
+        "transient",
+        "fleeting"
+      ],
+      "antonyms": [
+        "permanent",
+        "enduring"
+      ],
+      "collocations": [
+        "ephemeral nature",
+        "ephemeral trend"
+      ],
+      "wordFamily": [
+        "ephemerality"
+      ],
+      "usageNote": "Emphasizes that something lasts for a very short time."
+    },
+    {
+      "id": "en-c2-erudite",
+      "word": "erudite",
+      "meaning": "bilgili; kültürlü",
+      "example": "Her erudite lecture connected historical sources with modern scholarship.",
+      "translation": "Bilgili dersi tarihî kaynakları modern akademik çalışmalarla ilişkilendirdi.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "ˈerʊdaɪt",
+      "synonyms": [
+        "learned",
+        "scholarly"
+      ],
+      "antonyms": [
+        "ignorant",
+        "uneducated"
+      ],
+      "collocations": [
+        "erudite scholar",
+        "erudite discussion"
+      ],
+      "wordFamily": [
+        "erudition"
+      ],
+      "usageNote": "Formal praise for deep learning, especially in academic subjects."
+    },
+    {
+      "id": "en-c2-esoteric",
+      "word": "esoteric",
+      "meaning": "yalnızca uzmanların anlayabileceği; özel bilgi gerektiren",
+      "example": "The manual explains the esoteric terminology used by specialists.",
+      "translation": "Kılavuz uzmanların kullandığı özel terminolojiyi açıklıyor.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "ˌesəˈterɪk",
+      "synonyms": [
+        "specialized",
+        "arcane"
+      ],
+      "antonyms": [
+        "common",
+        "accessible"
+      ],
+      "collocations": [
+        "esoteric knowledge",
+        "esoteric terminology"
+      ],
+      "wordFamily": [
+        "esotericism"
+      ],
+      "usageNote": "Used for knowledge understood by a small group with specialized expertise."
+    },
+    {
+      "id": "en-c2-florid",
+      "word": "florid",
+      "meaning": "süslü; gösterişli",
+      "example": "The speech's florid language distracted from its central argument.",
+      "translation": "Konuşmanın süslü dili ana argümandan dikkati uzaklaştırdı.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ˈflɒrɪd",
+      "synonyms": [
+        "ornate",
+        "elaborate"
+      ],
+      "antonyms": [
+        "plain",
+        "simple"
+      ],
+      "collocations": [
+        "florid prose",
+        "florid description"
+      ],
+      "wordFamily": [
+        "floridity"
+      ],
+      "usageNote": "Often mildly critical when writing or speech is excessively decorated."
+    },
+    {
+      "id": "en-c2-fortuitous",
+      "word": "fortuitous",
+      "meaning": "tesadüfi; beklenmedik şekilde şanslı",
+      "example": "A fortuitous meeting led to a valuable research partnership.",
+      "translation": "Tesadüfi bir karşılaşma değerli bir araştırma ortaklığına yol açtı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "fɔːˈtjuːɪtəs",
+      "synonyms": [
+        "accidental",
+        "serendipitous"
+      ],
+      "antonyms": [
+        "deliberate",
+        "planned"
+      ],
+      "collocations": [
+        "fortuitous coincidence",
+        "fortuitous encounter"
+      ],
+      "wordFamily": [
+        "fortuitously"
+      ],
+      "usageNote": "Often implies a fortunate accident, though the core meaning is happening by chance."
+    },
+    {
+      "id": "en-c2-gratuitous",
+      "word": "gratuitous",
+      "meaning": "gereksiz; sebepsiz; karşılıksız",
+      "example": "The report included no gratuitous criticism of the previous team.",
+      "translation": "Rapor önceki ekibe yönelik gereksiz bir eleştiri içermiyordu.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ɡrəˈtjuːɪtəs",
+      "synonyms": [
+        "unwarranted",
+        "needless"
+      ],
+      "antonyms": [
+        "justified",
+        "necessary"
+      ],
+      "collocations": [
+        "gratuitous insult",
+        "gratuitous violence"
+      ],
+      "wordFamily": [
+        "gratuitously"
+      ],
+      "usageNote": "Can mean unnecessary or unjustified; in other contexts it can mean provided free of charge."
+    },
+    {
+      "id": "en-c2-harangue",
+      "word": "harangue",
+      "meaning": "uzun ve sert konuşmayla eleştirmek; nutuk çekmek",
+      "example": "The coach harangued the team for ignoring the agreed strategy.",
+      "translation": "Antrenör, üzerinde anlaşılan stratejiyi görmezden geldikleri için takıma uzun ve sert bir konuşma yaptı.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "həˈræŋ",
+      "synonyms": [
+        "berate",
+        "lecture"
+      ],
+      "antonyms": [
+        "praise",
+        "commend"
+      ],
+      "collocations": [
+        "harangue someone about something"
+      ],
+      "wordFamily": [
+        "harangue"
+      ],
+      "usageNote": "A strongly critical verb, usually involving a lengthy and forceful speech.",
+      "verbForms": {
+        "thirdPersonSingular": "harangues",
+        "pastSimple": "harangued",
+        "pastParticiple": "harangued"
+      }
+    },
+    {
+      "id": "en-c2-immutable",
+      "word": "immutable",
+      "meaning": "değiştirilemez; sabit",
+      "example": "The principles are not immutable and may evolve with new evidence.",
+      "translation": "İlkeler değiştirilemez değildir ve yeni kanıtlarla gelişebilir.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ɪˈmjuːtəbəl",
+      "synonyms": [
+        "unchangeable",
+        "fixed"
+      ],
+      "antonyms": [
+        "changeable",
+        "flexible"
+      ],
+      "collocations": [
+        "immutable law",
+        "immutable principle"
+      ],
+      "wordFamily": [
+        "immutability"
+      ],
+      "usageNote": "Formal word for something that cannot be changed."
+    },
+    {
+      "id": "en-c2-impetuous",
+      "word": "impetuous",
+      "meaning": "aceleci; düşünmeden hareket eden",
+      "example": "An impetuous decision can create problems that are difficult to reverse.",
+      "translation": "Düşünmeden alınan aceleci bir karar geri çevrilmesi zor sorunlar yaratabilir.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ɪmˈpetʃuəs",
+      "synonyms": [
+        "rash",
+        "impulsive"
+      ],
+      "antonyms": [
+        "cautious",
+        "deliberate"
+      ],
+      "collocations": [
+        "impetuous decision",
+        "impetuous behaviour"
+      ],
+      "wordFamily": [
+        "impetuously"
+      ],
+      "usageNote": "Usually critical; emphasizes acting suddenly without considering consequences."
+    },
+    {
+      "id": "en-c2-magnanimous",
+      "word": "magnanimous",
+      "meaning": "yüce gönüllü; bağışlayıcı",
+      "example": "The champion was magnanimous in victory and praised the runner-up.",
+      "translation": "Şampiyon zaferinde yüce gönüllü davrandı ve ikinci olan yarışmacıyı övdü.",
+      "partOfSpeech": "adjective",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "mæɡˈnænɪməs",
+      "synonyms": [
+        "generous",
+        "gracious"
+      ],
+      "antonyms": [
+        "petty",
+        "vindictive"
+      ],
+      "collocations": [
+        "magnanimous gesture",
+        "magnanimous in victory"
+      ],
+      "wordFamily": [
+        "magnanimity"
+      ],
+      "usageNote": "Formal praise for generosity toward a rival or someone one could criticize."
+    },
+    {
+      "id": "en-c2-mendacious",
+      "word": "mendacious",
+      "meaning": "yalancı; gerçeğe aykırı",
+      "example": "The journalist challenged the mendacious claims in the public statement.",
+      "translation": "Gazeteci kamu açıklamasındaki yalan iddialara karşı çıktı.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "menˈdeɪʃəs",
+      "synonyms": [
+        "dishonest",
+        "untruthful"
+      ],
+      "antonyms": [
+        "truthful",
+        "honest"
+      ],
+      "collocations": [
+        "mendacious statement",
+        "mendacious claim"
+      ],
+      "wordFamily": [
+        "mendacity"
+      ],
+      "usageNote": "Strongly negative and formal; describes deliberate untruthfulness."
+    },
+    {
+      "id": "en-c2-nefarious",
+      "word": "nefarious",
+      "meaning": "kötü niyetli; son derece kötü",
+      "example": "The novel follows investigators attempting to expose a nefarious scheme.",
+      "translation": "Roman, kötü niyetli bir planı ortaya çıkarmaya çalışan araştırmacıları konu alıyor.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "nɪˈfeəriəs",
+      "synonyms": [
+        "wicked",
+        "sinister"
+      ],
+      "antonyms": [
+        "virtuous",
+        "honourable"
+      ],
+      "collocations": [
+        "nefarious plot",
+        "nefarious activity"
+      ],
+      "wordFamily": [
+        "nefariously"
+      ],
+      "usageNote": "Dramatic, strongly negative adjective, often used for schemes or activities."
+    },
+    {
+      "id": "en-c2-ostensible",
+      "word": "ostensible",
+      "meaning": "görünürdeki; sözde",
+      "example": "The ostensible reason for the visit was to discuss the contract.",
+      "translation": "Ziyaretin görünürdeki nedeni sözleşmeyi görüşmekti.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ɒˈstensəbəl",
+      "synonyms": [
+        "apparent",
+        "purported"
+      ],
+      "antonyms": [
+        "actual",
+        "genuine"
+      ],
+      "collocations": [
+        "ostensible purpose",
+        "ostensible reason"
+      ],
+      "wordFamily": [
+        "ostensibly"
+      ],
+      "usageNote": "Signals that the stated reason may differ from the real one."
+    },
+    {
+      "id": "en-c2-pragmatic",
+      "word": "pragmatic",
+      "meaning": "pragmatik; uygulamaya dönük",
+      "example": "They adopted a pragmatic solution that could be implemented immediately.",
+      "translation": "Hemen uygulanabilecek pragmatik bir çözüm benimsediler.",
+      "partOfSpeech": "adjective",
+      "category": "work",
+      "cefrLevel": "C2",
+      "ipa": "præɡˈmætɪk",
+      "synonyms": [
+        "practical",
+        "realistic"
+      ],
+      "antonyms": [
+        "idealistic",
+        "impractical"
+      ],
+      "collocations": [
+        "pragmatic approach",
+        "pragmatic decision"
+      ],
+      "wordFamily": [
+        "pragmatism"
+      ],
+      "usageNote": "Focuses on practical results rather than abstract principles."
+    },
+    {
+      "id": "en-c2-prosaic",
+      "word": "prosaic",
+      "meaning": "sıradan; hayal gücünden yoksun",
+      "example": "The explanation was accurate but rather prosaic.",
+      "translation": "Açıklama doğruydu ancak oldukça sıradandı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "prəˈzeɪɪk",
+      "synonyms": [
+        "ordinary",
+        "mundane"
+      ],
+      "antonyms": [
+        "imaginative",
+        "poetic"
+      ],
+      "collocations": [
+        "prosaic detail",
+        "prosaic explanation"
+      ],
+      "wordFamily": [
+        "prosaically"
+      ],
+      "usageNote": "Can mean ordinary and unremarkable, or plain in style."
+    },
+    {
+      "id": "en-c2-ubiquitous",
+      "word": "ubiquitous",
+      "meaning": "her yerde bulunan; çok yaygın",
+      "example": "Smartphones have become ubiquitous in many parts of the world.",
+      "translation": "Akıllı telefonlar dünyanın birçok yerinde her yerde bulunur hâle geldi.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "juːˈbɪkwɪtəs",
+      "synonyms": [
+        "omnipresent",
+        "pervasive"
+      ],
+      "antonyms": [
+        "rare",
+        "scarce"
+      ],
+      "collocations": [
+        "ubiquitous presence",
+        "become ubiquitous"
+      ],
+      "wordFamily": [
+        "ubiquity"
+      ]
     }
   ]
 }
