@@ -109,12 +109,18 @@ class GrammarQuestion {
     final correctIndex = json['correctIndex'] as int? ?? -1;
     final expectedAnswer =
         (json['expectedAnswer'] as String? ?? json['answer'] as String? ?? '').trim();
+    final acceptedAnswers = (json['acceptedAnswers'] as List<dynamic>? ?? const [])
+        .map((item) => (item as String).trim())
+        .where((item) => item.isNotEmpty).toList(growable: false);
+    final wordTokens = (json['wordTokens'] as List<dynamic>? ?? const [])
+        .map((item) => (item as String).trim()).toList(growable: false);
     final isMcq = type == GrammarExerciseType.multipleChoice;
     final normalizedOptions = options.map((item) => item.toLowerCase()).toSet();
     if (prompt.isEmpty || explanation.isEmpty ||
         (isMcq && (options.length < 2 || options.any((item) => item.isEmpty) ||
           normalizedOptions.length != options.length || correctIndex < 0 || correctIndex >= options.length)) ||
-        (!isMcq && expectedAnswer.isEmpty) ||\n        acceptedAnswers.any((item) => item.isEmpty) ||\n        (type == GrammarExerciseType.wordOrder && wordTokens.isNotEmpty &&\n          wordTokens.any((item) => item.isEmpty))) {
+        (!isMcq && expectedAnswer.isEmpty) ||
+        (type == GrammarExerciseType.wordOrder && wordTokens.any((item) => item.isEmpty))) {
       throw FormatException('Invalid grammar question: $prompt');
     }
     return GrammarQuestion(
@@ -123,15 +129,20 @@ class GrammarQuestion {
       correctIndex: correctIndex,
       explanation: explanation,
       type: type,
-      expectedAnswer: isMcq ? null : expectedAnswer,\n      acceptedAnswers: List.unmodifiable(acceptedAnswers),\n      wordTokens: List.unmodifiable(wordTokens),
+      expectedAnswer: isMcq ? null : expectedAnswer,
+      acceptedAnswers: List.unmodifiable(acceptedAnswers),
+      wordTokens: List.unmodifiable(wordTokens),
     );
   }
 
-  bool isCorrectTextAnswer(String value) =>\n      {_normalise(expectedAnswer ?? ''), ...acceptedAnswers.map(_normalise)}\n          .contains(_normalise(value));
+  bool isCorrectTextAnswer(String value) =>
+      {_normalise(expectedAnswer ?? ''), ...acceptedAnswers.map(_normalise)}
+          .contains(_normalise(value));
 
   static String _normalise(String value) => value.trim()
-      .replaceAll(RegExp(r'\s+'), ' ')
+      .replaceAll(RegExp(r'\\s+'), ' ')
       .replaceAll(RegExp(r'[.!?]+$'), '').toLowerCase();
+
 }
 
 /// Determines which curated grammar lessons are available from completed work.
