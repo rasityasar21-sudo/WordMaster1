@@ -195,6 +195,18 @@ void main() {
     expect(available, isEmpty);
   });
 
+  test('A2 quantifiers lesson covers countable and uncountable usage', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
+    final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-quantifiers');
+
+    expect(lesson.questions, hasLength(8));
+    expect(lesson.examples.length, greaterThanOrEqualTo(6));
+    expect(lesson.explanation, contains('How many'));
+    expect(lesson.explanation, contains('How much'));
+    expect(lesson.prerequisiteIds, contains('en-tr-a1-present-simple-v1'));
+    expect(lesson.reviewRequiredBeforePublication, isTrue);
+  });
+
   test('grammar catalogue can be filtered to the learner level', () async {
     final a1 = await const GrammarContentRepository().loadLessons(level: 'A1');
     final b2 = await const GrammarContentRepository().loadLessons(level: 'B2');

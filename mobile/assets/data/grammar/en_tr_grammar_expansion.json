@@ -514,5 +514,116 @@
     "prerequisiteIds": [
       "en-tr-a1-pronouns"
     ]
+  },
+  {
+    "id": "en-tr-a2-quantifiers",
+    "title": "Countable & Uncountable Nouns: Quantifiers",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "İngilizcede countable nouns (sayılabilen isimler) tekil ve çoğul olabilir: an apple, two apples. Uncountable nouns (sayılamayan isimler) normalde çoğul -s almaz ve doğrudan a/an ile kullanılmaz: water, information, advice, furniture. Many ve a few sayılabilen çoğul isimlerle; much ve a little sayılamayan isimlerle kullanılır. A lot of hem sayılabilen çoğul hem de sayılamayan isimlerle kullanılabilir. Few/little miktarın az ve yetersiz olduğunu, a few/a little ise az da olsa yeterli bir miktar bulunduğunu vurgular. How many + çoğul sayılabilen isim; how much + sayılamayan isim sorulur. Some genellikle olumlu cümlelerde, any ise soru ve olumsuz cümlelerde kullanılır; ancak teklif ve rica sorularında some da kullanılabilir. Sayılamayan isimleri ölçmek için a piece of advice, a glass of water, two pieces of information gibi ölçü ifadeleri kullanılır.",
+    "examples": [
+      "There are many books on the shelf. — Rafta çok kitap var. (many + çoğul sayılabilen isim)",
+      "We don't have much time. — Çok zamanımız yok. (much + sayılamayan isim)",
+      "I have a few questions. — Birkaç sorum var. (az ama yeterli sayıda)",
+      "There is little milk left. — Çok az süt kaldı. (yetersiz miktar)",
+      "Could you give me some advice? — Bana biraz tavsiye verebilir misin? (advice sayılamaz)",
+      "How many students are in the class? — Sınıfta kaç öğrenci var?",
+      "How much information do we need? — Ne kadar bilgiye ihtiyacımız var?"
+    ],
+    "questions": [
+      {
+        "prompt": "There aren't ___ chairs in the room.",
+        "options": [
+          "much",
+          "many",
+          "little",
+          "a little"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chairs çoğul ve sayılabilen bir isimdir. Olumsuz cümlede many kullanılır."
+      },
+      {
+        "prompt": "We have ___ time, so let's hurry.",
+        "options": [
+          "few",
+          "many",
+          "little",
+          "a few"
+        ],
+        "correctIndex": 2,
+        "explanation": "Time sayılamaz. Little, az ve yetersiz miktarı vurgular."
+      },
+      {
+        "prompt": "I bought ___ apples for the picnic.",
+        "options": [
+          "a little",
+          "much",
+          "a few",
+          "little"
+        ],
+        "correctIndex": 2,
+        "explanation": "Apples çoğul ve sayılabilirdir. A few, birkaç tane anlamına gelir."
+      },
+      {
+        "prompt": "How ___ water is in the bottle?",
+        "options": [
+          "many",
+          "much",
+          "few",
+          "several"
+        ],
+        "correctIndex": 1,
+        "explanation": "Water sayılamayan isimdir; miktar sorarken how much kullanılır."
+      },
+      {
+        "prompt": "She gave me two pieces of ___.",
+        "options": [
+          "advices",
+          "an advice",
+          "advice",
+          "the advices"
+        ],
+        "correctIndex": 2,
+        "explanation": "Advice sayılamayan isimdir; çoğul -s almaz ve a/an ile kullanılmaz. Ölçü ifadesi two pieces of doğrudur."
+      },
+      {
+        "prompt": "There is ___ sugar in the jar, enough for one cup of tea.",
+        "options": [
+          "a few",
+          "many",
+          "a little",
+          "few"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sugar sayılamaz. A little, az ama yeterli miktarı anlatır."
+      },
+      {
+        "prompt": "We need ___ eggs. There are none in the fridge.",
+        "options": [
+          "some",
+          "any",
+          "much",
+          "a little"
+        ],
+        "correctIndex": 0,
+        "explanation": "Olumlu cümlede çoğul sayılabilen eggs ile some kullanılır."
+      },
+      {
+        "prompt": "Choose the grammatically correct sentence.",
+        "options": [
+          "How many money do you need?",
+          "I have much friends.",
+          "There is a lot of furniture here.",
+          "She gave me an advice."
+        ],
+        "correctIndex": 2,
+        "explanation": "Furniture sayılamayan isimdir ve a lot of ile kullanılabilir. Money ve advice da sayılamaz; friends ise çoğul sayılabilendir."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1",
+      "en-tr-a1-pronouns"
+    ]
   }
 ]
