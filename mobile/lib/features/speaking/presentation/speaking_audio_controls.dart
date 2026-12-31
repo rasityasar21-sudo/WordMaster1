@@ -26,6 +26,7 @@ class _SpeakingAudioControlsState extends State<SpeakingAudioControls>
   bool _recording = false;
   bool _hasRecording = false;
   bool _playing = false;
+  bool _appIsResumed = true;
 
   @override
   void initState() {
@@ -35,7 +36,8 @@ class _SpeakingAudioControlsState extends State<SpeakingAudioControls>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) {
+    _appIsResumed = state == AppLifecycleState.resumed;
+    if (!_appIsResumed) {
       unawaited(_stopForInterruption());
     }
   }
@@ -58,7 +60,7 @@ class _SpeakingAudioControlsState extends State<SpeakingAudioControls>
         content: const Text(
           'Mikrofon yalnızca kayıt başlattığında kullanılır. Ses kaydı '
           'bu cihazda, uygulamanın özel alanında tutulur ve sunucuya '
-          'gönderilmez. Bu ilk sürümde kayıt, bu konuşma ekranından '
+          'gönderilmez. Bu ilk sürümde kayıt, bu konu ekranından '
           'çıktığında otomatik silinir. İstediğin zaman kendin de silebilirsin.',
         ),
         actions: [
@@ -77,10 +79,15 @@ class _SpeakingAudioControlsState extends State<SpeakingAudioControls>
 
     setState(() => _busy = true);
     try {
-      final started = await _audio.start(widget.promptId);
+      var started = await _audio.start(widget.promptId);
+      if (started && !_appIsResumed) {
+        await _audio.stop();
+        started = false;
+      }
       if (!mounted) return;
       setState(() {
         _recording = started;
+        _hasRecording = _audio.hasRecording;
         _busy = false;
       });
       if (!started) {
@@ -191,7 +198,7 @@ class _SpeakingAudioControlsState extends State<SpeakingAudioControls>
             const SizedBox(height: 6),
             const Text(
               'Kendini dinleyerek konuşma akışını kontrol edebilirsin. '
-              'Kayıt zorunlu değildir; bu ekrandan çıkınca otomatik silinir.',
+              'Kayıt zorunlu değildir; bu konu ekranından çıkınca otomatik silinir.',
             ),
             const SizedBox(height: 12),
             if (_recording)

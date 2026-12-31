@@ -238,7 +238,10 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
             ),
           ],
           const SizedBox(height: 14),
-          SpeakingAudioControls(promptId: _prompt.id),
+          SpeakingAudioControls(
+            key: ValueKey(_prompt.id),
+            promptId: _prompt.id,
+          ),
           const SizedBox(height: 14),
           Card(
             elevation: 0,

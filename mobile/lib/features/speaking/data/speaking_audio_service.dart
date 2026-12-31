@@ -47,6 +47,9 @@ class LocalSpeakingAudioService implements SpeakingAudioService {
 
   @override
   Future<bool> start(String promptId) async {
+    if (promptId.trim().isEmpty) {
+      throw ArgumentError.value(promptId, 'promptId', 'Must not be blank.');
+    }
     if (isRecording) return false;
 
     // Permission is requested only from the explicit Record button flow.
@@ -133,20 +136,24 @@ class LocalSpeakingAudioService implements SpeakingAudioService {
     if (active != null) {
       try {
         await _recorder.cancel();
-      } finally {
-        _activePath = null;
-        final file = File(active);
+      } catch (_) {
+        // Continue cleanup even if the platform recorder has already stopped.
+      }
+      _activePath = null;
+      final file = File(active);
+      if (await file.exists()) await file.delete();
+    }
+    try {
+      await _player.dispose();
+    } finally {
+      await _recorder.dispose();
+      // A take is session-only in this first release; never leave an orphan file.
+      final saved = _savedPath;
+      _savedPath = null;
+      if (saved != null) {
+        final file = File(saved);
         if (await file.exists()) await file.delete();
       }
-    }
-    await _player.dispose();
-    await _recorder.dispose();
-    // A take is session-only in this first release; never leave an orphan file.
-    final saved = _savedPath;
-    _savedPath = null;
-    if (saved != null) {
-      final file = File(saved);
-      if (await file.exists()) await file.delete();
     }
   }
 }
