@@ -54,4 +54,25 @@ void main() {
     ];
     expect(VocabularyMatchingPlanner.build(duplicate), hasLength(1));
   });
+  testWidgets('learner can complete a full matching round', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: VocabularyMatchingPracticeScreen(words: words),
+    ));
+
+    await tester.tap(find.text('apple'));
+    await tester.tap(find.text('elma'));
+    await tester.tap(find.text('book'));
+    await tester.tap(find.text('kitap'));
+    await tester.tap(find.text('run'));
+    await tester.tap(find.text('koşmak'));
+    await tester.pumpAndSettle();
+
+    final check = find.text('Eşleştirmeleri kontrol et');
+    expect(check, findsOneWidget);
+    await tester.tap(check);
+    await tester.pumpAndSettle();
+    expect(find.text('Tüm eşleştirmeler doğru!'), findsOneWidget);
+    expect(find.text('Çalışma tamamlandı'), findsOneWidget);
+  });
+
 }
