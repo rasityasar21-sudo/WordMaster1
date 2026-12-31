@@ -11,6 +11,7 @@ class GrammarCurriculumScreen extends StatefulWidget {
     required this.allLessons,
     required this.completedLessonIds,
     required this.onOpenLesson,
+    required this.onStartMixedPractice,
   });
 
   final String level;
@@ -18,6 +19,7 @@ class GrammarCurriculumScreen extends StatefulWidget {
   final List<GrammarLesson> allLessons;
   final Set<String> completedLessonIds;
   final Future<Set<String>> Function(GrammarLesson lesson) onOpenLesson;
+  final VoidCallback onStartMixedPractice;
 
   @override
   State<GrammarCurriculumScreen> createState() => _GrammarCurriculumScreenState();
@@ -132,6 +134,17 @@ class _GrammarCurriculumScreenState extends State<GrammarCurriculumScreen> {
                 subtitle: Text('Bir sonraki seviyeye geçmeye hazırsın.'),
               ),
             ),
+          if (lessons.any((lesson) => GrammarCurriculumPlanner.isUnlocked(
+                lesson: lesson,
+                completedLessonIds: completedLessonIds,
+              ))) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: widget.onStartMixedPractice,
+              icon: const Icon(Icons.quiz_outlined),
+              label: const Text('Karma gramer sınavı'),
+            ),
+          ],
           const SizedBox(height: 8),
           Text('Ders sırası',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(

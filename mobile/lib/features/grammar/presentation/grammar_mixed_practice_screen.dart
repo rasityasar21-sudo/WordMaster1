@@ -1,0 +1,156 @@
+import 'package:flutter/material.dart';
+
+import '../../../models/grammar_lesson.dart';
+
+/// A non-scored mixed practice session. It does not alter lesson completion or XP.
+class GrammarMixedPracticeScreen extends StatefulWidget {
+  const GrammarMixedPracticeScreen({
+    super.key,
+    required this.level,
+    required this.items,
+  });
+
+  final String level;
+  final List<GrammarPracticeItem> items;
+
+  @override
+  State<GrammarMixedPracticeScreen> createState() =>
+      _GrammarMixedPracticeScreenState();
+}
+
+class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen> {
+  int _index = 0;
+  int _correct = 0;
+  int? _selected;
+  bool _finished = false;
+
+  GrammarPracticeItem get _item => widget.items[_index];
+  bool get _answered => _selected != null;
+
+  void _answer(int index) {
+    if (_answered) return;
+    setState(() {
+      _selected = index;
+      if (index == _item.question.correctIndex) _correct++;
+    });
+  }
+
+  void _next() {
+    if (!_answered) return;
+    if (_index + 1 == widget.items.length) {
+      setState(() => _finished = true);
+    } else {
+      setState(() {
+        _index++;
+        _selected = null;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.items.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Karma gramer sınavı')),
+        body: const Center(child: Text('Bu seviyede açık soru bulunmuyor.')),
+      );
+    }
+    if (_finished) {
+      final percent = (_correct * 100 / widget.items.length).round();
+      return Scaffold(
+        appBar: AppBar(title: const Text('Sınav sonucu')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.assessment_outlined, size: 58),
+                const SizedBox(height: 16),
+                Text('$percent%', style: Theme.of(context).textTheme.displaySmall),
+                Text(' $_correct / ${widget.items.length} doğru cevap'),
+                const SizedBox(height: 8),
+                const Text('Bu çalışma XP veya ders tamamlama kaydı oluşturmaz.'),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Müfredata dön'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final question = _item.question;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Karma gramer sınavı')),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text('${widget.level} • ${_item.lessonTitle}',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              )),
+          const SizedBox(height: 12),
+          Text('Soru ${_index + 1} / ${widget.items.length}',
+              style: const TextStyle(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value: (_index + (_answered ? 1 : 0)) / widget.items.length,
+          ),
+          const SizedBox(height: 22),
+          Text(question.prompt,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  )),
+          const SizedBox(height: 14),
+          ...List.generate(question.options.length, (index) {
+            final correct = index == question.correctIndex;
+            final selected = index == _selected;
+            return Card(
+              color: !_answered
+                  ? null
+                  : correct
+                      ? Theme.of(context).colorScheme.tertiaryContainer
+                      : selected
+                          ? Theme.of(context).colorScheme.errorContainer
+                          : null,
+              child: ListTile(
+                title: Text(question.options[index]),
+                trailing: !_answered
+                    ? null
+                    : correct
+                        ? const Icon(Icons.check_circle_outline)
+                        : selected
+                            ? const Icon(Icons.close)
+                            : null,
+                onTap: () => _answer(index),
+              ),
+            );
+          }),
+          if (_answered) ...[
+            const SizedBox(height: 8),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Text(
+                  '${_selected == question.correctIndex ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}\n${question.explanation}',
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          FilledButton(
+            onPressed: _answered ? _next : null,
+            child: Text(_index + 1 == widget.items.length
+                ? 'Sonucu gör'
+                : 'Sonraki soru'),
+          ),
+        ],
+      ),
+    );
+  }
+}

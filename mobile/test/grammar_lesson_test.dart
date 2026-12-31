@@ -321,8 +321,6 @@ void main() {
     expect(progress.statsFor(DateTime.now()).grammarQuestionsAnswered, 4);
   });
 
-}
-
 
   test('mixed grammar practice balances topics and respects level and unlocks', () {
     const q1 = GrammarQuestion(
@@ -400,3 +398,4 @@ void main() {
       limit: 0,
     ), isEmpty);
   });
+}

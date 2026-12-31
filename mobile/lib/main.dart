@@ -29,6 +29,7 @@ import 'data/user_settings_repository.dart';
 import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
 import 'features/grammar/presentation/grammar_curriculum_screen.dart';
+import 'features/grammar/presentation/grammar_mixed_practice_screen.dart';
 import 'models/reading_content.dart';
 import 'features/reading/presentation/reading_lesson_screen.dart';
 import 'models/speaking_content.dart';
@@ -918,6 +919,20 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
             lessons: lessons,
             allLessons: allLessons,
             completedLessonIds: completedLessonIds,
+            onStartMixedPractice: () {
+              final items = GrammarMixedPracticePlanner.build(
+                lessons: allLessons,
+                completedLessonIds: completedLessonIds,
+                level: widget.level,
+                limit: 20,
+              );
+              Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => GrammarMixedPracticeScreen(
+                  level: widget.level,
+                  items: items,
+                ),
+              ));
+            },
             onOpenLesson: (lesson) async {
               await Navigator.of(context).push(
                 MaterialPageRoute<void>(
