@@ -66,7 +66,8 @@ enum GrammarExerciseType {
   multipleChoice,
   fillBlank,
   wordOrder,
-  sentenceCorrection;
+  sentenceCorrection,
+  matching;
 
   static GrammarExerciseType parse(Object? value) {
     switch ((value as String? ?? 'multipleChoice').trim()) {
@@ -78,8 +79,25 @@ enum GrammarExerciseType {
       case 'word_order': return GrammarExerciseType.wordOrder;
       case 'sentenceCorrection':
       case 'sentence_correction': return GrammarExerciseType.sentenceCorrection;
+      case 'matching': return GrammarExerciseType.matching;
       default: throw FormatException('Unsupported grammar exercise type: $value');
     }
+  }
+}
+
+class GrammarMatchPair {
+  const GrammarMatchPair({required this.left, required this.right});
+
+  final String left;
+  final String right;
+
+  factory GrammarMatchPair.fromJson(Map<String, dynamic> json) {
+    final left = (json['left'] as String? ?? '').trim();
+    final right = (json['right'] as String? ?? '').trim();
+    if (left.isEmpty || right.isEmpty) {
+      throw const FormatException('Matching pairs require left and right values.');
+    }
+    return GrammarMatchPair(left: left, right: right);
   }
 }
 
@@ -93,6 +111,7 @@ class GrammarQuestion {
     this.expectedAnswer,
     this.acceptedAnswers = const [],
     this.wordTokens = const [],
+    this.matchingPairs = const [],
   });
 
   final String prompt;
@@ -103,6 +122,7 @@ class GrammarQuestion {
   final String? expectedAnswer;
   final List<String> acceptedAnswers;
   final List<String> wordTokens;
+  final List<GrammarMatchPair> matchingPairs;
 
   factory GrammarQuestion.fromJson(Map<String, dynamic> json) {
     final prompt = (json['prompt'] as String? ?? '').trim();
@@ -118,6 +138,9 @@ class GrammarQuestion {
         .where((item) => item.isNotEmpty).toList(growable: false);
     final wordTokens = (json['wordTokens'] as List<dynamic>? ?? const [])
         .map((item) => (item as String).trim()).toList(growable: false);
+    final matchingPairs = (json['matchingPairs'] as List<dynamic>? ?? const [])
+        .map((item) => GrammarMatchPair.fromJson(item as Map<String, dynamic>))
+        .toList(growable: false);
     final isMcq = type == GrammarExerciseType.multipleChoice;
     final normalizedOptions = options.map((item) => item.toLowerCase()).toSet();
 
@@ -125,7 +148,10 @@ class GrammarQuestion {
         (isMcq && (options.length < 2 || options.any((item) => item.isEmpty) ||
           normalizedOptions.length != options.length ||
           correctIndex < 0 || correctIndex >= options.length)) ||
-        (!isMcq && expectedAnswer.isEmpty) ||
+        (!isMcq && type != GrammarExerciseType.matching && expectedAnswer.isEmpty) ||
+        (type == GrammarExerciseType.matching && (matchingPairs.length < 2 ||
+          matchingPairs.map((pair) => pair.left.toLowerCase()).toSet().length != matchingPairs.length ||
+          matchingPairs.map((pair) => pair.right.toLowerCase()).toSet().length != matchingPairs.length)) ||
         wordTokens.any((item) => item.isEmpty)) {
       throw FormatException('Invalid grammar question: $prompt');
     }
@@ -139,6 +165,7 @@ class GrammarQuestion {
       expectedAnswer: isMcq ? null : expectedAnswer,
       acceptedAnswers: List.unmodifiable(acceptedAnswers),
       wordTokens: List.unmodifiable(wordTokens),
+      matchingPairs: List.unmodifiable(matchingPairs),
     );
   }
 
