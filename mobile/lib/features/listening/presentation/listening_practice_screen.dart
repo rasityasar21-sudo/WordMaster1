@@ -156,6 +156,37 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
               letterSpacing: 1,
             ),
           ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              Chip(
+                avatar: const Icon(Icons.record_voice_over, size: 17),
+                label: Text(switch (widget.exercise.accent) {
+                  'en-GB' => 'British English',
+                  'en-INTL' => 'International English',
+                  _ => 'American English',
+                }),
+                visualDensity: VisualDensity.compact,
+              ),
+              Chip(
+                avatar: const Icon(Icons.speed, size: 17),
+                label: Text(switch (widget.exercise.speechRate) {
+                  'slow' => 'Yavaş konuşma',
+                  'fast' => 'Hızlı konuşma',
+                  _ => 'Normal hız',
+                }),
+                visualDensity: VisualDensity.compact,
+              ),
+              if (widget.exercise.speakers.isNotEmpty)
+                Chip(
+                  avatar: const Icon(Icons.people_alt_outlined, size: 17),
+                  label: Text('${widget.exercise.speakers.length} konuşmacı'),
+                  visualDensity: VisualDensity.compact,
+                ),
+            ],
+          ),
           const SizedBox(height: 12),
           widget.audioControlsBuilder?.call(widget.exercise) ??
               ListeningAudioControls(exercise: widget.exercise),
