@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/features/vocabulary/presentation/vocabulary_matching_practice_screen.dart';
 import 'package:wordmaster/models/study_content.dart';
+import 'package:wordmaster/progress_repository.dart';
 
 void main() {
   const words = [
@@ -56,7 +57,11 @@ void main() {
   });
   testWidgets('learner can complete a full matching round', (tester) async {
     await tester.pumpWidget(const MaterialApp(
-      home: VocabularyMatchingPracticeScreen(words: words),
+      home: VocabularyMatchingPracticeScreen(
+        words: words,
+        repository: InMemoryProgressRepository(),
+        activityId: 'matching-widget-test',
+      ),
     ));
 
     await tester.tap(find.text('apple'));
@@ -77,8 +82,12 @@ void main() {
     expect(check, findsOneWidget);
     await tester.tap(check);
     await tester.pumpAndSettle();
+    expect(find.text('Tüm eşleştirmeler doğru!'), findsOneWidget);
+    await tester.tap(find.text('Çalışmayı bitir'));
+    await tester.pumpAndSettle();
     expect(find.text('Çalışma tamamlandı'), findsOneWidget);
     expect(find.text('Tam doğru turlar: 1 / 1'), findsOneWidget);
+    expect(find.textContaining('Kazanılan XP: 10'), findsOneWidget);
   });
 
 }
