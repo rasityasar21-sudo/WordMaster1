@@ -24,6 +24,7 @@ import 'models/study_content.dart';
 import 'models/grammar_lesson.dart';
 import 'data/study_content_repository.dart';
 import 'data/grammar_content_repository.dart';
+import 'data/learning_content_catalog_repository.dart';
 import 'data/user_settings_repository.dart';
 import 'models/user_learning_settings.dart';
 import 'features/grammar/presentation/grammar_lesson_screen.dart';
@@ -606,6 +607,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   late Future<List<StudyWord>> _wordsFuture;
   late Future<LearnerProgress> _progressFuture;
+  late Future<LearningContentCatalog> _catalogFuture;
+  Set<String> _availableModuleIds = const {};
 
   Future<List<StudyWord>> _loadSelectedVocabularyPack() async {
     final contentRepository = const StudyContentRepository();
@@ -627,6 +630,20 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     _activeRepository = widget.profileSession?.progressRepository ?? widget.repository;
     _wordsFuture = _loadSelectedVocabularyPack();
     _progressFuture = _activeRepository.load();
+    _catalogFuture = const LearningContentCatalogRepository()
+        .load(
+          learningLanguage: widget.language.code,
+          explanationLanguage: widget.explanationLanguageCode,
+          level: widget.level,
+        )
+        .then((catalog) {
+          if (mounted) {
+            setState(() {
+              _availableModuleIds = catalog.availableModuleIds;
+            });
+          }
+          return catalog;
+        });
 
     final auth = widget.authRepository;
     if (auth != null) {
@@ -2045,7 +2062,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 ),
               ),
               const SizedBox(height: 12),
-              Card(
+              if (_availableModuleIds.contains('grammar')) Card(
                 elevation: 0,
                 child: Padding(
                   padding: const EdgeInsets.all(18),
@@ -2080,7 +2097,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   ),
                 ),
               ),
-              if (widget.level == 'A1') ...[
+              if (_availableModuleIds.contains('reading')) ...[
                 const SizedBox(height: 12),
                 Card(
                   elevation: 0,
@@ -2125,7 +2142,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 ),
               ],
               const SizedBox(height: 12),
-              if (widget.level == 'A1') ...[
+              if (_availableModuleIds.contains('speaking')) ...[
                 Card(
                   elevation: 0,
                   child: Padding(

@@ -1,0 +1,65 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:wordmaster/data/learning_content_catalog_repository.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const repository = LearningContentCatalogRepository();
+
+  test('central catalogue reports only modules backed by selected-level content', () async {
+    final catalog = await repository.load(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'A1',
+    );
+
+    expect(catalog.isAvailable('vocabulary'), isTrue);
+    expect(catalog['vocabulary']!.itemCount, 169);
+    expect(catalog.isAvailable('grammar'), isTrue);
+    expect(catalog['grammar']!.itemCount, greaterThan(0));
+    expect(catalog.isAvailable('reading'), isTrue);
+    expect(catalog['reading']!.itemCount, 5);
+    expect(catalog.isAvailable('speaking'), isTrue);
+    expect(catalog['speaking']!.itemCount, 5);
+    expect(catalog.isAvailable('listening'), isFalse);
+    expect(catalog['listening']!.unavailableReason, contains('audio'));
+  });
+
+  test('does not expose A1-only reading or speaking in higher levels', () async {
+    final catalog = await repository.load(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'B1',
+    );
+
+    expect(catalog.isAvailable('vocabulary'), isTrue);
+    expect(catalog.isAvailable('grammar'), isTrue);
+    expect(catalog.isAvailable('reading'), isFalse);
+    expect(catalog.isAvailable('speaking'), isFalse);
+    expect(catalog.isAvailable('listening'), isFalse);
+  });
+
+  test('unknown language pair produces no falsely available modules', () async {
+    final catalog = await repository.load(
+      learningLanguage: 'de',
+      explanationLanguage: 'tr',
+      level: 'A1',
+    );
+
+    expect(catalog.availableModuleIds, isEmpty);
+    expect(catalog['vocabulary']!.unavailableReason, isNotNull);
+  });
+
+  test('catalogue availability set is immutable', () async {
+    final catalog = await repository.load(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+      level: 'A1',
+    );
+
+    expect(
+      () => catalog.availableModuleIds.add('imaginary'),
+      throwsUnsupportedError,
+    );
+  });
+}
