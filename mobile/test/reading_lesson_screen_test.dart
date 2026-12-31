@@ -20,13 +20,13 @@ void main() {
           'prompt': 'Question one?',
           'options': ['Wrong', 'Correct'],
           'correctIndex': 1,
-          'explanation': 'The first answer is Correct.',
+          'explanation': 'The first answer is Correct.',\n          'skill': 'mainIdea',
         },
         {
           'prompt': 'Question two?',
           'options': ['Yes', 'No'],
           'correctIndex': 0,
-          'explanation': 'The answer is Yes.',
+          'explanation': 'The answer is Yes.',\n          'skill': 'detail',
         },
       ],
     });
@@ -53,7 +53,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1 / 2 doğru cevap'), findsOneWidget);
-    expect(find.text('Başarı oranı: %50'), findsOneWidget);
+    expect(find.text('Başarı oranı: %50'), findsOneWidget);\n    expect(find.text('Okuma becerilerine göre sonuç'), findsOneWidget);\n    expect(find.text('Detay'), findsOneWidget);\n    expect(find.text('Ana fikir'), findsOneWidget);\n    expect(find.text('1/1 • %100'), findsOneWidget);\n    expect(find.text('0/1 • %0'), findsOneWidget);
     final stats = (await repository.load()).statsFor(DateTime.now());
     expect(stats.readingQuestionsAnswered, 2);
     expect(stats.readingCorrectAnswers, 1);
