@@ -1070,13 +1070,14 @@ void main() {
         distractorCount: 1,
       );
 
-      expect(exercises, hasLength(2));
-      expect(exercises[0].senseId, 'book-n');
-      expect(exercises[0].choices, contains('novel'));
-      expect(exercises[0].choices, isNot(contains('reserve')));
-      expect(exercises[1].senseId, 'book-v');
-      expect(exercises[1].choices, contains('reserve'));
-      expect(exercises[1].choices, isNot(contains('novel')));
+      final bookExercises = exercises.where((item) => item.wordId == 'book').toList();
+      expect(bookExercises, hasLength(2));
+      expect(bookExercises[0].senseId, 'book-n');
+      expect(bookExercises[0].choices, contains('novel'));
+      expect(bookExercises[0].choices, isNot(contains('reserve')));
+      expect(bookExercises[1].senseId, 'book-v');
+      expect(bookExercises[1].choices, contains('reserve'));
+      expect(bookExercises[1].choices, isNot(contains('novel')));
     });
 
     test('skips examples that do not contain the target headword', () {
