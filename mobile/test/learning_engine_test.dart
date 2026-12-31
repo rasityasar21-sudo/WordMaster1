@@ -739,6 +739,118 @@ void main() {
   });
 
 
+  group('GrammarTopicMasteryPlanner', () {
+    test('weights recent accuracy after enough recent answers', () {
+      final mastery = GrammarTopicMasteryPlanner.build(
+        now: DateTime(2026, 12, 31),
+        dailyTopicStats: {
+          '2026-12-01': {
+            'articles': const GrammarTopicPerformance(
+              topicId: 'articles',
+              attempts: 10,
+              correct: 5,
+            ),
+          },
+          '2026-12-30': {
+            'articles': const GrammarTopicPerformance(
+              topicId: 'articles',
+              attempts: 10,
+              correct: 9,
+            ),
+          },
+        },
+      );
+
+      expect(mastery, hasLength(1));
+      expect(mastery.single.lifetimeAttempts, 20);
+      expect(mastery.single.lifetimeAccuracy, 0.7);
+      expect(mastery.single.recentAttempts, 10);
+      expect(mastery.single.recentAccuracy, 0.9);
+      expect(mastery.single.effectiveAccuracy, closeTo(0.83, 0.0001));
+    });
+
+    test('does not overreact to fewer than three recent answers', () {
+      final mastery = GrammarTopicMasteryPlanner.build(
+        now: DateTime(2026, 12, 31),
+        dailyTopicStats: {
+          '2026-12-30': {
+            'wish': const GrammarTopicPerformance(
+              topicId: 'wish',
+              attempts: 2,
+              correct: 0,
+            ),
+          },
+          '2026-12-01': {
+            'wish': const GrammarTopicPerformance(
+              topicId: 'wish',
+              attempts: 8,
+              correct: 6,
+            ),
+          },
+        },
+      );
+
+      expect(mastery.single.recentAttempts, 2);
+      expect(mastery.single.effectiveAccuracy, 0.6);
+    });
+
+    test('excludes records outside the recent window and future dates', () {
+      final mastery = GrammarTopicMasteryPlanner.build(
+        now: DateTime(2026, 12, 31),
+        dailyTopicStats: {
+          '2026-12-17': {
+            'past': const GrammarTopicPerformance(
+              topicId: 'past',
+              attempts: 5,
+              correct: 4,
+            ),
+          },
+          '2027-01-01': {
+            'future': const GrammarTopicPerformance(
+              topicId: 'future',
+              attempts: 5,
+              correct: 0,
+            ),
+          },
+        },
+      );
+
+      expect(mastery, hasLength(1));
+      expect(mastery.single.topicId, 'past');
+      expect(mastery.single.recentAttempts, 0);
+      expect(mastery.single.lastPracticedAt, DateTime(2026, 12, 17));
+    });
+
+    test('uses stable priority ordering and respects limits', () {
+      final mastery = GrammarTopicMasteryPlanner.build(
+        now: DateTime(2026, 12, 31),
+        dailyTopicStats: {
+          '2026-12-31': {
+            'z-topic': const GrammarTopicPerformance(
+              topicId: 'z-topic',
+              attempts: 5,
+              correct: 2,
+            ),
+            'a-topic': const GrammarTopicPerformance(
+              topicId: 'a-topic',
+              attempts: 5,
+              correct: 2,
+            ),
+            'strong': const GrammarTopicPerformance(
+              topicId: 'strong',
+              attempts: 5,
+              correct: 5,
+            ),
+          },
+        },
+        limit: 2,
+      );
+
+      expect(mastery.map((item) => item.topicId), ['a-topic', 'z-topic']);
+      expect(() => mastery.add(mastery.first), throwsUnsupportedError);
+    });
+  });
+
   group('GrammarTopicSchedulePlanner', () {
     test('schedules weak topics sooner and marks overdue topics', () {
       final now = DateTime(2026, 12, 30, 12);
