@@ -106,6 +106,41 @@ void main() {
     expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
   });
 
+  testWidgets('shows lifetime reading skill performance', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(),
+      endDate: DateTime(2026, 12, 31),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(
+          summary: summary,
+          level: 'B1',
+          readingSkills: const [
+            GrammarTopicPerformance(
+              topicId: 'detail',
+              attempts: 10,
+              correct: 8,
+            ),
+            GrammarTopicPerformance(
+              topicId: 'inference',
+              attempts: 5,
+              correct: 2,
+            ),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.text('Okuma becerileri performansı'), findsOneWidget);
+    expect(find.text('Detayları anlama'), findsOneWidget);
+    expect(find.text('Çıkarım yapma'), findsOneWidget);
+    expect(find.text('80%'), findsOneWidget);
+    expect(find.text('40%'), findsOneWidget);
+    expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
+  });
+
   testWidgets('shows an honest empty state when no data exists', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),
