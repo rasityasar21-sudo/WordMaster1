@@ -657,7 +657,7 @@ class GrammarTopicMasteryPlanner {
     int limit = 100,
   }) {
     if (limit <= 0) return const [];
-    final window = recentWindowDays.clamp(1, 365);
+    final window = recentWindowDays.clamp(1, 365).toInt();
     final minimum = minimumLifetimeAttempts < 1 ? 1 : minimumLifetimeAttempts;
     final today = DateTime(now.year, now.month, now.day);
     final cutoff = today.subtract(Duration(days: window - 1));
