@@ -78,6 +78,7 @@ class _VocabularyMatchingPracticeScreenState
   int _selectedLeft = -1;
   final Map<int, int> _matches = <int, int>{};
   int _correctRounds = 0;
+  int _correctPairs = 0;
   bool _roundChecked = false;
   bool _sessionFinished = false;
   bool _isSaving = false;
@@ -128,6 +129,9 @@ class _VocabularyMatchingPracticeScreenState
     setState(() {
       _roundChecked = true;
       if (_roundCorrect) _correctRounds++;
+      _correctPairs += _currentRound
+          .where((index) => _matches[index] == index)
+          .length;
     });
   }
 
@@ -144,6 +148,13 @@ class _VocabularyMatchingPracticeScreenState
     }
     setState(() => _isSaving = true);
     try {
+      await widget.repository.recordLearningResult(
+        sessionId: '${widget.activityId}_results',
+        activity: LearningActivityType.vocabularyMatchingPractice,
+        itemsCompleted: _pairs.length,
+        correctAnswers: _correctPairs,
+        completedAt: DateTime.now(),
+      );
       final completion = await widget.repository.completeActivity(
         activity: LearningActivityType.vocabularyMatchingPractice,
         activityId: widget.activityId,
