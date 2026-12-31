@@ -1023,6 +1023,62 @@ void main() {
       expect(exercises.single.prompt, 'The _____ room helped me focus.');
     });
 
+    test('matches distractors to each individual word sense', () {
+      const book = StudyWord(
+        id: 'book',
+        word: 'book',
+        meaning: 'kitap',
+        example: 'This book is interesting.',
+        translation: 'Bu kitap ilginç.',
+        partOfSpeech: 'noun',
+        senses: [
+          StudyWordSense(
+            id: 'book-n',
+            meaning: 'kitap',
+            partOfSpeech: 'noun',
+            example: 'I read a book.',
+            translation: 'Kitap okurum.',
+          ),
+          StudyWordSense(
+            id: 'book-v',
+            meaning: 'rezervasyon yapmak',
+            partOfSpeech: 'verb',
+            example: 'I book a room.',
+            translation: 'Bir oda ayırtırım.',
+          ),
+        ],
+      );
+      const novel = StudyWord(
+        id: 'novel',
+        word: 'novel',
+        meaning: 'roman',
+        example: 'I read a novel.',
+        translation: 'Roman okurum.',
+        partOfSpeech: 'noun',
+      );
+      const reserve = StudyWord(
+        id: 'reserve',
+        word: 'reserve',
+        meaning: 'ayırtmak',
+        example: 'Please reserve a table.',
+        translation: 'Lütfen masa ayırt.',
+        partOfSpeech: 'verb',
+      );
+
+      final exercises = ContextualVocabularyExercisePlanner.build(
+        words: [book, novel, reserve],
+        distractorCount: 1,
+      );
+
+      expect(exercises, hasLength(2));
+      expect(exercises[0].senseId, 'book-n');
+      expect(exercises[0].choices, contains('novel'));
+      expect(exercises[0].choices, isNot(contains('reserve')));
+      expect(exercises[1].senseId, 'book-v');
+      expect(exercises[1].choices, contains('reserve'));
+      expect(exercises[1].choices, isNot(contains('novel')));
+    });
+
     test('skips examples that do not contain the target headword', () {
       final exercises = ContextualVocabularyExercisePlanner.build(
         words: [words.last],
