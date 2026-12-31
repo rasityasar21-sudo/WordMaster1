@@ -48,7 +48,8 @@ void main() {
     final b1 = await const ReadingContentRepository().loadLessons(level: 'B1');
     expect(a1, hasLength(5));
     expect(a1.every((lesson) => lesson.level == 'A1'), isTrue);
-    expect(b1, isEmpty);
+    expect(b1, hasLength(3));
+    expect(b1.every((lesson) => lesson.level == 'B1'), isTrue);
   });
 
   test('parses a reading lesson and keeps questions immutable', () {

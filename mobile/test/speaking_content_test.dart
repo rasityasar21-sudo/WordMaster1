@@ -46,7 +46,8 @@ void main() {
     final b1 = await const SpeakingContentRepository().loadPrompts(level: 'B1');
     expect(a1, hasLength(5));
     expect(a1.every((prompt) => prompt.level == 'A1'), isTrue);
-    expect(b1, isEmpty);
+    expect(b1, hasLength(3));
+    expect(b1.every((prompt) => prompt.level == 'B1'), isTrue);
   });
 
   test('parses prompt content and keeps lists immutable', () {
