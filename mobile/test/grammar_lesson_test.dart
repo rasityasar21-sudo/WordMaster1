@@ -259,6 +259,55 @@ void main() {
     }
   });
 
+  test('A2 comparison and future lessons have balanced practice coverage', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
+    for (final id in ['en-tr-a2-comparatives', 'en-tr-a2-future']) {
+      final lesson = lessons.singleWhere((item) => item.id == id);
+      expect(lesson.questions, hasLength(10), reason: id);
+      expect(lesson.examples, hasLength(8), reason: id);
+      expect(lesson.questions.map((question) => question.prompt).toSet(),
+          hasLength(lesson.questions.length), reason: id);
+      for (final question in lesson.questions) {
+        expect(question.options.toSet(), hasLength(question.options.length), reason: question.prompt);
+        expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+      }
+    }
+    final comparisons = lessons.singleWhere((item) => item.id == 'en-tr-a2-comparatives');
+    expect(comparisons.explanation, contains('Comparative'));
+    expect(comparisons.explanation, contains('Superlative'));
+    final future = lessons.singleWhere((item) => item.id == 'en-tr-a2-future');
+    expect(future.explanation, contains('will + V1'));
+    expect(future.explanation, contains('going to'));
+  });
+
+  test('B1 core grammar lessons have balanced question and example coverage', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'B1');
+    const ids = [
+      'en-tr-b1-present-perfect',
+      'en-tr-b1-modals',
+      'en-tr-b1-first-conditional',
+      'en-tr-b1-passive',
+      'en-tr-b1-gerund-infinitive',
+    ];
+    for (final id in ids) {
+      final lesson = lessons.singleWhere((item) => item.id == id);
+      expect(lesson.questions, hasLength(10), reason: id);
+      expect(lesson.examples, hasLength(8), reason: id);
+      expect(lesson.questions.map((question) => question.prompt).toSet(),
+          hasLength(lesson.questions.length), reason: id);
+      expect(lesson.reviewRequiredBeforePublication, isTrue, reason: id);
+      for (final question in lesson.questions) {
+        expect(question.options.toSet(), hasLength(question.options.length), reason: question.prompt);
+        expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+        expect(question.explanation.trim(), isNotEmpty);
+      }
+    }
+    expect(lessons.singleWhere((item) => item.id == 'en-tr-b1-present-perfect').explanation,
+        contains('have/has + V3'));
+    expect(lessons.singleWhere((item) => item.id == 'en-tr-b1-passive').explanation,
+        contains('be + V3'));
+  });
+
   test('A2 quantifiers lesson covers countable and uncountable usage', () async {
     final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
     final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-quantifiers');
