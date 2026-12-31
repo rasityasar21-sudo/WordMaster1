@@ -739,6 +739,112 @@ void main() {
   });
 
 
+  group('GrammarMasteryRoutePlanner', () {
+    test('assigns stages using sufficient and recent evidence', () {
+      const developing = GrammarTopicMastery(
+        topicId: 'articles',
+        lifetimeAttempts: 4,
+        lifetimeCorrect: 2,
+        recentAttempts: 4,
+        recentCorrect: 2,
+        lastPracticedAt: DateTime(2026, 12, 31),
+      );
+      const secure = GrammarTopicMastery(
+        topicId: 'present-perfect',
+        lifetimeAttempts: 8,
+        lifetimeCorrect: 7,
+        recentAttempts: 4,
+        recentCorrect: 3,
+        lastPracticedAt: DateTime(2026, 12, 31),
+      );
+      const mastered = GrammarTopicMastery(
+        topicId: 'passive-voice',
+        lifetimeAttempts: 12,
+        lifetimeCorrect: 11,
+        recentAttempts: 5,
+        recentCorrect: 5,
+        lastPracticedAt: DateTime(2026, 12, 31),
+      );
+
+      expect(developing.stage, GrammarMasteryStage.developing);
+      expect(secure.stage, GrammarMasteryStage.secure);
+      expect(mastered.stage, GrammarMasteryStage.mastered);
+      expect(GrammarMasteryStage.newlyLearned.label, 'Yeni öğrenildi');
+    });
+
+    test('orders developing topics before secure and mastered topics', () {
+      final route = GrammarMasteryRoutePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(
+            topicId: 'mastered',
+            attempts: 12,
+            correct: 11,
+          ),
+          GrammarTopicPerformance(
+            topicId: 'developing',
+            attempts: 4,
+            correct: 2,
+          ),
+          GrammarTopicPerformance(
+            topicId: 'secure',
+            attempts: 8,
+            correct: 7,
+          ),
+        ],
+        masteries: const [
+          GrammarTopicMastery(
+            topicId: 'mastered',
+            lifetimeAttempts: 12,
+            lifetimeCorrect: 11,
+            recentAttempts: 5,
+            recentCorrect: 5,
+            lastPracticedAt: DateTime(2026, 12, 31),
+          ),
+          GrammarTopicMastery(
+            topicId: 'developing',
+            lifetimeAttempts: 4,
+            lifetimeCorrect: 2,
+            recentAttempts: 4,
+            recentCorrect: 2,
+            lastPracticedAt: DateTime(2026, 12, 31),
+          ),
+          GrammarTopicMastery(
+            topicId: 'secure',
+            lifetimeAttempts: 8,
+            lifetimeCorrect: 7,
+            recentAttempts: 4,
+            recentCorrect: 3,
+            lastPracticedAt: DateTime(2026, 12, 31),
+          ),
+        ],
+      );
+
+      expect(
+        route.map((item) => item.topicId),
+        ['developing', 'secure', 'mastered'],
+      );
+      expect(route.first.action, contains('Kısa konu tekrarı'));
+      expect(route.last.action, contains('karma test'));
+    });
+
+    test('treats unattempted topics as newly learned and is immutable', () {
+      final route = GrammarMasteryRoutePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(
+            topicId: 'new-topic',
+            attempts: 0,
+            correct: 0,
+          ),
+        ],
+        masteries: const [],
+      );
+
+      expect(route.single.stage, GrammarMasteryStage.newlyLearned);
+      expect(route.single.accuracy, 0);
+      expect(() => route.add(route.single), throwsUnsupportedError);
+    });
+  });
+
   group('GrammarTopicMasteryPlanner', () {
     test('weights recent accuracy after enough recent answers', () {
       final mastery = GrammarTopicMasteryPlanner.build(
