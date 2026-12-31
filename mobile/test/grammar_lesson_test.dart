@@ -46,7 +46,7 @@ void main() {
   test('grammar repository loads the A1 Present Simple lesson', () async {
     final lessons = await const GrammarContentRepository().loadLessons();
 
-    expect(lessons.length, greaterThanOrEqualTo(21));
+    expect(lessons.length, greaterThanOrEqualTo(25));
     final lesson = lessons.singleWhere(
       (item) => item.id == 'en-tr-a1-present-simple-v1',
     );
@@ -73,6 +73,10 @@ void main() {
         'en-tr-b1-wish',
         'en-tr-b1-in-case',
         'en-tr-b1-unless-even-if-as-long-as',
+        'en-tr-b2-mixed-conditionals',
+        'en-tr-b2-modal-deduction',
+        'en-tr-c1-cleft-sentences',
+        'en-tr-c1-participle-clauses',
       ]),
     );
     for (final item in lessons) {
