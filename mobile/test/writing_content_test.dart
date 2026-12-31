@@ -21,6 +21,60 @@ void main() {
     expect(() => tasks.first.outline.add('extra'), throwsUnsupportedError);
   });
 
+  Map<String, dynamic> validTaskJson() => {
+        'id': 'a1-test-task',
+        'title': 'A test task',
+        'level': 'A1',
+        'instruction': 'Write a short paragraph.',
+        'prompt': 'Describe your day.',
+        'minimumWords': 40,
+        'maximumWords': 60,
+        'outline': ['Introduce the topic.', 'Give details.'],
+        'usefulPhrases': ['First, ...'],
+        'selfReview': ['Check your grammar.'],
+      };
+
+  test('rejects unsupported levels and invalid word-count boundaries', () {
+    for (final changes in [
+      {'level': 'D1'},
+      {'minimumWords': 0},
+      {'maximumWords': 39},
+      {'maximumWords': 1001},
+      {'minimumWords': 40.5},
+    ]) {
+      expect(
+        () => WritingTask.fromJson({...validTaskJson(), ...changes}),
+        throwsFormatException,
+        reason: changes.toString(),
+      );
+    }
+  });
+
+  test('rejects blank checklist items and malformed phrase lists', () {
+    for (final changes in [
+      {'outline': ['   ']},
+      {'selfReview': ['']},
+      {'usefulPhrases': ['   ']},
+      {'outline': 'not a list'},
+    ]) {
+      expect(
+        () => WritingTask.fromJson({...validTaskJson(), ...changes}),
+        throwsFormatException,
+        reason: changes.toString(),
+      );
+    }
+  });
+
+  test('normalizes the task CEFR level and keeps all text lists immutable', () {
+    final task = WritingTask.fromJson({
+      ...validTaskJson(),
+      'level': ' a1 ',
+    });
+    expect(task.level, 'A1');
+    expect(() => task.usefulPhrases.add('extra'), throwsUnsupportedError);
+    expect(() => task.selfReview.add('extra'), throwsUnsupportedError);
+  });
+
   test('normalizes level input and returns no tasks for unsupported levels', () async {
     final tasks = await const WritingContentRepository().loadTasks(level: ' b2 ');
     final unsupported = await const WritingContentRepository().loadTasks(level: 'D1');
