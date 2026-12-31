@@ -182,6 +182,10 @@ class _VocabularyMatchingPracticeScreenState
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final finished = _sessionFinished;
+    final sessionResult = PracticeSessionResult(
+      totalItems: _pairs.length,
+      correctAnswers: _correctPairs,
+    );
     if (_pairs.length < 2) {
       return Scaffold(
         appBar: AppBar(title: const Text('Kelime eşleştirme')),
@@ -207,6 +211,7 @@ class _VocabularyMatchingPracticeScreenState
             Text('Tam doğru turlar: $_correctRounds / ${_rounds.length}',
                 style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
+            Text('Doğruluk: ${sessionResult.accuracyPercent}%'),
             Text('Kazanılan XP: $_earnedXp • Toplam XP: $_totalXp'),
             const SizedBox(height: 20),
             FilledButton(
