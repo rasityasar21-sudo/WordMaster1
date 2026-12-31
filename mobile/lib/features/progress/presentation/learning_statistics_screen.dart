@@ -12,6 +12,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     this.grammarTopics = const [],
     this.readingSkills = const [],
     this.listeningSkills = const [],
+    this.dailyLearningStats = const {},
     this.grammarMasteries = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
@@ -23,6 +24,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final List<GrammarTopicPerformance> grammarTopics;
   final List<GrammarTopicPerformance> readingSkills;
   final List<GrammarTopicPerformance> listeningSkills;
+  final Map<String, DailyLearningStats> dailyLearningStats;
   final List<GrammarTopicMastery> grammarMasteries;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
@@ -53,6 +55,8 @@ class LearningStatisticsScreen extends StatelessWidget {
     final skillRecommendations = LearningSkillRecommendationPlanner.build(
       readingSkills: readingSkills,
       listeningSkills: listeningSkills,
+      dailyLearningStats: dailyLearningStats,
+      now: now,
     );
     final rankedReadingSkills = readingSkills
         .where((skill) =>
@@ -234,6 +238,10 @@ class LearningStatisticsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(recommendation.guidance),
+                        if (recommendation.trendLabel != null) ...[
+                          const SizedBox(height: 4),
+                          Text(recommendation.trendLabel!, style: theme.textTheme.bodySmall),
+                        ],
                         const SizedBox(height: 6),
                         Text(
                           '${recommendation.moduleLabel} • ${recommendation.attempts} cevap',

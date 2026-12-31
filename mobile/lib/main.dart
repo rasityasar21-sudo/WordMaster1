@@ -1984,6 +1984,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
               .toList(growable: false),
           listeningSkills: progress.listeningSkillPerformance.values
               .toList(growable: false),
+          dailyLearningStats: progress.dailyLearningStats,
           grammarTopics: progress.grammarTopicPerformance.values
               .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
               .toList(growable: false),
