@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../models/grammar_lesson.dart';
+import '../../../learning_engine.dart';
 
 /// A level-scoped curriculum overview with prerequisite-aware lesson states.
 class GrammarCurriculumScreen extends StatefulWidget {
@@ -12,6 +13,7 @@ class GrammarCurriculumScreen extends StatefulWidget {
     required this.completedLessonIds,
     required this.onOpenLesson,
     required this.onStartMixedPractice,
+    this.reviewSchedule = const [],
   });
 
   final String level;
@@ -20,6 +22,7 @@ class GrammarCurriculumScreen extends StatefulWidget {
   final Set<String> completedLessonIds;
   final Future<Set<String>> Function(GrammarLesson lesson) onOpenLesson;
   final VoidCallback onStartMixedPractice;
+  final List<GrammarTopicSchedule> reviewSchedule;
 
   @override
   State<GrammarCurriculumScreen> createState() => _GrammarCurriculumScreenState();
@@ -143,6 +146,49 @@ class _GrammarCurriculumScreenState extends State<GrammarCurriculumScreen> {
               onPressed: widget.onStartMixedPractice,
               icon: const Icon(Icons.quiz_outlined),
               label: const Text('Karma gramer sınavı'),
+            ),
+          ],
+          if (widget.reviewSchedule.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Kişisel tekrar planın',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            )),
+                    const SizedBox(height: 4),
+                    const Text('Önce daha düşük başarı gösterdiğin ve tekrar zamanı gelen konular.'),
+                    const SizedBox(height: 8),
+                    ...widget.reviewSchedule.map((schedule) {
+                      final lesson = allLessons.where((item) => item.id == schedule.topicId).firstOrNull;
+                      final title = lesson?.title ?? schedule.topicId;
+                      final dueLabel = schedule.isDue
+                          ? 'Tekrar zamanı geldi'
+                          : 'Sonraki tekrar: ${schedule.nextReviewAt.day.toString().padLeft(2, '0')}.${schedule.nextReviewAt.month.toString().padLeft(2, '0')}.${schedule.nextReviewAt.year}';
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(children: [
+                              Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w700))),
+                              Text('${(schedule.accuracy * 100).round()}%'),
+                            ]),
+                            const SizedBox(height: 4),
+                            LinearProgressIndicator(value: schedule.accuracy.clamp(0.0, 1.0)),
+                            const SizedBox(height: 3),
+                            Text('$dueLabel • ${schedule.attempts} soru', style: Theme.of(context).textTheme.bodySmall),
+                          ],
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
             ),
           ],
           const SizedBox(height: 8),

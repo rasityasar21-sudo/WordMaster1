@@ -905,6 +905,16 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           GrammarCurriculumPlanner.completedLessonIdsFromActivityKeys(
         progress.completedActivityKeys,
       );
+      final mastery = progress.grammarTopicMasteryAt(DateTime.now());
+      final masteryByTopic = {for (final item in mastery) item.topicId: item};
+      final reviewSchedule = GrammarTopicSchedulePlanner.build(
+        topics: progress.grammarTopicPerformance.values,
+        lastPracticedAt: progress.grammarTopicLastPracticedAt,
+        masteryByTopic: masteryByTopic,
+        now: DateTime.now(),
+        minimumAttempts: 3,
+        limit: 8,
+      );
       if (!mounted) return;
       if (lessons.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -919,6 +929,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
             lessons: lessons,
             allLessons: allLessons,
             completedLessonIds: completedLessonIds,
+            reviewSchedule: reviewSchedule,
             onStartMixedPractice: () {
               final items = GrammarMixedPracticePlanner.build(
                 lessons: allLessons,
