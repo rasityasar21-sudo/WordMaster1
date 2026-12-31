@@ -126,7 +126,6 @@ class GrammarQuestion {
           normalizedOptions.length != options.length ||
           correctIndex < 0 || correctIndex >= options.length)) ||
         (!isMcq && expectedAnswer.isEmpty) ||
-        (type == GrammarExerciseType.wordOrder && wordTokens.isEmpty) ||
         wordTokens.any((item) => item.isEmpty)) {
       throw FormatException('Invalid grammar question: $prompt');
     }
