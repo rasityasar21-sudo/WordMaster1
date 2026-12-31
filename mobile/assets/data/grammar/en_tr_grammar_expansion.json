@@ -10,7 +10,11 @@
       "She knows me. — O beni tanıyor.",
       "They invited him. — Onu davet ettiler.",
       "I am talking to her. — Onunla konuşuyorum.",
-      "We help them. — Onlara yardım ediyoruz."
+      "We help them. — Onlara yardım ediyoruz.",
+      "We invited them to the party. — Onları partiye davet ettik.",
+      "Can you call me later? — Beni daha sonra arayabilir misin?",
+      "That blue bicycle is mine. — Şu mavi bisiklet benimki.",
+      "He is talking to us. — Bizimle konuşuyor."
     ],
     "questions": [
       {
@@ -45,6 +49,83 @@
         ],
         "correctIndex": 1,
         "explanation": "For edatından sonra object pronoun gelir: her."
+      },
+      {
+        "prompt": "Sarah is my friend. ___ is very kind.",
+        "options": [
+          "He",
+          "She",
+          "Her",
+          "They"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sarah kadın bir isimdir ve özne konumundadır; She kullanılır."
+      },
+      {
+        "prompt": "I can see Tom. I can see ___.",
+        "options": [
+          "he",
+          "him",
+          "his",
+          "they"
+        ],
+        "correctIndex": 1,
+        "explanation": "See fiilinden etkilenen kişi nesnedir; him kullanılır."
+      },
+      {
+        "prompt": "This is our teacher. We like ___.",
+        "options": [
+          "she",
+          "her",
+          "hers",
+          "he"
+        ],
+        "correctIndex": 1,
+        "explanation": "Like fiilinin nesnesi için her gerekir."
+      },
+      {
+        "prompt": "My brother and I are students. ___ study English.",
+        "options": [
+          "We",
+          "Us",
+          "They",
+          "Them"
+        ],
+        "correctIndex": 0,
+        "explanation": "Konuşmacıyı ve kardeşini birlikte anlatan özne zamiri we'dir."
+      },
+      {
+        "prompt": "The red bag belongs to Anna. It is ___.",
+        "options": [
+          "she",
+          "her",
+          "hers",
+          "him"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sahiplik zamiri tek başına kullanılır: hers."
+      },
+      {
+        "prompt": "Please listen to ___.",
+        "options": [
+          "I",
+          "my",
+          "me",
+          "mine"
+        ],
+        "correctIndex": 2,
+        "explanation": "Listen to edatından sonra nesne zamiri me gelir."
+      },
+      {
+        "prompt": "Mark and Lisa are here. ___ are waiting.",
+        "options": [
+          "Them",
+          "Their",
+          "They",
+          "Us"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mark ve Lisa cümlenin öznesidir; they kullanılır."
       }
     ],
     "prerequisiteIds": []
@@ -60,7 +141,11 @@
       "I am doing my homework now. — Şu an ödevimi yapıyorum.",
       "He isn't sleeping. — O uyumuyor.",
       "Are they waiting for us? — Bizi mi bekliyorlar?",
-      "We are staying with our aunt this week. — Bu hafta teyzemizde kalıyoruz."
+      "We are staying with our aunt this week. — Bu hafta teyzemizde kalıyoruz.",
+      "My friends are studying now. — Arkadaşlarım şu an ders çalışıyor.",
+      "Is it raining outside? — Dışarıda yağmur yağıyor mu?",
+      "She isn't using her phone. — Telefonunu kullanmıyor.",
+      "We are learning new words this week. — Bu hafta yeni kelimeler öğreniyoruz."
     ],
     "questions": [
       {
@@ -95,6 +180,83 @@
         ],
         "correctIndex": 1,
         "explanation": "She ile soru başında Is kullanılır."
+      },
+      {
+        "prompt": "Listen! The baby ___.",
+        "options": [
+          "cry",
+          "cries",
+          "is crying",
+          "crying"
+        ],
+        "correctIndex": 2,
+        "explanation": "Listen! konuşma anında gerçekleşen eylemi belirtir: is crying."
+      },
+      {
+        "prompt": "They ___ football right now.",
+        "options": [
+          "play",
+          "plays",
+          "are playing",
+          "played"
+        ],
+        "correctIndex": 2,
+        "explanation": "They ile are + V-ing kullanılır."
+      },
+      {
+        "prompt": "I ___ dinner at the moment.",
+        "options": [
+          "cook",
+          "cooks",
+          "am cooking",
+          "cooking"
+        ],
+        "correctIndex": 2,
+        "explanation": "I öznesiyle am cooking kullanılır."
+      },
+      {
+        "prompt": "___ your parents watching TV?",
+        "options": [
+          "Do",
+          "Does",
+          "Are",
+          "Is"
+        ],
+        "correctIndex": 2,
+        "explanation": "Parents çoğul özne olduğu için Are kullanılır."
+      },
+      {
+        "prompt": "She isn't ___ today.",
+        "options": [
+          "work",
+          "works",
+          "working",
+          "worked"
+        ],
+        "correctIndex": 2,
+        "explanation": "Olumsuz Present Continuous: isn't + V-ing."
+      },
+      {
+        "prompt": "We ___ at a hotel this week.",
+        "options": [
+          "stay",
+          "stays",
+          "are staying",
+          "stayed"
+        ],
+        "correctIndex": 2,
+        "explanation": "Geçici durum ve this week ifadesi Present Continuous ile kullanılabilir."
+      },
+      {
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "He are sleeping.",
+          "He is sleep.",
+          "He is sleeping.",
+          "He sleeping."
+        ],
+        "correctIndex": 2,
+        "explanation": "He ile is + fiil-ing yapısı kullanılır."
       }
     ],
     "prerequisiteIds": []
@@ -110,7 +272,11 @@
       "We visited Ankara last year. — Geçen yıl Ankara'yı ziyaret ettik.",
       "She went home early. — Eve erken gitti.",
       "I didn't see him yesterday. — Onu dün görmedim.",
-      "Did you finish the project? — Projeyi bitirdin mi?"
+      "Did you finish the project? — Projeyi bitirdin mi?",
+      "We visited our cousins last Sunday. — Geçen pazar kuzenlerimizi ziyaret ettik.",
+      "Did you see the message? — Mesajı gördün mü?",
+      "He didn't come to school yesterday. — Dün okula gelmedi.",
+      "They were tired after the trip. — Yolculuktan sonra yorgundular."
     ],
     "questions": [
       {
@@ -145,6 +311,83 @@
         ],
         "correctIndex": 2,
         "explanation": "Past Simple soru kalıbı Did + özne + V1 şeklindedir."
+      },
+      {
+        "prompt": "Yesterday, we ___ a new film.",
+        "options": [
+          "watch",
+          "watches",
+          "watched",
+          "watching"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yesterday geçmiş zamanı gösterir; düzenli fiil watched olur."
+      },
+      {
+        "prompt": "He ___ to Ankara last weekend.",
+        "options": [
+          "go",
+          "goes",
+          "went",
+          "going"
+        ],
+        "correctIndex": 2,
+        "explanation": "Go fiilinin Past Simple hâli went'tir."
+      },
+      {
+        "prompt": "I ___ my homework last night.",
+        "options": [
+          "didn't finish",
+          "don't finish",
+          "not finished",
+          "wasn't finish"
+        ],
+        "correctIndex": 0,
+        "explanation": "Past Simple olumsuz yapı didn't + fiilin yalın hâlidir."
+      },
+      {
+        "prompt": "___ you visit your grandmother yesterday?",
+        "options": [
+          "Do",
+          "Did",
+          "Were",
+          "Are"
+        ],
+        "correctIndex": 1,
+        "explanation": "Past Simple sorularında Did kullanılır."
+      },
+      {
+        "prompt": "They ___ at home two hours ago.",
+        "options": [
+          "was",
+          "were",
+          "are",
+          "be"
+        ],
+        "correctIndex": 1,
+        "explanation": "They çoğul öznesiyle geçmiş be fiili were kullanılır."
+      },
+      {
+        "prompt": "She ___ breakfast this morning.",
+        "options": [
+          "didn't ate",
+          "doesn't eat",
+          "didn't eat",
+          "not eat"
+        ],
+        "correctIndex": 2,
+        "explanation": "Didn't sonrasında fiilin yalın hâli eat gelir."
+      },
+      {
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "Did he went home?",
+          "Did he go home?",
+          "Does he went home?",
+          "Was he go home?"
+        ],
+        "correctIndex": 1,
+        "explanation": "Did yardımcı fiilinden sonra ana fiil yalın hâlde olur: go."
       }
     ],
     "prerequisiteIds": []
