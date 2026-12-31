@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/models/writing_content.dart';
 
@@ -73,6 +75,39 @@ void main() {
     expect(task.level, 'A1');
     expect(() => task.usefulPhrases.add('extra'), throwsUnsupportedError);
     expect(() => task.selfReview.add('extra'), throwsUnsupportedError);
+  });
+
+
+  test('rejects malformed task entries and duplicate IDs in a content pack', () {
+    const malformedEntry = '{"tasks": [null]}';
+    expect(
+      () => WritingContentRepository.parseTasks(malformedEntry),
+      throwsFormatException,
+    );
+
+    final duplicatePack = {
+      'tasks': [
+        validTaskJson(),
+        {...validTaskJson(), 'level': 'A2'},
+      ],
+    };
+    expect(
+      () => WritingContentRepository.parseTasks(
+        jsonEncode(duplicatePack),
+      ),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects a non-object content-pack root and a non-list tasks field', () {
+    expect(
+      () => WritingContentRepository.parseTasks('[]'),
+      throwsFormatException,
+    );
+    expect(
+      () => WritingContentRepository.parseTasks('{"tasks": {}}'),
+      throwsFormatException,
+    );
   });
 
   test('normalizes level input and returns no tasks for unsupported levels', () async {
