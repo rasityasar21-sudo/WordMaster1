@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/data/user_settings_repository.dart';
@@ -11,11 +13,14 @@ void main() {
       SharedPreferences.setMockInitialValues({});
     });
 
-    test('saves and restores language, level and daily goal', () async {
+    test('saves and restores the four independent language dimensions', () async {
       final preferences = await SharedPreferences.getInstance();
       final repository = SharedPreferencesUserSettingsRepository(preferences);
       const settings = UserLearningSettings(
+        interfaceLocale: 'tr',
         learningLanguageCode: 'en',
+        explanationLanguageCode: 'de',
+        contentLocale: 'en-GB',
         level: 'B1',
         dailyGoalMinutes: 20,
       );
@@ -23,9 +28,33 @@ void main() {
       await repository.save(settings);
       final restored = await repository.load();
 
+      expect(restored?.interfaceLocale, 'tr');
       expect(restored?.learningLanguageCode, 'en');
+      expect(restored?.explanationLanguageCode, 'de');
+      expect(restored?.contentLocale, 'en-GB');
       expect(restored?.level, 'B1');
       expect(restored?.dailyGoalMinutes, 20);
+    });
+
+    test('migrates legacy v1 settings and preserves learner choices', () async {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString(
+        'wordmaster.user_settings.v1',
+        jsonEncode({
+          'learningLanguageCode': 'en',
+          'level': 'A2',
+          'dailyGoalMinutes': 15,
+        }),
+      );
+      final repository = SharedPreferencesUserSettingsRepository(preferences);
+
+      final restored = await repository.load();
+
+      expect(restored?.learningLanguageCode, 'en');
+      expect(restored?.interfaceLocale, 'tr');
+      expect(restored?.explanationLanguageCode, 'tr');
+      expect(restored?.contentLocale, 'en');
+      expect(preferences.getString('wordmaster.user_settings.v2'), isNotNull);
     });
 
     test('returns null when no learner settings exist', () async {
@@ -38,12 +67,26 @@ void main() {
     test('rejects unsupported daily goals in stored settings', () async {
       final preferences = await SharedPreferences.getInstance();
       await preferences.setString(
-        'wordmaster.user_settings.v1',
-        '{"learningLanguageCode":"en","level":"A1","dailyGoalMinutes":99}',
+        'wordmaster.user_settings.v2',
+        '{"interfaceLocale":"tr","learningLanguageCode":"en","explanationLanguageCode":"tr","contentLocale":"en","level":"A1","dailyGoalMinutes":99}',
       );
       final repository = SharedPreferencesUserSettingsRepository(preferences);
 
       expect(await repository.load(), isNull);
+    });
+
+    test('rejects malformed locale tags', () {
+      expect(
+        () => UserLearningSettings.fromJson({
+          'interfaceLocale': 'tr_TR',
+          'learningLanguageCode': 'en',
+          'explanationLanguageCode': 'tr',
+          'contentLocale': 'en',
+          'level': 'A1',
+          'dailyGoalMinutes': 10,
+        }),
+        throwsFormatException,
+      );
     });
   });
 }
