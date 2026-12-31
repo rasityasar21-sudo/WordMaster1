@@ -196,6 +196,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         await widget.settingsRepository.save(
           UserLearningSettings(
             learningLanguageCode: _selectedCode!,
+            contentLocale: language.locale,
             level: _selectedLevel!,
             dailyGoalMinutes: _dailyGoal,
           ),
