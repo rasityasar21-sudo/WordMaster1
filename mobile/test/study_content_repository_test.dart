@@ -18,7 +18,7 @@ void main() {
       level: 'A1',
     );
 
-    expect(allPacks, hasLength(3));
+    expect(allPacks, hasLength(6));
     expect(a1Packs, hasLength(1));
     expect(a1Packs.single.contentId, 'en-tr-a1-starter-v1');
     expect(a1Packs.single.status, 'draft');
