@@ -53,7 +53,7 @@ void main() {
     final lesson = lessons.singleWhere(
       (item) => item.id == 'en-tr-a1-present-simple-v1',
     );
-    expect(lesson.questions, hasLength(4));
+    expect(lesson.questions, hasLength(12));
     expect(lesson.status, 'prototype_draft');
     expect(lesson.reviewRequiredBeforePublication, isTrue);
     expect(
@@ -325,18 +325,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    for (final answer in ['goes', 'Do', 'drink', 'boils']) {
+    for (final answer in ['goes', 'Do', 'drink', 'boils', 'watches', "don't", 'Does', 'leaves', 'have', "doesn't", 'She doesn\'t like tea.', 'do']) {
       await tester.tap(find.text(answer));
       await tester.pumpAndSettle();
       final button = find.text(
-        answer == 'boils' ? 'Dersi tamamla' : 'Sonraki soru',
+        answer == 'do' ? 'Dersi tamamla' : 'Sonraki soru',
       );
       await tester.tap(button);
       await tester.pumpAndSettle();
     }
 
     expect(find.text('Dersi tamamladın!'), findsOneWidget);
-    expect(find.text('4 / 4 doğru cevap'), findsOneWidget);
+    expect(find.text('12 / 12 doğru cevap'), findsOneWidget);
     expect(find.text('+25 XP  •  Toplam 25 XP'), findsOneWidget);
     final stats = (await repository.load()).statsFor(studyDay);
     expect(stats.grammarQuestionsAnswered, 4);
@@ -366,11 +366,11 @@ void main() {
     await tester.tap(find.text('Sonraki soru'));
     await tester.pumpAndSettle();
 
-    for (final answer in ['Do', 'drink', 'boils']) {
+    for (final answer in ['Do', 'drink', 'boils', 'watches', "don't", 'Does', 'leaves', 'have', "doesn't", 'She doesn\'t like tea.', 'do']) {
       await tester.tap(find.text(answer));
       await tester.pumpAndSettle();
       await tester.tap(find.text(
-        answer == 'boils' ? 'Dersi tamamla' : 'Sonraki soru',
+        answer == 'do' ? 'Dersi tamamla' : 'Sonraki soru',
       ));
       await tester.pumpAndSettle();
     }
