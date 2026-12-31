@@ -6,6 +6,7 @@ import 'package:wordmaster/data/grammar_content_repository.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_lesson_screen.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_curriculum_screen.dart';
 import 'package:wordmaster/features/grammar/presentation/grammar_mixed_practice_screen.dart';
+import 'package:wordmaster/learning_engine.dart';
 import 'package:wordmaster/models/grammar_lesson.dart';
 import 'package:wordmaster/progress_repository.dart';
 
