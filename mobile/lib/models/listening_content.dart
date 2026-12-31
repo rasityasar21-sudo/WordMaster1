@@ -88,6 +88,9 @@ class ListeningExercise {
     required this.durationSeconds,
     required this.transcript,
     required this.questions,
+    this.accent = 'en-US',
+    this.speechRate = 'normal',
+    this.speakers = const [],
   });
 
   final String id;
@@ -97,11 +100,21 @@ class ListeningExercise {
   final int durationSeconds;
   final String transcript;
   final List<ListeningQuestion> questions;
+  final String accent;
+  final String speechRate;
+  final List<ListeningVoiceProfile> speakers;
 
   factory ListeningExercise.fromJson(Map<String, dynamic> json) {
     final rawQuestions = json['questions'];
     if (rawQuestions is! List) {
       throw const FormatException('Exercise questions must be a list.');
+    }
+    final voice = json['voice'] is Map
+        ? Map<String, dynamic>.from(json['voice'] as Map)
+        : const <String, dynamic>{};
+    final rawSpeakers = voice['speakers'];
+    if (rawSpeakers != null && rawSpeakers is! List) {
+      throw const FormatException('Voice speakers must be a list.');
     }
     return ListeningExercise(
       id: json['id'] as String,
@@ -111,6 +124,12 @@ class ListeningExercise {
       durationSeconds: (json['durationSeconds'] as num).toInt(),
       transcript: json['transcript'] as String,
       questions: List.unmodifiable(rawQuestions.map((item) => ListeningQuestion.fromJson(
+                Map<String, dynamic>.from(item as Map),
+              ))),
+      accent: voice['accent'] as String? ?? 'en-US',
+      speechRate: voice['speechRate'] as String? ?? 'normal',
+      speakers: List.unmodifiable((rawSpeakers as List? ?? const [])
+          .map((item) => ListeningVoiceProfile.fromJson(
                 Map<String, dynamic>.from(item as Map),
               ))),
     );
