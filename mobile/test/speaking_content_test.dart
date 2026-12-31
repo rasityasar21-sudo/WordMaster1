@@ -66,10 +66,34 @@ void main() {
       'instruction': 'Speak in simple sentences.',
       'questions': ['What is your name?'],
       'usefulPhrases': ['My name is ...'],
+      'sampleAnswer': 'Hello, my name is Alex.',
+      'answerTips': ['Use a greeting.', 'Give one detail.'],
     });
     expect(prompt.questions.single, 'What is your name?');
+    expect(prompt.sampleAnswer, 'Hello, my name is Alex.');
+    expect(prompt.answerTips, hasLength(2));
+    expect(() => prompt.answerTips.add('More'), throwsUnsupportedError);
     expect(() => prompt.questions.add('Another question'),
         throwsUnsupportedError);
+  });
+
+  test('rejects blank sample answers and malformed answer tips', () {
+    final base = {
+      'id': 'sample-test',
+      'title': 'Sample',
+      'level': 'A1',
+      'instruction': 'Speak.',
+      'questions': ['What do you like?'],
+      'usefulPhrases': [],
+    };
+    expect(
+      () => SpeakingPrompt.fromJson({...base, 'sampleAnswer': '  '}),
+      throwsFormatException,
+    );
+    expect(
+      () => SpeakingPrompt.fromJson({...base, 'answerTips': ['  ']}),
+      throwsFormatException,
+    );
   });
 
   test('rejects unsupported CEFR levels', () {
