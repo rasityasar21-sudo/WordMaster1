@@ -1111,6 +1111,72 @@ void main() {
   });
 
 
+
+  group('WordFamilyExercisePlanner', () {
+    const words = [
+      StudyWord(
+        id: 'decide',
+        word: 'decide',
+        meaning: 'karar vermek',
+        example: 'I decide now.',
+        translation: 'Şimdi karar veriyorum.',
+        partOfSpeech: 'verb',
+        wordFamily: ['decision', 'decisive', '  decision  '],
+      ),
+      StudyWord(
+        id: 'move',
+        word: 'move',
+        meaning: 'hareket etmek',
+        example: 'Move slowly.',
+        translation: 'Yavaş hareket et.',
+        partOfSpeech: 'verb',
+        wordFamily: ['movement', 'movable'],
+      ),
+    ];
+
+    test('creates word-family questions with distinct curated distractors', () {
+      final exercises = WordFamilyExercisePlanner.build(words: words);
+
+      expect(exercises, hasLength(4));
+      for (final exercise in exercises) {
+        expect(exercise.choices, contains(exercise.answer));
+        expect(exercise.choices.toSet(), hasLength(exercise.choices.length));
+        expect(exercise.choices.length, greaterThan(1));
+      }
+      expect(exercises.first.headword, 'decide');
+      expect(exercises.first.answer, 'decision');
+      expect(exercises.first.choices, contains('movement'));
+    });
+
+    test('deduplicates terms and returns immutable results', () {
+      final exercises = WordFamilyExercisePlanner.build(
+        words: words,
+        limit: 2,
+      );
+
+      expect(exercises, hasLength(2));
+      expect(
+        () => exercises.add(exercises.first),
+        throwsUnsupportedError,
+      );
+    });
+
+    test('handles insufficient family data and invalid limits', () {
+      expect(
+        WordFamilyExercisePlanner.build(words: [words.first]),
+        isEmpty,
+      );
+      expect(
+        WordFamilyExercisePlanner.build(words: words, limit: 0),
+        isEmpty,
+      );
+      expect(
+        WordFamilyExercisePlanner.build(words: words, distractorCount: 0),
+        isEmpty,
+      );
+    });
+  });
+
   group('CollocationExercisePlanner', () {
     const words = [
       StudyWord(
