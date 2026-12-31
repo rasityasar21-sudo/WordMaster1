@@ -355,7 +355,10 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: OutlinedButton(
-                            onPressed: _answered || _isSaving ? null : () => _selectMatchRight(i),
+                            onPressed: _answered || _isSaving ||
+                                (_matchSelections.containsValue(i) &&
+                                  !_matchSelections.containsKey(_selectedMatchLeft))
+                                ? null : () => _selectMatchRight(i),
                             child: Text(_question.matchingPairs[i].right),
                           ),
                         ),

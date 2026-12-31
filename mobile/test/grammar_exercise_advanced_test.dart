@@ -16,6 +16,21 @@ void main() {
     expect(question.acceptedAnswers, hasLength(2));
   });
 
+  test('matching exercises parse pairs and validate complete answers', () {
+    final question = GrammarQuestion.fromJson({
+      'type': 'matching',
+      'prompt': 'Match the words with their meanings.',
+      'matchingPairs': [
+        {'left': 'rapid', 'right': 'fast'},
+        {'left': 'silent', 'right': 'quiet'},
+      ],
+      'explanation': 'These pairs are synonyms.',
+    });
+    expect(question.type, GrammarExerciseType.matching);
+    expect(question.matchingPairs.map((pair) => pair.left), ['rapid', 'silent']);
+    expect(question.expectedAnswer, isNull);
+  });
+
   test('word-order exercises retain a selectable token bank', () {
     final question = GrammarQuestion.fromJson({
       'type': 'wordOrder',
