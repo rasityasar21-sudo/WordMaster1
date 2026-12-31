@@ -1108,6 +1108,38 @@ void main() {
   });
 
 
+  group('GrammarTopicLevelFilter', () {
+    test('keeps only topics belonging to the selected CEFR level', () {
+      final filtered = GrammarTopicLevelFilter.filter(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'en-tr-a1-pronouns', attempts: 4, correct: 3),
+          GrammarTopicPerformance(topicId: 'en-tr-b1-wish', attempts: 6, correct: 4),
+          GrammarTopicPerformance(topicId: 'en-tr-b2-conditionals', attempts: 5, correct: 2),
+        ],
+        level: ' B1 ',
+      );
+
+      expect(filtered.map((topic) => topic.topicId), ['en-tr-b1-wish']);
+    });
+
+    test('normalizes case, removes duplicate IDs and rejects unsupported levels', () {
+      final filtered = GrammarTopicLevelFilter.filter(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'EN-TR-C1-CLEFT', attempts: 3, correct: 2),
+          GrammarTopicPerformance(topicId: 'en-tr-c1-cleft', attempts: 5, correct: 4),
+          GrammarTopicPerformance(topicId: 'en-tr-c2-expertise', attempts: 2, correct: 1),
+        ],
+        level: 'c1',
+      );
+
+      expect(filtered.map((topic) => topic.topicId), ['EN-TR-C1-CLEFT']);
+      expect(GrammarTopicLevelFilter.filter(
+        topics: const [],
+        level: 'D1',
+      ), isEmpty);
+    });
+  });
+
   group('AdaptiveStudyRoutePlanner', () {
     test('balances due reviews, weakest grammar topic, and new vocabulary', () {
       final route = AdaptiveStudyRoutePlanner.build(
