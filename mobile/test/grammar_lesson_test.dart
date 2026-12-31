@@ -337,6 +337,12 @@ void main() {
       correctIndex: 1,
       explanation: 'B.',
     );
+    const q3 = GrammarQuestion(
+      prompt: 'A different second-topic question?',
+      options: ['A', 'B'],
+      correctIndex: 0,
+      explanation: 'A.',
+    );
     const first = GrammarLesson(
       id: 'mixed-a1-first',
       title: 'First',
@@ -355,7 +361,7 @@ void main() {
       reviewRequiredBeforePublication: true,
       explanation: 'Second.',
       examples: [],
-      questions: [q1, q2],
+      questions: [q3, q2],
     );
     const locked = GrammarLesson(
       id: 'mixed-a1-locked',
@@ -387,7 +393,7 @@ void main() {
     );
 
     expect(items.map((item) => item.lessonId), ['mixed-a1-first', 'mixed-a1-second']);
-    expect(items.map((item) => item.question.prompt).toSet(), hasLength(1));
+    expect(items.map((item) => item.question.prompt).toSet(), hasLength(2));
     expect(GrammarMixedPracticePlanner.build(
       lessons: [first, second],
       completedLessonIds: const {},
