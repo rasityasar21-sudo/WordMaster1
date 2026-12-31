@@ -149,6 +149,67 @@ void main() {
     expect(audit.isPublishable, isFalse);
   });
 
+  test('reports vocabulary enrichment coverage without confusing it with approval', () {
+    final audit = repository.auditContentPack({
+      'contentId': 'test-pack',
+      'status': 'prototype_draft',
+      'reviewRequiredBeforePublication': true,
+      'words': [
+        {
+          'id': 'one',
+          'word': 'learn',
+          'meaning': 'öğrenmek',
+          'example': 'I learn English.',
+          'translation': 'İngilizce öğrenirim.',
+          'partOfSpeech': 'verb',
+          'category': 'education',
+          'ipa': '/lɜːn/',
+          'senses': [
+            {
+              'id': 'learn-verb',
+              'meaning': 'öğrenmek',
+              'partOfSpeech': 'verb',
+              'example': 'I learn English.',
+              'translation': 'İngilizce öğrenirim.',
+            }
+          ],
+          'synonyms': ['study'],
+          'collocations': ['learn a language'],
+          'wordFamily': ['learner'],
+          'usageNote': 'Often used with a skill or subject.',
+          'verbForms': {
+            'thirdPersonSingular': 'learns',
+            'pastSimple': 'learned',
+            'pastParticiple': 'learned',
+          },
+        },
+        {
+          'id': 'two',
+          'word': 'book',
+          'meaning': 'kitap',
+          'example': 'This is a book.',
+          'translation': 'Bu bir kitaptır.',
+          'partOfSpeech': 'noun',
+          'category': 'education',
+          'countability': 'countable',
+          'pluralForm': 'books',
+        },
+      ],
+    });
+
+    expect(audit.wordCount, 2);
+    expect(audit.enrichment.ipa, 1);
+    expect(audit.enrichment.senses, 1);
+    expect(audit.enrichment.synonyms, 1);
+    expect(audit.enrichment.antonyms, 0);
+    expect(audit.enrichment.collocations, 1);
+    expect(audit.enrichment.wordFamily, 1);
+    expect(audit.enrichment.usageNotes, 1);
+    expect(audit.enrichment.ipaRate, 0.5);
+    expect(audit.enrichment.overallRate, closeTo(5 / 14, 0.0001));
+    expect(audit.isPublishable, isFalse);
+  });
+
   test('loads the language catalogue from bundled assets', () async {
     final languages = await repository.loadLanguages();
 
