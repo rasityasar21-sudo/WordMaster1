@@ -209,6 +209,13 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
   Widget _buildLearningSummary() {
     final analytics = _catalogueAnalytics;
     final recall = analytics.recallRate;
+    final remainingWords = (widget.words.length - _catalogueReviewedWordCount)
+        .clamp(0, widget.words.length);
+    final dailyRoute = AdaptiveStudyRoutePlanner.build(
+      remainingMinutes: 10,
+      dueReviewCount: _dueReviewCount,
+      unseenWordCount: remainingWords,
+    );
     final masteryCounts = <WordMasteryLevel, int>{
       for (final level in WordMasteryLevel.values) level: 0,
     };
@@ -280,6 +287,30 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                 ),
               ],
             ),
+            const SizedBox(height: 14),
+            Text(
+              'Bugünkü önerilen rota',
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              dailyRoute.steps.isEmpty
+                  ? dailyRoute.focus
+                  : dailyRoute.steps.map((step) =>
+                      '${step.title}: ${step.targetCount > 0 ? step.targetCount : 'serbest'} • ${step.minutes} dk').join('  →  '),
+              style: const TextStyle(fontSize: 12),
+            ),
+            if (dailyRoute.steps.isNotEmpty)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: _startAdaptiveSession,
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: const Text('Önerilen kelime çalışmasını başlat'),
+                ),
+              ),
             if (recall == null)
               const Padding(
                 padding: EdgeInsets.only(top: 8),
