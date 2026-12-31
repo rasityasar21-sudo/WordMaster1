@@ -651,7 +651,7 @@
       "partOfSpeech": "noun",
       "category": "education",
       "countability": "countable",
-      "pluralForm": "approachs",
+      "pluralForm": "approaches",
       "cefrLevel": "B2",
       "ipa": "əˈprəʊtʃ",
       "synonyms": [
@@ -707,7 +707,7 @@
       "partOfSpeech": "noun",
       "category": "technology",
       "countability": "countable",
-      "pluralForm": "capacitys",
+      "pluralForm": "capacities",
       "cefrLevel": "B2",
       "ipa": "kəˈpæsəti",
       "synonyms": [
@@ -846,8 +846,7 @@
       "translation": "Düzenli tekrarın hatırlamayı geliştirdiğine dair güçlü kanıtlar var.",
       "partOfSpeech": "noun",
       "category": "education",
-      "countability": "countable",
-      "pluralForm": "evidences",
+      "countability": "uncountable",
       "cefrLevel": "B2",
       "ipa": "ˈevɪdəns",
       "synonyms": [
@@ -958,8 +957,7 @@
       "translation": "Yeni mevzuat çevrim içi gizliliği geliştirmeyi amaçlıyor.",
       "partOfSpeech": "noun",
       "category": "work",
-      "countability": "countable",
-      "pluralForm": "legislations",
+      "countability": "uncountable",
       "cefrLevel": "B2",
       "ipa": "ˌledʒɪsˈleɪʃən",
       "synonyms": [
@@ -986,7 +984,7 @@
       "partOfSpeech": "noun",
       "category": "work",
       "countability": "countable",
-      "pluralForm": "prioritys",
+      "pluralForm": "priorities",
       "cefrLevel": "B2",
       "ipa": "praɪˈɒrəti",
       "synonyms": [
@@ -1039,7 +1037,7 @@
       "partOfSpeech": "noun",
       "category": "education",
       "countability": "countable",
-      "pluralForm": "strategys",
+      "pluralForm": "strategies",
       "cefrLevel": "B2",
       "ipa": "ˈstrætədʒi",
       "synonyms": [
