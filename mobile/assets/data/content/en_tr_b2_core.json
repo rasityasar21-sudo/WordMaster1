@@ -1,0 +1,1464 @@
+{
+  "contentId": "en-tr-b2-core-v1",
+  "learningLanguage": "en",
+  "explanationLanguage": "tr",
+  "level": "B2",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "description": "B2 core vocabulary pack with IPA, contextual examples, Turkish translations, synonyms, antonyms, collocations, word families and usage notes.",
+  "words": [
+    {
+      "id": "en-b2-acquire",
+      "word": "acquire",
+      "meaning": "edinmek; kazanmak",
+      "example": "The company acquired new customers through its online service.",
+      "translation": "Şirket çevrim içi hizmeti aracılığıyla yeni müşteriler edindi.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "acquires",
+        "pastSimple": "acquired",
+        "pastParticiple": "acquired"
+      },
+      "cefrLevel": "B2",
+      "ipa": "əˈkwaɪə",
+      "synonyms": [
+        "obtain",
+        "gain"
+      ],
+      "antonyms": [
+        "lose"
+      ],
+      "collocations": [
+        "acquire a skill",
+        "acquire knowledge"
+      ],
+      "wordFamily": [
+        "acquisition",
+        "acquisitive"
+      ],
+      "usageNote": "Often used for skills, knowledge, assets, or companies."
+    },
+    {
+      "id": "en-b2-adapt",
+      "word": "adapt",
+      "meaning": "uyum sağlamak; uyarlamak",
+      "example": "Students must adapt to different learning methods.",
+      "translation": "Öğrenciler farklı öğrenme yöntemlerine uyum sağlamalıdır.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "adapts",
+        "pastSimple": "adapted",
+        "pastParticiple": "adapted"
+      },
+      "cefrLevel": "B2",
+      "ipa": "əˈdæpt",
+      "synonyms": [
+        "adjust",
+        "modify"
+      ],
+      "antonyms": [
+        "preserve"
+      ],
+      "collocations": [
+        "adapt to change",
+        "adapt a method"
+      ],
+      "wordFamily": [
+        "adaptation",
+        "adaptable"
+      ],
+      "usageNote": "Use adapt to when describing becoming suitable for a new situation."
+    },
+    {
+      "id": "en-b2-anticipate",
+      "word": "anticipate",
+      "meaning": "önceden tahmin etmek; beklemek",
+      "example": "We anticipate a rise in demand next year.",
+      "translation": "Gelecek yıl talebin artmasını bekliyoruz.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "anticipates",
+        "pastSimple": "anticipated",
+        "pastParticiple": "anticipated"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ænˈtɪsɪpeɪt",
+      "synonyms": [
+        "expect",
+        "foresee"
+      ],
+      "antonyms": [
+        "doubt"
+      ],
+      "collocations": [
+        "anticipate a problem",
+        "anticipate demand"
+      ],
+      "wordFamily": [
+        "anticipation",
+        "anticipatory"
+      ],
+      "usageNote": "More formal than expect; often used in reports."
+    },
+    {
+      "id": "en-b2-assess",
+      "word": "assess",
+      "meaning": "değerlendirmek",
+      "example": "The teacher assessed each student's progress.",
+      "translation": "Öğretmen her öğrencinin gelişimini değerlendirdi.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "assesss",
+        "pastSimple": "assessed",
+        "pastParticiple": "assessed"
+      },
+      "cefrLevel": "B2",
+      "ipa": "əˈses",
+      "synonyms": [
+        "evaluate",
+        "judge"
+      ],
+      "antonyms": [
+        "ignore"
+      ],
+      "collocations": [
+        "assess progress",
+        "assess the impact"
+      ],
+      "wordFamily": [
+        "assessment",
+        "assessor"
+      ],
+      "usageNote": "Common in education, research, and professional contexts."
+    },
+    {
+      "id": "en-b2-assume",
+      "word": "assume",
+      "meaning": "varsaymak; kabul etmek",
+      "example": "Do not assume that everyone has the same experience.",
+      "translation": "Herkesin aynı deneyime sahip olduğunu varsayma.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "assumes",
+        "pastSimple": "assumed",
+        "pastParticiple": "assumed"
+      },
+      "cefrLevel": "B2",
+      "ipa": "əˈsjuːm",
+      "synonyms": [
+        "suppose",
+        "presume"
+      ],
+      "antonyms": [
+        "know"
+      ],
+      "collocations": [
+        "assume responsibility",
+        "assume that"
+      ],
+      "wordFamily": [
+        "assumption"
+      ],
+      "usageNote": "An assumption is an idea accepted without complete proof."
+    },
+    {
+      "id": "en-b2-clarify",
+      "word": "clarify",
+      "meaning": "açıklığa kavuşturmak",
+      "example": "Could you clarify what you mean by this statement?",
+      "translation": "Bu ifadeyle ne demek istediğini açıklayabilir misin?",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "clarifies",
+        "pastSimple": "clarified",
+        "pastParticiple": "clarified"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ˈklærɪfaɪ",
+      "synonyms": [
+        "explain",
+        "make clear"
+      ],
+      "antonyms": [
+        "confuse"
+      ],
+      "collocations": [
+        "clarify a point",
+        "clarify the situation"
+      ],
+      "wordFamily": [
+        "clarification",
+        "clear"
+      ],
+      "usageNote": "Often followed by what, why, or how in indirect questions."
+    },
+    {
+      "id": "en-b2-conduct",
+      "word": "conduct",
+      "meaning": "yürütmek; gerçekleştirmek",
+      "example": "Researchers conducted a survey among university students.",
+      "translation": "Araştırmacılar üniversite öğrencileri arasında bir anket gerçekleştirdi.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "conducts",
+        "pastSimple": "conducted",
+        "pastParticiple": "conducted"
+      },
+      "cefrLevel": "B2",
+      "ipa": "kənˈdʌkt",
+      "synonyms": [
+        "carry out",
+        "perform"
+      ],
+      "antonyms": [
+        "abandon"
+      ],
+      "collocations": [
+        "conduct research",
+        "conduct an interview"
+      ],
+      "wordFamily": [
+        "conduction",
+        "conductor"
+      ],
+      "usageNote": "As a verb, stress the second syllable; as a noun, stress the first."
+    },
+    {
+      "id": "en-b2-contribute",
+      "word": "contribute",
+      "meaning": "katkıda bulunmak",
+      "example": "Regular practice contributes to long-term improvement.",
+      "translation": "Düzenli pratik uzun vadeli gelişime katkıda bulunur.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "contributes",
+        "pastSimple": "contributed",
+        "pastParticiple": "contributed"
+      },
+      "cefrLevel": "B2",
+      "ipa": "kənˈtrɪbjuːt",
+      "synonyms": [
+        "add",
+        "help"
+      ],
+      "antonyms": [
+        "hinder"
+      ],
+      "collocations": [
+        "contribute to a project",
+        "contribute ideas"
+      ],
+      "wordFamily": [
+        "contribution",
+        "contributor"
+      ],
+      "usageNote": "Use contribute to, not contribute for, in this meaning."
+    },
+    {
+      "id": "en-b2-demonstrate",
+      "word": "demonstrate",
+      "meaning": "göstermek; kanıtlamak",
+      "example": "The results demonstrate the value of consistent practice.",
+      "translation": "Sonuçlar düzenli pratiğin değerini gösteriyor.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "demonstrates",
+        "pastSimple": "demonstrated",
+        "pastParticiple": "demonstrated"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ˈdemənstreɪt",
+      "synonyms": [
+        "show",
+        "illustrate"
+      ],
+      "antonyms": [
+        "conceal"
+      ],
+      "collocations": [
+        "demonstrate ability",
+        "demonstrate a method"
+      ],
+      "wordFamily": [
+        "demonstration",
+        "demonstrative"
+      ],
+      "usageNote": "More formal than show in academic writing."
+    },
+    {
+      "id": "en-b2-derive",
+      "word": "derive",
+      "meaning": "elde etmek; türetmek",
+      "example": "Many English words derive from Latin and Greek.",
+      "translation": "Birçok İngilizce kelime Latince ve Yunancadan türemiştir.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "derives",
+        "pastSimple": "derived",
+        "pastParticiple": "derived"
+      },
+      "cefrLevel": "B2",
+      "ipa": "dɪˈraɪv",
+      "synonyms": [
+        "obtain",
+        "originate"
+      ],
+      "antonyms": [
+        "lose"
+      ],
+      "collocations": [
+        "derive from a source",
+        "derive benefit"
+      ],
+      "wordFamily": [
+        "derivation",
+        "derivative"
+      ],
+      "usageNote": "Use derive from to identify an origin or source."
+    },
+    {
+      "id": "en-b2-emphasize",
+      "word": "emphasize",
+      "meaning": "vurgulamak",
+      "example": "The report emphasizes the need for reliable data.",
+      "translation": "Rapor güvenilir veriye duyulan ihtiyacı vurguluyor.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "emphasizes",
+        "pastSimple": "emphasized",
+        "pastParticiple": "emphasized"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ˈemfəsaɪz",
+      "synonyms": [
+        "highlight",
+        "stress"
+      ],
+      "antonyms": [
+        "downplay"
+      ],
+      "collocations": [
+        "emphasize the importance",
+        "strongly emphasize"
+      ],
+      "wordFamily": [
+        "emphasis",
+        "emphatic"
+      ],
+      "usageNote": "British spelling: emphasise."
+    },
+    {
+      "id": "en-b2-encounter",
+      "word": "encounter",
+      "meaning": "karşılaşmak; rastlamak",
+      "example": "You may encounter unfamiliar expressions while reading.",
+      "translation": "Okurken bilmediğin ifadelerle karşılaşabilirsin.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "encounters",
+        "pastSimple": "encountered",
+        "pastParticiple": "encountered"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ɪnˈkaʊntə",
+      "synonyms": [
+        "meet",
+        "come across"
+      ],
+      "antonyms": [
+        "avoid"
+      ],
+      "collocations": [
+        "encounter a problem",
+        "encounter difficulties"
+      ],
+      "wordFamily": [
+        "encounter"
+      ],
+      "usageNote": "Can be used for people, situations, and problems."
+    },
+    {
+      "id": "en-b2-establish",
+      "word": "establish",
+      "meaning": "kurmak; ortaya koymak",
+      "example": "The organisation established a new training programme.",
+      "translation": "Kurum yeni bir eğitim programı oluşturdu.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "establishs",
+        "pastSimple": "established",
+        "pastParticiple": "established"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ɪˈstæblɪʃ",
+      "synonyms": [
+        "found",
+        "set up"
+      ],
+      "antonyms": [
+        "dismantle"
+      ],
+      "collocations": [
+        "establish a system",
+        "establish a connection"
+      ],
+      "wordFamily": [
+        "establishment",
+        "established"
+      ],
+      "usageNote": "Often used for institutions, facts, and relationships."
+    },
+    {
+      "id": "en-b2-evaluate",
+      "word": "evaluate",
+      "meaning": "değerlendirmek",
+      "example": "We need to evaluate the effectiveness of this approach.",
+      "translation": "Bu yaklaşımın etkililiğini değerlendirmemiz gerekiyor.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "evaluates",
+        "pastSimple": "evaluated",
+        "pastParticiple": "evaluated"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ɪˈvæljueɪt",
+      "synonyms": [
+        "assess",
+        "appraise"
+      ],
+      "antonyms": [
+        "neglect"
+      ],
+      "collocations": [
+        "evaluate performance",
+        "evaluate an option"
+      ],
+      "wordFamily": [
+        "evaluation",
+        "evaluator"
+      ],
+      "usageNote": "Evaluate focuses on judging value, quality, or effectiveness."
+    },
+    {
+      "id": "en-b2-implement",
+      "word": "implement",
+      "meaning": "uygulamak; hayata geçirmek",
+      "example": "The school implemented a new learning strategy.",
+      "translation": "Okul yeni bir öğrenme stratejisini uygulamaya koydu.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "implements",
+        "pastSimple": "implemented",
+        "pastParticiple": "implemented"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ˈɪmplɪment",
+      "synonyms": [
+        "carry out",
+        "put into practice"
+      ],
+      "antonyms": [
+        "cancel"
+      ],
+      "collocations": [
+        "implement a plan",
+        "implement a policy"
+      ],
+      "wordFamily": [
+        "implementation"
+      ],
+      "usageNote": "Common in business, policy, and technology."
+    },
+    {
+      "id": "en-b2-indicate",
+      "word": "indicate",
+      "meaning": "belirtmek; işaret etmek",
+      "example": "The evidence indicates that the method is effective.",
+      "translation": "Kanıtlar yöntemin etkili olduğunu gösteriyor.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "indicates",
+        "pastSimple": "indicated",
+        "pastParticiple": "indicated"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ˈɪndɪkeɪt",
+      "synonyms": [
+        "show",
+        "suggest"
+      ],
+      "antonyms": [
+        "hide"
+      ],
+      "collocations": [
+        "indicate a trend",
+        "clearly indicate"
+      ],
+      "wordFamily": [
+        "indication",
+        "indicator"
+      ],
+      "usageNote": "Often followed by a that-clause."
+    },
+    {
+      "id": "en-b2-justify",
+      "word": "justify",
+      "meaning": "haklı çıkarmak; gerekçelendirmek",
+      "example": "You should justify your opinion with clear examples.",
+      "translation": "Fikrini açık örneklerle gerekçelendirmelisin.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "verbForms": {
+        "thirdPersonSingular": "justifies",
+        "pastSimple": "justified",
+        "pastParticiple": "justified"
+      },
+      "cefrLevel": "B2",
+      "ipa": "ˈdʒʌstɪfaɪ",
+      "synonyms": [
+        "explain",
+        "defend"
+      ],
+      "antonyms": [
+        "condemn"
+      ],
+      "collocations": [
+        "justify a decision",
+        "justify the cost"
+      ],
+      "wordFamily": [
+        "justification",
+        "justifiable"
+      ],
+      "usageNote": "In essays, justify means give convincing reasons or evidence."
+    },
+    {
+      "id": "en-b2-maintain",
+      "word": "maintain",
+      "meaning": "sürdürmek; korumak",
+      "example": "It is important to maintain a regular study routine.",
+      "translation": "Düzenli bir çalışma rutinini sürdürmek önemlidir.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "verbForms": {
+        "thirdPersonSingular": "maintains",
+        "pastSimple": "maintained",
+        "pastParticiple": "maintained"
+      },
+      "cefrLevel": "B2",
+      "ipa": "meɪnˈteɪn",
+      "synonyms": [
+        "preserve",
+        "sustain"
+      ],
+      "antonyms": [
+        "abandon"
+      ],
+      "collocations": [
+        "maintain contact",
+        "maintain standards"
+      ],
+      "wordFamily": [
+        "maintenance"
+      ],
+      "usageNote": "Can mean continue, keep in good condition, or state firmly."
+    },
+    {
+      "id": "en-b2-pursue",
+      "word": "pursue",
+      "meaning": "peşinden gitmek; sürdürmek",
+      "example": "She decided to pursue a career in engineering.",
+      "translation": "Mühendislik alanında kariyer yapmaya karar verdi.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "verbForms": {
+        "thirdPersonSingular": "pursues",
+        "pastSimple": "pursued",
+        "pastParticiple": "pursued"
+      },
+      "cefrLevel": "B2",
+      "ipa": "pəˈsjuː",
+      "synonyms": [
+        "seek",
+        "follow"
+      ],
+      "antonyms": [
+        "give up"
+      ],
+      "collocations": [
+        "pursue a goal",
+        "pursue a career"
+      ],
+      "wordFamily": [
+        "pursuit"
+      ],
+      "usageNote": "Often used with goals, interests, studies, and careers."
+    },
+    {
+      "id": "en-b2-resolve",
+      "word": "resolve",
+      "meaning": "çözmek; karara bağlamak",
+      "example": "The team worked together to resolve the issue.",
+      "translation": "Ekip sorunu çözmek için birlikte çalıştı.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "verbForms": {
+        "thirdPersonSingular": "resolves",
+        "pastSimple": "resolved",
+        "pastParticiple": "resolved"
+      },
+      "cefrLevel": "B2",
+      "ipa": "rɪˈzɒlv",
+      "synonyms": [
+        "solve",
+        "settle"
+      ],
+      "antonyms": [
+        "complicate"
+      ],
+      "collocations": [
+        "resolve a conflict",
+        "resolve an issue"
+      ],
+      "wordFamily": [
+        "resolution",
+        "resolute"
+      ],
+      "usageNote": "Resolve is often more formal than solve."
+    },
+    {
+      "id": "en-b2-approach",
+      "word": "approach",
+      "meaning": "yaklaşım; yöntem",
+      "example": "A flexible approach can make learning more effective.",
+      "translation": "Esnek bir yaklaşım öğrenmeyi daha etkili hâle getirebilir.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "approachs",
+      "cefrLevel": "B2",
+      "ipa": "əˈprəʊtʃ",
+      "synonyms": [
+        "method",
+        "way"
+      ],
+      "antonyms": [
+        "avoidance"
+      ],
+      "collocations": [
+        "a practical approach",
+        "take an approach"
+      ],
+      "wordFamily": [
+        "approach"
+      ],
+      "usageNote": "Approach can be a noun or a verb."
+    },
+    {
+      "id": "en-b2-barrier",
+      "word": "barrier",
+      "meaning": "engel; bariyer",
+      "example": "Lack of confidence can become a barrier to speaking.",
+      "translation": "Özgüven eksikliği konuşmanın önünde bir engele dönüşebilir.",
+      "partOfSpeech": "noun",
+      "category": "descriptions",
+      "countability": "countable",
+      "pluralForm": "barriers",
+      "cefrLevel": "B2",
+      "ipa": "ˈbæriə",
+      "synonyms": [
+        "obstacle",
+        "hindrance"
+      ],
+      "antonyms": [
+        "advantage"
+      ],
+      "collocations": [
+        "language barrier",
+        "remove a barrier"
+      ],
+      "wordFamily": [
+        "barrier"
+      ],
+      "usageNote": "Often followed by to when naming what is blocked."
+    },
+    {
+      "id": "en-b2-capacity",
+      "word": "capacity",
+      "meaning": "kapasite; yetenek",
+      "example": "The system has the capacity to store large amounts of data.",
+      "translation": "Sistem büyük miktarda veri depolama kapasitesine sahip.",
+      "partOfSpeech": "noun",
+      "category": "technology",
+      "countability": "countable",
+      "pluralForm": "capacitys",
+      "cefrLevel": "B2",
+      "ipa": "kəˈpæsəti",
+      "synonyms": [
+        "ability",
+        "capability"
+      ],
+      "antonyms": [
+        "inability"
+      ],
+      "collocations": [
+        "storage capacity",
+        "capacity for growth"
+      ],
+      "wordFamily": [
+        "capable",
+        "capability"
+      ],
+      "usageNote": "Can refer to ability, volume, or an official role."
+    },
+    {
+      "id": "en-b2-circumstance",
+      "word": "circumstance",
+      "meaning": "durum; koşul",
+      "example": "Under these circumstances, we should reconsider the plan.",
+      "translation": "Bu koşullar altında planı yeniden değerlendirmeliyiz.",
+      "partOfSpeech": "noun",
+      "category": "descriptions",
+      "countability": "countable",
+      "pluralForm": "circumstances",
+      "cefrLevel": "B2",
+      "ipa": "ˈsɜːkəmstæns",
+      "synonyms": [
+        "condition",
+        "situation"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "under the circumstances",
+        "personal circumstances"
+      ],
+      "wordFamily": [
+        "circumstantial"
+      ],
+      "usageNote": "Usually used in the plural when referring to a situation."
+    },
+    {
+      "id": "en-b2-colleague",
+      "word": "colleague",
+      "meaning": "iş arkadaşı",
+      "example": "I discussed the proposal with a colleague.",
+      "translation": "Öneriyi bir iş arkadaşımla görüştüm.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "colleagues",
+      "cefrLevel": "B2",
+      "ipa": "ˈkɒliːɡ",
+      "synonyms": [
+        "co-worker",
+        "associate"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "close colleague",
+        "former colleague"
+      ],
+      "wordFamily": [
+        "collegial",
+        "colleague"
+      ],
+      "usageNote": "A colleague is someone you work with, not necessarily a friend."
+    },
+    {
+      "id": "en-b2-component",
+      "word": "component",
+      "meaning": "bileşen; parça",
+      "example": "Vocabulary is an essential component of language learning.",
+      "translation": "Kelime bilgisi dil öğreniminin temel bir bileşenidir.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "components",
+      "cefrLevel": "B2",
+      "ipa": "kəmˈpəʊnənt",
+      "synonyms": [
+        "element",
+        "part"
+      ],
+      "antonyms": [
+        "whole"
+      ],
+      "collocations": [
+        "key component",
+        "component parts"
+      ],
+      "wordFamily": [
+        "compose",
+        "composition"
+      ],
+      "usageNote": "Often used in technical and academic contexts."
+    },
+    {
+      "id": "en-b2-consequence",
+      "word": "consequence",
+      "meaning": "sonuç; netice",
+      "example": "Every decision may have an unexpected consequence.",
+      "translation": "Her karar beklenmedik bir sonuca yol açabilir.",
+      "partOfSpeech": "noun",
+      "category": "descriptions",
+      "countability": "countable",
+      "pluralForm": "consequences",
+      "cefrLevel": "B2",
+      "ipa": "ˈkɒnsɪkwəns",
+      "synonyms": [
+        "result",
+        "outcome"
+      ],
+      "antonyms": [
+        "cause"
+      ],
+      "collocations": [
+        "serious consequence",
+        "face the consequences"
+      ],
+      "wordFamily": [
+        "consequent",
+        "consequently"
+      ],
+      "usageNote": "Consequence often suggests an important or indirect result."
+    },
+    {
+      "id": "en-b2-evidence",
+      "word": "evidence",
+      "meaning": "kanıt; delil",
+      "example": "There is strong evidence that regular revision improves recall.",
+      "translation": "Düzenli tekrarın hatırlamayı geliştirdiğine dair güçlü kanıtlar var.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "evidences",
+      "cefrLevel": "B2",
+      "ipa": "ˈevɪdəns",
+      "synonyms": [
+        "proof",
+        "indication"
+      ],
+      "antonyms": [
+        "disproof"
+      ],
+      "collocations": [
+        "strong evidence",
+        "evidence suggests"
+      ],
+      "wordFamily": [
+        "evident",
+        "evidently"
+      ],
+      "usageNote": "Usually uncountable; say a piece of evidence, not an evidence."
+    },
+    {
+      "id": "en-b2-factor",
+      "word": "factor",
+      "meaning": "etken; faktör",
+      "example": "Motivation is an important factor in language learning.",
+      "translation": "Motivasyon dil öğreniminde önemli bir etkendir.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "factors",
+      "cefrLevel": "B2",
+      "ipa": "ˈfæktə",
+      "synonyms": [
+        "element",
+        "influence"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "key factor",
+        "risk factor"
+      ],
+      "wordFamily": [
+        "factor"
+      ],
+      "usageNote": "A factor is one of the things that influence a result."
+    },
+    {
+      "id": "en-b2-hypothesis",
+      "word": "hypothesis",
+      "meaning": "varsayım; hipotez",
+      "example": "The researchers tested their hypothesis through experiments.",
+      "translation": "Araştırmacılar hipotezlerini deneylerle test etti.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "hypotheses",
+      "cefrLevel": "B2",
+      "ipa": "haɪˈpɒθəsɪs",
+      "synonyms": [
+        "theory",
+        "proposition"
+      ],
+      "antonyms": [
+        "fact"
+      ],
+      "collocations": [
+        "test a hypothesis",
+        "working hypothesis"
+      ],
+      "wordFamily": [
+        "hypothesize",
+        "hypothetical"
+      ],
+      "usageNote": "Plural: hypotheses."
+    },
+    {
+      "id": "en-b2-insight",
+      "word": "insight",
+      "meaning": "içgörü; derin kavrayış",
+      "example": "The survey provides insight into students' learning habits.",
+      "translation": "Anket öğrencilerin öğrenme alışkanlıkları hakkında içgörü sağlıyor.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "insights",
+      "cefrLevel": "B2",
+      "ipa": "ˈɪnsaɪt",
+      "synonyms": [
+        "understanding",
+        "awareness"
+      ],
+      "antonyms": [
+        "ignorance"
+      ],
+      "collocations": [
+        "valuable insight",
+        "gain insight into"
+      ],
+      "wordFamily": [
+        "insightful"
+      ],
+      "usageNote": "Often used with into."
+    },
+    {
+      "id": "en-b2-legislation",
+      "word": "legislation",
+      "meaning": "mevzuat; yasa yapımı",
+      "example": "New legislation aims to improve online privacy.",
+      "translation": "Yeni mevzuat çevrim içi gizliliği geliştirmeyi amaçlıyor.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "legislations",
+      "cefrLevel": "B2",
+      "ipa": "ˌledʒɪsˈleɪʃən",
+      "synonyms": [
+        "law",
+        "legal framework"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "introduce legislation",
+        "national legislation"
+      ],
+      "wordFamily": [
+        "legislate",
+        "legislative"
+      ],
+      "usageNote": "Uncountable; use a piece of legislation for one law."
+    },
+    {
+      "id": "en-b2-priority",
+      "word": "priority",
+      "meaning": "öncelik",
+      "example": "Improving safety should remain our top priority.",
+      "translation": "Güvenliği geliştirmek en önemli önceliğimiz olmalı.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "prioritys",
+      "cefrLevel": "B2",
+      "ipa": "praɪˈɒrəti",
+      "synonyms": [
+        "precedence",
+        "main concern"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "top priority",
+        "set priorities"
+      ],
+      "wordFamily": [
+        "prioritize",
+        "prioritization"
+      ],
+      "usageNote": "Priority is commonly used with high, top, and main."
+    },
+    {
+      "id": "en-b2-procedure",
+      "word": "procedure",
+      "meaning": "prosedür; işlem",
+      "example": "Follow the procedure carefully before submitting the form.",
+      "translation": "Formu göndermeden önce prosedürü dikkatlice takip et.",
+      "partOfSpeech": "noun",
+      "category": "work",
+      "countability": "countable",
+      "pluralForm": "procedures",
+      "cefrLevel": "B2",
+      "ipa": "prəˈsiːdʒə",
+      "synonyms": [
+        "process",
+        "method"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "standard procedure",
+        "safety procedure"
+      ],
+      "wordFamily": [
+        "procedural"
+      ],
+      "usageNote": "A procedure is an established way of doing something."
+    },
+    {
+      "id": "en-b2-strategy",
+      "word": "strategy",
+      "meaning": "strateji; plan",
+      "example": "A clear strategy helps learners reach long-term goals.",
+      "translation": "Açık bir strateji öğrencilerin uzun vadeli hedeflere ulaşmasına yardımcı olur.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "countability": "countable",
+      "pluralForm": "strategys",
+      "cefrLevel": "B2",
+      "ipa": "ˈstrætədʒi",
+      "synonyms": [
+        "plan",
+        "approach"
+      ],
+      "antonyms": [],
+      "collocations": [
+        "learning strategy",
+        "develop a strategy"
+      ],
+      "wordFamily": [
+        "strategic",
+        "strategically"
+      ],
+      "usageNote": "A strategy is usually a planned way to achieve a goal."
+    },
+    {
+      "id": "en-b2-adequate",
+      "word": "adequate",
+      "meaning": "yeterli; uygun",
+      "example": "The explanation provides adequate detail for beginners.",
+      "translation": "Açıklama başlangıç seviyesindekiler için yeterli ayrıntıyı sunuyor.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "B2",
+      "ipa": "ˈædɪkwət",
+      "synonyms": [
+        "sufficient",
+        "acceptable"
+      ],
+      "antonyms": [
+        "inadequate"
+      ],
+      "collocations": [
+        "adequate support",
+        "adequate evidence"
+      ],
+      "wordFamily": [
+        "adequacy",
+        "inadequate"
+      ],
+      "usageNote": "Adequate means enough for a particular purpose, not necessarily excellent."
+    },
+    {
+      "id": "en-b2-apparent",
+      "word": "apparent",
+      "meaning": "açık; görünür; belli",
+      "example": "It became apparent that the instructions were unclear.",
+      "translation": "Talimatların belirsiz olduğu anlaşıldı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "B2",
+      "ipa": "əˈpærənt",
+      "synonyms": [
+        "obvious",
+        "evident"
+      ],
+      "antonyms": [
+        "unclear"
+      ],
+      "collocations": [
+        "apparent reason",
+        "become apparent"
+      ],
+      "wordFamily": [
+        "apparently",
+        "appearance"
+      ],
+      "usageNote": "Often used when something becomes clear after examination."
+    },
+    {
+      "id": "en-b2-comprehensive",
+      "word": "comprehensive",
+      "meaning": "kapsamlı; ayrıntılı",
+      "example": "The course offers a comprehensive review of English grammar.",
+      "translation": "Kurs İngilizce gramerin kapsamlı bir tekrarını sunuyor.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "B2",
+      "ipa": "ˌkɒmprɪˈhensɪv",
+      "synonyms": [
+        "thorough",
+        "complete"
+      ],
+      "antonyms": [
+        "limited"
+      ],
+      "collocations": [
+        "comprehensive guide",
+        "comprehensive overview"
+      ],
+      "wordFamily": [
+        "comprehensively",
+        "comprehension"
+      ],
+      "usageNote": "A comprehensive resource covers nearly all relevant parts."
+    },
+    {
+      "id": "en-b2-consistent",
+      "word": "consistent",
+      "meaning": "tutarlı; düzenli",
+      "example": "Consistent practice is more useful than occasional intensive study.",
+      "translation": "Düzenli pratik, ara sıra yapılan yoğun çalışmadan daha faydalıdır.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "B2",
+      "ipa": "kənˈsɪstənt",
+      "synonyms": [
+        "steady",
+        "reliable"
+      ],
+      "antonyms": [
+        "inconsistent"
+      ],
+      "collocations": [
+        "consistent effort",
+        "remain consistent"
+      ],
+      "wordFamily": [
+        "consistency",
+        "consistently"
+      ],
+      "usageNote": "Use consistent with to mean in agreement with something."
+    },
+    {
+      "id": "en-b2-crucial",
+      "word": "crucial",
+      "meaning": "çok önemli; kritik",
+      "example": "Regular feedback is crucial for steady improvement.",
+      "translation": "Düzenli geri bildirim istikrarlı gelişim için çok önemlidir.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "B2",
+      "ipa": "ˈkruːʃəl",
+      "synonyms": [
+        "essential",
+        "vital"
+      ],
+      "antonyms": [
+        "minor"
+      ],
+      "collocations": [
+        "crucial role",
+        "crucial factor"
+      ],
+      "wordFamily": [
+        "crucially"
+      ],
+      "usageNote": "Crucial is stronger than important."
+    },
+    {
+      "id": "en-b2-domestic",
+      "word": "domestic",
+      "meaning": "yerel; ülke içi; evle ilgili",
+      "example": "The company mainly serves the domestic market.",
+      "translation": "Şirket ağırlıklı olarak ülke içi pazara hizmet veriyor.",
+      "partOfSpeech": "adjective",
+      "category": "work",
+      "cefrLevel": "B2",
+      "ipa": "dəˈmestɪk",
+      "synonyms": [
+        "internal",
+        "local"
+      ],
+      "antonyms": [
+        "international"
+      ],
+      "collocations": [
+        "domestic market",
+        "domestic travel"
+      ],
+      "wordFamily": [
+        "domestically",
+        "domesticate"
+      ],
+      "usageNote": "Meaning depends on context: within a country or related to the home."
+    },
+    {
+      "id": "en-b2-effective",
+      "word": "effective",
+      "meaning": "etkili; sonuç veren",
+      "example": "Short, focused sessions can be an effective way to revise.",
+      "translation": "Kısa ve odaklı oturumlar tekrar yapmak için etkili bir yol olabilir.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "B2",
+      "ipa": "ɪˈfektɪv",
+      "synonyms": [
+        "successful",
+        "productive"
+      ],
+      "antonyms": [
+        "ineffective"
+      ],
+      "collocations": [
+        "effective method",
+        "highly effective"
+      ],
+      "wordFamily": [
+        "effect",
+        "effectiveness"
+      ],
+      "usageNote": "Effective describes something that produces the intended result."
+    },
+    {
+      "id": "en-b2-essential",
+      "word": "essential",
+      "meaning": "gerekli; temel; vazgeçilmez",
+      "example": "A reliable dictionary is essential for advanced learners.",
+      "translation": "Güvenilir bir sözlük ileri seviye öğrenciler için gereklidir.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "B2",
+      "ipa": "ɪˈsenʃəl",
+      "synonyms": [
+        "necessary",
+        "vital"
+      ],
+      "antonyms": [
+        "optional"
+      ],
+      "collocations": [
+        "essential skill",
+        "essential information"
+      ],
+      "wordFamily": [
+        "essence",
+        "essentially"
+      ],
+      "usageNote": "Essential for is a common pattern."
+    },
+    {
+      "id": "en-b2-independent",
+      "word": "independent",
+      "meaning": "bağımsız; kendi başına",
+      "example": "Independent learners take responsibility for their progress.",
+      "translation": "Bağımsız öğrenenler kendi gelişimlerinin sorumluluğunu alır.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "B2",
+      "ipa": "ˌɪndɪˈpendənt",
+      "synonyms": [
+        "autonomous",
+        "self-reliant"
+      ],
+      "antonyms": [
+        "dependent"
+      ],
+      "collocations": [
+        "independent study",
+        "independent decision"
+      ],
+      "wordFamily": [
+        "independence",
+        "independently"
+      ],
+      "usageNote": "Use independent of to mean not influenced or controlled by."
+    },
+    {
+      "id": "en-b2-initial",
+      "word": "initial",
+      "meaning": "ilk; başlangıçtaki",
+      "example": "The initial results were encouraging.",
+      "translation": "İlk sonuçlar umut vericiydi.",
+      "partOfSpeech": "adjective",
+      "category": "time",
+      "cefrLevel": "B2",
+      "ipa": "ɪˈnɪʃəl",
+      "synonyms": [
+        "first",
+        "preliminary"
+      ],
+      "antonyms": [
+        "final"
+      ],
+      "collocations": [
+        "initial stage",
+        "initial response"
+      ],
+      "wordFamily": [
+        "initially",
+        "initialise"
+      ],
+      "usageNote": "Initial refers to the beginning; initially is the adverb."
+    },
+    {
+      "id": "en-b2-potential",
+      "word": "potential",
+      "meaning": "potansiyel; olası",
+      "example": "The new platform has the potential to support millions of learners.",
+      "translation": "Yeni platform milyonlarca öğrenciyi destekleme potansiyeline sahip.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "B2",
+      "ipa": "pəˈtenʃəl",
+      "synonyms": [
+        "possible",
+        "promising"
+      ],
+      "antonyms": [
+        "actual"
+      ],
+      "collocations": [
+        "potential benefit",
+        "reach your potential"
+      ],
+      "wordFamily": [
+        "potentially"
+      ],
+      "usageNote": "Can be an adjective or a noun."
+    },
+    {
+      "id": "en-b2-relevant",
+      "word": "relevant",
+      "meaning": "ilgili; alakalı",
+      "example": "Please include only information relevant to the topic.",
+      "translation": "Lütfen yalnızca konuyla ilgili bilgileri ekle.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "B2",
+      "ipa": "ˈreləvənt",
+      "synonyms": [
+        "related",
+        "applicable"
+      ],
+      "antonyms": [
+        "irrelevant"
+      ],
+      "collocations": [
+        "relevant information",
+        "highly relevant"
+      ],
+      "wordFamily": [
+        "relevance",
+        "irrelevant"
+      ],
+      "usageNote": "Use relevant to, not relevant with."
+    },
+    {
+      "id": "en-b2-reliable",
+      "word": "reliable",
+      "meaning": "güvenilir",
+      "example": "Always check whether the source is reliable.",
+      "translation": "Kaynağın güvenilir olup olmadığını daima kontrol et.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "B2",
+      "ipa": "rɪˈlaɪəbəl",
+      "synonyms": [
+        "dependable",
+        "trustworthy"
+      ],
+      "antonyms": [
+        "unreliable"
+      ],
+      "collocations": [
+        "reliable source",
+        "reliable information"
+      ],
+      "wordFamily": [
+        "rely",
+        "reliability"
+      ],
+      "usageNote": "Reliable can describe people, information, tools, and systems."
+    },
+    {
+      "id": "en-b2-significant",
+      "word": "significant",
+      "meaning": "önemli; kayda değer",
+      "example": "The update produced a significant improvement in performance.",
+      "translation": "Güncelleme performansta kayda değer bir gelişme sağladı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "B2",
+      "ipa": "sɪɡˈnɪfɪkənt",
+      "synonyms": [
+        "considerable",
+        "notable"
+      ],
+      "antonyms": [
+        "insignificant"
+      ],
+      "collocations": [
+        "significant change",
+        "significant difference"
+      ],
+      "wordFamily": [
+        "significance",
+        "significantly"
+      ],
+      "usageNote": "In research, statistically significant has a specific technical meaning."
+    },
+    {
+      "id": "en-b2-sufficient",
+      "word": "sufficient",
+      "meaning": "yeterli",
+      "example": "There is sufficient information to make a decision.",
+      "translation": "Karar vermek için yeterli bilgi var.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "B2",
+      "ipa": "səˈfɪʃənt",
+      "synonyms": [
+        "enough",
+        "adequate"
+      ],
+      "antonyms": [
+        "insufficient"
+      ],
+      "collocations": [
+        "sufficient evidence",
+        "sufficient time"
+      ],
+      "wordFamily": [
+        "sufficiency",
+        "insufficient"
+      ],
+      "usageNote": "Sufficient is more formal than enough."
+    }
+  ]
+}
