@@ -61,6 +61,238 @@
           "explanation": "The final sentence says she goes to bed at ten o’clock."
         }
       ]
+    },
+    {
+      "id": "en-tr-reading-a1-market-day",
+      "title": "A Visit to the Market",
+      "level": "A1",
+      "passage": "On Saturday morning, Ben goes to the market with his mother. They need fruit, vegetables and bread. Ben chooses three red apples and a bunch of bananas. His mother buys tomatoes and carrots. They meet their neighbour, Mrs Green, near the flower shop. After shopping, they walk home and make lunch together.",
+      "questions": [
+        {
+          "prompt": "When does Ben go to the market?",
+          "options": [
+            "On Friday evening",
+            "On Saturday morning",
+            "On Sunday afternoon"
+          ],
+          "correctIndex": 1,
+          "explanation": "The first sentence says it is Saturday morning."
+        },
+        {
+          "prompt": "Who goes with Ben?",
+          "options": [
+            "His father",
+            "His sister",
+            "His mother"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ben goes to the market with his mother."
+        },
+        {
+          "prompt": "Which fruit does Ben choose?",
+          "options": [
+            "Apples and bananas",
+            "Oranges and pears",
+            "Grapes and lemons"
+          ],
+          "correctIndex": 0,
+          "explanation": "He chooses apples and bananas."
+        },
+        {
+          "prompt": "Where do they meet Mrs Green?",
+          "options": [
+            "At the bakery",
+            "Near the flower shop",
+            "At the bus stop"
+          ],
+          "correctIndex": 1,
+          "explanation": "They meet her near the flower shop."
+        },
+        {
+          "prompt": "What do they do after shopping?",
+          "options": [
+            "Go to school",
+            "Visit a friend",
+            "Walk home and make lunch"
+          ],
+          "correctIndex": 2,
+          "explanation": "They walk home and make lunch together."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-a1-new-student",
+      "title": "The New Student",
+      "level": "A1",
+      "passage": "A new student joins Class 6A today. Her name is Sofia, and she is from Spain. She sits next to Mia. At break time, Mia shows Sofia the school library and the playground. They talk about their favourite subjects. Sofia likes science, but Mia likes art. Before the last lesson, they agree to work on a class project together.",
+      "questions": [
+        {
+          "prompt": "What is the new student's name?",
+          "options": [
+            "Mia",
+            "Sofia",
+            "Emma"
+          ],
+          "correctIndex": 1,
+          "explanation": "The passage introduces the new student as Sofia."
+        },
+        {
+          "prompt": "Where is Sofia from?",
+          "options": [
+            "Spain",
+            "Italy",
+            "Brazil"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sofia is from Spain."
+        },
+        {
+          "prompt": "Who sits next to Sofia?",
+          "options": [
+            "The teacher",
+            "Mia",
+            "The head teacher"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sofia sits next to Mia."
+        },
+        {
+          "prompt": "Which subject does Sofia like?",
+          "options": [
+            "Art",
+            "Music",
+            "Science"
+          ],
+          "correctIndex": 2,
+          "explanation": "Sofia likes science."
+        },
+        {
+          "prompt": "What do the girls plan to do?",
+          "options": [
+            "Play a match",
+            "Work on a class project",
+            "Visit a museum"
+          ],
+          "correctIndex": 1,
+          "explanation": "They agree to work on a class project together."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-a1-rainy-saturday",
+      "title": "A Rainy Saturday",
+      "level": "A1",
+      "passage": "It is raining, so Leo stays at home on Saturday. In the morning, he cleans his room and puts his books on the shelf. Then he helps his dad prepare soup for lunch. In the afternoon, Leo calls his cousin and they play an online word game. The rain stops at five o'clock. Leo puts on his coat and takes the family dog for a short walk.",
+      "questions": [
+        {
+          "prompt": "Why does Leo stay at home in the morning?",
+          "options": [
+            "It is raining",
+            "He is at school",
+            "He is very busy"
+          ],
+          "correctIndex": 0,
+          "explanation": "The passage says it is raining."
+        },
+        {
+          "prompt": "What does Leo do with his books?",
+          "options": [
+            "He gives them away",
+            "He puts them on the shelf",
+            "He takes them outside"
+          ],
+          "correctIndex": 1,
+          "explanation": "He puts his books on the shelf."
+        },
+        {
+          "prompt": "What does Leo help his dad prepare?",
+          "options": [
+            "A cake",
+            "A sandwich",
+            "Soup"
+          ],
+          "correctIndex": 2,
+          "explanation": "He helps his dad prepare soup."
+        },
+        {
+          "prompt": "Who does Leo call?",
+          "options": [
+            "His cousin",
+            "His teacher",
+            "His neighbour"
+          ],
+          "correctIndex": 0,
+          "explanation": "He calls his cousin in the afternoon."
+        },
+        {
+          "prompt": "What does Leo do after the rain stops?",
+          "options": [
+            "He rides his bike",
+            "He walks the family dog",
+            "He goes shopping"
+          ],
+          "correctIndex": 1,
+          "explanation": "He takes the family dog for a short walk."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-a1-library",
+      "title": "A Morning at the Library",
+      "level": "A1",
+      "passage": "Nora visits the town library every Wednesday. She usually arrives at ten o'clock. First, she returns the books she borrowed last week. Then she looks for a story about animals. A librarian helps her find a book about dolphins. Nora sits beside a large window and reads for an hour. Before she leaves, she borrows the book and writes the return date in her notebook.",
+      "questions": [
+        {
+          "prompt": "When does Nora visit the library?",
+          "options": [
+            "Every Monday",
+            "Every Wednesday",
+            "Every Friday"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nora visits the library every Wednesday."
+        },
+        {
+          "prompt": "What does she do first?",
+          "options": [
+            "Returns her books",
+            "Reads a newspaper",
+            "Meets a friend"
+          ],
+          "correctIndex": 0,
+          "explanation": "First, she returns the books from last week."
+        },
+        {
+          "prompt": "What is the new book about?",
+          "options": [
+            "Space",
+            "Cooking",
+            "Dolphins"
+          ],
+          "correctIndex": 2,
+          "explanation": "The librarian helps her find a book about dolphins."
+        },
+        {
+          "prompt": "Where does Nora read?",
+          "options": [
+            "Beside a large window",
+            "Outside the library",
+            "At a café"
+          ],
+          "correctIndex": 0,
+          "explanation": "She sits beside a large window."
+        },
+        {
+          "prompt": "What does Nora write in her notebook?",
+          "options": [
+            "A phone number",
+            "The return date",
+            "A shopping list"
+          ],
+          "correctIndex": 1,
+          "explanation": "She writes the book's return date in her notebook."
+        }
+      ]
     }
   ]
 }
