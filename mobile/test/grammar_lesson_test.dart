@@ -223,6 +223,21 @@ void main() {
     expect(lesson.reviewRequiredBeforePublication, isTrue);
   });
 
+  test('A2 question tags lesson teaches polarity, auxiliaries and special forms', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
+    final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-question-tags');
+
+    expect(lesson.questions, hasLength(10));
+    expect(lesson.examples, hasLength(8));
+    expect(lesson.explanation, contains("olumlu cümleden sonra olumsuz tag"));
+    expect(lesson.explanation, contains("aren't I?"));
+    expect(lesson.explanation, contains("shall we?"));
+    expect(lesson.prerequisiteIds, contains('en-tr-a1-present-simple-v1'));
+    expect(lesson.reviewRequiredBeforePublication, isTrue);
+    expect(lesson.questions.map((question) => question.prompt).toSet(),
+        hasLength(lesson.questions.length));
+  });
+
   test('grammar catalogue can be filtered to the learner level', () async {
     final a1 = await const GrammarContentRepository().loadLessons(level: 'A1');
     final b2 = await const GrammarContentRepository().loadLessons(level: 'B2');
