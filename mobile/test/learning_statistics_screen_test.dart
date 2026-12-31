@@ -49,11 +49,29 @@ void main() {
               correct: 3,
             ),
           ],
+          grammarMasteries: const [
+            GrammarTopicMastery(
+              topicId: 'present-perfect',
+              lifetimeAttempts: 10,
+              lifetimeCorrect: 7,
+              recentAttempts: 10,
+              recentCorrect: 9,
+              lastPracticedAt: DateTime(2026, 12, 30),
+            ),
+            GrammarTopicMastery(
+              topicId: 'passive-voice',
+              lifetimeAttempts: 8,
+              lifetimeCorrect: 3,
+              recentAttempts: 5,
+              recentCorrect: 4,
+              lastPracticedAt: DateTime(2026, 12, 29),
+            ),
+          ],
           grammarLastPracticedAt: const {
             'present-perfect': DateTime(2026, 12, 30),
             'passive-voice': DateTime(2026, 12, 29),
           },
-          now: DateTime(2026, 12, 31),
+          now: DateTime(2027, 1, 2),
           onOpenGrammarTopic: (topicId) => openedTopic = topicId,
         ),
       ),
@@ -67,8 +85,10 @@ void main() {
     expect(find.text('Konu bazında gramer performansı'), findsOneWidget);
     expect(find.text('passive voice'), findsOneWidget);
     expect(find.text('present perfect'), findsOneWidget);
-    expect(find.text('38%'), findsOneWidget);
-    expect(find.text('70%'), findsOneWidget);
+    expect(find.text('65%'), findsOneWidget);
+    expect(find.text('83%'), findsOneWidget);
+    expect(find.text('Son 14 gün: 4/5 doğru • 80%'), findsOneWidget);
+    expect(find.text('Son 14 gün: 9/10 doğru • 90%'), findsOneWidget);
     expect(find.text('Akıllı gramer tekrar planı'), findsOneWidget);
     expect(find.text('1 konu tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar zamanı geldi'), findsOneWidget);
