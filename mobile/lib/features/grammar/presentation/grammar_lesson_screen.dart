@@ -58,6 +58,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _studyClock.pause();
+    _answerController.dispose();
     super.dispose();
   }
 
