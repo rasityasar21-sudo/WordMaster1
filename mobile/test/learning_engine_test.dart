@@ -419,7 +419,7 @@ void main() {
       );
 
       expect(selected, hasLength(1));
-      expect(selected.single.id, 'steady');
+      expect(selected.single.id, 'due');
       expect(
         () => selected.add(words.last),
         throwsUnsupportedError,
