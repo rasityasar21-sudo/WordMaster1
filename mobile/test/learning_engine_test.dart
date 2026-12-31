@@ -340,6 +340,113 @@ void main() {
   });
 
 
+
+  group('AdaptiveVocabularyQuizPlanner', () {
+    final now = DateTime.utc(2026, 12, 31, 12);
+    const words = [
+      StudyWord(
+        id: 'steady',
+        word: 'steady',
+        meaning: 'istikrarlı',
+        example: 'Keep a steady pace.',
+        translation: 'İstikrarlı bir tempo tuttur.',
+        partOfSpeech: 'adjective',
+      ),
+      StudyWord(
+        id: 'lapse',
+        word: 'lapse',
+        meaning: 'hata; aksama',
+        example: 'A brief lapse in memory.',
+        translation: 'Hafızada kısa süreli bir aksama.',
+        partOfSpeech: 'noun',
+      ),
+      StudyWord(
+        id: 'unseen',
+        word: 'unseen',
+        meaning: 'görülmemiş',
+        example: 'An unseen problem.',
+        translation: 'Görülmemiş bir sorun.',
+        partOfSpeech: 'adjective',
+      ),
+      StudyWord(
+        id: 'due',
+        word: 'due',
+        meaning: 'vadesi gelen',
+        example: 'The review is due.',
+        translation: 'Tekrar zamanı geldi.',
+        partOfSpeech: 'adjective',
+      ),
+    ];
+
+    test('prioritizes repeated lapses, due reviews, unseen, then future cards', () {
+      final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+        words: words,
+        now: now,
+        states: [
+          WordReviewState(
+            wordId: 'steady',
+            correctCount: 5,
+            againCount: 0,
+            dueAt: now.add(const Duration(days: 3)),
+          ),
+          WordReviewState(
+            wordId: 'lapse',
+            correctCount: 1,
+            againCount: 2,
+            dueAt: now.add(const Duration(days: 2)),
+          ),
+          WordReviewState(
+            wordId: 'due',
+            correctCount: 2,
+            againCount: 0,
+            dueAt: now.subtract(const Duration(days: 2)),
+          ),
+        ],
+      );
+
+      expect(
+        selected.map((word) => word.id).toList(),
+        ['lapse', 'due', 'unseen', 'steady'],
+      );
+    });
+
+    test('limits output, removes duplicate word IDs, and is immutable', () {
+      final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+        words: [words.first, words.first, words.last],
+        states: const [],
+        now: now,
+        limit: 1,
+      );
+
+      expect(selected, hasLength(1));
+      expect(selected.single.id, 'steady');
+      expect(
+        () => selected.add(words.last),
+        throwsUnsupportedError,
+      );
+      expect(
+        AdaptiveVocabularyQuizPlanner.selectWords(
+          words: words,
+          states: const [],
+          now: now,
+          limit: 0,
+        ),
+        isEmpty,
+      );
+    });
+
+    test('treats missing history as unseen rather than low performance', () {
+      final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+        words: words,
+        states: const [],
+        now: now,
+      );
+
+      expect(selected.map((word) => word.id).toSet(),
+          words.map((word) => word.id).toSet());
+    });
+  });
+
   group('WordPracticePlanner', () {
     test('selects repeatedly difficult words and sorts by score', () {
       final selected = WordPracticePlanner.select(
