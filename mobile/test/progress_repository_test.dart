@@ -167,7 +167,7 @@ void main() {
         correctAnswers: 4,
         completedAt: DateTime(2026, 12, 31, 17),
       );
-      final speaking = await repository.recordLearningResult(
+      await repository.recordLearningResult(
         sessionId: 'speaking-session-1',
         activity: LearningActivityType.speakingPractice,
         itemsCompleted: 4,
@@ -228,7 +228,7 @@ void main() {
         completedAt: DateTime(2026, 12, 30, 18),
         grammarTopicId: 'present-perfect',
       );
-      final second = await repository.recordLearningResult(
+      await repository.recordLearningResult(
         sessionId: 'passive-voice-session',
         activity: LearningActivityType.grammarLesson,
         itemsCompleted: 8,
