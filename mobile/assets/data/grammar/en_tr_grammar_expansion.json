@@ -46,7 +46,8 @@
         "correctIndex": 1,
         "explanation": "For edatından sonra object pronoun gelir: her."
       }
-    ]
+    ],
+    "prerequisiteIds": []
   },
   {
     "id": "en-tr-a1-present-continuous",
@@ -95,7 +96,8 @@
         "correctIndex": 1,
         "explanation": "She ile soru başında Is kullanılır."
       }
-    ]
+    ],
+    "prerequisiteIds": []
   },
   {
     "id": "en-tr-a1-past-simple",
@@ -144,7 +146,8 @@
         "correctIndex": 2,
         "explanation": "Past Simple soru kalıbı Did + özne + V1 şeklindedir."
       }
-    ]
+    ],
+    "prerequisiteIds": []
   },
   {
     "id": "en-tr-a2-comparatives",
@@ -193,6 +196,10 @@
         "correctIndex": 1,
         "explanation": "Uzun sıfatın comparative biçimi more + adjective'dir."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1",
+      "en-tr-a1-pronouns"
     ]
   },
   {
@@ -242,6 +249,10 @@
         "correctIndex": 0,
         "explanation": "Söz verme için will kullanılır; olumsuzu won't'tur."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1",
+      "en-tr-a1-present-continuous"
     ]
   },
   {
@@ -291,6 +302,9 @@
         "correctIndex": 2,
         "explanation": "Yesterday belirli bitmiş geçmiş zaman belirtir; Past Simple ile kullanılır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-past-simple"
     ]
   },
   {
@@ -340,6 +354,9 @@
         "correctIndex": 0,
         "explanation": "Tavsiye vermek için should kullanılır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1"
     ]
   },
   {
@@ -389,6 +406,9 @@
         "correctIndex": 2,
         "explanation": "Unless = if not; sonuç bölümünde will kullanılır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a2-future"
     ]
   },
   {
@@ -438,6 +458,9 @@
         "correctIndex": 1,
         "explanation": "Future Passive yapısı will be + V3'tür."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-past-simple"
     ]
   },
   {
@@ -487,6 +510,9 @@
         "correctIndex": 2,
         "explanation": "Remember to do, yapılacak bir işi hatırlamak anlamındadır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-pronouns"
     ]
   }
 ]

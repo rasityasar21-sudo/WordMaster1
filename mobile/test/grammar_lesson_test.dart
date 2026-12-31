@@ -88,6 +88,46 @@ void main() {
     }
   });
 
+  test('grammar lessons parse immutable prerequisite metadata', () {
+    final lesson = GrammarLesson.fromJson({
+      'id': 'en-tr-b1-test',
+      'title': 'Test lesson',
+      'level': 'B1',
+      'explanation': 'A clear explanation.',
+      'prerequisiteIds': ['en-tr-a2-test'],
+      'questions': [
+        {
+          'prompt': 'Choose one.',
+          'options': ['A', 'B'],
+          'correctIndex': 0,
+          'explanation': 'A is correct.',
+        },
+      ],
+    });
+
+    expect(lesson.prerequisiteIds, ['en-tr-a2-test']);
+    expect(() => lesson.prerequisiteIds.add('other'), throwsUnsupportedError);
+  });
+
+  test('grammar curriculum unlocks lessons only after all prerequisites', () async {
+    final lessons = await const GrammarContentRepository().loadLessons();
+    final wish = lessons.singleWhere((item) => item.id == 'en-tr-b1-wish');
+    expect(wish.prerequisiteIds, containsAll(['en-tr-b1-present-perfect', 'en-tr-a1-past-simple']));
+    expect(GrammarCurriculumPlanner.isUnlocked(
+      lesson: wish,
+      completedLessonIds: {'en-tr-a1-past-simple'},
+    ), isFalse);
+    expect(GrammarCurriculumPlanner.isUnlocked(
+      lesson: wish,
+      completedLessonIds: {'en-tr-a1-past-simple', 'en-tr-b1-present-perfect'},
+    ), isTrue);
+    final available = GrammarCurriculumPlanner.availableLessons(
+      lessons: [wish],
+      completedLessonIds: {'en-tr-a1-past-simple'},
+    );
+    expect(available, isEmpty);
+  });
+
   test('grammar catalogue can be filtered to the learner level', () async {
     final a1 = await const GrammarContentRepository().loadLessons(level: 'A1');
     final b2 = await const GrammarContentRepository().loadLessons(level: 'B2');

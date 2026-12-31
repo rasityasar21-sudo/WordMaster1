@@ -13,10 +13,53 @@
       "It took me a week to get used to the new timetable. — Yeni programa alışmam bir hafta sürdü."
     ],
     "questions": [
-      {"prompt": "We ___ visit our grandparents every summer, but we don't now.", "options": ["use to", "used to", "are used to", "get used"], "correctIndex": 1, "explanation": "Artık yapılmayan geçmiş alışkanlık için used to + V1 kullanılır."},
-      {"prompt": "She didn't ___ live here.", "options": ["used to", "use to", "using to", "uses to"], "correctIndex": 1, "explanation": "Did/didn't sonrasında use to yazılır; used biçimi kullanılmaz."},
-      {"prompt": "I'm used to ___ early, so it isn't difficult for me.", "options": ["wake up", "woke up", "waking up", "wakes up"], "correctIndex": 2, "explanation": "Be used to sonrasında isim veya V-ing gelir: waking up."},
-      {"prompt": "It was strange at first, but I'm getting used to ___ online.", "options": ["study", "studying", "studied", "to study"], "correctIndex": 1, "explanation": "Get used to yapısındaki to edattır; ardından V-ing gelebilir."}
+      {
+        "prompt": "We ___ visit our grandparents every summer, but we don't now.",
+        "options": [
+          "use to",
+          "used to",
+          "are used to",
+          "get used"
+        ],
+        "correctIndex": 1,
+        "explanation": "Artık yapılmayan geçmiş alışkanlık için used to + V1 kullanılır."
+      },
+      {
+        "prompt": "She didn't ___ live here.",
+        "options": [
+          "used to",
+          "use to",
+          "using to",
+          "uses to"
+        ],
+        "correctIndex": 1,
+        "explanation": "Did/didn't sonrasında use to yazılır; used biçimi kullanılmaz."
+      },
+      {
+        "prompt": "I'm used to ___ early, so it isn't difficult for me.",
+        "options": [
+          "wake up",
+          "woke up",
+          "waking up",
+          "wakes up"
+        ],
+        "correctIndex": 2,
+        "explanation": "Be used to sonrasında isim veya V-ing gelir: waking up."
+      },
+      {
+        "prompt": "It was strange at first, but I'm getting used to ___ online.",
+        "options": [
+          "study",
+          "studying",
+          "studied",
+          "to study"
+        ],
+        "correctIndex": 1,
+        "explanation": "Get used to yapısındaki to edattır; ardından V-ing gelebilir."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-past-simple"
     ]
   },
   {
@@ -33,10 +76,54 @@
       "I wish you would listen more carefully. — Keşke daha dikkatli dinlesen."
     ],
     "questions": [
-      {"prompt": "I wish I ___ how to solve this problem. (I don't know.)", "options": ["know", "knew", "had known", "will know"], "correctIndex": 1, "explanation": "Şimdiki gerçek dışı durum için wish + Past Simple kullanılır."},
-      {"prompt": "He wishes he ___ the train yesterday. (He missed it.)", "options": ["didn't miss", "wouldn't miss", "hadn't missed", "doesn't miss"], "correctIndex": 2, "explanation": "Geçmişteki pişmanlık için wish + Past Perfect gerekir."},
-      {"prompt": "I wish the neighbours ___ make so much noise. (Their behaviour annoys me.)", "options": ["wouldn't", "didn't have", "haven't", "aren't"], "correctIndex": 0, "explanation": "Değişmesi istenen rahatsız edici davranış için wish + would kullanılır."},
-      {"prompt": "I wish I ___ more confident when I speak English. (I am not confident now.)", "options": ["am", "will be", "were", "have been"], "correctIndex": 2, "explanation": "Şimdiki durumun tersini dile getirirken Past Simple; be fiiliyle were kullanılır."}
+      {
+        "prompt": "I wish I ___ how to solve this problem. (I don't know.)",
+        "options": [
+          "know",
+          "knew",
+          "had known",
+          "will know"
+        ],
+        "correctIndex": 1,
+        "explanation": "Şimdiki gerçek dışı durum için wish + Past Simple kullanılır."
+      },
+      {
+        "prompt": "He wishes he ___ the train yesterday. (He missed it.)",
+        "options": [
+          "didn't miss",
+          "wouldn't miss",
+          "hadn't missed",
+          "doesn't miss"
+        ],
+        "correctIndex": 2,
+        "explanation": "Geçmişteki pişmanlık için wish + Past Perfect gerekir."
+      },
+      {
+        "prompt": "I wish the neighbours ___ make so much noise. (Their behaviour annoys me.)",
+        "options": [
+          "wouldn't",
+          "didn't have",
+          "haven't",
+          "aren't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Değişmesi istenen rahatsız edici davranış için wish + would kullanılır."
+      },
+      {
+        "prompt": "I wish I ___ more confident when I speak English. (I am not confident now.)",
+        "options": [
+          "am",
+          "will be",
+          "were",
+          "have been"
+        ],
+        "correctIndex": 2,
+        "explanation": "Şimdiki durumun tersini dile getirirken Past Simple; be fiiliyle were kullanılır."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-present-perfect",
+      "en-tr-a1-past-simple"
     ]
   },
   {
@@ -53,10 +140,53 @@
       "I'll wait here in case you need help. — Yardıma ihtiyacın olur diye burada bekleyeceğim."
     ],
     "questions": [
-      {"prompt": "Take an umbrella ___ it rains later.", "options": ["in case", "in case of", "unless", "even if"], "correctIndex": 0, "explanation": "Ardından tam cümle geldiği için in case kullanılır."},
-      {"prompt": "___ fire, leave the building immediately.", "options": ["In case", "In case of", "If", "Just"], "correctIndex": 1, "explanation": "In case of sonrasında isim gelir: fire."},
-      {"prompt": "I'll keep your phone number, ___ I need to contact you.", "options": ["in case", "in case of", "because of", "despite"], "correctIndex": 0, "explanation": "I need to contact you tam cümlesi geldiği için in case gerekir."},
-      {"prompt": "I don't think it will rain, but I'll bring a coat ___ .", "options": ["in case of", "just in case", "if case", "unless"], "correctIndex": 1, "explanation": "Just in case, olası bir duruma karşı önlem alma anlamını tamamlar."}
+      {
+        "prompt": "Take an umbrella ___ it rains later.",
+        "options": [
+          "in case",
+          "in case of",
+          "unless",
+          "even if"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ardından tam cümle geldiği için in case kullanılır."
+      },
+      {
+        "prompt": "___ fire, leave the building immediately.",
+        "options": [
+          "In case",
+          "In case of",
+          "If",
+          "Just"
+        ],
+        "correctIndex": 1,
+        "explanation": "In case of sonrasında isim gelir: fire."
+      },
+      {
+        "prompt": "I'll keep your phone number, ___ I need to contact you.",
+        "options": [
+          "in case",
+          "in case of",
+          "because of",
+          "despite"
+        ],
+        "correctIndex": 0,
+        "explanation": "I need to contact you tam cümlesi geldiği için in case gerekir."
+      },
+      {
+        "prompt": "I don't think it will rain, but I'll bring a coat ___ .",
+        "options": [
+          "in case of",
+          "just in case",
+          "if case",
+          "unless"
+        ],
+        "correctIndex": 1,
+        "explanation": "Just in case, olası bir duruma karşı önlem alma anlamını tamamlar."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-first-conditional"
     ]
   },
   {
@@ -73,10 +203,53 @@
       "We'll play outside even if it's cold. — Hava soğuk olsa bile dışarıda oynayacağız."
     ],
     "questions": [
-      {"prompt": "You won't improve ___ you practise regularly.", "options": ["unless", "even if", "as long as", "because"], "correctIndex": 0, "explanation": "Unless you practise = If you don't practise; düzenli çalışmazsan gelişemezsin."},
-      {"prompt": "___ it snows, the match will continue. The weather won't change the decision.", "options": ["Unless", "Even if", "As long as", "In case"], "correctIndex": 1, "explanation": "Even if, koşul gerçekleşse bile sonucun değişmeyeceğini belirtir."},
-      {"prompt": "You may use my laptop ___ you handle it carefully.", "options": ["unless", "even if", "as long as", "in case of"], "correctIndex": 2, "explanation": "As long as, izin verilen eylemin bağlı olduğu koşulu belirtir."},
-      {"prompt": "Unless we ___ now, we'll miss the train.", "options": ["will leave", "left", "leave", "leaving"], "correctIndex": 2, "explanation": "Unless ile kurulan gelecek koşul yan cümlesinde Present Simple kullanılır."}
+      {
+        "prompt": "You won't improve ___ you practise regularly.",
+        "options": [
+          "unless",
+          "even if",
+          "as long as",
+          "because"
+        ],
+        "correctIndex": 0,
+        "explanation": "Unless you practise = If you don't practise; düzenli çalışmazsan gelişemezsin."
+      },
+      {
+        "prompt": "___ it snows, the match will continue. The weather won't change the decision.",
+        "options": [
+          "Unless",
+          "Even if",
+          "As long as",
+          "In case"
+        ],
+        "correctIndex": 1,
+        "explanation": "Even if, koşul gerçekleşse bile sonucun değişmeyeceğini belirtir."
+      },
+      {
+        "prompt": "You may use my laptop ___ you handle it carefully.",
+        "options": [
+          "unless",
+          "even if",
+          "as long as",
+          "in case of"
+        ],
+        "correctIndex": 2,
+        "explanation": "As long as, izin verilen eylemin bağlı olduğu koşulu belirtir."
+      },
+      {
+        "prompt": "Unless we ___ now, we'll miss the train.",
+        "options": [
+          "will leave",
+          "left",
+          "leave",
+          "leaving"
+        ],
+        "correctIndex": 2,
+        "explanation": "Unless ile kurulan gelecek koşul yan cümlesinde Present Simple kullanılır."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-first-conditional"
     ]
   }
 ]

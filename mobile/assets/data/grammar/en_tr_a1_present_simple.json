@@ -56,6 +56,7 @@
       }
     ],
     "status": "prototype_draft",
-    "reviewRequiredBeforePublication": true
+    "reviewRequiredBeforePublication": true,
+    "prerequisiteIds": []
   }
 ]

@@ -23,9 +23,30 @@ class GrammarContentRepository {
         (item) => GrammarLesson.fromJson(item as Map<String, dynamic>),
       ));
     }
+    final ids = lessons.map((lesson) => lesson.id).toSet();
+    for (final lesson in lessons) {
+      for (final prerequisiteId in lesson.prerequisiteIds) {
+        if (!ids.contains(prerequisiteId)) {
+          throw FormatException(
+            'Unknown grammar prerequisite $prerequisiteId for ${lesson.id}',
+          );
+        }
+      }
+    }
     final filtered = level == null
         ? lessons
         : lessons.where((lesson) => lesson.level == level).toList();
     return List<GrammarLesson>.unmodifiable(filtered);
+  }
+
+  Future<List<GrammarLesson>> loadAvailableLessons({
+    required Set<String> completedLessonIds,
+    String? level,
+  }) async {
+    final lessons = await loadLessons(level: level);
+    return GrammarCurriculumPlanner.availableLessons(
+      lessons: lessons,
+      completedLessonIds: completedLessonIds,
+    );
   }
 }

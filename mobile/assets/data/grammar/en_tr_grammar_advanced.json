@@ -57,6 +57,10 @@
         "correctIndex": 2,
         "explanation": "Anahtarı kaybetme, kapıyı açamama anından önce gerçekleşmişti."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-present-perfect",
+      "en-tr-a1-past-simple"
     ]
   },
   {
@@ -117,6 +121,9 @@
         "correctIndex": 0,
         "explanation": "She ile has been + V-ing yapısı kullanılır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-present-perfect"
     ]
   },
   {
@@ -177,6 +184,10 @@
         "correctIndex": 1,
         "explanation": "Dolaylı sorularda özne + fiil sırası kullanılır; soru devrikliği yapılmaz."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-past-simple",
+      "en-tr-b1-modals"
     ]
   },
   {
@@ -237,6 +248,9 @@
         "correctIndex": 1,
         "explanation": "If I were you kalıbı tavsiye verir; sonuçta would + V1 kullanılır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-first-conditional"
     ]
   },
   {
@@ -297,6 +311,9 @@
         "correctIndex": 1,
         "explanation": "Only after baştaysa ana cümlede devriklik gerekir: did I realise."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b2-reported-speech"
     ]
   },
   {
@@ -357,6 +374,9 @@
         "correctIndex": 1,
         "explanation": "Insist that sonrasında özneye göre çekimlenmeyen yalın fiil kullanılır."
       }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b2-modal-deduction"
     ]
   }
 ]

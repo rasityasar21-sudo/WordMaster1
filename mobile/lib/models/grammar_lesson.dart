@@ -8,6 +8,7 @@ class GrammarLesson {
     required this.explanation,
     required this.examples,
     required this.questions,
+    this.prerequisiteIds = const [],
   });
 
   final String id;
@@ -18,6 +19,7 @@ class GrammarLesson {
   final String explanation;
   final List<String> examples;
   final List<GrammarQuestion> questions;
+  final List<String> prerequisiteIds;
 
   factory GrammarLesson.fromJson(Map<String, dynamic> json) {
     final id = (json['id'] as String? ?? '').trim();
@@ -28,6 +30,10 @@ class GrammarLesson {
         .map((item) => (item as String).trim())
         .where((item) => item.isNotEmpty)
         .toList(growable: false);
+    final prerequisiteIds =
+        (json['prerequisiteIds'] as List<dynamic>? ?? const [])
+            .map((item) => (item as String).trim())
+            .toList(growable: false);
     final questions = (json['questions'] as List<dynamic>? ?? const [])
         .map((item) => GrammarQuestion.fromJson(item as Map<String, dynamic>))
         .toList(growable: false);
@@ -36,7 +42,9 @@ class GrammarLesson {
         title.isEmpty ||
         level.isEmpty ||
         explanation.isEmpty ||
-        questions.isEmpty) {
+        questions.isEmpty ||
+        prerequisiteIds.any((item) => item.isEmpty || item == id) ||
+        prerequisiteIds.toSet().length != prerequisiteIds.length) {
       throw FormatException('Invalid grammar lesson metadata: $id');
     }
     return GrammarLesson(
@@ -49,6 +57,7 @@ class GrammarLesson {
       explanation: explanation,
       examples: List.unmodifiable(examples),
       questions: List.unmodifiable(questions),
+      prerequisiteIds: List.unmodifiable(prerequisiteIds),
     );
   }
 }
@@ -91,4 +100,23 @@ class GrammarQuestion {
       explanation: explanation,
     );
   }
+}
+
+/// Determines which curated grammar lessons are available from completed work.
+/// A lesson is unlocked only when every declared prerequisite is completed.
+class GrammarCurriculumPlanner {
+  const GrammarCurriculumPlanner._();
+
+  static bool isUnlocked({
+    required GrammarLesson lesson,
+    required Set<String> completedLessonIds,
+  }) => lesson.prerequisiteIds.every(completedLessonIds.contains);
+
+  static List<GrammarLesson> availableLessons({
+    required Iterable<GrammarLesson> lessons,
+    required Set<String> completedLessonIds,
+  }) => List.unmodifiable(lessons.where((lesson) => isUnlocked(
+        lesson: lesson,
+        completedLessonIds: completedLessonIds,
+      )));
 }

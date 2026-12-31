@@ -13,10 +13,54 @@
       "If he knew the area, he wouldn't have got lost yesterday. — Bölgeyi bilseydi dün kaybolmazdı."
     ],
     "questions": [
-      {"prompt": "If I ___ harder at school, I would have a better job now.", "options": ["studied", "had studied", "would study", "have studied"], "correctIndex": 1, "explanation": "Geçmişteki koşulun şimdiki sonucunda if bölümünde Past Perfect kullanılır."},
-      {"prompt": "If he were more patient, he ___ that argument yesterday.", "options": ["would avoid", "will avoid", "would have avoided", "had avoided"], "correctIndex": 2, "explanation": "Şimdiki kişilik özelliğinin geçmişteki sonucunda would have + V3 kullanılır."},
-      {"prompt": "If we had booked earlier, we ___ at the hotel now.", "options": ["would be", "would have been", "will be", "are"], "correctIndex": 0, "explanation": "Geçmiş koşulun şimdiki sonucu would + V1 ile kurulur."},
-      {"prompt": "If I ___ the answer, I wouldn't have made that mistake.", "options": ["know", "knew", "had known", "would know"], "correctIndex": 1, "explanation": "Şimdiki bilgi durumunun geçmiş sonucunu anlatan mixed conditional yapısıdır."}
+      {
+        "prompt": "If I ___ harder at school, I would have a better job now.",
+        "options": [
+          "studied",
+          "had studied",
+          "would study",
+          "have studied"
+        ],
+        "correctIndex": 1,
+        "explanation": "Geçmişteki koşulun şimdiki sonucunda if bölümünde Past Perfect kullanılır."
+      },
+      {
+        "prompt": "If he were more patient, he ___ that argument yesterday.",
+        "options": [
+          "would avoid",
+          "will avoid",
+          "would have avoided",
+          "had avoided"
+        ],
+        "correctIndex": 2,
+        "explanation": "Şimdiki kişilik özelliğinin geçmişteki sonucunda would have + V3 kullanılır."
+      },
+      {
+        "prompt": "If we had booked earlier, we ___ at the hotel now.",
+        "options": [
+          "would be",
+          "would have been",
+          "will be",
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Geçmiş koşulun şimdiki sonucu would + V1 ile kurulur."
+      },
+      {
+        "prompt": "If I ___ the answer, I wouldn't have made that mistake.",
+        "options": [
+          "know",
+          "knew",
+          "had known",
+          "would know"
+        ],
+        "correctIndex": 1,
+        "explanation": "Şimdiki bilgi durumunun geçmiş sonucunu anlatan mixed conditional yapısıdır."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b2-second-conditional",
+      "en-tr-b2-past-perfect"
     ]
   },
   {
@@ -33,10 +77,53 @@
       "They must have missed the train. — Treni kaçırmış olmalılar."
     ],
     "questions": [
-      {"prompt": "The ground is wet. It ___ have rained during the night.", "options": ["must", "can't", "shouldn't", "wouldn't"], "correctIndex": 0, "explanation": "Islak zemin güçlü bir kanıt sunduğundan must have + V3 kullanılır."},
-      {"prompt": "He ___ be at work; I just saw him at the library.", "options": ["must", "can't", "has to", "ought"], "correctIndex": 1, "explanation": "Eldeki kanıt, işte olmasının mümkün olmadığını gösteriyor: can't be."},
-      {"prompt": "I am not sure, but they ___ have taken the wrong road.", "options": ["must", "might", "can't", "need"], "correctIndex": 1, "explanation": "Kesin olmayan geçmiş olasılık might have + V3 ile anlatılır."},
-      {"prompt": "She isn't answering. She ___ have gone to bed already.", "options": ["might", "can't to", "must to", "should to"], "correctIndex": 0, "explanation": "Geçmişle ilgili olasılık için might have gone kullanılır."}
+      {
+        "prompt": "The ground is wet. It ___ have rained during the night.",
+        "options": [
+          "must",
+          "can't",
+          "shouldn't",
+          "wouldn't"
+        ],
+        "correctIndex": 0,
+        "explanation": "Islak zemin güçlü bir kanıt sunduğundan must have + V3 kullanılır."
+      },
+      {
+        "prompt": "He ___ be at work; I just saw him at the library.",
+        "options": [
+          "must",
+          "can't",
+          "has to",
+          "ought"
+        ],
+        "correctIndex": 1,
+        "explanation": "Eldeki kanıt, işte olmasının mümkün olmadığını gösteriyor: can't be."
+      },
+      {
+        "prompt": "I am not sure, but they ___ have taken the wrong road.",
+        "options": [
+          "must",
+          "might",
+          "can't",
+          "need"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kesin olmayan geçmiş olasılık might have + V3 ile anlatılır."
+      },
+      {
+        "prompt": "She isn't answering. She ___ have gone to bed already.",
+        "options": [
+          "might",
+          "can't to",
+          "must to",
+          "should to"
+        ],
+        "correctIndex": 0,
+        "explanation": "Geçmişle ilgili olasılık için might have gone kullanılır."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-modals"
     ]
   },
   {
@@ -53,10 +140,53 @@
       "What surprised me was his reaction. — Beni şaşırtan şey onun tepkisiydi."
     ],
     "questions": [
-      {"prompt": "___ who introduced me to the team.", "options": ["It was Lena", "What Lena", "That Lena was", "There Lena"], "correctIndex": 0, "explanation": "Kişiyi vurgulayan it-cleft yapısı It was Lena who... şeklindedir."},
-      {"prompt": "What we need ___ a better plan.", "options": ["are", "be", "is", "being"], "correctIndex": 2, "explanation": "What-clause tekil bir fikir olarak değerlendirilir; is kullanılır."},
-      {"prompt": "It was the final chapter ___ changed my opinion.", "options": ["who", "where", "that", "whose"], "correctIndex": 2, "explanation": "Vurgulanan nesne veya durum için that kullanılır."},
-      {"prompt": "___ I disliked most was the lack of preparation.", "options": ["It", "What", "That what", "Which it"], "correctIndex": 1, "explanation": "What-cleft cümlesi What + clause ile başlar."}
+      {
+        "prompt": "___ who introduced me to the team.",
+        "options": [
+          "It was Lena",
+          "What Lena",
+          "That Lena was",
+          "There Lena"
+        ],
+        "correctIndex": 0,
+        "explanation": "Kişiyi vurgulayan it-cleft yapısı It was Lena who... şeklindedir."
+      },
+      {
+        "prompt": "What we need ___ a better plan.",
+        "options": [
+          "are",
+          "be",
+          "is",
+          "being"
+        ],
+        "correctIndex": 2,
+        "explanation": "What-clause tekil bir fikir olarak değerlendirilir; is kullanılır."
+      },
+      {
+        "prompt": "It was the final chapter ___ changed my opinion.",
+        "options": [
+          "who",
+          "where",
+          "that",
+          "whose"
+        ],
+        "correctIndex": 2,
+        "explanation": "Vurgulanan nesne veya durum için that kullanılır."
+      },
+      {
+        "prompt": "___ I disliked most was the lack of preparation.",
+        "options": [
+          "It",
+          "What",
+          "That what",
+          "Which it"
+        ],
+        "correctIndex": 1,
+        "explanation": "What-cleft cümlesi What + clause ile başlar."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b2-reported-speech"
     ]
   },
   {
@@ -73,10 +203,54 @@
       "Not knowing what to say, I remained silent. — Ne söyleyeceğimi bilmediğim için sessiz kaldım."
     ],
     "questions": [
-      {"prompt": "___ finished the assignment, Tom went out.", "options": ["Having", "Have", "Has", "To have been"], "correctIndex": 0, "explanation": "Önce tamamlanan eylem için Having + V3 kullanılır."},
-      {"prompt": "___ in 1880, the building is now a museum.", "options": ["Building", "Built", "Having build", "To build"], "correctIndex": 1, "explanation": "Edilgen anlamdaki participle clause için V3 kullanılır."},
-      {"prompt": "___ along the river, we found a quiet café.", "options": ["Walk", "Walked", "Walking", "Having walk"], "correctIndex": 2, "explanation": "Etken ve eş zamanlı eylem V-ing ile kısaltılır."},
-      {"prompt": "___ the instructions, she assembled the device correctly.", "options": ["Follow", "Following", "Followed", "Having followed"], "correctIndex": 3, "explanation": "Talimatları izleme ana eylemden önce tamamlandığı için Having followed uygundur."}
+      {
+        "prompt": "___ finished the assignment, Tom went out.",
+        "options": [
+          "Having",
+          "Have",
+          "Has",
+          "To have been"
+        ],
+        "correctIndex": 0,
+        "explanation": "Önce tamamlanan eylem için Having + V3 kullanılır."
+      },
+      {
+        "prompt": "___ in 1880, the building is now a museum.",
+        "options": [
+          "Building",
+          "Built",
+          "Having build",
+          "To build"
+        ],
+        "correctIndex": 1,
+        "explanation": "Edilgen anlamdaki participle clause için V3 kullanılır."
+      },
+      {
+        "prompt": "___ along the river, we found a quiet café.",
+        "options": [
+          "Walk",
+          "Walked",
+          "Walking",
+          "Having walk"
+        ],
+        "correctIndex": 2,
+        "explanation": "Etken ve eş zamanlı eylem V-ing ile kısaltılır."
+      },
+      {
+        "prompt": "___ the instructions, she assembled the device correctly.",
+        "options": [
+          "Follow",
+          "Following",
+          "Followed",
+          "Having followed"
+        ],
+        "correctIndex": 3,
+        "explanation": "Talimatları izleme ana eylemden önce tamamlandığı için Having followed uygundur."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-b1-gerund-infinitive",
+      "en-tr-b2-past-perfect"
     ]
   }
 ]
