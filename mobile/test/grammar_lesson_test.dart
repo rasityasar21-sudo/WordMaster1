@@ -98,4 +98,53 @@ void main() {
     expect(stats.grammarCorrectAnswers, 4);
     expect(stats.grammarAccuracy, 1.0);
   });
+  testWidgets('repeats only incorrect grammar questions without awarding XP twice',
+      (tester) async {
+    final lessons = await const GrammarContentRepository().loadLessons();
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GrammarLessonScreen(
+          lesson: lessons.singleWhere(
+            (item) => item.id == 'en-tr-a1-present-simple-v1',
+          ),
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // First question is deliberately answered incorrectly.
+    await tester.tap(find.text('Him'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sonraki soru'));
+    await tester.pumpAndSettle();
+
+    for (final answer in ['Do', 'drink', 'boils']) {
+      await tester.tap(find.text(answer));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(
+        answer == 'boils' ? 'Dersi tamamla' : 'Sonraki soru',
+      ));
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.textContaining('HATA TEKRARI'), findsOneWidget);
+    expect(find.text('1 / 4 doğru cevap'), findsOneWidget);
+    expect(find.text('Tom likes Anna. ___ likes her.'), findsOneWidget);
+
+    await tester.tap(find.text('He'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tekrarı bitir'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Dersi tamamladın!'), findsOneWidget);
+    expect(find.text('1 yanlış soru tekrar edildi.'), findsOneWidget);
+    expect(find.text('+25 XP  •  Toplam 25 XP'), findsOneWidget);
+    final progress = await repository.load();
+    expect(progress.totalXp, 25);
+    expect(progress.statsFor(DateTime.now()).grammarQuestionsAnswered, 4);
+  });
+
 }
