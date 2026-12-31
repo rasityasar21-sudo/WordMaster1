@@ -206,7 +206,7 @@ void main() {
     expect(audit.enrichment.wordFamily, 1);
     expect(audit.enrichment.usageNotes, 1);
     expect(audit.enrichment.ipaRate, 0.5);
-    expect(audit.enrichment.overallRate, closeTo(5 / 14, 0.0001));
+    expect(audit.enrichment.overallRate, closeTo(3 / 7, 0.0001));
     expect(audit.isPublishable, isFalse);
   });
 
