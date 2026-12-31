@@ -16,6 +16,7 @@ enum LearningActivityType {
   readingLesson,
   collocationPractice,
   wordFamilyPractice,
+  vocabularyMatchingPractice,
 }
 
 class XpPolicy {
@@ -31,6 +32,7 @@ class XpPolicy {
         LearningActivityType.readingLesson => 20,
         LearningActivityType.collocationPractice => 15,
         LearningActivityType.wordFamilyPractice => 15,
+        LearningActivityType.vocabularyMatchingPractice => 10,
       };
 }
 
