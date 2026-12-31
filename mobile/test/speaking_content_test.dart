@@ -11,7 +11,7 @@ void main() {
       expect(prompts, isNotEmpty, reason: 'Missing $level prompts');
       for (final prompt in prompts) {
         expect(prompt.sampleAnswer, isNotNull, reason: prompt.id);
-        expect(prompt.sampleAnswer!.trim().split(RegExp(r'\\s+')).length,
+        expect(prompt.sampleAnswer!.trim().split(' ').where((word) => word.isNotEmpty).length,
             greaterThanOrEqualTo(25), reason: prompt.id);
         expect(prompt.answerTips, hasLength(greaterThanOrEqualTo(3)),
             reason: prompt.id);
