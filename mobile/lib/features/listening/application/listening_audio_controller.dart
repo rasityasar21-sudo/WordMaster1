@@ -155,6 +155,8 @@ class ListeningAudioController extends ChangeNotifier {
     try {
       await _player.play();
     } catch (_) {
+      // Playback can fail after the owning screen has already been disposed.
+      if (_disposed) return;
       _isPlaying = false;
       _errorMessage = 'Ses oynatılamadı. Tekrar deneyebilirsin.';
       notifyListeners();
