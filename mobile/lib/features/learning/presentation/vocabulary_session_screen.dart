@@ -443,9 +443,10 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
             ? 'Kelime tekrarı'
             : 'Kelime çalışması'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(22),
-        child: Column(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
@@ -461,7 +462,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
             LinearProgressIndicator(
               value: (_index + 1) / _sessionItems.length,
             ),
-            const Spacer(),
+            const SizedBox(height: 24),
             Card(
               elevation: 0,
               child: Padding(
@@ -529,7 +530,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
                 ),
               ),
             ),
-            const Spacer(),
+            const SizedBox(height: 24),
             if (!_showMeaning)
               FilledButton(
                 onPressed: () => setState(() => _showMeaning = true),
@@ -573,6 +574,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
               ),
             ],
           ],
+          ),
         ),
       ),
     );
