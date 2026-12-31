@@ -45,6 +45,7 @@ class StudyContentRepository {
       return StudyContentAudit(wordCount: 0, issues: List.unmodifiable(issues));
     }
 
+    const supportedLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
     const supportedPartsOfSpeech = {
       'noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition',
       'conjunction', 'determiner', 'interjection',
@@ -154,6 +155,30 @@ class StudyContentRepository {
             }
           }
         }
+      }
+      final cefrLevel = item['cefrLevel'];
+      if (cefrLevel != null &&
+          (cefrLevel is! String || !supportedLevels.contains(cefrLevel))) {
+        issues.add('Word at index $index has invalid cefrLevel: $cefrLevel.');
+      }
+      final ipa = item['ipa'];
+      if (ipa != null && (ipa is! String || ipa.trim().isEmpty)) {
+        issues.add('Word at index $index has invalid ipa.');
+      }
+      for (final field in const [
+        'synonyms', 'antonyms', 'collocations', 'wordFamily',
+      ]) {
+        final values = item[field];
+        if (values != null &&
+            (values is! List ||
+                values.any((value) => value is! String || value.trim().isEmpty))) {
+          issues.add('Word at index $index has invalid $field.');
+        }
+      }
+      final usageNote = item['usageNote'];
+      if (usageNote != null &&
+          (usageNote is! String || usageNote.trim().isEmpty)) {
+        issues.add('Word at index $index has invalid usageNote.');
       }
       final category = item['category'];
       if (category is String &&
