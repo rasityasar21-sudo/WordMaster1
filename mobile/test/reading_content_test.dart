@@ -24,39 +24,33 @@ void main() {
     expect(lessons.every((lesson) => lesson.level == 'A1'), isTrue);
     expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 25);
   });
-
   test('loads A2 reading lessons from the A2 pack', () async {
     final lessons = await const ReadingContentRepository().loadLessons(level: 'A2');
     expect(lessons, hasLength(3));
     expect(lessons.every((lesson) => lesson.level == 'A2'), isTrue);
     expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 15);
   });
-
   test('loads B1 reading lessons from the B1 pack', () async {
     final lessons = await const ReadingContentRepository().loadLessons(level: 'B1');
     expect(lessons, hasLength(3));
     expect(lessons.every((lesson) => lesson.level == 'B1'), isTrue);
     expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 15);
   });
-
   test('loads B2 reading pack', () async {
     final lessons = await const ReadingContentRepository().loadLessons(level: 'B2');
     expect(lessons, hasLength(2));
     expect(lessons.every((lesson) => lesson.level == 'B2'), isTrue);
   });
-
   test('loads C1 reading pack', () async {
     final lessons = await const ReadingContentRepository().loadLessons(level: 'C1');
     expect(lessons, hasLength(2));
     expect(lessons.every((lesson) => lesson.level == 'C1'), isTrue);
   });
-
   test('loads C2 reading pack', () async {
     final lessons = await const ReadingContentRepository().loadLessons(level: 'C2');
     expect(lessons, hasLength(2));
     expect(lessons.every((lesson) => lesson.level == 'C2'), isTrue);
   });
-
   test('normalizes CEFR level input and rejects unsupported levels', () async {
     final lowercase = await const ReadingContentRepository().loadLessons(level: ' b2 ');
     final unsupported = await const ReadingContentRepository().loadLessons(level: 'D1');
@@ -64,7 +58,6 @@ void main() {
     expect(lowercase.every((lesson) => lesson.level == 'B2'), isTrue);
     expect(unsupported, isEmpty);
   });
-
   test('reading catalogue only returns lessons for the requested level', () async {
     final a1 = await const ReadingContentRepository().loadLessons(level: 'A1');
     final b1 = await const ReadingContentRepository().loadLessons(level: 'B1');
@@ -73,38 +66,55 @@ void main() {
     expect(b1, hasLength(3));
     expect(b1.every((lesson) => lesson.level == 'B1'), isTrue);
   });
-
   test('parses a reading lesson and keeps questions immutable', () {
     final lesson = ReadingLesson.fromJson({
-      'id': 'a1-routine',
-      'title': 'A Routine',
-      'level': 'A1',
+      'id': 'a1-routine', 'title': 'A Routine', 'level': 'A1',
       'passage': 'I get up early.',
-      'questions': [
-        {
-          'prompt': 'When do I get up?',
-          'options': ['Early', 'Late'],
-          'correctIndex': 0,
-          'explanation': 'The text says early.',
-        },
-      ],
+      'questions': [{
+        'prompt': 'When do I get up?', 'options': ['Early', 'Late'],
+        'correctIndex': 0, 'explanation': 'The text says early.',
+      }],
     });
     expect(lesson.passage, 'I get up early.');
     expect(lesson.questions.single.correctIndex, 0);
-    expect(() => lesson.questions.add(lesson.questions.single),
-        throwsUnsupportedError);
+    expect(() => lesson.questions.add(lesson.questions.single), throwsUnsupportedError);
   });
-
   test('rejects incomplete reading lessons', () {
-    expect(
-      () => ReadingLesson.fromJson({
-        'id': 'broken',
-        'title': 'Broken',
-        'level': 'A1',
-        'passage': '',
-        'questions': [],
-      }),
-      throwsFormatException,
-    );
+    expect(() => ReadingLesson.fromJson({
+      'id': 'broken', 'title': 'Broken', 'level': 'A1',
+      'passage': '', 'questions': [],
+    }), throwsFormatException);
+  });
+  test('rejects unsupported CEFR levels', () {
+    expect(() => ReadingLesson.fromJson({
+      'id': 'bad-level', 'title': 'Bad level', 'level': 'D1',
+      'passage': 'A passage.',
+      'questions': [{
+        'prompt': 'Question?', 'options': ['A', 'B'],
+        'correctIndex': 0, 'explanation': 'Because.',
+      }],
+    }), throwsFormatException);
+  });
+  test('rejects exercise types unsupported by the reading screen', () {
+    expect(() => ReadingLesson.fromJson({
+      'id': 'bad-type', 'title': 'Bad type', 'level': 'A1',
+      'passage': 'A passage.',
+      'questions': [{
+        'type': 'fillBlank', 'prompt': 'Complete: I ___ happy.',
+        'expectedAnswer': 'am', 'explanation': 'Use am with I.',
+      }],
+    }), throwsFormatException);
+  });
+  test('rejects duplicate reading lesson IDs in one pack', () {
+    final lesson = ReadingLesson.fromJson({
+      'id': 'same-id', 'title': 'A Routine', 'level': 'A1',
+      'passage': 'I get up early.',
+      'questions': [{
+        'prompt': 'When do I get up?', 'options': ['Early', 'Late'],
+        'correctIndex': 0, 'explanation': 'The text says early.',
+      }],
+    });
+    expect(() => ReadingContentRepository.validateLessons([lesson, lesson]),
+        throwsFormatException);
   });
 }

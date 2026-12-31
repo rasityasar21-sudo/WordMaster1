@@ -22,21 +22,32 @@ class ReadingLesson {
   factory ReadingLesson.fromJson(Map<String, dynamic> json) {
     final id = (json['id'] as String? ?? '').trim();
     final title = (json['title'] as String? ?? '').trim();
-    final level = (json['level'] as String? ?? '').trim();
+    final level = (json['level'] as String? ?? '').trim().toUpperCase();
     final passage = (json['passage'] as String? ?? '').trim();
     final rawQuestions = json['questions'];
-    if (id.isEmpty || title.isEmpty || level.isEmpty || passage.isEmpty ||
-        rawQuestions is! List || rawQuestions.isEmpty) {
+    const supportedLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
+    if (id.isEmpty || title.isEmpty || !supportedLevels.contains(level) ||
+        passage.isEmpty || rawQuestions is! List || rawQuestions.isEmpty) {
       throw FormatException('Invalid reading lesson: $id');
     }
+
+    final questions = rawQuestions.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw FormatException('Invalid reading question in lesson: $id');
+      }
+      final question = GrammarQuestion.fromJson(item);
+      if (question.type != GrammarExerciseType.multipleChoice) {
+        throw FormatException('Reading questions must be multiple choice: $id');
+      }
+      return question;
+    }).toList(growable: false);
+
     return ReadingLesson(
       id: id,
       title: title,
       level: level,
       passage: passage,
-      questions: List.unmodifiable(rawQuestions.map(
-        (item) => GrammarQuestion.fromJson(item as Map<String, dynamic>),
-      )),
+      questions: List.unmodifiable(questions),
     );
   }
 }
@@ -53,6 +64,15 @@ class ReadingContentRepository {
     'C2': 'assets/data/reading/en_tr_reading_c2.json',
   };
 
+  static void validateLessons(Iterable<ReadingLesson> source) {
+    final seenIds = <String>{};
+    for (final lesson in source) {
+      if (!seenIds.add(lesson.id)) {
+        throw FormatException('Duplicate reading lesson ID: ${lesson.id}');
+      }
+    }
+  }
+
   Future<List<ReadingLesson>> loadLessons({String? level}) async {
     final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
     final assetPath = _assetPaths[normalizedLevel];
@@ -63,11 +83,13 @@ class ReadingContentRepository {
     if (rawLessons is! List) {
       throw const FormatException('Reading lessons must be a list.');
     }
-    final lessons = rawLessons.map(
-      (item) => ReadingLesson.fromJson(item as Map<String, dynamic>),
-    );
-    return List.unmodifiable(
-      lessons.where((lesson) => lesson.level == normalizedLevel),
-    );
+    final lessons = rawLessons.map((item) {
+      if (item is! Map<String, dynamic>) {
+        throw const FormatException('Reading lesson entries must be objects.');
+      }
+      return ReadingLesson.fromJson(item);
+    }).where((lesson) => lesson.level == normalizedLevel).toList(growable: false);
+    validateLessons(lessons);
+    return List.unmodifiable(lessons);
   }
 }
