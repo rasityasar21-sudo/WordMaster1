@@ -828,7 +828,7 @@ class WordRelationshipEngine {
       for (final raw in terms) {
         final term = raw.trim();
         if (term.isEmpty) continue;
-        final key = term.toLowerCase().replaceAll(RegExp(r'\\s+'), ' ');
+        final key = term.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
         if (seen.add(key)) {
           result.add(LexicalRelation(term: term, type: type));
           if (result.length >= limit) return;
