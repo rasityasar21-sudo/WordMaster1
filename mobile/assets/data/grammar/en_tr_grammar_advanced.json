@@ -10,7 +10,11 @@
       "When I arrived, the film had started. — Ben vardığımda film başlamıştı.",
       "She had finished her work before the meeting began. — Toplantı başlamadan önce işini bitirmişti.",
       "Had they left before you called? — Sen aramadan önce ayrılmışlar mıydı?",
-      "I hadn't seen the email, so I missed the update. — E-postayı görmemiştim, bu yüzden güncellemeyi kaçırdım."
+      "I hadn't seen the email, so I missed the update. — E-postayı görmemiştim, bu yüzden güncellemeyi kaçırdım.",
+      "I had locked the door before I left. — Ayrılmadan önce kapıyı kilitlemiştim.",
+      "They had never flown before that trip. — O yolculuktan önce hiç uçmamışlardı.",
+      "Had you met her before the conference? — Konferanstan önce onunla tanışmış mıydın?",
+      "The match had started by the time we arrived. — Biz vardığımızda maç başlamıştı."
     ],
     "questions": [
       {
@@ -56,6 +60,72 @@
         ],
         "correctIndex": 2,
         "explanation": "Anahtarı kaybetme, kapıyı açamama anından önce gerçekleşmişti."
+      },
+      {
+        "prompt": "By the time the guests arrived, we ___ dinner.",
+        "options": [
+          "finish",
+          "have finished",
+          "had finished",
+          "were finish"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yemek misafirler gelmeden önce tamamlanmıştı; Past Perfect kullanılır."
+      },
+      {
+        "prompt": "She realized that she ___ her passport at home.",
+        "options": [
+          "leaves",
+          "has left",
+          "had left",
+          "was leaving"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pasaportu evde bırakma fark etme anından önce gerçekleşti."
+      },
+      {
+        "prompt": "I ___ never ___ such a difficult exam before I took that one.",
+        "options": [
+          "have / seen",
+          "had / seen",
+          "did / see",
+          "was / seeing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Geçmiş referans noktasından önceki deneyim: had + V3."
+      },
+      {
+        "prompt": "The train ___ when we reached the platform.",
+        "options": [
+          "already left",
+          "has already left",
+          "had already left",
+          "was already leave"
+        ],
+        "correctIndex": 2,
+        "explanation": "Tren bizim platforma ulaşmamızdan önce ayrılmıştı."
+      },
+      {
+        "prompt": "He couldn't enter because he ___ his key.",
+        "options": [
+          "loses",
+          "has lost",
+          "had lost",
+          "was losing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Anahtarı kaybetme, içeri girememe olayından önce oldu."
+      },
+      {
+        "prompt": "After they ___ the report, they sent it to the manager.",
+        "options": [
+          "had checked",
+          "have checked",
+          "check",
+          "were check"
+        ],
+        "correctIndex": 0,
+        "explanation": "Raporu kontrol etme gönderme olayından önce tamamlandı."
       }
     ],
     "prerequisiteIds": [
@@ -74,7 +144,11 @@
       "I have been studying for two hours. — İki saattir ders çalışıyorum.",
       "It has been raining since morning. — Sabahtan beri yağmur yağıyor.",
       "She is tired because she has been working all day. — Bütün gün çalıştığı için yorgun.",
-      "How long have you been learning English? — Ne zamandır İngilizce öğreniyorsun?"
+      "How long have you been learning English? — Ne zamandır İngilizce öğreniyorsun?",
+      "We have been waiting here for twenty minutes. — Yirmi dakikadır burada bekliyoruz.",
+      "He has been learning English since primary school. — İlkokuldan beri İngilizce öğreniyor.",
+      "Have you been working on this project all week? — Bütün hafta bu proje üzerinde mi çalışıyorsun?",
+      "The children are muddy because they have been playing outside. — Çocuklar dışarıda oynadıkları için çamurlu."
     ],
     "questions": [
       {
@@ -120,6 +194,72 @@
         ],
         "correctIndex": 0,
         "explanation": "She ile has been + V-ing yapısı kullanılır."
+      },
+      {
+        "prompt": "She ___ for the company since 2021.",
+        "options": [
+          "works",
+          "is working",
+          "has been working",
+          "worked"
+        ],
+        "correctIndex": 2,
+        "explanation": "Since başlangıç noktası verir; süren eylem için has been working."
+      },
+      {
+        "prompt": "I am tired because I ___ all morning.",
+        "options": [
+          "have been studying",
+          "study",
+          "am study",
+          "had study"
+        ],
+        "correctIndex": 0,
+        "explanation": "Sabah boyunca süren ve şimdiki yorgunluğa neden olan süreç vurgulanır."
+      },
+      {
+        "prompt": "How long ___ they ___ for the bus?",
+        "options": [
+          "do / wait",
+          "have / been waiting",
+          "are / waited",
+          "did / waiting"
+        ],
+        "correctIndex": 1,
+        "explanation": "How long ile devam eden süreçte have + been + V-ing kullanılır."
+      },
+      {
+        "prompt": "It ___ for three hours, and it hasn't stopped.",
+        "options": [
+          "rains",
+          "is raining",
+          "has been raining",
+          "rained"
+        ],
+        "correctIndex": 2,
+        "explanation": "Üç saattir devam eden eylem Present Perfect Continuous gerektirir."
+      },
+      {
+        "prompt": "He ___ very hard recently.",
+        "options": [
+          "has been practising",
+          "practises yesterday",
+          "is practise",
+          "have practised"
+        ],
+        "correctIndex": 0,
+        "explanation": "Recently ile yakın geçmişten şimdiye uzanan süreç anlatılıyor."
+      },
+      {
+        "prompt": "Which verb is usually not used in the continuous form?",
+        "options": [
+          "run",
+          "wait",
+          "know",
+          "study"
+        ],
+        "correctIndex": 2,
+        "explanation": "Know bir durum fiilidir ve normalde continuous biçimde kullanılmaz."
       }
     ],
     "prerequisiteIds": [
@@ -137,7 +277,11 @@
       "Direct: “I am busy.” → She said (that) she was busy. — Meşgul olduğunu söyledi.",
       "“We will call you.” → They said they would call me. — Beni arayacaklarını söylediler.",
       "He asked, “Do you live here?” → He asked if I lived there. — Orada yaşayıp yaşamadığımı sordu.",
-      "She said, “I can swim.” → She said she could swim. — Yüzebildiğini söyledi."
+      "She said, “I can swim.” → She said she could swim. — Yüzebildiğini söyledi.",
+      "“I need help,” he said. → He said that he needed help. — Yardıma ihtiyacı olduğunu söyledi.",
+      "“Have you seen it?” she asked. → She asked if I had seen it. — Onu görüp görmediğimi sordu.",
+      "“Where are they going?” → He asked where they were going. — Nereye gittiklerini sordu.",
+      "“I will be late,” Tom said. → Tom said he would be late. — Geç kalacağını söyledi."
     ],
     "questions": [
       {
@@ -183,6 +327,72 @@
         ],
         "correctIndex": 1,
         "explanation": "Dolaylı sorularda özne + fiil sırası kullanılır; soru devrikliği yapılmaz."
+      },
+      {
+        "prompt": "Direct: “I am busy.” → She said that she ___ busy.",
+        "options": [
+          "is",
+          "was",
+          "has been",
+          "will be"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aktarma fiili geçmişte olduğu için zaman genellikle bir derece geriye kayar."
+      },
+      {
+        "prompt": "Direct: “We will call you.” → They said that they ___ me.",
+        "options": [
+          "will call",
+          "would call",
+          "called",
+          "call"
+        ],
+        "correctIndex": 1,
+        "explanation": "Will, reported speech içinde çoğunlukla would olur."
+      },
+      {
+        "prompt": "Direct: “Do you like coffee?” → He asked me ___ I liked coffee.",
+        "options": [
+          "that",
+          "what",
+          "if",
+          "which"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yes/no soruları if veya whether ile aktarılır."
+      },
+      {
+        "prompt": "Direct: “Where do you live?” → She asked me where I ___.",
+        "options": [
+          "do live",
+          "lived",
+          "did live",
+          "living"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dolaylı soruda düz cümle sırası korunur."
+      },
+      {
+        "prompt": "Direct: “I have finished.” → He said that he ___ finished.",
+        "options": [
+          "has",
+          "had",
+          "is",
+          "will have"
+        ],
+        "correctIndex": 1,
+        "explanation": "Present Perfect, geçmiş aktarma fiilinden sonra Past Perfect'e kayabilir."
+      },
+      {
+        "prompt": "Direct: “You can leave.” → The teacher said we ___ leave.",
+        "options": [
+          "can",
+          "could",
+          "will",
+          "must to"
+        ],
+        "correctIndex": 1,
+        "explanation": "Can, reported speech içinde çoğunlukla could olur."
       }
     ],
     "prerequisiteIds": [
@@ -201,7 +411,11 @@
       "If I had more time, I would learn another language. — Daha fazla zamanım olsa başka bir dil öğrenirdim.",
       "If I were you, I would talk to the teacher. — Senin yerinde olsam öğretmenle konuşurdum.",
       "We could travel more if we had a bigger budget. — Daha büyük bütçemiz olsa daha çok seyahat edebilirdik.",
-      "If she knew the answer, she might tell us. — Cevabı bilse belki bize söylerdi."
+      "If she knew the answer, she might tell us. — Cevabı bilse belki bize söylerdi.",
+      "If I lived near the sea, I would swim every day. — Denize yakın yaşasaydım her gün yüzerdim.",
+      "She would travel more if she had more time. — Daha fazla zamanı olsaydı daha çok seyahat ederdi.",
+      "What would you do if you won a scholarship? — Burs kazansaydın ne yapardın?",
+      "If he were more patient, he would enjoy teaching. — Daha sabırlı olsaydı öğretmekten keyif alırdı."
     ],
     "questions": [
       {
@@ -247,6 +461,72 @@
         ],
         "correctIndex": 1,
         "explanation": "If I were you kalıbı tavsiye verir; sonuçta would + V1 kullanılır."
+      },
+      {
+        "prompt": "If I ___ more free time, I would learn Japanese.",
+        "options": [
+          "have",
+          "had",
+          "will have",
+          "would have"
+        ],
+        "correctIndex": 1,
+        "explanation": "Second Conditional if bölümünde Past Simple kullanılır."
+      },
+      {
+        "prompt": "If she were here, she ___ us what to do.",
+        "options": [
+          "tells",
+          "will tell",
+          "would tell",
+          "told"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hayalî koşulun sonuç bölümünde would + V1 kullanılır."
+      },
+      {
+        "prompt": "If I ___ you, I would accept the offer.",
+        "options": [
+          "am",
+          "was",
+          "were",
+          "will be"
+        ],
+        "correctIndex": 2,
+        "explanation": "If I were you tavsiye kalıbında standart biçimdir."
+      },
+      {
+        "prompt": "They would travel more if they ___ enough money.",
+        "options": [
+          "have",
+          "had",
+          "will have",
+          "would have"
+        ],
+        "correctIndex": 1,
+        "explanation": "If bölümünde had, varsayımsal koşulu belirtir."
+      },
+      {
+        "prompt": "If he had more experience, he ___ the role.",
+        "options": [
+          "gets",
+          "got",
+          "would get",
+          "will get"
+        ],
+        "correctIndex": 2,
+        "explanation": "Varsayımsal koşulun sonuç bölümünde would + V1 kullanılır."
+      },
+      {
+        "prompt": "Which sentence is a correct Second Conditional?",
+        "options": [
+          "If I will see her, I would tell her.",
+          "If I saw her, I would tell her.",
+          "If I see her, I would told her.",
+          "If I had seen her, I tell her."
+        ],
+        "correctIndex": 1,
+        "explanation": "If + Past Simple, would + V1 temel kalıbıdır."
       }
     ],
     "prerequisiteIds": [
@@ -264,7 +544,11 @@
       "Never have I heard such a convincing explanation. — Hiç bu kadar ikna edici bir açıklama duymadım.",
       "Rarely does he make careless mistakes. — Nadiren dikkatsiz hatalar yapar.",
       "Not only did they finish early, but they also helped us. — Erken bitirmekle kalmadılar, bize de yardım ettiler.",
-      "Only after the meeting did I understand the decision. — Kararı ancak toplantıdan sonra anladım."
+      "Only after the meeting did I understand the decision. — Kararı ancak toplantıdan sonra anladım.",
+      "Seldom have we seen such dedication. — Böylesine bir adanmışlığı nadiren gördük.",
+      "Not until midnight did the noise stop. — Gürültü ancak gece yarısı durdu.",
+      "Only then did I understand the problem. — Sorunu ancak o zaman anladım.",
+      "At no point did she admit responsibility. — Hiçbir noktada sorumluluğu kabul etmedi."
     ],
     "questions": [
       {
@@ -310,6 +594,72 @@
         ],
         "correctIndex": 1,
         "explanation": "Only after baştaysa ana cümlede devriklik gerekir: did I realise."
+      },
+      {
+        "prompt": "Never ___ such a challenging task.",
+        "options": [
+          "I have faced",
+          "have I faced",
+          "I faced have",
+          "did I faced"
+        ],
+        "correctIndex": 1,
+        "explanation": "Never cümle başında olduğunda yardımcı fiil özneden önce gelir."
+      },
+      {
+        "prompt": "Not only ___ the competition, but she also broke the record.",
+        "options": [
+          "she won",
+          "did she win",
+          "she did won",
+          "won she did"
+        ],
+        "correctIndex": 1,
+        "explanation": "Not only başta olduğunda did + özne + V1 kullanılır."
+      },
+      {
+        "prompt": "Rarely ___ this kind of opportunity.",
+        "options": [
+          "we get",
+          "do we get",
+          "we do gets",
+          "get we"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rarely başta kullanıldığında Present Simple yardımcı fiili öne geçer."
+      },
+      {
+        "prompt": "Only after the meeting ___ the truth.",
+        "options": [
+          "I understood",
+          "did I understand",
+          "I did understood",
+          "understood I"
+        ],
+        "correctIndex": 1,
+        "explanation": "Only after ile başlayan ifadede devriklik ana cümlede yapılır."
+      },
+      {
+        "prompt": "Under no circumstances ___ confidential information.",
+        "options": [
+          "you should share",
+          "should you share",
+          "you share should",
+          "do you should share"
+        ],
+        "correctIndex": 1,
+        "explanation": "Under no circumstances sonrasında yardımcı fiil özneden önce gelir."
+      },
+      {
+        "prompt": "Little ___ how difficult the journey would be.",
+        "options": [
+          "they knew",
+          "did they know",
+          "they did knew",
+          "knew they did"
+        ],
+        "correctIndex": 1,
+        "explanation": "Little başta kullanıldığında did + özne + V1 gerekir."
       }
     ],
     "prerequisiteIds": [
@@ -327,7 +677,11 @@
       "The doctor recommended that he rest. — Doktor onun dinlenmesini önerdi.",
       "It is essential that every applicant be informed. — Her başvuru sahibinin bilgilendirilmesi esastır.",
       "They requested that she submit the form. — Formu teslim etmesini talep ettiler.",
-      "The committee insisted that the rule remain unchanged. — Komite kuralın değişmeden kalmasında ısrar etti."
+      "The committee insisted that the rule remain unchanged. — Komite kuralın değişmeden kalmasında ısrar etti.",
+      "It is vital that the data be protected. — Verilerin korunması hayati önem taşır.",
+      "The board requested that the plan be reviewed. — Yönetim kurulu planın incelenmesini talep etti.",
+      "Her tutor suggested that she practise daily. — Öğretmeni her gün pratik yapmasını önerdi.",
+      "It is important that everyone arrive on time. — Herkesin zamanında gelmesi önemlidir."
     ],
     "questions": [
       {
@@ -373,6 +727,72 @@
         ],
         "correctIndex": 1,
         "explanation": "Insist that sonrasında özneye göre çekimlenmeyen yalın fiil kullanılır."
+      },
+      {
+        "prompt": "The committee recommended that he ___ present at the meeting.",
+        "options": [
+          "is",
+          "be",
+          "was",
+          "being"
+        ],
+        "correctIndex": 1,
+        "explanation": "Recommend that sonrasında yalın subjunctive fiil be kullanılır."
+      },
+      {
+        "prompt": "It is essential that every applicant ___ the form.",
+        "options": [
+          "completes",
+          "complete",
+          "completed",
+          "completing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Essential that yapısında subjunctive fiil yalın biçimdedir."
+      },
+      {
+        "prompt": "The manager insisted that the report ___ revised.",
+        "options": [
+          "is",
+          "be",
+          "was",
+          "being"
+        ],
+        "correctIndex": 1,
+        "explanation": "Edilgen subjunctive yapısı be + V3'tür."
+      },
+      {
+        "prompt": "They proposed that the policy ___ immediately.",
+        "options": [
+          "changes",
+          "be changed",
+          "is changing",
+          "changed"
+        ],
+        "correctIndex": 1,
+        "explanation": "Propose that sonrasında edilgen subjunctive kullanılır."
+      },
+      {
+        "prompt": "The panel requested that each candidate ___ two references.",
+        "options": [
+          "provides",
+          "provide",
+          "provided",
+          "providing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Request that sonrasında fiil özneye göre çekimlenmeden yalın kalır."
+      },
+      {
+        "prompt": "The doctor advised that he ___ more rest.",
+        "options": [
+          "gets",
+          "get",
+          "got",
+          "getting"
+        ],
+        "correctIndex": 1,
+        "explanation": "Advise that yapısında subjunctive get kullanılır."
       }
     ],
     "prerequisiteIds": [
