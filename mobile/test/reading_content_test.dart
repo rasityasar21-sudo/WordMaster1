@@ -2,6 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/models/reading_content.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('loads the complete A1 reading pilot catalogue', () async {
+    final lessons = await const ReadingContentRepository().loadLessons();
+    expect(lessons, hasLength(5));
+    expect(lessons.every((lesson) => lesson.level == 'A1'), isTrue);
+    expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 25);
+  });
+
   test('parses a reading lesson and keeps questions immutable', () {
     final lesson = ReadingLesson.fromJson({
       'id': 'a1-routine',
