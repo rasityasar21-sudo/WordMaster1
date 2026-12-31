@@ -882,7 +882,7 @@ class CollocationExercisePlanner {
     for (final word in wordList) {
       final localSeen = <String>{};
       for (final raw in word.collocations) {
-        final phrase = raw.trim().replaceAll(RegExp(r'\\s+'), ' ');
+        final phrase = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
         final key = phrase.toLowerCase();
         if (phrase.isEmpty || !localSeen.add(key) || !seenPhrases.add(key)) continue;
         entries.add((wordId: word.id, headword: word.word, phrase: phrase));
