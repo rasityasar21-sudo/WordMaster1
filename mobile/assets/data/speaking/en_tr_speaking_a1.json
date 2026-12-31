@@ -20,6 +20,10 @@
         "I am from ...",
         "I am ... years old.",
         "In my free time, I like ..."
+      ],
+      "sampleAnswer": "Hello! My name is Alex. I am from Spain and I am sixteen years old. I am a student. In my free time, I enjoy listening to music and playing games.",
+      "answerTips": [
+        "Use a greeting, give basic personal information, and add one free-time activity."
       ]
     },
     {
@@ -38,6 +42,10 @@
         "First, I ...",
         "After that, I ...",
         "In the evening, I ..."
+      ],
+      "sampleAnswer": "I usually get up at seven o'clock. I have breakfast and go to school. After school, I do my homework. In the evening, I spend time with my family and go to bed at ten.",
+      "answerTips": [
+        "Describe events in time order and use the present simple."
       ]
     },
     {
@@ -56,6 +64,10 @@
         "I really enjoy ...",
         "I like it because ...",
         "I think it is ..."
+      ],
+      "sampleAnswer": "My favourite food is pasta because it is delicious. I enjoy pop music, and my favourite school subject is English. I like English because I can communicate with people from other countries.",
+      "answerTips": [
+        "Name at least two favourites and give a simple reason for each."
       ]
     },
     {
@@ -74,6 +86,10 @@
         "I went to ...",
         "I spent time with ...",
         "It was ... because ..."
+      ],
+      "sampleAnswer": "Last weekend, I visited my cousin. We played board games and watched a film. The weather was nice, so we went for a walk. I enjoyed the weekend because we had fun together.",
+      "answerTips": [
+        "Use past simple verbs and include where, who, and what."
       ]
     },
     {
@@ -92,6 +108,10 @@
         "I will probably ...",
         "I would like to ...",
         "I hope to ..."
+      ],
+      "sampleAnswer": "This weekend, I am going to meet my friends. We will play football in the park. I would also like to learn how to cook a new meal. I hope it will be a fun weekend.",
+      "answerTips": [
+        "Mention a plan, a person or place, and something you want to learn."
       ]
     }
   ]
