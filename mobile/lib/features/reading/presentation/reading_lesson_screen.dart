@@ -28,6 +28,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
   bool _finished = false;
   int _xp = 0;
   int _totalXp = 0;
+  late PracticeSessionResult _result;
   late final String _sessionId;
   final StudySessionClock _clock = StudySessionClock();
 
@@ -64,6 +65,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
       });
       return;
     }
+    _result = PracticeSessionResult(totalItems: widget.lesson.questions.length, correctAnswers: _correct);
     setState(() => _saving = true);
     try {
       final now = DateTime.now();
@@ -117,7 +119,9 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
                     style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
                     textAlign: TextAlign.center),
                 const SizedBox(height: 8),
-                Text('$_correct / ${widget.lesson.questions.length} doğru cevap'),
+                Text('${_result.correctAnswers} / ${_result.totalItems} doğru cevap'),
+                Text('Başarı oranı: %${_result.accuracyPercent}'),
+                if (_result.isPerfect) const Text('Mükemmel sonuç!'),
                 Text('+$_xp XP • Toplam $_totalXp XP'),
                 const SizedBox(height: 20),
                 FilledButton(
@@ -172,7 +176,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
           const SizedBox(height: 12),
           ...List.generate(question.options.length, (index) {
             final selected = _selected == index;
-            final correct = index == question.correctIndex;
+            final correct = PracticeAnswerEvaluator.choice(selectedIndex: index, correctIndex: question.correctIndex);
             final color = _selected == null
                 ? null
                 : correct
@@ -211,7 +215,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  '${_selected == question.correctIndex ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}\n${question.explanation}',
+                  '${PracticeAnswerEvaluator.choice(selectedIndex: _selected, correctIndex: question.correctIndex) ? 'Doğru!' : 'Doğru cevap: ${question.options[question.correctIndex]}'}\n${question.explanation}',
                 ),
               ),
             ),
