@@ -23,8 +23,8 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
     with WidgetsBindingObserver {
   int _index = 0;
   int? _selected;
-  late List<ReadingQuestion> _sessionQuestions;
-  final List<ReadingQuestion> _incorrectQuestions = [];
+  late List<GrammarQuestion> _sessionQuestions;
+  final List<GrammarQuestion> _incorrectQuestions = [];
   int _originalQuestionCount = 0;
   bool _isRetryRound = false;
   int _correct = 0;
