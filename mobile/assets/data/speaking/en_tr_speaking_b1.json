@@ -22,6 +22,10 @@
         "For example, ...",
         "It depends on ...",
         "In my view, the best approach would be ..."
+      ],
+      "sampleAnswer": "Digital tools have made learning more flexible. Students can watch lessons again, practise with language apps, and find information quickly. However, notifications and unreliable sources can distract them. I do not think online lessons should replace classrooms completely. A combination of both methods would offer flexibility while keeping face-to-face discussion.",
+      "answerTips": [
+        "Balance advantages and limitations, give examples, and state a justified conclusion."
       ]
     },
     {
@@ -42,6 +46,10 @@
         "One practical solution would be ...",
         "Local residents could ...",
         "This would be realistic because ..."
+      ],
+      "sampleAnswer": "One issue in my neighbourhood is the lack of safe cycling routes. This affects students and people who would prefer not to travel by car. Local organisations could work with residents to identify the most dangerous areas. Young people could share suggestions through a school project. A small pilot route would be a realistic first step.",
+      "answerTips": [
+        "Explain who is affected, propose a feasible first step, and support it with reasons."
       ]
     },
     {
@@ -62,6 +70,10 @@
         "I decided to ...",
         "The experience taught me that ...",
         "If I faced a similar situation, I would ..."
+      ],
+      "sampleAnswer": "A challenge I faced was preparing for an important presentation. At first, I found it difficult to organise my ideas and speak confidently. I made a simple plan, practised several times, and asked a classmate for feedback. The experience taught me that preparation makes difficult tasks more manageable.",
+      "answerTips": [
+        "Describe the challenge, actions taken, outcome, and lesson learned."
       ]
     }
   ]
