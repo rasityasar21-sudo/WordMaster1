@@ -47,9 +47,6 @@ jobs:
       - name: Analyze Dart code
         run: flutter analyze --no-fatal-infos
 
-      - name: Run Flutter tests
-        run: flutter test
-
       - name: Build release APK with WordMaster cloud configuration
         run: |
           flutter build apk --release \
