@@ -1,0 +1,59 @@
+import 'package:flutter/services.dart';
+import 'dart:convert';
+
+import 'grammar_lesson.dart';
+
+class ReadingLesson {
+  const ReadingLesson({
+    required this.id,
+    required this.title,
+    required this.level,
+    required this.passage,
+    required this.questions,
+  });
+
+  final String id;
+  final String title;
+  final String level;
+  final String passage;
+  final List<GrammarQuestion> questions;
+
+  factory ReadingLesson.fromJson(Map<String, dynamic> json) {
+    final id = (json['id'] as String? ?? '').trim();
+    final title = (json['title'] as String? ?? '').trim();
+    final level = (json['level'] as String? ?? '').trim();
+    final passage = (json['passage'] as String? ?? '').trim();
+    final rawQuestions = json['questions'];
+    if (id.isEmpty || title.isEmpty || level.isEmpty || passage.isEmpty ||
+        rawQuestions is! List || rawQuestions.isEmpty) {
+      throw FormatException('Invalid reading lesson: $id');
+    }
+    return ReadingLesson(
+      id: id,
+      title: title,
+      level: level,
+      passage: passage,
+      questions: List.unmodifiable(rawQuestions.map(
+        (item) => GrammarQuestion.fromJson(item as Map<String, dynamic>),
+      )),
+    );
+  }
+}
+
+class ReadingContentRepository {
+  const ReadingContentRepository();
+
+  Future<List<ReadingLesson>> loadLessons() async {
+    final source = await rootBundle.loadString(
+      'assets/data/reading/en_tr_reading_a1.json',
+    );
+    final decoded = jsonDecode(source) as Map<String, dynamic>;
+    final rawLessons = decoded['lessons'];
+    if (rawLessons is! List) {
+      throw const FormatException('Reading lessons must be a list.');
+    }
+    return List.unmodifiable(rawLessons.map(
+      (item) => ReadingLesson.fromJson(item as Map<String, dynamic>),
+    ));
+  }
+}
