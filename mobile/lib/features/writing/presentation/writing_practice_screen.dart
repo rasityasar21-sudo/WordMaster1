@@ -32,7 +32,7 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
   int _totalXp = 0;
 
   WritingDraftAnalysis get _draftAnalysis =>
-      WritingDraftAnalysis.fromText(_controller.text);
+      WritingDraftAnalysis.fromText(_controller.text, level: widget.task.level);
 
   int get _wordCount => _draftAnalysis.wordCount;
 
@@ -210,8 +210,10 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
                     runSpacing: 8,
                     children: [
                       Text('Cümle: ${_draftAnalysis.sentenceCount}'),
+                      Text('Ort. kelime/cümle: ${_draftAnalysis.averageWordsPerSentence.toStringAsFixed(1)}'),
                       Text('Paragraf: ${_draftAnalysis.paragraphCount}'),
                       Text('Farklı kelime: ${_draftAnalysis.uniqueWordCount}'),
+                      Text('Bağlayıcı kullanımı: ${_draftAnalysis.linkingWordCount}'),
                       Text('Kelime çeşitliliği: ${(_draftAnalysis.lexicalVariety * 100).round()}%'),
                     ],
                   ),

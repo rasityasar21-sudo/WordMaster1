@@ -9,6 +9,8 @@ void main() {
       expect(analysis.uniqueWordCount, 0);
       expect(analysis.sentenceCount, 0);
       expect(analysis.paragraphCount, 0);
+      expect(analysis.averageWordsPerSentence, 0);
+      expect(analysis.linkingWordCount, 0);
     });
 
     test('counts words, unique words, sentences and paragraphs', () {
@@ -20,6 +22,7 @@ void main() {
       expect(analysis.uniqueWordCount, 12);
       expect(analysis.sentenceCount, 3);
       expect(analysis.paragraphCount, 2);
+      expect(analysis.averageWordsPerSentence, closeTo(13 / 3, 0.001));
     });
 
     test('handles apostrophes and avoids claiming grammar accuracy', () {
@@ -38,6 +41,35 @@ void main() {
       );
       expect(analysis.suggestions.join(' '), contains('paragraflara'));
       expect(analysis.suggestions.join(' '), contains('eş anlamlılar'));
+    });
+
+    test('counts linking words without matching word fragments', () {
+      final analysis = WritingDraftAnalysis.fromText(
+        'I study because I want to learn. '
+        'However, I sometimes need a break.',
+        level: 'B1',
+      );
+      expect(analysis.linkingWordCount, 2);
+      expect(analysis.distinctLinkingWordCount, 2);
+      expect(analysis.level, 'B1');
+    });
+
+    test('uses CEFR-appropriate connector guidance', () {
+      final beginner = WritingDraftAnalysis.fromText(
+        List.filled(20, 'study').join(' '),
+        level: 'A2',
+      );
+      final advanced = WritingDraftAnalysis.fromText(
+        List.filled(20, 'study').join(' '),
+        level: 'C1',
+      );
+      expect(beginner.suggestions.join(' '), contains('and, but veya because'));
+      expect(advanced.suggestions.join(' '), contains('however, although veya therefore'));
+    });
+
+    test('falls back to A1 for unsupported levels', () {
+      final analysis = WritingDraftAnalysis.fromText('A short text.', level: 'C3');
+      expect(analysis.level, 'A1');
     });
   });
 }
