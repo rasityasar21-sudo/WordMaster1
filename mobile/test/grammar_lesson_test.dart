@@ -264,7 +264,7 @@ void main() {
 
     expect(lesson.questions, hasLength(12));
     expect(lesson.examples, hasLength(10));
-    expect(lesson.explanation, contains('at 7 o'clock'));
+    expect(lesson.explanation, contains("at 7 o'clock"));
     expect(lesson.explanation, contains('on the table'));
     expect(lesson.explanation, contains('in Bursa'));
     expect(lesson.prerequisiteIds, contains('en-tr-a1-present-simple-v1'));
