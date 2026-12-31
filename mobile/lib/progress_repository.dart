@@ -305,6 +305,9 @@ class WeeklyLearningSummary {
     required this.vocabularyKnown,
     required this.grammarQuestionsAnswered,
     required this.grammarCorrectAnswers,
+    required this.readingLessonsCompleted,
+    required this.speakingPracticesCompleted,
+    required this.listeningLessonsCompleted,
     required this.activeDays,
   });
 
@@ -314,6 +317,9 @@ class WeeklyLearningSummary {
   final int vocabularyKnown;
   final int grammarQuestionsAnswered;
   final int grammarCorrectAnswers;
+  final int readingLessonsCompleted;
+  final int speakingPracticesCompleted;
+  final int listeningLessonsCompleted;
   final int activeDays;
 
   double get vocabularyRecallRate => vocabularyWordsReviewed == 0
@@ -339,6 +345,9 @@ class WeeklyLearningSummary {
         vocabularyKnown: stats.vocabularyKnown,
         grammarQuestionsAnswered: stats.grammarQuestionsAnswered,
         grammarCorrectAnswers: stats.grammarCorrectAnswers,
+        readingLessonsCompleted: stats.readingLessonsCompleted,
+        speakingPracticesCompleted: stats.speakingPracticesCompleted,
+        listeningLessonsCompleted: stats.listeningLessonsCompleted,
       );
     }, growable: false);
     return WeeklyLearningSummary(
@@ -352,10 +361,19 @@ class WeeklyLearningSummary {
         0, (sum, day) => sum + day.grammarQuestionsAnswered),
       grammarCorrectAnswers: points.fold(
         0, (sum, day) => sum + day.grammarCorrectAnswers),
+      readingLessonsCompleted: points.fold(
+        0, (sum, day) => sum + day.readingLessonsCompleted),
+      speakingPracticesCompleted: points.fold(
+        0, (sum, day) => sum + day.speakingPracticesCompleted),
+      listeningLessonsCompleted: points.fold(
+        0, (sum, day) => sum + day.listeningLessonsCompleted),
       activeDays: points.where((day) =>
         day.studySeconds > 0 ||
         day.vocabularyWordsReviewed > 0 ||
-        day.grammarQuestionsAnswered > 0).length,
+        day.grammarQuestionsAnswered > 0 ||
+        day.readingLessonsCompleted > 0 ||
+        day.speakingPracticesCompleted > 0 ||
+        day.listeningLessonsCompleted > 0).length,
     );
   }
 }
@@ -368,6 +386,9 @@ class DailyLearningPoint {
     required this.vocabularyKnown,
     required this.grammarQuestionsAnswered,
     required this.grammarCorrectAnswers,
+    required this.readingLessonsCompleted,
+    required this.speakingPracticesCompleted,
+    required this.listeningLessonsCompleted,
   });
 
   final DateTime date;
@@ -376,6 +397,9 @@ class DailyLearningPoint {
   final int vocabularyKnown;
   final int grammarQuestionsAnswered;
   final int grammarCorrectAnswers;
+  final int readingLessonsCompleted;
+  final int speakingPracticesCompleted;
+  final int listeningLessonsCompleted;
 }
 
 class ActivityCompletion {
