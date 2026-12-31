@@ -957,7 +957,7 @@ class WordFamilyExercisePlanner {
 
     for (final word in wordList) {
       for (final raw in word.wordFamily) {
-        final term = raw.trim().replaceAll(RegExp(r'\\s+'), ' ');
+        final term = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
         final key = term.toLowerCase();
         if (term.isEmpty || key == word.word.trim().toLowerCase() ||
             !seenTerms.add(key)) {
