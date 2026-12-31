@@ -373,8 +373,11 @@ class WeeklyLearningSummary {
     required this.readingLessonsCompleted,
     required this.speakingPracticesCompleted,
     required this.listeningLessonsCompleted,
+    required this.listeningQuestionsAnswered,
+    required this.listeningCorrectAnswers,
     required this.writingTasksCompleted,
     required this.writingWordsWritten,
+    required this.writingSelfReviewItemsCompleted,
     required this.activeDays,
   });
 
@@ -387,9 +390,16 @@ class WeeklyLearningSummary {
   final int readingLessonsCompleted;
   final int speakingPracticesCompleted;
   final int listeningLessonsCompleted;
+  final int listeningQuestionsAnswered;
+  final int listeningCorrectAnswers;
   final int writingTasksCompleted;
   final int writingWordsWritten;
+  final int writingSelfReviewItemsCompleted;
   final int activeDays;
+
+  double get listeningAccuracy => listeningQuestionsAnswered == 0
+      ? 0
+      : listeningCorrectAnswers / listeningQuestionsAnswered;
 
   double get vocabularyRecallRate => vocabularyWordsReviewed == 0
       ? 0
@@ -417,8 +427,11 @@ class WeeklyLearningSummary {
         readingLessonsCompleted: stats.readingLessonsCompleted,
         speakingPracticesCompleted: stats.speakingPracticesCompleted,
         listeningLessonsCompleted: stats.listeningLessonsCompleted,
+        listeningQuestionsAnswered: stats.listeningQuestionsAnswered,
+        listeningCorrectAnswers: stats.listeningCorrectAnswers,
         writingTasksCompleted: stats.writingTasksCompleted,
         writingWordsWritten: stats.writingWordsWritten,
+        writingSelfReviewItemsCompleted: stats.writingSelfReviewItemsCompleted,
       );
     }, growable: false);
     return WeeklyLearningSummary(
@@ -438,10 +451,16 @@ class WeeklyLearningSummary {
         0, (sum, day) => sum + day.speakingPracticesCompleted),
       listeningLessonsCompleted: points.fold(
         0, (sum, day) => sum + day.listeningLessonsCompleted),
+      listeningQuestionsAnswered: points.fold(
+        0, (sum, day) => sum + day.listeningQuestionsAnswered),
+      listeningCorrectAnswers: points.fold(
+        0, (sum, day) => sum + day.listeningCorrectAnswers),
       writingTasksCompleted: points.fold(
         0, (sum, day) => sum + day.writingTasksCompleted),
       writingWordsWritten: points.fold(
         0, (sum, day) => sum + day.writingWordsWritten),
+      writingSelfReviewItemsCompleted: points.fold(
+        0, (sum, day) => sum + day.writingSelfReviewItemsCompleted),
       activeDays: points.where((day) =>
         day.studySeconds > 0 ||
         day.vocabularyWordsReviewed > 0 ||
@@ -465,8 +484,11 @@ class DailyLearningPoint {
     required this.readingLessonsCompleted,
     required this.speakingPracticesCompleted,
     required this.listeningLessonsCompleted,
+    required this.listeningQuestionsAnswered,
+    required this.listeningCorrectAnswers,
     required this.writingTasksCompleted,
     required this.writingWordsWritten,
+    required this.writingSelfReviewItemsCompleted,
   });
 
   final DateTime date;
@@ -478,8 +500,11 @@ class DailyLearningPoint {
   final int readingLessonsCompleted;
   final int speakingPracticesCompleted;
   final int listeningLessonsCompleted;
+  final int listeningQuestionsAnswered;
+  final int listeningCorrectAnswers;
   final int writingTasksCompleted;
   final int writingWordsWritten;
+  final int writingSelfReviewItemsCompleted;
 }
 
 class ActivityCompletion {

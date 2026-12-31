@@ -221,6 +221,8 @@ void main() {
     expect(find.text('Okuma dersleri'), findsOneWidget);
     expect(find.text('Konuşma çalışmaları'), findsOneWidget);
     expect(find.text('Dinleme dersleri'), findsOneWidget);
+    expect(find.text('Dinleme doğruluğu'), findsOneWidget);
+    expect(find.text('83%'), findsOneWidget);
     expect(summary.readingLessonsCompleted, 1);
     expect(summary.speakingPracticesCompleted, 1);
     expect(summary.listeningLessonsCompleted, 1);
@@ -249,6 +251,7 @@ void main() {
 
     expect(find.text('Yazma görevleri'), findsOneWidget);
     expect(find.text('Yazılan kelime'), findsOneWidget);
+    expect(find.text('Tamamlanan yazma öz değerlendirmesi'), findsOneWidget);
     expect(summary.writingTasksCompleted, 1);
     expect(summary.writingWordsWritten, 92);
   });

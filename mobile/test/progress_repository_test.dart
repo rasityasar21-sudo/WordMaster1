@@ -432,7 +432,26 @@ void main() {
       );
       expect(summary.writingTasksCompleted, 1);
       expect(summary.writingWordsWritten, 125);
+      expect(summary.writingSelfReviewItemsCompleted, 4);
       expect(summary.activeDays, 1);
+    });
+
+    test('weekly summary includes listening answer accuracy', () async {
+      final repository = InMemoryProgressRepository();
+      await repository.recordLearningResult(
+        sessionId: 'weekly-listening-accuracy',
+        activity: LearningActivityType.listeningLesson,
+        itemsCompleted: 8,
+        correctAnswers: 6,
+        completedAt: DateTime(2026, 12, 31, 17),
+      );
+      final summary = WeeklyLearningSummary.fromProgress(
+        await repository.load(),
+        endDate: DateTime(2026, 12, 31),
+      );
+      expect(summary.listeningQuestionsAnswered, 8);
+      expect(summary.listeningCorrectAnswers, 6);
+      expect(summary.listeningAccuracy, 0.75);
     });
 
     test('weekly summary returns zero-safe rates when there is no activity', () {
@@ -444,6 +463,8 @@ void main() {
       expect(summary.totalStudySeconds, 0);
       expect(summary.vocabularyRecallRate, 0);
       expect(summary.grammarAccuracy, 0);
+      expect(summary.listeningAccuracy, 0);
+      expect(summary.writingSelfReviewItemsCompleted, 0);
       expect(summary.activeDays, 0);
     });
 

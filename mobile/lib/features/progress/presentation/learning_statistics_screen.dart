@@ -155,6 +155,13 @@ class LearningStatisticsScreen extends StatelessWidget {
                     icon: Icons.headphones_outlined,
                   ),
                   _MetricRow(
+                    label: 'Dinleme doğruluğu',
+                    value: summary.listeningQuestionsAnswered == 0
+                        ? 'Veri yok'
+                        : '${(summary.listeningAccuracy * 100).round()}%',
+                    icon: Icons.hearing_outlined,
+                  ),
+                  _MetricRow(
                     label: 'Yazma görevleri',
                     value: '${summary.writingTasksCompleted}',
                     icon: Icons.edit_note_outlined,
@@ -163,6 +170,11 @@ class LearningStatisticsScreen extends StatelessWidget {
                     label: 'Yazılan kelime',
                     value: '${summary.writingWordsWritten}',
                     icon: Icons.notes_outlined,
+                  ),
+                  _MetricRow(
+                    label: 'Tamamlanan yazma öz değerlendirmesi',
+                    value: '${summary.writingSelfReviewItemsCompleted}',
+                    icon: Icons.fact_check_outlined,
                   ),
                 ],
               ),
