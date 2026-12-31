@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
 import '../../../models/reading_content.dart';
+import '../../../models/grammar_lesson.dart';
 import '../../../progress_repository.dart';
 
 class ReadingLessonScreen extends StatefulWidget {
