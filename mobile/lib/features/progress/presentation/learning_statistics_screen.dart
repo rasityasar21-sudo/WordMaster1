@@ -53,6 +53,11 @@ class LearningStatisticsScreen extends StatelessWidget {
       limit: 8,
     );
     final dueGrammarTopics = grammarSchedule.where((item) => item.isDue).toList();
+    final masteryRoute = GrammarMasteryRoutePlanner.build(
+      topics: grammarTopics,
+      masteries: grammarMasteries,
+      limit: 8,
+    );
     final rankedGrammarTopics = grammarTopics
         .where((topic) =>
             topic.topicId.trim().isNotEmpty &&
@@ -187,6 +192,17 @@ class LearningStatisticsScreen extends StatelessWidget {
                         '${topic.correct}/${topic.attempts} toplam doğru yanıt',
                         style: theme.textTheme.bodySmall,
                       ),
+                      if (mastery != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5),
+                          child: Text(
+                            'Ustalık aşaması: ${mastery.stage.label}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                        ),
                       if (mastery != null && mastery.recentAccuracy != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 4),
@@ -200,6 +216,70 @@ class LearningStatisticsScreen extends StatelessWidget {
                 ),
               );
             }),
+          const SizedBox(height: 18),
+          Text(
+            'Kişisel gramer öğrenme rotan',
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: masteryRoute.isEmpty
+                  ? const Text(
+                      'Konu bazında sonuçların kaydedildikçe öğrenme rotan burada oluşacak.',
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Önce gelişmekte olan konular, ardından bilgiyi koruma tekrarları.',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 8),
+                        ...masteryRoute.map((item) {
+                          final topicTitle = item.topicId
+                              .replaceAll(RegExp(r'[-_]'), ' ');
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        topicTitle,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    Text(
+                                      item.stage.label,
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        color: theme.colorScheme.primary,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  item.action,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
+                      ],
+                    ),
+            ),
+          ),
           const SizedBox(height: 18),
           Text(
             'Akıllı gramer tekrar planı',
