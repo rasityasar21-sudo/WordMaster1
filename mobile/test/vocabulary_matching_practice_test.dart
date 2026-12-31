@@ -71,8 +71,8 @@ void main() {
     expect(check, findsOneWidget);
     await tester.tap(check);
     await tester.pumpAndSettle();
-    expect(find.text('Tüm eşleştirmeler doğru!'), findsOneWidget);
     expect(find.text('Çalışma tamamlandı'), findsOneWidget);
+    expect(find.text('Tam doğru turlar: 1 / 1'), findsOneWidget);
   });
 
 }
