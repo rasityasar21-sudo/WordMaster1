@@ -66,6 +66,13 @@ class StudyWord {
     this.pluralForm,
     this.verbForms = const {},
     this.senses = const [],
+    this.cefrLevel,
+    this.ipa,
+    this.synonyms = const [],
+    this.antonyms = const [],
+    this.collocations = const [],
+    this.wordFamily = const [],
+    this.usageNote,
   });
 
   final String id;
@@ -79,6 +86,13 @@ class StudyWord {
   final String? pluralForm;
   final Map<String, String> verbForms;
   final List<StudyWordSense> senses;
+  final String? cefrLevel;
+  final String? ipa;
+  final List<String> synonyms;
+  final List<String> antonyms;
+  final List<String> collocations;
+  final List<String> wordFamily;
+  final String? usageNote;
 
   factory StudyWord.fromJson(Map<String, dynamic> json) {
     return StudyWord(
@@ -96,6 +110,17 @@ class StudyWord {
       senses: (json['senses'] as List<dynamic>? ?? const [])
           .map((item) => StudyWordSense.fromJson(item as Map<String, dynamic>))
           .toList(growable: false),
+      cefrLevel: json['cefrLevel'] as String?,
+      ipa: json['ipa'] as String?,
+      synonyms: (json['synonyms'] as List<dynamic>? ?? const [])
+          .map((value) => value as String).toList(growable: false),
+      antonyms: (json['antonyms'] as List<dynamic>? ?? const [])
+          .map((value) => value as String).toList(growable: false),
+      collocations: (json['collocations'] as List<dynamic>? ?? const [])
+          .map((value) => value as String).toList(growable: false),
+      wordFamily: (json['wordFamily'] as List<dynamic>? ?? const [])
+          .map((value) => value as String).toList(growable: false),
+      usageNote: json['usageNote'] as String?,
     );
   }
 }
