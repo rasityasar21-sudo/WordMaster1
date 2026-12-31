@@ -40,7 +40,7 @@
       "usageNote": "Often used for skills, knowledge, assets, or companies."
     },
     {
-      "id": "en-b2-adapt",
+      "id": "en-b2-allocate",
       "word": "allocate",
       "meaning": "ayırmak; tahsis etmek",
       "example": "The school allocated extra time for speaking practice.",
@@ -231,13 +231,13 @@
       "usageNote": "As a verb, stress the second syllable; as a noun, stress the first."
     },
     {
-      "id": "en-b2-contribute",
+      "id": "en-b2-compensate",
       "word": "compensate",
       "meaning": "telafi etmek; karşılığını ödemek",
       "example": "Extra practice can compensate for a lack of experience.",
       "translation": "Ek pratik deneyim eksikliğini telafi edebilir.",
       "partOfSpeech": "verb",
-      "category": "education",
+      "category": "work",
       "verbForms": {
         "thirdPersonSingular": "compensates",
         "pastSimple": "compensated",
@@ -549,13 +549,13 @@
       "usageNote": "In essays, justify means give convincing reasons or evidence."
     },
     {
-      "id": "en-b2-maintain",
+      "id": "en-b2-distinguish",
       "word": "distinguish",
       "meaning": "ayırt etmek; farklılığını anlamak",
       "example": "It is important to distinguish facts from opinions.",
       "translation": "Gerçekleri fikirlerden ayırt etmek önemlidir.",
       "partOfSpeech": "verb",
-      "category": "daily_actions",
+      "category": "communication",
       "verbForms": {
         "thirdPersonSingular": "distinguishes",
         "pastSimple": "distinguished",
@@ -645,15 +645,13 @@
       "usageNote": "Resolve is often more formal than solve."
     },
     {
-      "id": "en-b2-approach",
+      "id": "en-b2-facilitate",
       "word": "facilitate",
       "meaning": "kolaylaştırmak; yardımcı olmak",
       "example": "Visual examples facilitate the understanding of complex ideas.",
       "translation": "Görsel örnekler karmaşık fikirlerin anlaşılmasını kolaylaştırır.",
-      "partOfSpeech": "noun",
+      "partOfSpeech": "verb",
       "category": "education",
-      "countability": "countable",
-      "pluralForm": "approaches",
       "cefrLevel": "B2",
       "ipa": "fəˈsɪlɪteɪt",
       "synonyms": [
@@ -1225,13 +1223,13 @@
       "usageNote": "Meaning depends on context: within a country or related to the home."
     },
     {
-      "id": "en-b2-effective",
+      "id": "en-b2-interpret",
       "word": "interpret",
       "meaning": "yorumlamak; anlamlandırmak",
       "example": "Different readers may interpret the same sentence in different ways.",
       "translation": "Farklı okuyucular aynı cümleyi farklı şekillerde yorumlayabilir.",
-      "partOfSpeech": "adjective",
-      "category": "education",
+      "partOfSpeech": "verb",
+      "category": "communication",
       "cefrLevel": "B2",
       "ipa": "ɪnˈtɜːprɪt",
       "synonyms": [
@@ -1258,7 +1256,7 @@
       }
     },
     {
-      "id": "en-b2-essential",
+      "id": "en-b2-objective",
       "word": "objective",
       "meaning": "amaç; hedef",
       "example": "The main objective is to improve communication skills.",
@@ -1286,7 +1284,7 @@
       "pluralForm": "objectives"
     },
     {
-      "id": "en-b2-independent",
+      "id": "en-b2-substantial",
       "word": "substantial",
       "meaning": "önemli ölçüde; kayda değer",
       "example": "The revised course requires a substantial amount of practice.",
