@@ -211,6 +211,54 @@ void main() {
     expect(available, isEmpty);
   });
 
+  test('A1 pronouns lesson provides expanded practice and examples', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A1');
+    final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a1-pronouns');
+
+    expect(lesson.questions, hasLength(10));
+    expect(lesson.examples, hasLength(8));
+    expect(lesson.questions.map((question) => question.prompt).toSet(),
+        hasLength(lesson.questions.length));
+    expect(lesson.explanation, contains('Subject pronoun'));
+    expect(lesson.explanation, contains('Object pronoun'));
+    for (final question in lesson.questions) {
+      expect(question.options.toSet(), hasLength(question.options.length));
+      expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+    }
+  });
+
+  test('A1 Present Continuous lesson covers statements, negatives and questions', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A1');
+    final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a1-present-continuous');
+
+    expect(lesson.questions, hasLength(10));
+    expect(lesson.examples, hasLength(8));
+    expect(lesson.questions.map((question) => question.prompt).toSet(),
+        hasLength(lesson.questions.length));
+    expect(lesson.explanation, contains('am/is/are'));
+    expect(lesson.explanation, contains('fiil-ing'));
+    for (final question in lesson.questions) {
+      expect(question.options.toSet(), hasLength(question.options.length));
+      expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+    }
+  });
+
+  test('A1 Past Simple lesson covers regular, irregular and negative forms', () async {
+    final lessons = await const GrammarContentRepository().loadLessons(level: 'A1');
+    final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a1-past-simple');
+
+    expect(lesson.questions, hasLength(10));
+    expect(lesson.examples, hasLength(8));
+    expect(lesson.questions.map((question) => question.prompt).toSet(),
+        hasLength(lesson.questions.length));
+    expect(lesson.explanation, contains('didn\'t + V1'));
+    expect(lesson.explanation, contains('went'));
+    for (final question in lesson.questions) {
+      expect(question.options.toSet(), hasLength(question.options.length));
+      expect(question.correctIndex, inInclusiveRange(0, question.options.length - 1));
+    }
+  });
+
   test('A2 quantifiers lesson covers countable and uncountable usage', () async {
     final lessons = await const GrammarContentRepository().loadLessons(level: 'A2');
     final lesson = lessons.singleWhere((item) => item.id == 'en-tr-a2-quantifiers');
