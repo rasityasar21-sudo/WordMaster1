@@ -625,5 +625,139 @@
       "en-tr-a1-present-simple-v1",
       "en-tr-a1-pronouns"
     ]
+  },
+  {
+    "id": "en-tr-a2-question-tags",
+    "title": "Question Tags",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Question tags, bir cümlenin sonuna eklenen kısa soru parçalarıdır. Genellikle onay almak, karşı tarafın aynı fikirde olup olmadığını öğrenmek veya konuşmayı sürdürmek için kullanılır. Temel kural: olumlu cümleden sonra olumsuz tag, olumsuz cümleden sonra olumlu tag gelir. Ana cümlede yardımcı fiil varsa tag'de aynı yardımcı fiil kullanılır: She is here, isn't she? Yardımcı fiil yoksa Present Simple'da do/does, Past Simple'da did kullanılır. Özne tag'de genellikle zamire dönüşür. Modal fiiller korunur: can → can't, will → won't. Özel kalıplar: I am late, aren't I? ve Let's start, shall we? Olumsuz anlam taşıyan never, nobody, nothing gibi sözcükler cümleyi anlamca olumsuz yapar; ardından olumlu tag gelir.",
+    "examples": [
+      "You are ready, aren't you? — Hazırsın, değil mi?",
+      "She doesn't drive, does she? — Araba kullanmıyor, değil mi?",
+      "They visited Bursa, didn't they? — Bursa'yı ziyaret ettiler, değil mi?",
+      "He can swim, can't he? — Yüzebilir, değil mi?",
+      "We aren't late, are we? — Geç kalmadık, değil mi?",
+      "I'm next, aren't I? — Sıradaki benim, değil mi?",
+      "Let's take a break, shall we? — Bir mola verelim, olur mu?",
+      "Nobody called, did they? — Kimse aramadı, değil mi?"
+    ],
+    "questions": [
+      {
+        "prompt": "You are from Türkiye, ___?",
+        "options": [
+          "are you",
+          "aren't you",
+          "do you",
+          "don't you"
+        ],
+        "correctIndex": 1,
+        "explanation": "Olumlu cümlede are kullanıldığı için olumsuz tag aren't you gelir."
+      },
+      {
+        "prompt": "Mert doesn't like coffee, ___?",
+        "options": [
+          "does he",
+          "doesn't he",
+          "is he",
+          "did he"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ana cümle olumsuzdur; olumlu tag gerekir. Does yardımcı fiili korunur."
+      },
+      {
+        "prompt": "They finished the project, ___?",
+        "options": [
+          "don't they",
+          "didn't they",
+          "weren't they",
+          "haven't they"
+        ],
+        "correctIndex": 1,
+        "explanation": "Past Simple olumlu cümlede did yardımcı fiiliyle olumsuz tag kurulur."
+      },
+      {
+        "prompt": "Your sister can speak English, ___?",
+        "options": [
+          "doesn't she",
+          "can she",
+          "can't she",
+          "isn't she"
+        ],
+        "correctIndex": 2,
+        "explanation": "Modal can tag'de korunur; olumlu ana cümleye olumsuz can't she eklenir."
+      },
+      {
+        "prompt": "We aren't disturbing you, ___?",
+        "options": [
+          "aren't we",
+          "do we",
+          "are we",
+          "don't we"
+        ],
+        "correctIndex": 2,
+        "explanation": "Olumsuz ana cümleden sonra olumlu tag kullanılır: are we?"
+      },
+      {
+        "prompt": "I am early, ___?",
+        "options": [
+          "amn't I",
+          "aren't I",
+          "am I",
+          "don't I"
+        ],
+        "correctIndex": 1,
+        "explanation": "I am yapısının standart question tag biçimi aren't I? şeklindedir."
+      },
+      {
+        "prompt": "Let's begin the lesson, ___?",
+        "options": [
+          "will we",
+          "do we",
+          "shall we",
+          "aren't we"
+        ],
+        "correctIndex": 2,
+        "explanation": "Let's ile başlayan önerilerde yaygın tag shall we? biçimindedir."
+      },
+      {
+        "prompt": "Nobody told you the answer, ___?",
+        "options": [
+          "did they",
+          "didn't they",
+          "were they",
+          "wasn't it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nobody olumsuz anlam taşır; bu nedenle olumlu tag gerekir. Kişi zamiri olarak they kullanılır."
+      },
+      {
+        "prompt": "Your parents live nearby, ___?",
+        "options": [
+          "aren't they",
+          "don't they",
+          "doesn't they",
+          "didn't they"
+        ],
+        "correctIndex": 1,
+        "explanation": "Present Simple'da live fiili için do kullanılır; parents çoğul olduğu için they gelir."
+      },
+      {
+        "prompt": "The train won't stop here, ___?",
+        "options": [
+          "will it",
+          "won't it",
+          "does it",
+          "is it"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ana cümlede won't olumsuzdur; olumlu tag will it? kullanılır. The train yerine it gelir."
+      }
+    ],
+    "prerequisiteIds": [
+      "en-tr-a1-present-simple-v1",
+      "en-tr-a1-present-continuous"
+    ]
   }
 ]
