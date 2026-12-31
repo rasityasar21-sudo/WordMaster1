@@ -741,7 +741,7 @@ void main() {
 
   group('GrammarMasteryRoutePlanner', () {
     test('assigns stages using sufficient and recent evidence', () {
-      const developing = GrammarTopicMastery(
+      final developing = GrammarTopicMastery(
         topicId: 'articles',
         lifetimeAttempts: 4,
         lifetimeCorrect: 2,
@@ -749,7 +749,7 @@ void main() {
         recentCorrect: 2,
         lastPracticedAt: DateTime(2026, 12, 31),
       );
-      const secure = GrammarTopicMastery(
+      final secure = GrammarTopicMastery(
         topicId: 'present-perfect',
         lifetimeAttempts: 8,
         lifetimeCorrect: 7,
@@ -757,7 +757,7 @@ void main() {
         recentCorrect: 3,
         lastPracticedAt: DateTime(2026, 12, 31),
       );
-      const mastered = GrammarTopicMastery(
+      final mastered = GrammarTopicMastery(
         topicId: 'passive-voice',
         lifetimeAttempts: 12,
         lifetimeCorrect: 11,
@@ -791,7 +791,7 @@ void main() {
             correct: 7,
           ),
         ],
-        masteries: const [
+        masteries: [
           GrammarTopicMastery(
             topicId: 'mastered',
             lifetimeAttempts: 12,
@@ -836,7 +836,7 @@ void main() {
             correct: 0,
           ),
         ],
-        masteries: const [],
+        masteries: [],
       );
 
       expect(route.single.stage, GrammarMasteryStage.newlyLearned);
@@ -990,7 +990,7 @@ void main() {
           GrammarTopicPerformance(topicId: 'new-topic', attempts: 5, correct: 3),
           GrammarTopicPerformance(topicId: 'few', attempts: 4, correct: 0),
         ],
-        lastPracticedAt: const {},
+        lastPracticedAt: {},
         now: now,
       );
 
@@ -1006,7 +1006,7 @@ void main() {
           GrammarTopicPerformance(topicId: 'a', attempts: 10, correct: 5),
           GrammarTopicPerformance(topicId: 'b', attempts: 10, correct: 5),
         ],
-        lastPracticedAt: const {},
+        lastPracticedAt: {},
         now: DateTime(2026, 12, 30),
         limit: 2,
       );
@@ -1043,7 +1043,7 @@ void main() {
             correct: 10,
           ),
         ],
-        lastPracticedAt: const {
+        lastPracticedAt: {
           'articles': DateTime(2026, 12, 30),
         },
         masteryByTopic: {'articles': mastery},
