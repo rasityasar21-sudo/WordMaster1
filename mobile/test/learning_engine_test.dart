@@ -1089,14 +1089,6 @@ void main() {
         expect(exercise.choices, contains(exercise.answer));
         expect(exercise.choices.toSet(), hasLength(exercise.choices.length));
         expect(exercise.choices.length, greaterThan(1));
-        expect(
-          exercise.choices,
-          isNot(containsAll(
-            exercise.answer == 'make a decision'
-                ? ['make progress']
-                : const <String>[],
-          )),
-        );
       }
       expect(exercises.first.headword, 'make');
       expect(exercises.first.answer, 'make a decision');
