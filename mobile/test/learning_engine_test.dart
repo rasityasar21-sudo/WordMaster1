@@ -857,6 +857,85 @@ void main() {
     });
   });
 
+
+  group('AdaptiveStudyRoutePlanner', () {
+    test('balances due reviews, weakest grammar topic, and new vocabulary', () {
+      final route = AdaptiveStudyRoutePlanner.build(
+        remainingMinutes: 20,
+        dueReviewCount: 12,
+        unseenWordCount: 40,
+        grammarRecommendations: const [
+          GrammarPracticeRecommendation(
+            topicId: 'past-perfect',
+            accuracy: 0.4,
+            attempts: 10,
+            priority: 60,
+          ),
+          GrammarPracticeRecommendation(
+            topicId: 'articles',
+            accuracy: 0.8,
+            attempts: 10,
+            priority: 20,
+          ),
+        ],
+      );
+
+      expect(route.steps.map((step) => step.activity).toList(), [
+        StudyRouteActivity.vocabularyReview,
+        StudyRouteActivity.grammarPractice,
+        StudyRouteActivity.vocabularyNew,
+      ]);
+      expect(route.totalMinutes, 20);
+      expect(route.steps[0].targetCount, 12);
+      expect(route.steps[1].reason, contains('past-perfect'));
+      expect(route.steps.last.targetCount, greaterThan(0));
+    });
+
+    test('returns an empty route when the daily goal is complete', () {
+      final route = AdaptiveStudyRoutePlanner.build(
+        remainingMinutes: 0,
+        dueReviewCount: 10,
+        unseenWordCount: 20,
+      );
+
+      expect(route.steps, isEmpty);
+      expect(route.totalMinutes, 0);
+    });
+
+    test('does not invent tasks when no work is available', () {
+      final route = AdaptiveStudyRoutePlanner.build(
+        remainingMinutes: 10,
+        dueReviewCount: 0,
+        unseenWordCount: 0,
+      );
+
+      expect(route.steps, hasLength(1));
+      expect(route.steps.single.activity, StudyRouteActivity.vocabularyNew);
+      expect(route.steps.single.targetCount, 0);
+      expect(route.totalMinutes, 10);
+    });
+
+    test('keeps route steps immutable and clamps negative workload', () {
+      final route = AdaptiveStudyRoutePlanner.build(
+        remainingMinutes: -5,
+        dueReviewCount: -2,
+        unseenWordCount: -8,
+      );
+
+      expect(route.totalMinutes, 0);
+      expect(route.steps, isEmpty);
+      expect(() => route.steps.add(
+            const StudyRouteStep(
+              activity: StudyRouteActivity.vocabularyNew,
+              title: 'Extra',
+              targetCount: 1,
+              minutes: 1,
+              reason: 'test',
+            ),
+          ), throwsUnsupportedError);
+    });
+  });
+
   group('LearningProfileReport', () {
     test('recommends the weakest domain only after minimum evidence', () {
       final report = LearningProfileReport.build(
