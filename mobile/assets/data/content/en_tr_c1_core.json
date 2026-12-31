@@ -1,0 +1,865 @@
+{
+  "contentId": "en-tr-c1-core-v1",
+  "learningLanguage": "en",
+  "explanationLanguage": "tr",
+  "level": "C1",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "description": "C1 vocabulary expansion with Turkish meanings, IPA, contextual examples, lexical relations and usage guidance. Editorial review required.",
+  "words": [
+    {
+      "id": "en-c1-abide",
+      "word": "abide",
+      "meaning": "uymak; bağlı kalmak",
+      "example": "The team must abide by the safety regulations.",
+      "translation": "Ekip güvenlik düzenlemelerine uymalıdır.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "əbˈaɪd",
+      "synonyms": [
+        "adhere to",
+        "comply with"
+      ],
+      "antonyms": [
+        "violate"
+      ],
+      "collocations": [
+        "abide by the rules",
+        "abide by a decision"
+      ],
+      "wordFamily": [
+        "adherence"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "abides",
+        "pastSimple": "abided",
+        "pastParticiple": "abided"
+      }
+    },
+    {
+      "id": "en-c1-alleviate",
+      "word": "alleviate",
+      "meaning": "hafifletmek; azaltmak",
+      "example": "The new measures may alleviate pressure on local services.",
+      "translation": "Yeni önlemler yerel hizmetler üzerindeki baskıyı hafifletebilir.",
+      "partOfSpeech": "verb",
+      "category": "body_health",
+      "cefrLevel": "C1",
+      "ipa": "əˈliːvieɪt",
+      "synonyms": [
+        "ease",
+        "relieve"
+      ],
+      "antonyms": [
+        "aggravate"
+      ],
+      "collocations": [
+        "alleviate pressure",
+        "alleviate symptoms"
+      ],
+      "wordFamily": [
+        "alleviation"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "alleviates",
+        "pastSimple": "alleviated",
+        "pastParticiple": "alleviated"
+      }
+    },
+    {
+      "id": "en-c1-ambiguous",
+      "word": "ambiguous",
+      "meaning": "belirsiz; birden fazla yoruma açık",
+      "example": "The instructions were ambiguous, so several students interpreted them differently.",
+      "translation": "Talimatlar belirsizdi, bu yüzden birkaç öğrenci onları farklı yorumladı.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "æmˈbɪɡjuəs",
+      "synonyms": [
+        "unclear",
+        "vague"
+      ],
+      "antonyms": [
+        "explicit",
+        "clear"
+      ],
+      "collocations": [
+        "ambiguous wording",
+        "remain ambiguous"
+      ],
+      "wordFamily": [
+        "ambiguity"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-assert",
+      "word": "assert",
+      "meaning": "iddia etmek; kesin bir şekilde ifade etmek",
+      "example": "The author asserts that education should be accessible to everyone.",
+      "translation": "Yazar, eğitimin herkes için erişilebilir olması gerektiğini ileri sürüyor.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "əˈsɜːt",
+      "synonyms": [
+        "claim",
+        "maintain"
+      ],
+      "antonyms": [
+        "deny",
+        "retract"
+      ],
+      "collocations": [
+        "assert a claim",
+        "assert that"
+      ],
+      "wordFamily": [
+        "assertion"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "asserts",
+        "pastSimple": "asserted",
+        "pastParticiple": "asserted"
+      }
+    },
+    {
+      "id": "en-c1-coherent",
+      "word": "coherent",
+      "meaning": "tutarlı; mantıklı ve bağlantılı",
+      "example": "A coherent argument connects each point to the main conclusion.",
+      "translation": "Tutarlı bir argüman her noktayı ana sonuca bağlar.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C1",
+      "ipa": "kəʊˈhɪərənt",
+      "synonyms": [
+        "logical",
+        "consistent"
+      ],
+      "antonyms": [
+        "incoherent",
+        "contradictory"
+      ],
+      "collocations": [
+        "coherent argument",
+        "coherent explanation"
+      ],
+      "wordFamily": [
+        "coherence"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-compelling",
+      "word": "compelling",
+      "meaning": "ikna edici; güçlü",
+      "example": "The researcher presented compelling evidence for the theory.",
+      "translation": "Araştırmacı teori için ikna edici kanıtlar sundu.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "kəmˈpelɪŋ",
+      "synonyms": [
+        "convincing",
+        "persuasive"
+      ],
+      "antonyms": [
+        "unconvincing"
+      ],
+      "collocations": [
+        "compelling evidence",
+        "compelling reason"
+      ],
+      "wordFamily": [
+        "compel; compulsion"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-contemplate",
+      "word": "contemplate",
+      "meaning": "etraflıca düşünmek; değerlendirmek",
+      "example": "She is contemplating a change in her study routine.",
+      "translation": "Çalışma düzeninde bir değişiklik yapmayı düşünüyor.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "cefrLevel": "C1",
+      "ipa": "ˈkɒntəmpleɪt",
+      "synonyms": [
+        "consider",
+        "reflect on"
+      ],
+      "antonyms": [
+        "dismiss"
+      ],
+      "collocations": [
+        "contemplate a change",
+        "contemplate doing something"
+      ],
+      "wordFamily": [
+        "contemplation"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "contemplates",
+        "pastSimple": "contemplated",
+        "pastParticiple": "contemplated"
+      }
+    },
+    {
+      "id": "en-c1-detrimental",
+      "word": "detrimental",
+      "meaning": "zararlı; olumsuz etkisi olan",
+      "example": "A lack of sleep can be detrimental to concentration.",
+      "translation": "Uyku eksikliği konsantrasyon için zararlı olabilir.",
+      "partOfSpeech": "adjective",
+      "category": "body_health",
+      "cefrLevel": "C1",
+      "ipa": "ˌdetrɪˈmentəl",
+      "synonyms": [
+        "harmful",
+        "damaging"
+      ],
+      "antonyms": [
+        "beneficial"
+      ],
+      "collocations": [
+        "detrimental effect",
+        "detrimental to health"
+      ],
+      "wordFamily": [
+        "detriment"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-elaborate",
+      "word": "elaborate",
+      "meaning": "ayrıntılı; ayrıntılandırmak",
+      "example": "The report provides an elaborate explanation of the findings.",
+      "translation": "Rapor bulguların ayrıntılı bir açıklamasını sunuyor.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C1",
+      "ipa": "ɪˈlæbərət",
+      "synonyms": [
+        "detailed",
+        "intricate"
+      ],
+      "antonyms": [
+        "simple",
+        "basic"
+      ],
+      "collocations": [
+        "elaborate design",
+        "elaborate explanation"
+      ],
+      "wordFamily": [
+        "elaboration"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-encompass",
+      "word": "encompass",
+      "meaning": "kapsamak; içermek",
+      "example": "The course encompasses both theoretical and practical training.",
+      "translation": "Kurs hem teorik hem de uygulamalı eğitimi kapsıyor.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "cefrLevel": "C1",
+      "ipa": "ɪnˈkʌmpəs",
+      "synonyms": [
+        "include",
+        "comprise"
+      ],
+      "antonyms": [
+        "exclude"
+      ],
+      "collocations": [
+        "encompass a range",
+        "encompass several areas"
+      ],
+      "wordFamily": [
+        "encompassment"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "encompasses",
+        "pastSimple": "encompassed",
+        "pastParticiple": "encompassed"
+      }
+    },
+    {
+      "id": "en-c1-exacerbate",
+      "word": "exacerbate",
+      "meaning": "daha da kötüleştirmek",
+      "example": "Poor communication can exacerbate an already difficult situation.",
+      "translation": "Zayıf iletişim zaten zor olan bir durumu daha da kötüleştirebilir.",
+      "partOfSpeech": "verb",
+      "category": "body_health",
+      "cefrLevel": "C1",
+      "ipa": "ɪɡˈzæsəbeɪt",
+      "synonyms": [
+        "worsen",
+        "aggravate"
+      ],
+      "antonyms": [
+        "alleviate",
+        "improve"
+      ],
+      "collocations": [
+        "exacerbate a problem",
+        "exacerbate tensions"
+      ],
+      "wordFamily": [
+        "exacerbation"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "exacerbates",
+        "pastSimple": "exacerbated",
+        "pastParticiple": "exacerbated"
+      }
+    },
+    {
+      "id": "en-c1-feasible",
+      "word": "feasible",
+      "meaning": "uygulanabilir; yapılabilir",
+      "example": "We need to determine whether the proposal is financially feasible.",
+      "translation": "Önerinin mali açıdan uygulanabilir olup olmadığını belirlememiz gerekiyor.",
+      "partOfSpeech": "adjective",
+      "category": "work",
+      "cefrLevel": "C1",
+      "ipa": "ˈfiːzəbəl",
+      "synonyms": [
+        "practical",
+        "viable"
+      ],
+      "antonyms": [
+        "impractical",
+        "unworkable"
+      ],
+      "collocations": [
+        "feasible option",
+        "technically feasible"
+      ],
+      "wordFamily": [
+        "feasibility"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-fluctuate",
+      "word": "fluctuate",
+      "meaning": "dalgalanmak; değişkenlik göstermek",
+      "example": "Energy prices tend to fluctuate throughout the year.",
+      "translation": "Enerji fiyatları yıl boyunca dalgalanma eğilimindedir.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "cefrLevel": "C1",
+      "ipa": "ˈflʌktʃueɪt",
+      "synonyms": [
+        "vary",
+        "oscillate"
+      ],
+      "antonyms": [
+        "remain stable"
+      ],
+      "collocations": [
+        "fluctuate considerably",
+        "fluctuate between"
+      ],
+      "wordFamily": [
+        "fluctuation"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "fluctuates",
+        "pastSimple": "fluctuated",
+        "pastParticiple": "fluctuated"
+      }
+    },
+    {
+      "id": "en-c1-inevitable",
+      "word": "inevitable",
+      "meaning": "kaçınılmaz",
+      "example": "Some degree of uncertainty is inevitable during major changes.",
+      "translation": "Büyük değişimler sırasında bir miktar belirsizlik kaçınılmazdır.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "ɪnˈevɪtəbəl",
+      "synonyms": [
+        "unavoidable",
+        "certain"
+      ],
+      "antonyms": [
+        "avoidable",
+        "preventable"
+      ],
+      "collocations": [
+        "inevitable consequence",
+        "almost inevitable"
+      ],
+      "wordFamily": [
+        "inevitability"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-integrity",
+      "word": "integrity",
+      "meaning": "dürüstlük; bütünlük",
+      "example": "Academic integrity requires students to acknowledge their sources.",
+      "translation": "Akademik dürüstlük öğrencilerin kaynaklarını belirtmesini gerektirir.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "ɪnˈteɡrəti",
+      "synonyms": [
+        "honesty",
+        "probity"
+      ],
+      "antonyms": [
+        "dishonesty"
+      ],
+      "collocations": [
+        "academic integrity",
+        "personal integrity"
+      ],
+      "wordFamily": [],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "countability": "countable",
+      "pluralForm": "integrity"
+    },
+    {
+      "id": "en-c1-intricate",
+      "word": "intricate",
+      "meaning": "karmaşık ve ayrıntılı",
+      "example": "The engineer explained the intricate structure of the system.",
+      "translation": "Mühendis sistemin karmaşık yapısını açıkladı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "ˈɪntrɪkət",
+      "synonyms": [
+        "complex",
+        "elaborate"
+      ],
+      "antonyms": [
+        "simple",
+        "straightforward"
+      ],
+      "collocations": [
+        "intricate details",
+        "intricate design"
+      ],
+      "wordFamily": [
+        "intricacy"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-meticulous",
+      "word": "meticulous",
+      "meaning": "çok dikkatli ve titiz",
+      "example": "The editor made a meticulous review of the manuscript.",
+      "translation": "Editör el yazmasını son derece titiz bir şekilde inceledi.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "məˈtɪkjələs",
+      "synonyms": [
+        "thorough",
+        "painstaking"
+      ],
+      "antonyms": [
+        "careless",
+        "sloppy"
+      ],
+      "collocations": [
+        "meticulous attention",
+        "meticulous planning"
+      ],
+      "wordFamily": [
+        "meticulously"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-notwithstanding",
+      "word": "notwithstanding",
+      "meaning": "-e rağmen; bununla birlikte",
+      "example": "Notwithstanding the delay, the project was completed on time.",
+      "translation": "Gecikmeye rağmen proje zamanında tamamlandı.",
+      "partOfSpeech": "preposition",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "ˌnɒtwɪðˈstændɪŋ",
+      "synonyms": [
+        "despite",
+        "in spite of"
+      ],
+      "antonyms": [
+        "because of"
+      ],
+      "collocations": [],
+      "wordFamily": [],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-perceive",
+      "word": "perceive",
+      "meaning": "algılamak; fark etmek",
+      "example": "People may perceive the same event in different ways.",
+      "translation": "İnsanlar aynı olayı farklı şekillerde algılayabilir.",
+      "partOfSpeech": "verb",
+      "category": "daily_actions",
+      "cefrLevel": "C1",
+      "ipa": "pəˈsiːv",
+      "synonyms": [
+        "recognize",
+        "interpret"
+      ],
+      "antonyms": [
+        "misunderstand"
+      ],
+      "collocations": [
+        "perceive a difference",
+        "perceive something as"
+      ],
+      "wordFamily": [
+        "perception"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "perceives",
+        "pastSimple": "perceived",
+        "pastParticiple": "perceived"
+      }
+    },
+    {
+      "id": "en-c1-plausible",
+      "word": "plausible",
+      "meaning": "akla yatkın; makul görünen",
+      "example": "The explanation sounds plausible, but it needs further evidence.",
+      "translation": "Açıklama akla yatkın görünüyor ancak daha fazla kanıta ihtiyaç var.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C1",
+      "ipa": "ˈplɔːzəbəl",
+      "synonyms": [
+        "credible",
+        "reasonable"
+      ],
+      "antonyms": [
+        "implausible",
+        "unlikely"
+      ],
+      "collocations": [
+        "plausible explanation",
+        "plausible theory"
+      ],
+      "wordFamily": [
+        "plausibility"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-predominant",
+      "word": "predominant",
+      "meaning": "baskın; ağırlıklı",
+      "example": "English is the predominant language used in the international conference.",
+      "translation": "Uluslararası konferansta kullanılan baskın dil İngilizcedir.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "prɪˈdɒmɪnənt",
+      "synonyms": [
+        "main",
+        "prevailing"
+      ],
+      "antonyms": [
+        "minor",
+        "subordinate"
+      ],
+      "collocations": [
+        "predominant factor",
+        "predominant view"
+      ],
+      "wordFamily": [
+        "predominance"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-reluctant",
+      "word": "reluctant",
+      "meaning": "isteksiz; gönülsüz",
+      "example": "He was reluctant to express an opinion without sufficient information.",
+      "translation": "Yeterli bilgi olmadan görüş belirtmekte isteksizdi.",
+      "partOfSpeech": "adjective",
+      "category": "feelings",
+      "cefrLevel": "C1",
+      "ipa": "rɪˈlʌktənt",
+      "synonyms": [
+        "unwilling",
+        "hesitant"
+      ],
+      "antonyms": [
+        "eager",
+        "willing"
+      ],
+      "collocations": [
+        "reluctant to agree",
+        "deeply reluctant"
+      ],
+      "wordFamily": [
+        "reluctance"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-scrutinize",
+      "word": "scrutinize",
+      "meaning": "dikkatle incelemek; mercek altına almak",
+      "example": "The committee will scrutinize the proposal before making a decision.",
+      "translation": "Komite karar vermeden önce öneriyi dikkatle inceleyecek.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "cefrLevel": "C1",
+      "ipa": "ˈskruːtɪnaɪz",
+      "synonyms": [
+        "examine",
+        "inspect"
+      ],
+      "antonyms": [
+        "overlook"
+      ],
+      "collocations": [
+        "scrutinize the evidence",
+        "closely scrutinize"
+      ],
+      "wordFamily": [
+        "scrutiny"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "scrutinizes",
+        "pastSimple": "scrutinized",
+        "pastParticiple": "scrutinized"
+      }
+    },
+    {
+      "id": "en-c1-substantial",
+      "word": "substantial",
+      "meaning": "önemli ölçüde; kayda değer",
+      "example": "The revised method led to a substantial improvement in accuracy.",
+      "translation": "Revize edilen yöntem doğrulukta kayda değer bir iyileşme sağladı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "səbˈstænʃəl",
+      "synonyms": [
+        "considerable",
+        "significant"
+      ],
+      "antonyms": [
+        "minor",
+        "negligible"
+      ],
+      "collocations": [
+        "substantial evidence",
+        "substantial increase"
+      ],
+      "wordFamily": [
+        "substance"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-undergo",
+      "word": "undergo",
+      "meaning": "geçirmek; maruz kalmak",
+      "example": "The building will undergo major renovations next summer.",
+      "translation": "Bina gelecek yaz büyük bir yenilemeden geçecek.",
+      "partOfSpeech": "verb",
+      "category": "body_health",
+      "cefrLevel": "C1",
+      "ipa": "ˌʌndəˈɡəʊ",
+      "synonyms": [
+        "experience",
+        "go through"
+      ],
+      "antonyms": [
+        "avoid"
+      ],
+      "collocations": [
+        "undergo treatment",
+        "undergo a transformation"
+      ],
+      "wordFamily": [],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "undergoes",
+        "pastSimple": "underwent",
+        "pastParticiple": "undergone"
+      }
+    },
+    {
+      "id": "en-c1-versatile",
+      "word": "versatile",
+      "meaning": "çok yönlü; farklı amaçlarla kullanılabilen",
+      "example": "A versatile vocabulary helps learners communicate in many situations.",
+      "translation": "Çok yönlü bir kelime hazinesi öğrencilerin birçok durumda iletişim kurmasına yardımcı olur.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "ˈvɜːsətaɪl",
+      "synonyms": [
+        "adaptable",
+        "flexible"
+      ],
+      "antonyms": [
+        "limited",
+        "inflexible"
+      ],
+      "collocations": [
+        "versatile tool",
+        "highly versatile"
+      ],
+      "wordFamily": [
+        "versatility"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used."
+    },
+    {
+      "id": "en-c1-withstand",
+      "word": "withstand",
+      "meaning": "dayanmak; karşı koymak",
+      "example": "The material can withstand extreme temperatures.",
+      "translation": "Malzeme aşırı sıcaklıklara dayanabilir.",
+      "partOfSpeech": "verb",
+      "category": "descriptions",
+      "cefrLevel": "C1",
+      "ipa": "wɪðˈstænd",
+      "synonyms": [
+        "resist",
+        "endure"
+      ],
+      "antonyms": [
+        "succumb to"
+      ],
+      "collocations": [
+        "withstand pressure",
+        "withstand criticism"
+      ],
+      "wordFamily": [],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "withstands",
+        "pastSimple": "withstood",
+        "pastParticiple": "withstood"
+      }
+    },
+    {
+      "id": "en-c1-yield",
+      "word": "yield",
+      "meaning": "verim sağlamak; teslim olmak; sonuç vermek",
+      "example": "The new approach yielded better results than the previous one.",
+      "translation": "Yeni yaklaşım önceki yaklaşımdan daha iyi sonuçlar verdi.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "cefrLevel": "C1",
+      "ipa": "jiːld",
+      "synonyms": [
+        "produce",
+        "generate"
+      ],
+      "antonyms": [
+        "withhold"
+      ],
+      "collocations": [
+        "yield results",
+        "yield to pressure"
+      ],
+      "wordFamily": [
+        "yield"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "yields",
+        "pastSimple": "yielded",
+        "pastParticiple": "yielded"
+      }
+    },
+    {
+      "id": "en-c1-concede",
+      "word": "concede",
+      "meaning": "kabul etmek; itiraf etmek",
+      "example": "The company conceded that the original estimate was inaccurate.",
+      "translation": "Şirket ilk tahminin hatalı olduğunu kabul etti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C1",
+      "ipa": "kənˈsiːd",
+      "synonyms": [
+        "admit",
+        "acknowledge"
+      ],
+      "antonyms": [
+        "deny",
+        "dispute"
+      ],
+      "collocations": [
+        "concede a point",
+        "concede that"
+      ],
+      "wordFamily": [
+        "concession"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "verbForms": {
+        "thirdPersonSingular": "concedes",
+        "pastSimple": "conceded",
+        "pastParticiple": "conceded"
+      }
+    },
+    {
+      "id": "en-c1-discrepancy",
+      "word": "discrepancy",
+      "meaning": "tutarsızlık; uyuşmazlık",
+      "example": "The auditor noticed a discrepancy between the two reports.",
+      "translation": "Denetçi iki rapor arasında bir tutarsızlık fark etti.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "cefrLevel": "C1",
+      "ipa": "dɪˈskrepənsi",
+      "synonyms": [
+        "inconsistency",
+        "difference"
+      ],
+      "antonyms": [
+        "agreement",
+        "consistency"
+      ],
+      "collocations": [
+        "notice a discrepancy",
+        "significant discrepancy"
+      ],
+      "wordFamily": [
+        "discrepant"
+      ],
+      "usageNote": "C1 vocabulary: pay attention to its register and the context in which it is used.",
+      "countability": "countable",
+      "pluralForm": "discrepancies"
+    }
+  ]
+}
