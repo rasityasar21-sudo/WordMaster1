@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
 import '../../../models/reading_content.dart';
-import '../../../models/grammar_lesson.dart';
 import '../../../progress_repository.dart';
 
 class ReadingLessonScreen extends StatefulWidget {
@@ -24,8 +23,8 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
     with WidgetsBindingObserver {
   int _index = 0;
   int? _selected;
-  late List<GrammarQuestion> _sessionQuestions;
-  final List<GrammarQuestion> _incorrectQuestions = [];
+  late List<ReadingQuestion> _sessionQuestions;
+  final List<ReadingQuestion> _incorrectQuestions = [];
   int _originalQuestionCount = 0;
   bool _isRetryRound = false;
   int _correct = 0;
@@ -188,6 +187,12 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
                 _sessionQuestions.length,
           ),
           const SizedBox(height: 16),
+          Chip(
+            avatar: const Icon(Icons.auto_awesome, size: 16),
+            label: Text(question.skill.label),
+            visualDensity: VisualDensity.compact,
+          ),
+          const SizedBox(height: 6),
           Text(question.prompt,
               style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),

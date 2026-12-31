@@ -77,6 +77,7 @@ void main() {
     });
     expect(lesson.passage, 'I get up early.');
     expect(lesson.questions.single.correctIndex, 0);
+    expect(lesson.questions.single.skill, ReadingSkill.detail);
     expect(() => lesson.questions.add(lesson.questions.single), throwsUnsupportedError);
   });
   test('rejects incomplete reading lessons', () {
@@ -105,6 +106,25 @@ void main() {
       }],
     }), throwsFormatException);
   });
+  test('parses skill categories and rejects unknown values', () {
+    final question = ReadingQuestion.fromJson({
+      'prompt': 'What is the central idea?',
+      'options': ['A', 'B'],
+      'correctIndex': 0,
+      'explanation': 'The passage focuses on A.',
+      'skill': 'mainIdea',
+    });
+    expect(question.skill, ReadingSkill.mainIdea);
+    expect(question.skill.label, 'Ana fikir');
+    expect(() => ReadingQuestion.fromJson({
+      'prompt': 'What is the central idea?',
+      'options': ['A', 'B'],
+      'correctIndex': 0,
+      'explanation': 'Explanation.',
+      'skill': 'unsupported',
+    }), throwsFormatException);
+  });
+
   test('rejects duplicate reading lesson IDs in one pack', () {
     final lesson = ReadingLesson.fromJson({
       'id': 'same-id', 'title': 'A Routine', 'level': 'A1',

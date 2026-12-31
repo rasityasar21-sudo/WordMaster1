@@ -4,6 +4,65 @@ import 'package:flutter/services.dart';
 
 import 'grammar_lesson.dart';
 
+enum ReadingSkill {
+  detail,
+  mainIdea,
+  inference,
+  vocabularyInContext,
+  authorPurposeAndTone;
+
+  static ReadingSkill parse(Object? value) {
+    switch ((value as String? ?? 'detail').trim()) {
+      case 'detail': return ReadingSkill.detail;
+      case 'mainIdea': return ReadingSkill.mainIdea;
+      case 'inference': return ReadingSkill.inference;
+      case 'vocabularyInContext': return ReadingSkill.vocabularyInContext;
+      case 'authorPurposeAndTone': return ReadingSkill.authorPurposeAndTone;
+      default: throw FormatException('Unsupported reading skill: $value');
+    }
+  }
+
+  String get label {
+    switch (this) {
+      case ReadingSkill.detail: return 'Detay';
+      case ReadingSkill.mainIdea: return 'Ana fikir';
+      case ReadingSkill.inference: return 'Çıkarım';
+      case ReadingSkill.vocabularyInContext: return 'Bağlamdan kelime';
+      case ReadingSkill.authorPurposeAndTone: return 'Yazarın amacı ve tutumu';
+    }
+  }
+}
+
+class ReadingQuestion {
+  const ReadingQuestion({
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    required this.explanation,
+    required this.skill,
+  });
+
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+  final String explanation;
+  final ReadingSkill skill;
+
+  factory ReadingQuestion.fromJson(Map<String, dynamic> json) {
+    final base = GrammarQuestion.fromJson(json);
+    if (base.type != GrammarExerciseType.multipleChoice) {
+      throw const FormatException('Reading questions must be multiple choice.');
+    }
+    return ReadingQuestion(
+      prompt: base.prompt,
+      options: base.options,
+      correctIndex: base.correctIndex,
+      explanation: base.explanation,
+      skill: ReadingSkill.parse(json['skill']),
+    );
+  }
+}
+
 class ReadingLesson {
   const ReadingLesson({
     required this.id,
@@ -17,7 +76,7 @@ class ReadingLesson {
   final String title;
   final String level;
   final String passage;
-  final List<GrammarQuestion> questions;
+  final List<ReadingQuestion> questions;
 
   factory ReadingLesson.fromJson(Map<String, dynamic> json) {
     final id = (json['id'] as String? ?? '').trim();
@@ -35,11 +94,11 @@ class ReadingLesson {
       if (item is! Map<String, dynamic>) {
         throw FormatException('Invalid reading question in lesson: $id');
       }
-      final question = GrammarQuestion.fromJson(item);
-      if (question.type != GrammarExerciseType.multipleChoice) {
-        throw FormatException('Reading questions must be multiple choice: $id');
+      try {
+        return ReadingQuestion.fromJson(item);
+      } on FormatException catch (error) {
+        throw FormatException('Invalid reading question in $id: $error');
       }
-      return question;
     }).toList(growable: false);
 
     return ReadingLesson(
