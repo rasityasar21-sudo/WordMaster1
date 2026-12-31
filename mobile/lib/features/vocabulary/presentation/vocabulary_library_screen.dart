@@ -245,6 +245,30 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
           !history.any((state) => state.isDueAt(DateTime.now()))) {
         return false;
       }
+      if (_progressFilter == 'mastered' &&
+          !history.any((state) =>
+              WordMasteryAssessment.fromState(state).level ==
+              WordMasteryLevel.mastered)) {
+        return false;
+      }
+      if (_progressFilter == 'familiar' &&
+          !history.any((state) =>
+              WordMasteryAssessment.fromState(state).level ==
+              WordMasteryLevel.familiar)) {
+        return false;
+      }
+      if (_progressFilter == 'developing' &&
+          !history.any((state) =>
+              WordMasteryAssessment.fromState(state).level ==
+              WordMasteryLevel.developing)) {
+        return false;
+      }
+      if (_progressFilter == 'needsPractice' &&
+          !history.any((state) =>
+              WordMasteryAssessment.fromState(state).level ==
+              WordMasteryLevel.needsPractice)) {
+        return false;
+      }
       if (query.isEmpty) return true;
       final text = <String>[
         word.word, word.meaning, word.example, word.translation,
@@ -567,6 +591,10 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                   (label: 'Yeni', value: 'new'),
                   (label: 'Çalışıldı', value: 'studied'),
                   (label: 'Tekrar bekliyor', value: 'due'),
+                  (label: 'Öğrenildi', value: 'mastered'),
+                  (label: 'Tanıdık', value: 'familiar'),
+                  (label: 'Gelişiyor', value: 'developing'),
+                  (label: 'Ek pratik gerekli', value: 'needsPractice'),
                 ])
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
