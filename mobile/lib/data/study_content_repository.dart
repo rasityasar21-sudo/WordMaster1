@@ -231,6 +231,13 @@ class StudyContentRepository {
         word.meaning,
         word.example,
         word.translation,
+        word.cefrLevel ?? '',
+        word.ipa ?? '',
+        ...word.synonyms,
+        ...word.antonyms,
+        ...word.collocations,
+        ...word.wordFamily,
+        word.usageNote ?? '',
         ...word.senses.expand((sense) => [
               sense.meaning,
               sense.partOfSpeech,
