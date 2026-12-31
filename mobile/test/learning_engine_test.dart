@@ -866,8 +866,6 @@ void main() {
 
     expect(result.selfReportedRecallRate, 0.6);
   });
-}
-
 
   group('WordRelationshipEngine', () {
     test('groups lexical relations and removes duplicates ignoring case and spacing', () {
@@ -1050,3 +1048,4 @@ void main() {
       );
     });
   });
+}
