@@ -7,6 +7,45 @@ import 'package:wordmaster/progress_repository.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+
+  testWidgets('prevents completion outside the required word-count range', (tester) async {
+    final repository = InMemoryProgressRepository();
+    const task = WritingTask(
+      id: 'writing-word-boundary-test',
+      title: 'Word boundary test',
+      level: 'A1',
+      instruction: 'Write a paragraph.',
+      prompt: 'Describe something.',
+      minimumWords: 5,
+      maximumWords: 7,
+      outline: ['Opening'],
+      usefulPhrases: [],
+      selfReview: ['Check your work.'],
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: WritingPracticeScreen(task: task, repository: repository),
+    ));
+    final completeButton = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Metni tamamla'),
+    );
+    expect(completeButton.onPressed, isNull);
+
+    await tester.enterText(find.byType(TextField), 'One two three four five six seven eight.');
+    await tester.pump();
+    final overLimitButton = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Metni tamamla'),
+    );
+    expect(overLimitButton.onPressed, isNull);
+
+    await tester.enterText(find.byType(TextField), 'One two three four five.');
+    await tester.pump();
+    final validButton = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Metni tamamla'),
+    );
+    expect(validButton.onPressed, isNotNull);
+  });
+
   testWidgets('writing practice tracks words, self-review and completion XP', (tester) async {
     final repository = InMemoryProgressRepository();
     const task = WritingTask(

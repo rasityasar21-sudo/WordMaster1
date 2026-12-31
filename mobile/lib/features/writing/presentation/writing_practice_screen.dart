@@ -221,11 +221,13 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
             }),
           )),
           const SizedBox(height: 12),
-          if (!_meetsTarget && _wordCount > 0)
-            Text('Kelime hedefinin içinde değilsin. Yine de metnini tamamlayabilirsin; hedefi karşılamanı öneririz.',
+          if (!_meetsTarget)
+            Text(_wordCount < widget.task.minimumWords
+                ? 'Tamamlamak için en az ${widget.task.minimumWords} kelime yazmalısın.'
+                : 'En fazla ${widget.task.maximumWords} kelime yazmalısın.',
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
           FilledButton.icon(
-            onPressed: _saving || _controller.text.trim().isEmpty ? null : _complete,
+            onPressed: _saving || !_meetsTarget ? null : _complete,
             icon: const Icon(Icons.check_circle_outline),
             label: Text(_saving ? 'Kaydediliyor...' : 'Metni tamamla'),
           ),
