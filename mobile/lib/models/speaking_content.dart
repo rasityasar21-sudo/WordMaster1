@@ -49,15 +49,19 @@ class SpeakingPrompt {
 class SpeakingContentRepository {
   const SpeakingContentRepository();
 
+  static const Map<String, String> _assetPaths = {
+    'A1': 'assets/data/speaking/en_tr_speaking_a1.json',
+    'A2': 'assets/data/speaking/en_tr_speaking_a2.json',
+    'B1': 'assets/data/speaking/en_tr_speaking_b1.json',
+    'B2': 'assets/data/speaking/en_tr_speaking_b2.json',
+    'C1': 'assets/data/speaking/en_tr_speaking_c1.json',
+    'C2': 'assets/data/speaking/en_tr_speaking_c2.json',
+  };
+
   Future<List<SpeakingPrompt>> loadPrompts({String? level}) async {
-    final assetPath = switch (level) {
-      'A2' => 'assets/data/speaking/en_tr_speaking_a2.json',
-      'B1' => 'assets/data/speaking/en_tr_speaking_b1.json',
-      'B2' => 'assets/data/speaking/en_tr_speaking_b2.json',
-      'C1' => 'assets/data/speaking/en_tr_speaking_c1.json',
-      'C2' => 'assets/data/speaking/en_tr_speaking_c2.json',
-      _ => 'assets/data/speaking/en_tr_speaking_a1.json',
-    };
+    final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
+    final assetPath = _assetPaths[normalizedLevel];
+    if (assetPath == null) return const [];
     final source = await rootBundle.loadString(assetPath);
     final decoded = jsonDecode(source) as Map<String, dynamic>;
     final rawPrompts = decoded['prompts'];
@@ -68,7 +72,7 @@ class SpeakingContentRepository {
       (item) => SpeakingPrompt.fromJson(item as Map<String, dynamic>),
     );
     return List.unmodifiable(
-      level == null ? prompts : prompts.where((prompt) => prompt.level == level),
+      prompts.where((prompt) => prompt.level == normalizedLevel),
     );
   }
 }

@@ -43,6 +43,14 @@ void main() {
     expect(lessons.every((lesson) => lesson.level == 'C2'), isTrue);
   });
 
+  test('normalizes CEFR level input and rejects unsupported levels', () async {
+    final lowercase = await const ReadingContentRepository().loadLessons(level: ' b2 ');
+    final unsupported = await const ReadingContentRepository().loadLessons(level: 'D1');
+    expect(lowercase, hasLength(2));
+    expect(lowercase.every((lesson) => lesson.level == 'B2'), isTrue);
+    expect(unsupported, isEmpty);
+  });
+
   test('reading catalogue only returns lessons for the requested level', () async {
     final a1 = await const ReadingContentRepository().loadLessons(level: 'A1');
     final b1 = await const ReadingContentRepository().loadLessons(level: 'B1');

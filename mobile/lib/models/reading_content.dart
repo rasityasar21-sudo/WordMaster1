@@ -44,15 +44,19 @@ class ReadingLesson {
 class ReadingContentRepository {
   const ReadingContentRepository();
 
+  static const Map<String, String> _assetPaths = {
+    'A1': 'assets/data/reading/en_tr_reading_a1.json',
+    'A2': 'assets/data/reading/en_tr_reading_a2.json',
+    'B1': 'assets/data/reading/en_tr_reading_b1.json',
+    'B2': 'assets/data/reading/en_tr_reading_b2.json',
+    'C1': 'assets/data/reading/en_tr_reading_c1.json',
+    'C2': 'assets/data/reading/en_tr_reading_c2.json',
+  };
+
   Future<List<ReadingLesson>> loadLessons({String? level}) async {
-    final assetPath = switch (level) {
-      'A2' => 'assets/data/reading/en_tr_reading_a2.json',
-      'B1' => 'assets/data/reading/en_tr_reading_b1.json',
-      'B2' => 'assets/data/reading/en_tr_reading_b2.json',
-      'C1' => 'assets/data/reading/en_tr_reading_c1.json',
-      'C2' => 'assets/data/reading/en_tr_reading_c2.json',
-      _ => 'assets/data/reading/en_tr_reading_a1.json',
-    };
+    final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
+    final assetPath = _assetPaths[normalizedLevel];
+    if (assetPath == null) return const [];
     final source = await rootBundle.loadString(assetPath);
     final decoded = jsonDecode(source) as Map<String, dynamic>;
     final rawLessons = decoded['lessons'];
@@ -63,7 +67,7 @@ class ReadingContentRepository {
       (item) => ReadingLesson.fromJson(item as Map<String, dynamic>),
     );
     return List.unmodifiable(
-      level == null ? lessons : lessons.where((lesson) => lesson.level == level),
+      lessons.where((lesson) => lesson.level == normalizedLevel),
     );
   }
 }

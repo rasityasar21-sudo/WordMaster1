@@ -41,6 +41,14 @@ void main() {
     expect(prompts.every((prompt) => prompt.level == 'C2'), isTrue);
   });
 
+  test('normalizes CEFR level input and rejects unsupported levels', () async {
+    final lowercase = await const SpeakingContentRepository().loadPrompts(level: ' c2 ');
+    final unsupported = await const SpeakingContentRepository().loadPrompts(level: 'D1');
+    expect(lowercase, hasLength(2));
+    expect(lowercase.every((prompt) => prompt.level == 'C2'), isTrue);
+    expect(unsupported, isEmpty);
+  });
+
   test('filters speaking prompts by the requested CEFR level', () async {
     final a1 = await const SpeakingContentRepository().loadPrompts(level: 'A1');
     final b1 = await const SpeakingContentRepository().loadPrompts(level: 'B1');
