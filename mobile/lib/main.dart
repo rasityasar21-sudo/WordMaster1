@@ -1022,7 +1022,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
 
   Future<void> _openSpeakingPractice() async {
     try {
-      final prompts = await const SpeakingContentRepository().loadPrompts();
+      final prompts = await const SpeakingContentRepository().loadPrompts(level: widget.level);
       if (!mounted) return;
       if (prompts.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -2128,16 +2128,17 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                 ),
               ],
               const SizedBox(height: 12),
-              Card(
-                elevation: 0,
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Row(
-                        children: [
-                          Icon(Icons.record_voice_over_outlined),
+              if (widget.level == 'A1') ...[
+                Card(
+                  elevation: 0,
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Row(
+                          children: [
+                            Icon(Icons.record_voice_over_outlined),
                           SizedBox(width: 9),
                           Text(
                             'Konuşma pratiği',
@@ -2165,10 +2166,11 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                         'A1 pilot içeriği • Ses kaydı ve otomatik telaffuz puanı yok',
                         style: TextStyle(fontSize: 11),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ],
               if (widget.settingsRepository != null) ...[
                 const SizedBox(height: 12),
                 Card(

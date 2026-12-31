@@ -11,6 +11,14 @@ void main() {
     expect(prompts.every((prompt) => prompt.questions.length >= 3), isTrue);
   });
 
+  test('filters speaking prompts by the requested CEFR level', () async {
+    final a1 = await const SpeakingContentRepository().loadPrompts(level: 'A1');
+    final b1 = await const SpeakingContentRepository().loadPrompts(level: 'B1');
+    expect(a1, hasLength(5));
+    expect(a1.every((prompt) => prompt.level == 'A1'), isTrue);
+    expect(b1, isEmpty);
+  });
+
   test('parses prompt content and keeps lists immutable', () {
     final prompt = SpeakingPrompt.fromJson({
       'id': 'a1-intro',

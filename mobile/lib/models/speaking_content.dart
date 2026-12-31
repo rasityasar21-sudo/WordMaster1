@@ -49,7 +49,7 @@ class SpeakingPrompt {
 class SpeakingContentRepository {
   const SpeakingContentRepository();
 
-  Future<List<SpeakingPrompt>> loadPrompts() async {
+  Future<List<SpeakingPrompt>> loadPrompts({String? level}) async {
     final source = await rootBundle.loadString(
       'assets/data/speaking/en_tr_speaking_a1.json',
     );
@@ -58,8 +58,11 @@ class SpeakingContentRepository {
     if (rawPrompts is! List) {
       throw const FormatException('Speaking prompts must be a list.');
     }
-    return List.unmodifiable(rawPrompts.map(
+    final prompts = rawPrompts.map(
       (item) => SpeakingPrompt.fromJson(item as Map<String, dynamic>),
-    ));
+    );
+    return List.unmodifiable(
+      level == null ? prompts : prompts.where((prompt) => prompt.level == level),
+    );
   }
 }
