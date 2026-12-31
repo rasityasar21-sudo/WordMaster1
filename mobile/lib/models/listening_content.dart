@@ -27,6 +27,27 @@ class ListeningOption {
   }
 }
 
+enum ListeningSkill {
+  detail, mainIdea, inference, vocabularyInContext, speakerIntentAndTone;
+  static ListeningSkill parse(Object? value) {
+    switch ((value as String? ?? 'detail').trim()) {
+      case 'detail': return ListeningSkill.detail;
+      case 'mainIdea': return ListeningSkill.mainIdea;
+      case 'inference': return ListeningSkill.inference;
+      case 'vocabularyInContext': return ListeningSkill.vocabularyInContext;
+      case 'speakerIntentAndTone': return ListeningSkill.speakerIntentAndTone;
+      default: throw FormatException('Unsupported listening skill: $value');
+    }
+  }
+  String get label => switch (this) {
+    ListeningSkill.detail => 'Detayları anlama',
+    ListeningSkill.mainIdea => 'Ana fikri anlama',
+    ListeningSkill.inference => 'Çıkarım yapma',
+    ListeningSkill.vocabularyInContext => 'Bağlamdan kelime anlama',
+    ListeningSkill.speakerIntentAndTone => 'Konuşmacının amacı ve tutumu',
+  };
+}
+
 class ListeningQuestion {
   const ListeningQuestion({
     required this.id,
@@ -34,6 +55,7 @@ class ListeningQuestion {
     required this.options,
     required this.correctOptionId,
     required this.explanation,
+    this.skill = ListeningSkill.detail,
   });
 
   final String id;
@@ -41,6 +63,7 @@ class ListeningQuestion {
   final List<ListeningOption> options;
   final String correctOptionId;
   final String explanation;
+  final ListeningSkill skill;
 
   factory ListeningQuestion.fromJson(Map<String, dynamic> json) {
     final rawOptions = json['options'];
@@ -55,7 +78,30 @@ class ListeningQuestion {
               ))),
       correctOptionId: json['correctOptionId'] as String,
       explanation: json['explanation'] as String,
+      skill: ListeningSkill.parse(json['skill']),
     );
+  }
+}
+
+class ListeningSkillResult {
+  const ListeningSkillResult({required this.skill, required this.attempts, required this.correct});
+  final ListeningSkill skill;
+  final int attempts;
+  final int correct;
+
+  static List<ListeningSkillResult> summarize(
+    Iterable<ListeningQuestion> questions,
+    Map<ListeningSkill, int> correctBySkill,
+  ) {
+    final totals = <ListeningSkill, int>{};
+    for (final question in questions) {
+      totals.update(question.skill, (count) => count + 1, ifAbsent: () => 1);
+    }
+    return List.unmodifiable(totals.entries.map((entry) => ListeningSkillResult(
+      skill: entry.key,
+      attempts: entry.value,
+      correct: (correctBySkill[entry.key] ?? 0).clamp(0, entry.value).toInt(),
+    )));
   }
 }
 
@@ -382,6 +428,10 @@ class ListeningQuizSession {
   bool _retryRound = false;
   bool _complete = false;
   int _firstPassCorrect = 0;
+  final Map<ListeningSkill, int> _correctBySkill = {};
+
+  List<ListeningSkillResult> get skillResults =>
+      ListeningSkillResult.summarize(_originalQuestions, _correctBySkill);
 
   ListeningQuestion get currentQuestion => _questions[_index];
   int get currentIndex => _index;
@@ -416,6 +466,7 @@ class ListeningQuizSession {
     if (!_retryRound) {
       if (correct) {
         _firstPassCorrect++;
+        _correctBySkill.update(currentQuestion.skill, (count) => count + 1, ifAbsent: () => 1);
       } else if (_incorrectQuestionIds.add(currentQuestion.id)) {
         _incorrectQuestions.add(currentQuestion);
       }

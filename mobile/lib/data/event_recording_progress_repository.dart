@@ -99,6 +99,7 @@ class EventRecordingProgressRepository implements ProgressRepository {
     required int itemsCompleted, required int correctAnswers, required DateTime completedAt,
     String? grammarTopicId,
     Map<String, GrammarTopicPerformance> readingSkillResults = const {},
+    Map<String, GrammarTopicPerformance> listeningSkillResults = const {},
   }) async {
     final before = await _delegate.load();
     final result = await _delegate.recordLearningResult(
@@ -106,6 +107,7 @@ class EventRecordingProgressRepository implements ProgressRepository {
       correctAnswers: correctAnswers, completedAt: completedAt,
       grammarTopicId: grammarTopicId,
       readingSkillResults: readingSkillResults,
+      listeningSkillResults: listeningSkillResults,
     );
     if (!before.recordedLearningSessionIds.contains(sessionId)) {
       await _append('learning_result_recorded', {
@@ -115,6 +117,11 @@ class EventRecordingProgressRepository implements ProgressRepository {
           'grammarTopicId': grammarTopicId.trim(),
         if (readingSkillResults.isNotEmpty)
           'readingSkillResults': readingSkillResults.map((key, value) => MapEntry(
+            key,
+            {'attempts': value.attempts, 'correct': value.correct},
+          )),
+        if (listeningSkillResults.isNotEmpty)
+          'listeningSkillResults': listeningSkillResults.map((key, value) => MapEntry(
             key,
             {'attempts': value.attempts, 'correct': value.correct},
           )),

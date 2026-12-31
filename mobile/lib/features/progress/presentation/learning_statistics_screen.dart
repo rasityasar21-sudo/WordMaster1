@@ -10,6 +10,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     required this.level,
     this.grammarTopics = const [],
     this.readingSkills = const [],
+    this.listeningSkills = const [],
     this.grammarMasteries = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
@@ -20,6 +21,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final String level;
   final List<GrammarTopicPerformance> grammarTopics;
   final List<GrammarTopicPerformance> readingSkills;
+  final List<GrammarTopicPerformance> listeningSkills;
   final List<GrammarTopicMastery> grammarMasteries;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
@@ -43,6 +45,10 @@ class LearningStatisticsScreen extends StatelessWidget {
           day.studySeconds > maximum ? day.studySeconds : maximum,
     );
     final theme = Theme.of(context);
+    final rankedListeningSkills = listeningSkills
+        .where((skill) => skill.topicId.trim().isNotEmpty && skill.attempts > 0 && skill.correct >= 0 && skill.correct <= skill.attempts)
+        .toList()
+      ..sort((a, b) => a.accuracy!.compareTo(b.accuracy!));
     final rankedReadingSkills = readingSkills
         .where((skill) =>
             skill.topicId.trim().isNotEmpty &&
@@ -247,6 +253,21 @@ class LearningStatisticsScreen extends StatelessWidget {
                   ),
                 ),
               );
+            }),
+          const SizedBox(height: 18),
+          const SizedBox(height: 18),
+          Text('Dinleme becerileri performansı', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          if (rankedListeningSkills.isEmpty)
+            const Card(elevation: 0, child: Padding(padding: EdgeInsets.all(14), child: Text('Henüz beceri bazında dinleme kaydı yok. Beceri etiketli soruları tamamladığında sonuçların burada görünecek.')))
+          else
+            ...rankedListeningSkills.map((skill) {
+              const labels = {'detail':'Detayları anlama','mainIdea':'Ana fikri anlama','inference':'Çıkarım yapma','vocabularyInContext':'Bağlamdan kelime anlama','speakerIntentAndTone':'Konuşmacının amacı ve tutumu'};
+              final accuracy = skill.accuracy!;
+              return Card(elevation: 0, margin: const EdgeInsets.only(bottom: 8), child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [Expanded(child: Text(labels[skill.topicId] ?? skill.topicId, style: const TextStyle(fontWeight: FontWeight.w700))), Text('${(accuracy * 100).round()}%', style: const TextStyle(fontWeight: FontWeight.w800))]),
+                const SizedBox(height: 8), LinearProgressIndicator(value: accuracy, minHeight: 7), const SizedBox(height: 6), Text('${skill.correct}/${skill.attempts} toplam doğru yanıt', style: theme.textTheme.bodySmall),
+              ])));
             }),
           const SizedBox(height: 18),
           Text(

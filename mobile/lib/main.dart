@@ -1982,6 +1982,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           level: widget.level,
           readingSkills: progress.readingSkillPerformance.values
               .toList(growable: false),
+          listeningSkills: progress.listeningSkillPerformance.values
+              .toList(growable: false),
           grammarTopics: progress.grammarTopicPerformance.values
               .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
               .toList(growable: false),

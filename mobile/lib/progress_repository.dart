@@ -25,6 +25,7 @@ class DailyLearningStats {
     this.writingSelfReviewItemsCompleted = 0,
     this.grammarTopicStats = const {},
     this.readingSkillStats = const {},
+    this.listeningSkillStats = const {},
   });
 
   final int vocabularyWordsReviewed;
@@ -46,6 +47,7 @@ class DailyLearningStats {
   final int writingSelfReviewItemsCompleted;
   final Map<String, GrammarTopicPerformance> grammarTopicStats;
   final Map<String, GrammarTopicPerformance> readingSkillStats;
+  final Map<String, GrammarTopicPerformance> listeningSkillStats;
 
   double get grammarAccuracy => grammarQuestionsAnswered == 0
       ? 0
@@ -81,6 +83,8 @@ class DailyLearningStats {
             MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
         'readingSkillStats': readingSkillStats.map((key, value) =>
             MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
+        'listeningSkillStats': listeningSkillStats.map((key, value) =>
+            MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
       };
 
   factory DailyLearningStats.fromJson(Map<String, dynamic> json) =>
@@ -114,6 +118,12 @@ class DailyLearningStats {
                   attempts: (value['attempts'] as num?)?.toInt() ?? 0,
                   correct: (value['correct'] as num?)?.toInt() ?? 0,
                 ))),
+        listeningSkillStats: (json['listeningSkillStats'] as Map<String, dynamic>? ?? const {})
+            .map((key, value) => MapEntry(key, GrammarTopicPerformance(
+                  topicId: key,
+                  attempts: (value['attempts'] as num?)?.toInt() ?? 0,
+                  correct: (value['correct'] as num?)?.toInt() ?? 0,
+                ))),
       );
 
   DailyLearningStats add({
@@ -122,6 +132,7 @@ class DailyLearningStats {
     required int correctAnswers,
     String? grammarTopicId,
     Map<String, GrammarTopicPerformance> readingSkillResults = const {},
+    Map<String, GrammarTopicPerformance> listeningSkillResults = const {},
   }) {
     final isGrammar = activity == LearningActivityType.grammarLesson ||
         activity == LearningActivityType.grammarMixedPractice;
@@ -134,6 +145,17 @@ class DailyLearningStats {
     final isWriting = activity == LearningActivityType.writingPractice;
     final nextGrammarTopics = Map<String, GrammarTopicPerformance>.from(grammarTopicStats);
     final nextReadingSkills = Map<String, GrammarTopicPerformance>.from(readingSkillStats);
+    final nextListeningSkills = Map<String, GrammarTopicPerformance>.from(listeningSkillStats);
+    if (isListening) {
+      for (final entry in listeningSkillResults.entries) {
+        final id = entry.key.trim();
+        if (id.isEmpty) continue;
+        final previous = nextListeningSkills[id] ?? GrammarTopicPerformance(topicId: id, attempts: 0, correct: 0);
+        final attempts = entry.value.attempts < 0 ? 0 : entry.value.attempts;
+        final correct = entry.value.correct.clamp(0, attempts).toInt();
+        nextListeningSkills[id] = GrammarTopicPerformance(topicId: id, attempts: previous.attempts + attempts, correct: previous.correct + correct);
+      }
+    }
     if (isReading) {
       for (final entry in readingSkillResults.entries) {
         final id = entry.key.trim();
@@ -194,6 +216,7 @@ class DailyLearningStats {
           (isWriting ? correctAnswers : 0),
       grammarTopicStats: Map.unmodifiable(nextGrammarTopics),
       readingSkillStats: Map.unmodifiable(nextReadingSkills),
+      listeningSkillStats: Map.unmodifiable(nextListeningSkills),
     );
   }
 }
@@ -240,6 +263,22 @@ class LearnerProgress {
         final previous = totals[id];
         totals[id] = GrammarTopicPerformance(
           topicId: id,
+          attempts: (previous?.attempts ?? 0) + entry.value.attempts,
+          correct: (previous?.correct ?? 0) + entry.value.correct,
+        );
+      }
+    }
+    return Map.unmodifiable(totals);
+  }
+
+  /// Lifetime listening comprehension performance grouped by skill.
+  Map<String, GrammarTopicPerformance> get listeningSkillPerformance {
+    final totals = <String, GrammarTopicPerformance>{};
+    for (final daily in dailyLearningStats.values) {
+      for (final entry in daily.listeningSkillStats.entries) {
+        final previous = totals[entry.key];
+        totals[entry.key] = GrammarTopicPerformance(
+          topicId: entry.key,
           attempts: (previous?.attempts ?? 0) + entry.value.attempts,
           correct: (previous?.correct ?? 0) + entry.value.correct,
         );
@@ -538,6 +577,7 @@ abstract interface class ProgressRepository {
     required DateTime completedAt,
     String? grammarTopicId,
     Map<String, GrammarTopicPerformance> readingSkillResults = const {},
+    Map<String, GrammarTopicPerformance> listeningSkillResults = const {},
   });
 
   Future<ActivityCompletion> completeActivity({
@@ -628,6 +668,7 @@ class InMemoryProgressRepository implements ProgressRepository {
     required DateTime completedAt,
     String? grammarTopicId,
     Map<String, GrammarTopicPerformance> readingSkillResults = const {},
+    Map<String, GrammarTopicPerformance> listeningSkillResults = const {},
   }) async {
     if (_progress.recordedLearningSessionIds.contains(sessionId)) return _progress;
     final itemCount = itemsCompleted < 0 ? 0 : itemsCompleted;
@@ -652,6 +693,7 @@ class InMemoryProgressRepository implements ProgressRepository {
           correctAnswers: correctCount,
           grammarTopicId: grammarTopicId,
           readingSkillResults: readingSkillResults,
+          listeningSkillResults: listeningSkillResults,
         ),
       },
       recordedLearningSessionIds: {

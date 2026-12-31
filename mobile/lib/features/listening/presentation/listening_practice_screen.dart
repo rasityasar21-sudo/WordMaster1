@@ -79,6 +79,10 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
         itemsCompleted: _session.originalQuestionCount,
         correctAnswers: _session.correctAnswers,
         completedAt: now,
+        listeningSkillResults: {
+          for (final item in _session.skillResults)
+            item.skill.name: GrammarTopicPerformance(topicId: item.skill.name, attempts: item.attempts, correct: item.correct),
+        },
       );
       await widget.repository.recordStudyDuration(
         sessionId: _sessionId,
