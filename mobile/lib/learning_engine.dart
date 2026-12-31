@@ -847,6 +847,82 @@ class WordRelationshipEngine {
 }
 
 
+
+class CollocationExercise {
+  const CollocationExercise({
+    required this.wordId,
+    required this.headword,
+    required this.answer,
+    required this.choices,
+  });
+
+  final String wordId;
+  final String headword;
+  final String answer;
+  final List<String> choices;
+}
+
+/// Builds deterministic collocation-retrieval questions from curated phrases.
+/// Distractors come from other supplied entries; no phrases are fabricated.
+class CollocationExercisePlanner {
+  const CollocationExercisePlanner._();
+
+  static List<CollocationExercise> build({
+    required Iterable<StudyWord> words,
+    int limit = 20,
+    int distractorCount = 3,
+  }) {
+    if (limit <= 0 || distractorCount < 1) return const [];
+    final wordList = words.toList(growable: false);
+    final entries = <({String wordId, String headword, String phrase})>[];
+    final globalSeen = <String>{};
+
+    for (final word in wordList) {
+      final localSeen = <String>{};
+      for (final raw in word.collocations) {
+        final phrase = raw.trim().replaceAll(RegExp(r'\\s+'), ' ');
+        final key = phrase.toLowerCase();
+        if (phrase.isEmpty || !localSeen.add(key)) continue;
+        entries.add((wordId: word.id, headword: word.word, phrase: phrase));
+        globalSeen.add(key);
+      }
+    }
+    if (entries.length <= 1) return const [];
+
+    final exercises = <CollocationExercise>[];
+    for (var index = 0; index < entries.length && exercises.length < limit; index++) {
+      final target = entries[index];
+      final distractors = <String>[];
+      for (var offset = 1;
+          offset < entries.length && distractors.length < distractorCount;
+          offset++) {
+        final candidate = entries[(index + offset) % entries.length];
+        if (candidate.wordId == target.wordId ||
+            candidate.phrase.toLowerCase() == target.phrase.toLowerCase() ||
+            distractors.any((item) => item.toLowerCase() == candidate.phrase.toLowerCase())) {
+          continue;
+        }
+        distractors.add(candidate.phrase);
+      }
+      if (distractors.isEmpty) continue;
+      final choices = <String>[target.phrase, ...distractors];
+      // Rotate the correct answer position so it is not always the first option.
+      final answerIndex = index % choices.length;
+      final ordered = <String>[
+        ...choices.skip(answerIndex),
+        ...choices.take(answerIndex),
+      ];
+      exercises.add(CollocationExercise(
+        wordId: target.wordId,
+        headword: target.headword,
+        answer: target.phrase,
+        choices: List.unmodifiable(ordered),
+      ));
+    }
+    return List.unmodifiable(exercises.take(limit));
+  }
+}
+
 class ContextualVocabularyExercise {
   const ContextualVocabularyExercise({
     required this.wordId,
