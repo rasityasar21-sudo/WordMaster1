@@ -8,12 +8,18 @@ class GrammarContentRepository {
   const GrammarContentRepository();
 
   Future<List<GrammarLesson>> loadLessons() async {
-    final source = await rootBundle.loadString(
+    const paths = [
       'assets/data/grammar/en_tr_a1_present_simple.json',
-    );
-    final decoded = jsonDecode(source) as List<dynamic>;
-    return decoded
-        .map((item) => GrammarLesson.fromJson(item as Map<String, dynamic>))
-        .toList(growable: false);
+      'assets/data/grammar/en_tr_grammar_expansion.json',
+    ];
+    final lessons = <GrammarLesson>[];
+    for (final path in paths) {
+      final source = await rootBundle.loadString(path);
+      final decoded = jsonDecode(source) as List<dynamic>;
+      lessons.addAll(decoded.map(
+        (item) => GrammarLesson.fromJson(item as Map<String, dynamic>),
+      ));
+    }
+    return List<GrammarLesson>.unmodifiable(lessons);
   }
 }
