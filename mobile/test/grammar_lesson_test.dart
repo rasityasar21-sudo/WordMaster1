@@ -163,12 +163,24 @@ void main() {
         lessons: const [first, second],
         allLessons: const [first, second],
         completedLessonIds: const {},
+        reviewSchedule: const [
+          GrammarTopicSchedule(
+            topicId: 'curriculum-first',
+            accuracy: 0.4,
+            attempts: 5,
+            nextReviewAt: DateTime(2027, 1, 1),
+            intervalDays: 1,
+            isDue: true,
+          ),
+        ],
         onStartMixedPractice: () {},
         onOpenLesson: (lesson) async => {'curriculum-first'},
       ),
     ));
     await tester.pumpAndSettle();
 
+    expect(find.text('Kişisel tekrar planın'), findsOneWidget);
+    expect(find.text('Tekrar zamanı geldi • 5 soru'), findsOneWidget);
     expect(find.text('Önce tamamla: Temel konu'), findsOneWidget);
     await tester.tap(find.text('Derse başla'));
     await tester.pumpAndSettle();

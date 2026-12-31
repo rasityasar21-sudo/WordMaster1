@@ -907,8 +907,12 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       );
       final mastery = progress.grammarTopicMasteryAt(DateTime.now());
       final masteryByTopic = {for (final item in mastery) item.topicId: item};
-      final reviewSchedule = GrammarTopicSchedulePlanner.build(
+      final levelTopics = GrammarTopicLevelFilter.filter(
         topics: progress.grammarTopicPerformance.values,
+        level: widget.level,
+      );
+      final reviewSchedule = GrammarTopicSchedulePlanner.build(
+        topics: levelTopics,
         lastPracticedAt: progress.grammarTopicLastPracticedAt,
         masteryByTopic: masteryByTopic,
         now: DateTime.now(),
