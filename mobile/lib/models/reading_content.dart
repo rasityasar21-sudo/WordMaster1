@@ -45,9 +45,11 @@ class ReadingContentRepository {
   const ReadingContentRepository();
 
   Future<List<ReadingLesson>> loadLessons({String? level}) async {
-    final source = await rootBundle.loadString(
-      'assets/data/reading/en_tr_reading_a1.json',
-    );
+    final assetPath = switch (level) {
+      'A2' => 'assets/data/reading/en_tr_reading_a2.json',
+      _ => 'assets/data/reading/en_tr_reading_a1.json',
+    };
+    final source = await rootBundle.loadString(assetPath);
     final decoded = jsonDecode(source) as Map<String, dynamic>;
     final rawLessons = decoded['lessons'];
     if (rawLessons is! List) {

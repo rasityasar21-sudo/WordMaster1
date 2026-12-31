@@ -11,6 +11,13 @@ void main() {
     expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 25);
   });
 
+  test('loads A2 reading lessons from the A2 pack', () async {
+    final lessons = await const ReadingContentRepository().loadLessons(level: 'A2');
+    expect(lessons, hasLength(3));
+    expect(lessons.every((lesson) => lesson.level == 'A2'), isTrue);
+    expect(lessons.fold<int>(0, (sum, lesson) => sum + lesson.questions.length), 15);
+  });
+
   test('reading catalogue only returns lessons for the requested level', () async {
     final a1 = await const ReadingContentRepository().loadLessons(level: 'A1');
     final b1 = await const ReadingContentRepository().loadLessons(level: 'B1');

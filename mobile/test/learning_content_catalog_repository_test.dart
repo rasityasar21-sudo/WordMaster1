@@ -25,17 +25,19 @@ void main() {
     expect(catalog['listening']!.unavailableReason, contains('audio'));
   });
 
-  test('does not expose A1-only reading or speaking in higher levels', () async {
+  test('exposes the dedicated A2 reading and speaking packs', () async {
     final catalog = await repository.load(
       learningLanguage: 'en',
       explanationLanguage: 'tr',
-      level: 'B1',
+      level: 'A2',
     );
 
     expect(catalog.isAvailable('vocabulary'), isTrue);
     expect(catalog.isAvailable('grammar'), isTrue);
-    expect(catalog.isAvailable('reading'), isFalse);
-    expect(catalog.isAvailable('speaking'), isFalse);
+    expect(catalog.isAvailable('reading'), isTrue);
+    expect(catalog['reading']!.itemCount, 3);
+    expect(catalog.isAvailable('speaking'), isTrue);
+    expect(catalog['speaking']!.itemCount, 3);
     expect(catalog.isAvailable('listening'), isFalse);
   });
 

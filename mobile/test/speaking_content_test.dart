@@ -11,6 +11,12 @@ void main() {
     expect(prompts.every((prompt) => prompt.questions.length >= 3), isTrue);
   });
 
+  test('loads A2 speaking prompts from the A2 pack', () async {
+    final prompts = await const SpeakingContentRepository().loadPrompts(level: 'A2');
+    expect(prompts, hasLength(3));
+    expect(prompts.every((prompt) => prompt.level == 'A2'), isTrue);
+  });
+
   test('filters speaking prompts by the requested CEFR level', () async {
     final a1 = await const SpeakingContentRepository().loadPrompts(level: 'A1');
     final b1 = await const SpeakingContentRepository().loadPrompts(level: 'B1');

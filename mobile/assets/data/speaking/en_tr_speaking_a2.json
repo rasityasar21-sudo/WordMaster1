@@ -1,0 +1,68 @@
+{
+  "contentId": "en-tr-speaking-a2-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "A2",
+  "prompts": [
+    {
+      "id": "en-tr-speaking-a2-memorable-day",
+      "title": "A Memorable Day",
+      "level": "A2",
+      "instruction": "Describe a day you remember well. Use past simple and time expressions.",
+      "questions": [
+        "When did it happen?",
+        "Where were you?",
+        "Who was with you?",
+        "What happened that made the day special?",
+        "How did you feel afterwards?"
+      ],
+      "usefulPhrases": [
+        "I remember a day when ...",
+        "At first, ...",
+        "After that, ...",
+        "The best part was ...",
+        "I felt ... because ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-a2-learning-skill",
+      "title": "Learning a New Skill",
+      "level": "A2",
+      "instruction": "Talk about a skill you would like to learn and explain your reasons.",
+      "questions": [
+        "What skill would you like to learn?",
+        "Why are you interested in it?",
+        "How could you practise it?",
+        "Who could help you?",
+        "How might this skill be useful in the future?"
+      ],
+      "usefulPhrases": [
+        "I would like to learn ...",
+        "I am interested in it because ...",
+        "I could practise by ...",
+        "It might help me ...",
+        "My goal is to ..."
+      ]
+    },
+    {
+      "id": "en-tr-speaking-a2-better-city",
+      "title": "Making Our City Better",
+      "level": "A2",
+      "instruction": "Suggest practical ways to improve your town or city. Give reasons for your ideas.",
+      "questions": [
+        "What do you like about your city?",
+        "What problem should be improved?",
+        "How could public spaces become better?",
+        "What can young people do to help?",
+        "Which idea is the most important?"
+      ],
+      "usefulPhrases": [
+        "In my opinion, ...",
+        "One problem is ...",
+        "We could ...",
+        "This would help because ...",
+        "The most important change is ..."
+      ]
+    }
+  ]
+}

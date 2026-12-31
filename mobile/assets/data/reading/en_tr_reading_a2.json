@@ -1,0 +1,182 @@
+{
+  "contentId": "en-tr-reading-a2-pilot",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "level": "A2",
+  "lessons": [
+    {
+      "id": "en-tr-reading-a2-school-project",
+      "title": "A School Project",
+      "level": "A2",
+      "passage": "Last month, our English teacher asked us to prepare a project about an important invention. My group chose the telephone. We visited the school library and found information about its history. Each student had a different task. I prepared the pictures, while my friend Deniz wrote the main text. We practised our presentation twice before showing it to the class. Our teacher said that our teamwork was excellent, and we received useful advice for our next project.",
+      "questions": [
+        {
+          "prompt": "What was the project about?",
+          "options": [
+            "A famous artist",
+            "An important invention",
+            "A school trip"
+          ],
+          "correctIndex": 1,
+          "explanation": "The group prepared a project about an important invention."
+        },
+        {
+          "prompt": "Where did the group find information?",
+          "options": [
+            "At the library",
+            "At a museum",
+            "On a train"
+          ],
+          "correctIndex": 0,
+          "explanation": "They visited the school library."
+        },
+        {
+          "prompt": "What did the narrator prepare?",
+          "options": [
+            "The main text",
+            "The presentation room",
+            "The pictures"
+          ],
+          "correctIndex": 2,
+          "explanation": "The narrator was responsible for the pictures."
+        },
+        {
+          "prompt": "How many times did they practise?",
+          "options": [
+            "Once",
+            "Twice",
+            "Three times"
+          ],
+          "correctIndex": 1,
+          "explanation": "They practised twice before the presentation."
+        },
+        {
+          "prompt": "What did the teacher praise?",
+          "options": [
+            "Their teamwork",
+            "Their uniforms",
+            "Their handwriting"
+          ],
+          "correctIndex": 0,
+          "explanation": "The teacher said their teamwork was excellent."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-a2-weekend-trip",
+      "title": "A Weekend by the Sea",
+      "level": "A2",
+      "passage": "Two weeks ago, my family and I travelled to a small town by the sea. We stayed in a family hotel near the beach. On Saturday, the weather was sunny, so we walked along the coast and took many photographs. In the afternoon, we tried a local fish restaurant. The food was delicious, but the restaurant was very busy. On Sunday, it started to rain. We visited a small history museum before driving home. Although the weather changed, we had a lovely weekend.",
+      "questions": [
+        {
+          "prompt": "When did the family travel?",
+          "options": [
+            "Last year",
+            "Two weeks ago",
+            "Yesterday"
+          ],
+          "correctIndex": 1,
+          "explanation": "The trip happened two weeks ago."
+        },
+        {
+          "prompt": "Where was the hotel?",
+          "options": [
+            "Near the beach",
+            "In the mountains",
+            "Next to the airport"
+          ],
+          "correctIndex": 0,
+          "explanation": "They stayed at a hotel near the beach."
+        },
+        {
+          "prompt": "What did they do on Saturday morning?",
+          "options": [
+            "Visited a museum",
+            "Walked along the coast",
+            "Went shopping"
+          ],
+          "correctIndex": 1,
+          "explanation": "They walked along the coast and took photographs."
+        },
+        {
+          "prompt": "Why was the restaurant difficult to visit?",
+          "options": [
+            "It was closed",
+            "It was expensive",
+            "It was very busy"
+          ],
+          "correctIndex": 2,
+          "explanation": "The passage says the restaurant was very busy."
+        },
+        {
+          "prompt": "What did they do before driving home?",
+          "options": [
+            "Visited a history museum",
+            "Went swimming",
+            "Bought a new car"
+          ],
+          "correctIndex": 0,
+          "explanation": "They visited a small history museum on Sunday."
+        }
+      ]
+    },
+    {
+      "id": "en-tr-reading-a2-library-volunteer",
+      "title": "Helping at the Community Library",
+      "level": "A2",
+      "passage": "When Maya heard that the community library needed volunteers, she decided to help every Saturday. At first, she thought the work would be boring, but she soon discovered that every day was different. She organised books, welcomed visitors and helped children choose stories. One afternoon, a young visitor could not find a book about space. Maya checked the computer catalogue and found it on a high shelf. She now enjoys volunteering because she meets new people and learns something useful each week.",
+      "questions": [
+        {
+          "prompt": "How often does Maya volunteer?",
+          "options": [
+            "Every weekday",
+            "Every Saturday",
+            "Once a month"
+          ],
+          "correctIndex": 1,
+          "explanation": "Maya decided to help every Saturday."
+        },
+        {
+          "prompt": "What did Maya think before she started?",
+          "options": [
+            "The work might be boring",
+            "The library was too large",
+            "The visitors were unfriendly"
+          ],
+          "correctIndex": 0,
+          "explanation": "At first, she thought the work would be boring."
+        },
+        {
+          "prompt": "Who does Maya help choose stories?",
+          "options": [
+            "Teachers",
+            "Tourists",
+            "Children"
+          ],
+          "correctIndex": 2,
+          "explanation": "She helps children choose stories."
+        },
+        {
+          "prompt": "How did she find the space book?",
+          "options": [
+            "She asked a visitor",
+            "She checked the computer catalogue",
+            "She bought a new copy"
+          ],
+          "correctIndex": 1,
+          "explanation": "She checked the computer catalogue."
+        },
+        {
+          "prompt": "Why does Maya enjoy volunteering?",
+          "options": [
+            "She can avoid studying",
+            "She meets people and learns",
+            "She gets free books"
+          ],
+          "correctIndex": 1,
+          "explanation": "She enjoys meeting new people and learning useful things."
+        }
+      ]
+    }
+  ]
+}

@@ -50,9 +50,11 @@ class SpeakingContentRepository {
   const SpeakingContentRepository();
 
   Future<List<SpeakingPrompt>> loadPrompts({String? level}) async {
-    final source = await rootBundle.loadString(
-      'assets/data/speaking/en_tr_speaking_a1.json',
-    );
+    final assetPath = switch (level) {
+      'A2' => 'assets/data/speaking/en_tr_speaking_a2.json',
+      _ => 'assets/data/speaking/en_tr_speaking_a1.json',
+    };
+    final source = await rootBundle.loadString(assetPath);
     final decoded = jsonDecode(source) as Map<String, dynamic>;
     final rawPrompts = decoded['prompts'];
     if (rawPrompts is! List) {
