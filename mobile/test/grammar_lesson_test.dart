@@ -163,7 +163,7 @@ void main() {
         lessons: const [first, second],
         allLessons: const [first, second],
         completedLessonIds: const {},
-        reviewSchedule: const [
+        reviewSchedule: [
           GrammarTopicSchedule(
             topicId: 'curriculum-first',
             accuracy: 0.4,
