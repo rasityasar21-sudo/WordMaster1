@@ -9,6 +9,7 @@ import '../../learning/presentation/vocabulary_session_screen.dart';
 import 'contextual_vocabulary_practice_screen.dart';
 import 'collocation_practice_screen.dart';
 import 'vocabulary_map_screen.dart';
+import 'word_family_practice_screen.dart';
 
 /// Searchable catalogue for the vocabulary content currently bundled in the app.
 class VocabularyLibraryScreen extends StatefulWidget {
@@ -100,6 +101,23 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
     );
   }
 
+
+
+  Future<void> _startWordFamilyPractice(List<StudyWord> words) async {
+    final eligible = words
+        .where((word) => word.wordFamily.isNotEmpty)
+        .toList(growable: false);
+    if (eligible.isEmpty) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WordFamilyPracticeScreen(
+          words: eligible,
+          repository: widget.repository,
+          activityId: 'word_family_${DateTime.now().microsecondsSinceEpoch}',
+        ),
+      ),
+    );
+  }
 
   Future<void> _openVocabularyMap(List<StudyWord> words) async {
     await Navigator.of(context).push(
@@ -681,6 +699,13 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             tooltip: 'Kelime haritası',
             onPressed: results.isEmpty ? null : () => _openVocabularyMap(results),
             icon: const Icon(Icons.hub_outlined),
+          ),
+          IconButton(
+            tooltip: 'Kelime ailesi alıştırması',
+            onPressed: results.any((word) => word.wordFamily.isNotEmpty)
+                ? () => _startWordFamilyPractice(results)
+                : null,
+            icon: const Icon(Icons.account_tree_outlined),
           ),
           IconButton(
             tooltip: 'Kelime birlikteliği alıştırması',
