@@ -1137,10 +1137,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
         );
       }
     }
-    final grammarMasteries = progress
-        .grammarTopicMasteryAt(DateTime.now())
-        .where((mastery) => availableGrammarTopicIds.contains(mastery.topicId))
-        .toList(growable: false);
+    final grammarMasteries =
+        progress.grammarTopicMasteryAt(DateTime.now());
     final grammarMasteryRoute = GrammarMasteryRoutePlanner.build(
       topics: grammarTopicTotals.values,
       masteries: grammarMasteries,
