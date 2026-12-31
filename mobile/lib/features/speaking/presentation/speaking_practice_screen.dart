@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/speaking_audio_service.dart';
 import 'speaking_audio_controls.dart';
 
 import '../../../learning_engine.dart';
@@ -12,10 +13,12 @@ class SpeakingPracticeScreen extends StatefulWidget {
     super.key,
     required this.prompts,
     required this.repository,
+    this.speakingAudioService,
   });
 
   final List<SpeakingPrompt> prompts;
   final ProgressRepository repository;
+  final SpeakingAudioService? speakingAudioService;
 
   @override
   State<SpeakingPracticeScreen> createState() => _SpeakingPracticeScreenState();
@@ -241,6 +244,7 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
           SpeakingAudioControls(
             key: ValueKey(_prompt.id),
             promptId: _prompt.id,
+            audioService: widget.speakingAudioService,
           ),
           const SizedBox(height: 14),
           Card(
