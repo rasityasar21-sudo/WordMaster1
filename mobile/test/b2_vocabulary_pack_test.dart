@@ -21,6 +21,25 @@ void main() {
       hasLength(words.length),
     );
 
+    expect(words.any((word) => word.partOfSpeech == 'verb'), isTrue);
+    expect(words.any((word) => word.partOfSpeech == 'noun'), isTrue);
+    expect(words.any((word) => word.partOfSpeech == 'adjective'), isTrue);
+
+    final allDescriptors = await repository.loadContentPacks(
+      learningLanguage: 'en',
+      explanationLanguage: 'tr',
+    );
+    final otherHeadwords = <String>{};
+    for (final descriptor in allDescriptors.where((item) => item.level != 'B2')) {
+      final otherWords = await repository.loadWordsForPack(descriptor);
+      otherHeadwords.addAll(otherWords.map((word) => word.word.toLowerCase()));
+    }
+    expect(
+      words.where((word) => otherHeadwords.contains(word.word.toLowerCase())),
+      isEmpty,
+      reason: 'Headwords must be unique across CEFR packs.',
+    );
+
     for (final word in words) {
       expect(word.cefrLevel, 'B2', reason: word.word);
       expect(word.ipa, isNotEmpty, reason: word.word);
