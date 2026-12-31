@@ -93,6 +93,9 @@ void main() {
     expect(find.text('Ustalık aşaması: İyi öğrenildi'), findsOneWidget);
     expect(find.text('Kişisel gramer öğrenme rotan'), findsOneWidget);
     expect(find.text('Akıllı gramer tekrar planı'), findsOneWidget);
+    final routeLaunch = find.widgetWithText(TextButton, 'Konuyu çalış').first;
+    await tester.tap(routeLaunch);
+    expect(openedTopic, 'passive-voice');
     expect(find.text('1 konu tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar: 06.01.2027'), findsOneWidget);
