@@ -1265,6 +1265,25 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                                   child: const Text('Bu gramer konusunu çalış'),
                                 ),
                               ),
+                            if (step.activity ==
+                                StudyRouteActivity.vocabularyReview)
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: TextButton(
+                                  onPressed: () =>
+                                      _openReviewSession(words, progress),
+                                  child: const Text('Zamanı gelen kelimeleri tekrarla'),
+                                ),
+                              ),
+                            if (step.activity ==
+                                StudyRouteActivity.vocabularyNew)
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: TextButton(
+                                  onPressed: () => _openVocabularySession(words),
+                                  child: const Text('Yeni kelime oturumunu başlat'),
+                                ),
+                              ),
                           ],
                         ),
                       ),
