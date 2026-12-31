@@ -690,29 +690,57 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
       appBar: AppBar(
         title: const Text('Kelime kütüphanesi'),
         actions: [
-          IconButton(
-            tooltip: 'Bağlam alıştırması',
-            onPressed: results.isEmpty ? null : () => _startContextPractice(results),
-            icon: const Icon(Icons.quiz_outlined),
-          ),
-          IconButton(
-            tooltip: 'Kelime haritası',
-            onPressed: results.isEmpty ? null : () => _openVocabularyMap(results),
-            icon: const Icon(Icons.hub_outlined),
-          ),
-          IconButton(
-            tooltip: 'Kelime ailesi alıştırması',
-            onPressed: results.any((word) => word.wordFamily.isNotEmpty)
-                ? () => _startWordFamilyPractice(results)
-                : null,
-            icon: const Icon(Icons.account_tree_outlined),
-          ),
-          IconButton(
-            tooltip: 'Kelime birlikteliği alıştırması',
-            onPressed: results.any((word) => word.collocations.isNotEmpty)
-                ? () => _startCollocationPractice(results)
-                : null,
-            icon: const Icon(Icons.link_rounded),
+          PopupMenuButton<String>(
+            tooltip: 'Kelime araçları',
+            onSelected: (value) {
+              switch (value) {
+                case 'context':
+                  _startContextPractice(results);
+                case 'map':
+                  _openVocabularyMap(results);
+                case 'family':
+                  _startWordFamilyPractice(results);
+                case 'collocations':
+                  _startCollocationPractice(results);
+              }
+            },
+            itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'context',
+                child: ListTile(
+                  dense: true,
+                  leading: Icon(Icons.quiz_outlined),
+                  title: Text('Bağlam alıştırması'),
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'map',
+                child: ListTile(
+                  dense: true,
+                  leading: Icon(Icons.hub_outlined),
+                  title: Text('Kelime haritası'),
+                ),
+              ),
+              PopupMenuItem(
+                value: 'family',
+                enabled: results.any((word) => word.wordFamily.isNotEmpty),
+                child: const ListTile(
+                  dense: true,
+                  leading: Icon(Icons.account_tree_outlined),
+                  title: Text('Kelime ailesi alıştırması'),
+                ),
+              ),
+              PopupMenuItem(
+                value: 'collocations',
+                enabled: results.any((word) => word.collocations.isNotEmpty),
+                child: const ListTile(
+                  dense: true,
+                  leading: Icon(Icons.link_rounded),
+                  title: Text('Kelime birlikteliği alıştırması'),
+                ),
+              ),
+            ],
+            icon: const Icon(Icons.auto_awesome_mosaic_outlined),
           ),
           IconButton(
             tooltip: _showFavoritesOnly ? 'Tüm kelimeleri göster' : 'Favorileri göster',
