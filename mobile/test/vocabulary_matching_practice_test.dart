@@ -60,11 +60,17 @@ void main() {
     ));
 
     await tester.tap(find.text('apple'));
+    await tester.pump();
     await tester.tap(find.text('elma'));
+    await tester.pump();
     await tester.tap(find.text('book'));
+    await tester.pump();
     await tester.tap(find.text('kitap'));
+    await tester.pump();
     await tester.tap(find.text('run'));
+    await tester.pump();
     await tester.tap(find.text('koşmak'));
+    await tester.pump();
     await tester.pumpAndSettle();
 
     final check = find.text('Eşleştirmeleri kontrol et');
