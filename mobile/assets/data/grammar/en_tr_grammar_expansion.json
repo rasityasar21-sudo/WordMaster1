@@ -1,0 +1,492 @@
+[
+  {
+    "id": "en-tr-a1-pronouns",
+    "title": "Subject & Object Pronouns",
+    "level": "A1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "İngilizcede subject pronoun (özne zamiri) işi yapan kişiyi belirtir ve genellikle fiilden önce gelir: I, you, he, she, it, we, they. Object pronoun (nesne zamiri) ise fiilden veya edattan etkilenen kişiyi belirtir: me, you, him, her, it, us, them. Türkçedeki eklerden farklı olarak İngilizcede zamirin cümledeki görevi önemlidir. He = o (erkek, özne); him = onu/ona (nesne). Bir ismi tekrar etmek yerine doğru zamiri kullanırız.",
+    "examples": [
+      "She knows me. — O beni tanıyor.",
+      "They invited him. — Onu davet ettiler.",
+      "I am talking to her. — Onunla konuşuyorum.",
+      "We help them. — Onlara yardım ediyoruz."
+    ],
+    "questions": [
+      {
+        "prompt": "Tom likes Anna. ___ likes her.",
+        "options": [
+          "He",
+          "Him",
+          "His",
+          "They"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tom özne olduğu için He kullanılır."
+      },
+      {
+        "prompt": "Can you help ___?",
+        "options": [
+          "I",
+          "me",
+          "my",
+          "mine"
+        ],
+        "correctIndex": 1,
+        "explanation": "Help fiilinden etkilenen nesne zamiri gerekir: me."
+      },
+      {
+        "prompt": "This gift is for Sarah. It is for ___.",
+        "options": [
+          "she",
+          "her",
+          "hers",
+          "he"
+        ],
+        "correctIndex": 1,
+        "explanation": "For edatından sonra object pronoun gelir: her."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-a1-present-continuous",
+    "title": "Present Continuous",
+    "level": "A1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Present Continuous, konuşma anında devam eden veya geçici olarak süren eylemleri anlatır. Yapı: am/is/are + fiil-ing. I am studying, she is reading, they are playing. Olumsuzda be fiilinden sonra not gelir. Soruda am/is/are öznenin önüne geçer. Genellikle now, right now, at the moment gibi ifadelerle kullanılır. Bazı fiiller (know, like, want gibi durum fiilleri) normalde continuous biçimde kullanılmaz.",
+    "examples": [
+      "I am doing my homework now. — Şu an ödevimi yapıyorum.",
+      "He isn't sleeping. — O uyumuyor.",
+      "Are they waiting for us? — Bizi mi bekliyorlar?",
+      "We are staying with our aunt this week. — Bu hafta teyzemizde kalıyoruz."
+    ],
+    "questions": [
+      {
+        "prompt": "Look! The bus ___.",
+        "options": [
+          "come",
+          "comes",
+          "is coming",
+          "coming"
+        ],
+        "correctIndex": 2,
+        "explanation": "Look ifadesi şu an gerçekleşen olayı gösterir: is coming."
+      },
+      {
+        "prompt": "I ___ TV at the moment.",
+        "options": [
+          "watch",
+          "am watching",
+          "watched",
+          "watches"
+        ],
+        "correctIndex": 1,
+        "explanation": "I ile am + fiil-ing kullanılır."
+      },
+      {
+        "prompt": "___ she studying now?",
+        "options": [
+          "Does",
+          "Is",
+          "Do",
+          "Are"
+        ],
+        "correctIndex": 1,
+        "explanation": "She ile soru başında Is kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-a1-past-simple",
+    "title": "Past Simple",
+    "level": "A1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Past Simple geçmişte başlayıp bitmiş olayları anlatır. Düzenli fiiller -ed alır (work → worked); düzensiz fiillerin ikinci hâli kullanılır (go → went, see → saw). Olumlu: özne + V2. Olumsuz: didn't + V1. Soru: Did + özne + V1? Did veya didn't kullanıldığında fiil yalın hâle döner. yesterday, last week, two days ago gibi zaman ifadeleri sık görülür.",
+    "examples": [
+      "We visited Ankara last year. — Geçen yıl Ankara'yı ziyaret ettik.",
+      "She went home early. — Eve erken gitti.",
+      "I didn't see him yesterday. — Onu dün görmedim.",
+      "Did you finish the project? — Projeyi bitirdin mi?"
+    ],
+    "questions": [
+      {
+        "prompt": "They ___ to İzmir last summer.",
+        "options": [
+          "go",
+          "goes",
+          "went",
+          "going"
+        ],
+        "correctIndex": 2,
+        "explanation": "Go fiilinin Past Simple hâli went'tir."
+      },
+      {
+        "prompt": "He didn't ___ breakfast.",
+        "options": [
+          "ate",
+          "eats",
+          "eating",
+          "eat"
+        ],
+        "correctIndex": 3,
+        "explanation": "Didn't sonrasında fiilin yalın hâli kullanılır."
+      },
+      {
+        "prompt": "___ you call me yesterday?",
+        "options": [
+          "Do",
+          "Were",
+          "Did",
+          "Are"
+        ],
+        "correctIndex": 2,
+        "explanation": "Past Simple soru kalıbı Did + özne + V1 şeklindedir."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-a2-comparatives",
+    "title": "Comparatives & Superlatives",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Comparative iki kişi veya şeyi karşılaştırır: kısa sıfatlarda -er (tall → taller), uzun sıfatlarda more + adjective (more interesting). Genellikle than ile kullanılır. Superlative bir gruptaki en üst dereceyi belirtir: the -est veya the most + adjective. Bazı sıfatlar düzensizdir: good → better → the best; bad → worse → the worst. Yazım değişikliklerine dikkat: big → bigger, happy → happier.",
+    "examples": [
+      "A train is faster than a bus. — Tren otobüsten daha hızlıdır.",
+      "This is the most interesting book here. — Buradaki en ilginç kitap bu.",
+      "Today is better than yesterday. — Bugün dünden daha iyi.",
+      "She is the tallest student in the class. — Sınıfın en uzun öğrencisi o."
+    ],
+    "questions": [
+      {
+        "prompt": "This test is ___ than the last one.",
+        "options": [
+          "easy",
+          "easier",
+          "easiest",
+          "the easiest"
+        ],
+        "correctIndex": 1,
+        "explanation": "İki test karşılaştırılıyor; easy → easier."
+      },
+      {
+        "prompt": "It is ___ building in the city.",
+        "options": [
+          "taller",
+          "the tallest",
+          "tall",
+          "more tall"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bir grup içindeki en yüksek derece için the tallest kullanılır."
+      },
+      {
+        "prompt": "Your idea is ___ interesting than mine.",
+        "options": [
+          "most",
+          "more",
+          "the most",
+          "much"
+        ],
+        "correctIndex": 1,
+        "explanation": "Uzun sıfatın comparative biçimi more + adjective'dir."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-a2-future",
+    "title": "Will & Be Going To",
+    "level": "A2",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Will; konuşma anında verilen kararlar, tahminler ve sözler için kullanılır. Yapı: will + V1. Be going to; önceden yapılmış planlar ve mevcut kanıta dayalı tahminlerde kullanılır: am/is/are going to + V1. İkisinden sonra fiil yalın hâlde kalır. Olumsuz: won't / am not going to. Soruda will veya be fiili öznenin önüne gelir.",
+    "examples": [
+      "I'll answer the phone. — Telefona ben bakarım. (anlık karar)",
+      "We are going to visit Bursa. — Bursa'yı ziyaret edeceğiz. (plan)",
+      "I think it will rain. — Sanırım yağmur yağacak.",
+      "Look at those clouds! It is going to rain. — Şu bulutlara bak! Yağmur yağacak."
+    ],
+    "questions": [
+      {
+        "prompt": "The phone is ringing. I ___ answer it.",
+        "options": [
+          "am going",
+          "will",
+          "going to",
+          "was"
+        ],
+        "correctIndex": 1,
+        "explanation": "Konuşma anında verilen karar için will kullanılır."
+      },
+      {
+        "prompt": "We bought the tickets. We ___ fly on Friday.",
+        "options": [
+          "will to",
+          "are going to",
+          "going",
+          "are go"
+        ],
+        "correctIndex": 1,
+        "explanation": "Önceden alınmış bilet planı gösterir: are going to fly."
+      },
+      {
+        "prompt": "I promise I ___ tell anyone.",
+        "options": [
+          "won't",
+          "am not",
+          "don't",
+          "not"
+        ],
+        "correctIndex": 0,
+        "explanation": "Söz verme için will kullanılır; olumsuzu won't'tur."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b1-present-perfect",
+    "title": "Present Perfect",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Present Perfect geçmişte gerçekleşmiş ancak sonucu, deneyimi veya zaman bağlantısı şimdiyle ilgili olan olayları anlatır. Yapı: have/has + V3. Ever/never deneyim; already tamamlanmışlık; yet soru ve olumsuzlarda henüz; just az önce anlamı verir. For süreyi, since başlangıç noktasını belirtir. Belirli ve bitmiş geçmiş zamanla (yesterday, in 2020) genellikle Past Simple kullanılır.",
+    "examples": [
+      "I have visited London twice. — Londra'yı iki kez ziyaret ettim.",
+      "She has just arrived. — O az önce geldi.",
+      "Have you finished yet? — Henüz bitirdin mi?",
+      "We have lived here for five years. — Beş yıldır burada yaşıyoruz."
+    ],
+    "questions": [
+      {
+        "prompt": "I ___ never ___ sushi.",
+        "options": [
+          "have / tried",
+          "has / try",
+          "did / tried",
+          "am / try"
+        ],
+        "correctIndex": 0,
+        "explanation": "I ile have + V3 kullanılır; try fiilinin V3 hâli tried'dır."
+      },
+      {
+        "prompt": "She has worked here ___ 2022.",
+        "options": [
+          "for",
+          "since",
+          "from",
+          "during"
+        ],
+        "correctIndex": 1,
+        "explanation": "2022 başlangıç noktasıdır; since kullanılır."
+      },
+      {
+        "prompt": "Did you see him ___?",
+        "options": [
+          "already",
+          "just",
+          "yesterday",
+          "yet"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yesterday belirli bitmiş geçmiş zaman belirtir; Past Simple ile kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b1-modals",
+    "title": "Obligation & Advice: Must, Have to, Should",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Must güçlü zorunluluk veya konuşanın koyduğu kuralı anlatır. Have to dış koşuldan kaynaklanan zorunluluğu ifade eder. Mustn't yasak anlamındadır; don't have to ise zorunda olmamak, yani isteğe bağlı olmak demektir. Should tavsiye verir. Modal fiilden sonra fiilin yalın hâli gelir. Have to yapısı özneye göre has to / have to şeklinde değişir.",
+    "examples": [
+      "You must wear a seat belt. — Emniyet kemeri takmalısın.",
+      "I have to get up early for school. — Okul için erken kalkmak zorundayım.",
+      "You mustn't use your phone here. — Burada telefon kullanmak yasak.",
+      "You should ask your teacher. — Öğretmenine sormalısın."
+    ],
+    "questions": [
+      {
+        "prompt": "You ___ park here. It's forbidden.",
+        "options": [
+          "don't have to",
+          "should",
+          "mustn't",
+          "could"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mustn't yasak anlamına gelir."
+      },
+      {
+        "prompt": "I ___ wear a uniform at my school.",
+        "options": [
+          "has to",
+          "have to",
+          "must to",
+          "should to"
+        ],
+        "correctIndex": 1,
+        "explanation": "I ile have to kullanılır; modal benzeri yapıda to korunur."
+      },
+      {
+        "prompt": "You look tired. You ___ get some rest.",
+        "options": [
+          "should",
+          "mustn't",
+          "have",
+          "are"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tavsiye vermek için should kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b1-first-conditional",
+    "title": "First Conditional",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "First Conditional gelecekte gerçekleşmesi mümkün ve gerçekçi bir koşulun sonucunu anlatır. Temel yapı: If + Present Simple, will + V1. If cümlesinde gelecek anlamı olsa bile genellikle will kullanılmaz. If bölümü başta gelirse iki bölüm arasına virgül konur; sonuç bölümü önce gelirse genellikle virgül kullanılmaz. Unless, if not anlamına gelebilir.",
+    "examples": [
+      "If it rains, we will stay home. — Yağmur yağarsa evde kalacağız.",
+      "I will call you if I arrive early. — Erken varırsam seni arayacağım.",
+      "If you study, you will improve. — Çalışırsan gelişeceksin.",
+      "Unless we hurry, we will miss the bus. — Acele etmezsek otobüsü kaçıracağız."
+    ],
+    "questions": [
+      {
+        "prompt": "If she ___ early, we will start.",
+        "options": [
+          "will arrive",
+          "arrives",
+          "arrived",
+          "arriving"
+        ],
+        "correctIndex": 1,
+        "explanation": "If bölümünde Present Simple kullanılır: arrives."
+      },
+      {
+        "prompt": "You will be late if you ___ now.",
+        "options": [
+          "don't leave",
+          "won't leave",
+          "didn't leave",
+          "not leave"
+        ],
+        "correctIndex": 0,
+        "explanation": "If bölümünde olumsuz Present Simple: don't leave."
+      },
+      {
+        "prompt": "Unless you practise, you ___ improve.",
+        "options": [
+          "don't",
+          "didn't",
+          "won't",
+          "wouldn't"
+        ],
+        "correctIndex": 2,
+        "explanation": "Unless = if not; sonuç bölümünde will kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b1-passive",
+    "title": "Passive Voice",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Passive Voice (edilgen yapı), işi yapan kişiden çok eylemden etkilenen kişi veya nesne önemli olduğunda kullanılır. Temel yapı be + V3'tür. Zamanı be fiili gösterir: is made (Present Simple), was made (Past Simple), will be made (Future). İşi yapanı belirtmek istersek by kullanabiliriz. Active cümledeki nesne passive cümlede özne konumuna geçer.",
+    "examples": [
+      "English is spoken in many countries. — İngilizce birçok ülkede konuşulur.",
+      "The bridge was built in 1990. — Köprü 1990'da inşa edildi.",
+      "The results will be announced tomorrow. — Sonuçlar yarın açıklanacak.",
+      "The book was written by Orwell. — Kitap Orwell tarafından yazıldı."
+    ],
+    "questions": [
+      {
+        "prompt": "This car ___ in Germany.",
+        "options": [
+          "makes",
+          "is made",
+          "made",
+          "is making"
+        ],
+        "correctIndex": 1,
+        "explanation": "Genel üretim gerçeği Present Simple Passive: is made."
+      },
+      {
+        "prompt": "The window ___ yesterday.",
+        "options": [
+          "breaks",
+          "is broken",
+          "was broken",
+          "has break"
+        ],
+        "correctIndex": 2,
+        "explanation": "Yesterday Past Simple gerektirir; passive yapı was + V3."
+      },
+      {
+        "prompt": "The meeting ___ tomorrow.",
+        "options": [
+          "will hold",
+          "will be held",
+          "is hold",
+          "held"
+        ],
+        "correctIndex": 1,
+        "explanation": "Future Passive yapısı will be + V3'tür."
+      }
+    ]
+  },
+  {
+    "id": "en-tr-b1-gerund-infinitive",
+    "title": "Gerund & Infinitive",
+    "level": "B1",
+    "status": "prototype_draft",
+    "reviewRequiredBeforePublication": true,
+    "explanation": "Gerund, fiilin -ing biçiminin isim gibi kullanılmasıdır; bazı fiillerden sonra gelir: enjoy, avoid, finish, mind. Infinitive to + fiil biçimidir ve want, decide, hope, plan gibi fiillerden sonra kullanılır. Bazı fiiller iki yapıyla da gelebilir; anlam değişebilir (stop doing = yaptığı işi bırakmak; stop to do = başka bir şeyi yapmak için durmak). Bir fiilden sonra hangi yapının geleceğini kalıp olarak öğrenmek önemlidir.",
+    "examples": [
+      "I enjoy reading. — Okumaktan hoşlanırım.",
+      "They decided to leave. — Ayrılmaya karar verdiler.",
+      "She avoids driving at night. — Gece araba kullanmaktan kaçınır.",
+      "He stopped to drink water. — Su içmek için durdu."
+    ],
+    "questions": [
+      {
+        "prompt": "We decided ___ a new language.",
+        "options": [
+          "learning",
+          "learn",
+          "to learn",
+          "learned"
+        ],
+        "correctIndex": 2,
+        "explanation": "Decide fiilinden sonra to + V1 gelir."
+      },
+      {
+        "prompt": "He enjoys ___ football.",
+        "options": [
+          "play",
+          "to play",
+          "playing",
+          "played"
+        ],
+        "correctIndex": 2,
+        "explanation": "Enjoy fiilinden sonra gerund (-ing) kullanılır."
+      },
+      {
+        "prompt": "Please remember ___ the door.",
+        "options": [
+          "lock",
+          "locking",
+          "to lock",
+          "locked"
+        ],
+        "correctIndex": 2,
+        "explanation": "Remember to do, yapılacak bir işi hatırlamak anlamındadır."
+      }
+    ]
+  }
+]
