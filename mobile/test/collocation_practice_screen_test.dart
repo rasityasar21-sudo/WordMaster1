@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/features/vocabulary/presentation/collocation_practice_screen.dart';
 import 'package:wordmaster/models/study_content.dart';
+import 'package:wordmaster/progress_repository.dart';
 
 void main() {
   const words = [
@@ -26,8 +27,13 @@ void main() {
   ];
 
   testWidgets('answers a collocation question and advances', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-      home: CollocationPracticeScreen(words: words),
+    final repository = InMemoryProgressRepository();
+    await tester.pumpWidget(MaterialApp(
+      home: CollocationPracticeScreen(
+        words: words,
+        repository: repository,
+        activityId: 'collocation-screen-test',
+      ),
     ));
 
     expect(find.text('Kelime birliktelikleri'), findsOneWidget);
@@ -57,8 +63,12 @@ void main() {
       partOfSpeech: 'noun',
     );
 
-    await tester.pumpWidget(const MaterialApp(
-      home: CollocationPracticeScreen(words: [word]),
+    await tester.pumpWidget(MaterialApp(
+      home: CollocationPracticeScreen(
+        words: [word],
+        repository: InMemoryProgressRepository(),
+        activityId: 'collocation-empty-test',
+      ),
     ));
 
     expect(
@@ -66,4 +76,42 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('awards XP exactly once after the complete practice session',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+    await tester.pumpWidget(MaterialApp(
+      home: CollocationPracticeScreen(
+        words: words,
+        repository: repository,
+        activityId: 'collocation-reward-test',
+      ),
+    ));
+
+    for (final answer in [
+      'make a decision',
+      'make progress',
+      'take a break',
+      'take responsibility',
+    ]) {
+      await tester.tap(find.text(answer));
+      await tester.pump();
+      final button = find.text(
+        answer == 'take responsibility' ? 'Sonuçları gör' : 'Sonraki soru',
+      );
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+    }
+
+    expect(find.textContaining('Kazanılan XP: +15'), findsOneWidget);
+    final progress = await repository.load();
+    expect(progress.totalXp, 15);
+    expect(
+      progress.completedActivityKeys.where(
+        (key) => key.contains('collocationPractice:collocation-reward-test'),
+      ),
+      hasLength(1),
+    );
+  });
+
 }
