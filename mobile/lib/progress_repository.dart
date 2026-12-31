@@ -12,6 +12,14 @@ class DailyLearningStats {
     this.grammarCorrectAnswers = 0,
     this.vocabularySessionsCompleted = 0,
     this.grammarLessonsCompleted = 0,
+    this.readingQuestionsAnswered = 0,
+    this.readingCorrectAnswers = 0,
+    this.readingLessonsCompleted = 0,
+    this.speakingPromptsCompleted = 0,
+    this.speakingPracticesCompleted = 0,
+    this.listeningQuestionsAnswered = 0,
+    this.listeningCorrectAnswers = 0,
+    this.listeningLessonsCompleted = 0,
     this.grammarTopicStats = const {},
   });
 
@@ -21,11 +29,27 @@ class DailyLearningStats {
   final int grammarCorrectAnswers;
   final int vocabularySessionsCompleted;
   final int grammarLessonsCompleted;
+  final int readingQuestionsAnswered;
+  final int readingCorrectAnswers;
+  final int readingLessonsCompleted;
+  final int speakingPromptsCompleted;
+  final int speakingPracticesCompleted;
+  final int listeningQuestionsAnswered;
+  final int listeningCorrectAnswers;
+  final int listeningLessonsCompleted;
   final Map<String, GrammarTopicPerformance> grammarTopicStats;
 
   double get grammarAccuracy => grammarQuestionsAnswered == 0
       ? 0
       : grammarCorrectAnswers / grammarQuestionsAnswered;
+
+  double get readingAccuracy => readingQuestionsAnswered == 0
+      ? 0
+      : readingCorrectAnswers / readingQuestionsAnswered;
+
+  double get listeningAccuracy => listeningQuestionsAnswered == 0
+      ? 0
+      : listeningCorrectAnswers / listeningQuestionsAnswered;
 
   Map<String, Object?> toJson() => {
         'vocabularyWordsReviewed': vocabularyWordsReviewed,
@@ -34,6 +58,14 @@ class DailyLearningStats {
         'grammarCorrectAnswers': grammarCorrectAnswers,
         'vocabularySessionsCompleted': vocabularySessionsCompleted,
         'grammarLessonsCompleted': grammarLessonsCompleted,
+        'readingQuestionsAnswered': readingQuestionsAnswered,
+        'readingCorrectAnswers': readingCorrectAnswers,
+        'readingLessonsCompleted': readingLessonsCompleted,
+        'speakingPromptsCompleted': speakingPromptsCompleted,
+        'speakingPracticesCompleted': speakingPracticesCompleted,
+        'listeningQuestionsAnswered': listeningQuestionsAnswered,
+        'listeningCorrectAnswers': listeningCorrectAnswers,
+        'listeningLessonsCompleted': listeningLessonsCompleted,
         'grammarTopicStats': grammarTopicStats.map((key, value) =>
             MapEntry(key, {'attempts': value.attempts, 'correct': value.correct})),
       };
@@ -46,6 +78,14 @@ class DailyLearningStats {
         grammarCorrectAnswers: json['grammarCorrectAnswers'] as int? ?? 0,
         vocabularySessionsCompleted: json['vocabularySessionsCompleted'] as int? ?? 0,
         grammarLessonsCompleted: json['grammarLessonsCompleted'] as int? ?? 0,
+        readingQuestionsAnswered: json['readingQuestionsAnswered'] as int? ?? 0,
+        readingCorrectAnswers: json['readingCorrectAnswers'] as int? ?? 0,
+        readingLessonsCompleted: json['readingLessonsCompleted'] as int? ?? 0,
+        speakingPromptsCompleted: json['speakingPromptsCompleted'] as int? ?? 0,
+        speakingPracticesCompleted: json['speakingPracticesCompleted'] as int? ?? 0,
+        listeningQuestionsAnswered: json['listeningQuestionsAnswered'] as int? ?? 0,
+        listeningCorrectAnswers: json['listeningCorrectAnswers'] as int? ?? 0,
+        listeningLessonsCompleted: json['listeningLessonsCompleted'] as int? ?? 0,
         grammarTopicStats: (json['grammarTopicStats'] as Map<String, dynamic>? ?? const {})
             .map((key, value) => MapEntry(key, GrammarTopicPerformance(
                   topicId: key,
@@ -63,6 +103,9 @@ class DailyLearningStats {
     final isGrammar = activity == LearningActivityType.grammarLesson;
     final isVocabulary = activity == LearningActivityType.vocabularyLesson ||
         activity == LearningActivityType.vocabularyReview;
+    final isReading = activity == LearningActivityType.readingLesson;
+    final isSpeaking = activity == LearningActivityType.speakingPractice;
+    final isListening = activity == LearningActivityType.listeningLesson;
     final nextGrammarTopics = Map<String, GrammarTopicPerformance>.from(grammarTopicStats);
     if (isGrammar && grammarTopicId != null && grammarTopicId.trim().isNotEmpty) {
       final id = grammarTopicId.trim();
@@ -87,6 +130,22 @@ class DailyLearningStats {
           (isVocabulary ? 1 : 0),
       grammarLessonsCompleted: grammarLessonsCompleted +
           (isGrammar ? 1 : 0),
+      readingQuestionsAnswered: readingQuestionsAnswered +
+          (isReading ? itemsCompleted : 0),
+      readingCorrectAnswers: readingCorrectAnswers +
+          (isReading ? correctAnswers : 0),
+      readingLessonsCompleted: readingLessonsCompleted +
+          (isReading ? 1 : 0),
+      speakingPromptsCompleted: speakingPromptsCompleted +
+          (isSpeaking ? itemsCompleted : 0),
+      speakingPracticesCompleted: speakingPracticesCompleted +
+          (isSpeaking ? 1 : 0),
+      listeningQuestionsAnswered: listeningQuestionsAnswered +
+          (isListening ? itemsCompleted : 0),
+      listeningCorrectAnswers: listeningCorrectAnswers +
+          (isListening ? correctAnswers : 0),
+      listeningLessonsCompleted: listeningLessonsCompleted +
+          (isListening ? 1 : 0),
       grammarTopicStats: Map.unmodifiable(nextGrammarTopics),
     );
   }
