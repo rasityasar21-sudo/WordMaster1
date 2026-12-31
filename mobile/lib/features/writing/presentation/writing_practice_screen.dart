@@ -31,14 +31,10 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
   int _xp = 0;
   int _totalXp = 0;
 
-  int get _wordCount {
-    final text = _controller.text.trim();
-    if (text.isEmpty) return 0;
-    return text.split(RegExp(r'\s+')).where((word) => word.isNotEmpty).length;
-  }
-
   WritingDraftAnalysis get _draftAnalysis =>
       WritingDraftAnalysis.fromText(_controller.text);
+
+  int get _wordCount => _draftAnalysis.wordCount;
 
   bool get _meetsTarget =>
       _wordCount >= widget.task.minimumWords && _wordCount <= widget.task.maximumWords;
@@ -73,7 +69,7 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
   }
 
   Future<void> _complete() async {
-    if (_saving || _finished || _controller.text.trim().isEmpty) return;
+    if (_saving || _finished || !_meetsTarget) return;
     setState(() => _saving = true);
     try {
       final now = DateTime.now();

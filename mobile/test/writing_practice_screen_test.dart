@@ -46,6 +46,36 @@ void main() {
     expect(validButton.onPressed, isNotNull);
   });
 
+
+  testWidgets('uses the same lexical word count for analysis and completion', (tester) async {
+    final repository = InMemoryProgressRepository();
+    const task = WritingTask(
+      id: 'writing-lexical-count-test',
+      title: 'Lexical count test',
+      level: 'A1',
+      instruction: 'Write five words.',
+      prompt: 'Write five words.',
+      minimumWords: 5,
+      maximumWords: 5,
+      outline: ['Opening'],
+      usefulPhrases: [],
+      selfReview: ['Review the text.'],
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: WritingPracticeScreen(task: task, repository: repository),
+    ));
+    await tester.enterText(find.byType(TextField), '!!! one two three four five.');
+    await tester.pump();
+
+    expect(find.text('Kelime: 5 / 5–5'), findsOneWidget);
+    expect(find.text('Farklı kelime: 5'), findsOneWidget);
+    final button = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, 'Metni tamamla'),
+    );
+    expect(button.onPressed, isNotNull);
+  });
+
   testWidgets('writing practice tracks words, self-review and completion XP', (tester) async {
     final repository = InMemoryProgressRepository();
     const task = WritingTask(
