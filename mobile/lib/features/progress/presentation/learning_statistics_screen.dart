@@ -9,6 +9,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     required this.summary,
     required this.level,
     this.grammarTopics = const [],
+    this.grammarMasteries = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
     this.onOpenGrammarTopic,
@@ -17,6 +18,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final WeeklyLearningSummary summary;
   final String level;
   final List<GrammarTopicPerformance> grammarTopics;
+  final List<GrammarTopicMastery> grammarMasteries;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
   final ValueChanged<String>? onOpenGrammarTopic;
@@ -39,9 +41,13 @@ class LearningStatisticsScreen extends StatelessWidget {
           day.studySeconds > maximum ? day.studySeconds : maximum,
     );
     final theme = Theme.of(context);
+    final masteryByTopic = {
+      for (final mastery in grammarMasteries) mastery.topicId: mastery,
+    };
     final grammarSchedule = GrammarTopicSchedulePlanner.build(
       topics: grammarTopics,
       lastPracticedAt: grammarLastPracticedAt,
+      masteryByTopic: masteryByTopic,
       now: now ?? DateTime.now(),
       minimumAttempts: 3,
       limit: 8,
@@ -55,7 +61,9 @@ class LearningStatisticsScreen extends StatelessWidget {
             topic.correct <= topic.attempts)
         .toList()
       ..sort((a, b) {
-        final accuracyOrder = a.accuracy!.compareTo(b.accuracy!);
+        final accuracyA = masteryByTopic[a.topicId]?.effectiveAccuracy ?? a.accuracy!;
+        final accuracyB = masteryByTopic[b.topicId]?.effectiveAccuracy ?? b.accuracy!;
+        final accuracyOrder = accuracyA.compareTo(accuracyB);
         if (accuracyOrder != 0) return accuracyOrder;
         final attemptOrder = b.attempts.compareTo(a.attempts);
         if (attemptOrder != 0) return attemptOrder;
@@ -140,7 +148,8 @@ class LearningStatisticsScreen extends StatelessWidget {
             )
           else
             ...rankedGrammarTopics.take(8).map((topic) {
-              final accuracy = topic.accuracy!;
+              final mastery = masteryByTopic[topic.topicId];
+              final accuracy = mastery?.effectiveAccuracy ?? topic.accuracy!;
               final title = topic.topicId
                   .replaceAll(RegExp(r'[-_]'), ' ');
               return Card(
@@ -175,9 +184,17 @@ class LearningStatisticsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '${topic.correct}/${topic.attempts} doğru yanıt',
+                        '${topic.correct}/${topic.attempts} toplam doğru yanıt',
                         style: theme.textTheme.bodySmall,
                       ),
+                      if (mastery != null && mastery.recentAccuracy != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            'Son 14 gün: ${mastery.recentCorrect}/${mastery.recentAttempts} doğru • ${(mastery.recentAccuracy! * 100).round()}%',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -221,7 +238,7 @@ class LearningStatisticsScreen extends StatelessWidget {
                   Text(
                     grammarSchedule.isEmpty
                         ? 'En az 3 soru yanıtlanan gramer konuları burada tekrar takvimine alınır.'
-                        : 'Plan, konu başarı oranına göre 1, 3, 7 veya 14 günlük aralıklar kullanır. Bu basit bir çalışma önerisidir; kesin hafıza ölçümü değildir.',
+                        : 'Plan, toplam başarıyı ve son 14 günlük performansı birlikte değerlendirir. Önerilen aralıklar 1, 3, 7 veya 14 gündür; bu kesin hafıza ölçümü değildir.',
                     style: theme.textTheme.bodySmall,
                   ),
                   if (grammarSchedule.isNotEmpty) ...[
