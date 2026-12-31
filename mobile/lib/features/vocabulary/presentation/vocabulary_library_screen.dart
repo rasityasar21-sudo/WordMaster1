@@ -346,8 +346,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               dense: true,
               title: Text(_meaningForReviewState(word, state)),
               subtitle: Text(
-                '$masteryLabel • ${mastery.score}/100 • $confidenceLabel\\n'
-                '$difficultyLabel • ${difficulty.score}/100 pratik önceliği\\n'
+                '$masteryLabel • ${mastery.score}/100 • $confidenceLabel\n'
+                '$difficultyLabel • ${difficulty.score}/100 pratik önceliği\n'
                 'Son çalışma: ${_formatReviewDate(state.lastReviewedAt)} • '
                 'Sonraki tekrar: ${_formatReviewDate(state.dueAt)}',
               ),
