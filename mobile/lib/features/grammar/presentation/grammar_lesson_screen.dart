@@ -71,24 +71,24 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   void _selectAnswer(int index) {
     if (_answered || _isSaving) return;
-    setState(() {
-      _selectedIndex = index;
-      if (!_reviewingMistakes) {
-        if (index == _question.correctIndex) {
-          _correctAnswers++;
-        } else {
-          _wrongQuestionIndices.add(_questionIndex);
-        }
-      }
-    });
+    setState(() => _selectedIndex = index);
   }
 
   void _nextQuestion() {
     if (!_answered || _isSaving) return;
+    if (!_reviewingMistakes) {
+      if (_isCorrect) {
+        _correctAnswers++;
+      } else {
+        _wrongQuestionIndices.add(_questionIndex);
+      }
+    }
     if (_questionIndex + 1 < _activeQuestions.length) {
       setState(() {
         _questionIndex++;
         _selectedIndex = null;
+        _textAnswer = '';
+        _answerController.clear();
       });
     } else if (_reviewingMistakes) {
       setState(() => _finished = true);
