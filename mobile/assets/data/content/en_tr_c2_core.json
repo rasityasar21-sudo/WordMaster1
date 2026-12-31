@@ -1,0 +1,844 @@
+{
+  "contentId": "en-tr-c2-core-v1",
+  "learningLanguage": "en",
+  "explanationLanguage": "tr",
+  "level": "C2",
+  "status": "prototype_draft",
+  "reviewRequiredBeforePublication": true,
+  "description": "C2 advanced vocabulary pack. Includes Turkish glosses, IPA, contextual examples, lexical relations and usage guidance. Expert editorial review required before publication.",
+  "words": [
+    {
+      "id": "en-c2-acquiesce",
+      "word": "acquiesce",
+      "meaning": "boyun eğmek; gönülsüzce kabul etmek",
+      "example": "The board refused to acquiesce to the proposed changes.",
+      "translation": "Yönetim kurulu önerilen değişiklikleri kabul etmeyi reddetti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ˌækwiˈes",
+      "synonyms": [
+        "comply",
+        "consent"
+      ],
+      "antonyms": [
+        "resist",
+        "object"
+      ],
+      "collocations": [
+        "acquiesce to a demand",
+        "reluctantly acquiesce"
+      ],
+      "wordFamily": [
+        "acquiescence"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "verbForms": {
+        "thirdPersonSingular": "acquiesces",
+        "pastSimple": "acquiesced",
+        "pastParticiple": "acquiesced"
+      }
+    },
+    {
+      "id": "en-c2-adversity",
+      "word": "adversity",
+      "meaning": "zorluk; sıkıntı",
+      "example": "She showed remarkable resilience in the face of adversity.",
+      "translation": "Zorluklar karşısında olağanüstü bir dayanıklılık gösterdi.",
+      "partOfSpeech": "noun",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "ədˈvɜːsəti",
+      "synonyms": [
+        "hardship",
+        "misfortune"
+      ],
+      "antonyms": [
+        "prosperity"
+      ],
+      "collocations": [
+        "face adversity",
+        "overcome adversity"
+      ],
+      "wordFamily": [
+        "adverse"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "countability": "countable",
+      "pluralForm": "adversities"
+    },
+    {
+      "id": "en-c2-alacrity",
+      "word": "alacrity",
+      "meaning": "heveslilik; çeviklik",
+      "example": "The volunteers responded to the request with alacrity.",
+      "translation": "Gönüllüler talebe büyük bir hevesle karşılık verdi.",
+      "partOfSpeech": "noun",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "əˈlækrəti",
+      "synonyms": [
+        "eagerness",
+        "promptness"
+      ],
+      "antonyms": [
+        "reluctance"
+      ],
+      "collocations": [
+        "respond with alacrity",
+        "accept with alacrity"
+      ],
+      "wordFamily": [],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "countability": "countable",
+      "pluralForm": "alacrities"
+    },
+    {
+      "id": "en-c2-ameliorate",
+      "word": "ameliorate",
+      "meaning": "iyileştirmek; daha iyi hâle getirmek",
+      "example": "The revised policy aims to ameliorate working conditions.",
+      "translation": "Revize edilen politika çalışma koşullarını iyileştirmeyi amaçlıyor.",
+      "partOfSpeech": "verb",
+      "category": "work",
+      "cefrLevel": "C2",
+      "ipa": "əˈmiːliəreɪt",
+      "synonyms": [
+        "improve",
+        "enhance"
+      ],
+      "antonyms": [
+        "worsen",
+        "deteriorate"
+      ],
+      "collocations": [
+        "ameliorate conditions",
+        "ameliorate the situation"
+      ],
+      "wordFamily": [
+        "amelioration"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "verbForms": {
+        "thirdPersonSingular": "ameliorates",
+        "pastSimple": "ameliorated",
+        "pastParticiple": "ameliorated"
+      }
+    },
+    {
+      "id": "en-c2-anachronism",
+      "word": "anachronism",
+      "meaning": "zamanına uymayan şey; anakronizm",
+      "example": "The use of a modern expression in the historical play was an obvious anachronism.",
+      "translation": "Tarihî oyunda modern bir ifadenin kullanılması açık bir anakronizmdi.",
+      "partOfSpeech": "noun",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "əˈnækrənɪzəm",
+      "synonyms": [
+        "outdated element"
+      ],
+      "antonyms": [
+        "contemporary feature"
+      ],
+      "collocations": [
+        "historical anachronism",
+        "cultural anachronism"
+      ],
+      "wordFamily": [
+        "anachronistic"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "countability": "countable",
+      "pluralForm": "nouns"
+    },
+    {
+      "id": "en-c2-antithesis",
+      "word": "antithesis",
+      "meaning": "tam karşıt; zıtlık",
+      "example": "The calm countryside was the antithesis of the crowded city.",
+      "translation": "Sakin kırsal bölge kalabalık şehrin tam karşıtıydı.",
+      "partOfSpeech": "noun",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ænˈtɪθəsɪs",
+      "synonyms": [
+        "opposite",
+        "contrast"
+      ],
+      "antonyms": [
+        "equivalent",
+        "similarity"
+      ],
+      "collocations": [
+        "the antithesis of",
+        "represent the antithesis"
+      ],
+      "wordFamily": [
+        "antithetical"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "countability": "countable",
+      "pluralForm": "antitheses"
+    },
+    {
+      "id": "en-c2-apocryphal",
+      "word": "apocryphal",
+      "meaning": "gerçekliği şüpheli; doğrulanmamış",
+      "example": "The story is widely repeated, although its origins are apocryphal.",
+      "translation": "Hikâye yaygın biçimde anlatılıyor ancak kökenleri doğrulanmamış.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "əˈpɒkrɪfəl",
+      "synonyms": [
+        "unverified",
+        "dubious"
+      ],
+      "antonyms": [
+        "authentic",
+        "verified"
+      ],
+      "collocations": [
+        "apocryphal story",
+        "apocryphal account"
+      ],
+      "wordFamily": [],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-assiduous",
+      "word": "assiduous",
+      "meaning": "gayretli; özenli ve sürekli çalışan",
+      "example": "Her assiduous research uncovered several overlooked details.",
+      "translation": "Titiz ve gayretli araştırması gözden kaçan birkaç ayrıntıyı ortaya çıkardı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "əˈsɪdʒuəs",
+      "synonyms": [
+        "diligent",
+        "industrious"
+      ],
+      "antonyms": [
+        "negligent",
+        "idle"
+      ],
+      "collocations": [
+        "assiduous effort",
+        "assiduous attention"
+      ],
+      "wordFamily": [
+        "assiduously"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-cogent",
+      "word": "cogent",
+      "meaning": "ikna edici; mantıksal açıdan güçlü",
+      "example": "The witness provided a cogent explanation of the events.",
+      "translation": "Tanık olaylara ilişkin mantıklı ve ikna edici bir açıklama sundu.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "ˈkəʊdʒənt",
+      "synonyms": [
+        "convincing",
+        "persuasive"
+      ],
+      "antonyms": [
+        "flimsy",
+        "unconvincing"
+      ],
+      "collocations": [
+        "cogent argument",
+        "cogent reason"
+      ],
+      "wordFamily": [
+        "cogency"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-deleterious",
+      "word": "deleterious",
+      "meaning": "zararlı; yıkıcı etkisi olan",
+      "example": "The report examines the deleterious effects of pollution on wildlife.",
+      "translation": "Rapor kirliliğin yaban hayatı üzerindeki zararlı etkilerini inceliyor.",
+      "partOfSpeech": "adjective",
+      "category": "body_health",
+      "cefrLevel": "C2",
+      "ipa": "ˌdelɪˈtɪəriəs",
+      "synonyms": [
+        "harmful",
+        "damaging"
+      ],
+      "antonyms": [
+        "beneficial",
+        "salutary"
+      ],
+      "collocations": [
+        "deleterious effect",
+        "deleterious impact"
+      ],
+      "wordFamily": [],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-demur",
+      "word": "demur",
+      "meaning": "itiraz etmek; çekince belirtmek",
+      "example": "Several members demurred when the proposal was presented.",
+      "translation": "Öneri sunulduğunda birkaç üye itiraz etti.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "dɪˈmɜː",
+      "synonyms": [
+        "object",
+        "hesitate"
+      ],
+      "antonyms": [
+        "agree",
+        "consent"
+      ],
+      "collocations": [
+        "demur at a suggestion",
+        "demur politely"
+      ],
+      "wordFamily": [
+        "demurral"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "verbForms": {
+        "thirdPersonSingular": "demurs",
+        "pastSimple": "demurred",
+        "pastParticiple": "demurred"
+      }
+    },
+    {
+      "id": "en-c2-disparate",
+      "word": "disparate",
+      "meaning": "birbirinden çok farklı; ayrı türden",
+      "example": "The study brings together data from disparate sources.",
+      "translation": "Çalışma birbirinden farklı kaynaklardan gelen verileri bir araya getiriyor.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ˈdɪspərət",
+      "synonyms": [
+        "diverse",
+        "distinct"
+      ],
+      "antonyms": [
+        "similar",
+        "homogeneous"
+      ],
+      "collocations": [
+        "disparate groups",
+        "disparate elements"
+      ],
+      "wordFamily": [
+        "disparity"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-ebullient",
+      "word": "ebullient",
+      "meaning": "coşkulu; taşkın neşeli",
+      "example": "Her ebullient manner made the presentation engaging.",
+      "translation": "Coşkulu tavrı sunumu ilgi çekici hâle getirdi.",
+      "partOfSpeech": "adjective",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "ɪˈbʌliənt",
+      "synonyms": [
+        "exuberant",
+        "buoyant"
+      ],
+      "antonyms": [
+        "subdued",
+        "gloomy"
+      ],
+      "collocations": [
+        "ebullient personality",
+        "ebullient mood"
+      ],
+      "wordFamily": [
+        "ebullience"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-enervate",
+      "word": "enervate",
+      "meaning": "gücünü azaltmak; bitkin düşürmek",
+      "example": "The prolonged heat can enervate even experienced hikers.",
+      "translation": "Uzun süren sıcaklık deneyimli yürüyüşçüleri bile bitkin düşürebilir.",
+      "partOfSpeech": "verb",
+      "category": "body_health",
+      "cefrLevel": "C2",
+      "ipa": "ˈenəveɪt",
+      "synonyms": [
+        "weaken",
+        "exhaust"
+      ],
+      "antonyms": [
+        "invigorate",
+        "strengthen"
+      ],
+      "collocations": [
+        "enervate the body",
+        "feel enervated"
+      ],
+      "wordFamily": [
+        "enervation"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "verbForms": {
+        "thirdPersonSingular": "enervates",
+        "pastSimple": "enervated",
+        "pastParticiple": "enervated"
+      }
+    },
+    {
+      "id": "en-c2-equivocal",
+      "word": "equivocal",
+      "meaning": "muğlak; birden fazla anlama gelebilen",
+      "example": "The minister gave an equivocal response to the question.",
+      "translation": "Bakan soruya muğlak bir yanıt verdi.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ɪˈkwɪvəkəl",
+      "synonyms": [
+        "ambiguous",
+        "unclear"
+      ],
+      "antonyms": [
+        "unequivocal",
+        "explicit"
+      ],
+      "collocations": [
+        "equivocal statement",
+        "equivocal answer"
+      ],
+      "wordFamily": [
+        "equivocate; equivocation"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-exculpate",
+      "word": "exculpate",
+      "meaning": "suçsuz olduğunu göstermek; aklamak",
+      "example": "New evidence may exculpate the individual from the allegation.",
+      "translation": "Yeni kanıtlar kişinin suçlamadan aklanmasını sağlayabilir.",
+      "partOfSpeech": "verb",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ˈekskʌlpeɪt",
+      "synonyms": [
+        "absolve",
+        "vindicate"
+      ],
+      "antonyms": [
+        "incriminate",
+        "accuse"
+      ],
+      "collocations": [
+        "exculpate someone from blame"
+      ],
+      "wordFamily": [
+        "exculpation"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "verbForms": {
+        "thirdPersonSingular": "exculpates",
+        "pastSimple": "exculpated",
+        "pastParticiple": "exculpated"
+      }
+    },
+    {
+      "id": "en-c2-fastidious",
+      "word": "fastidious",
+      "meaning": "titiz; ayrıntılara aşırı dikkat eden",
+      "example": "The fastidious reviewer checked every reference in the article.",
+      "translation": "Titiz değerlendirici makaledeki her kaynağı kontrol etti.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "fæˈstɪdiəs",
+      "synonyms": [
+        "meticulous",
+        "exacting"
+      ],
+      "antonyms": [
+        "careless",
+        "lax"
+      ],
+      "collocations": [
+        "fastidious attention",
+        "fastidious standards"
+      ],
+      "wordFamily": [
+        "fastidiously"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-garrulous",
+      "word": "garrulous",
+      "meaning": "çok konuşan; geveze",
+      "example": "The usually quiet guest became garrulous after the discussion began.",
+      "translation": "Genellikle sessiz olan konuk tartışma başladıktan sonra çok konuşkan oldu.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ˈɡærələs",
+      "synonyms": [
+        "talkative",
+        "loquacious"
+      ],
+      "antonyms": [
+        "taciturn",
+        "reticent"
+      ],
+      "collocations": [
+        "garrulous speaker",
+        "garrulous conversation"
+      ],
+      "wordFamily": [
+        "garrulity"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-iconoclast",
+      "word": "iconoclast",
+      "meaning": "yerleşik inançlara karşı çıkan kişi",
+      "example": "The young scientist was regarded as an iconoclast for challenging accepted theories.",
+      "translation": "Genç bilim insanı kabul görmüş teorilere karşı çıktığı için geleneksel düşünceye meydan okuyan biri olarak görüldü.",
+      "partOfSpeech": "noun",
+      "category": "people_family",
+      "cefrLevel": "C2",
+      "ipa": "aɪˈkɒnəklæst",
+      "synonyms": [
+        "dissenter",
+        "nonconformist"
+      ],
+      "antonyms": [
+        "traditionalist",
+        "conformist"
+      ],
+      "collocations": [
+        "cultural iconoclast",
+        "intellectual iconoclast"
+      ],
+      "wordFamily": [
+        "iconoclastic"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "countability": "countable",
+      "pluralForm": "iconoclasts"
+    },
+    {
+      "id": "en-c2-inchoate",
+      "word": "inchoate",
+      "meaning": "henüz tam gelişmemiş; başlangıç aşamasında",
+      "example": "The committee transformed an inchoate idea into a workable plan.",
+      "translation": "Komite henüz olgunlaşmamış bir fikri uygulanabilir bir plana dönüştürdü.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ɪnˈkəʊət",
+      "synonyms": [
+        "undeveloped",
+        "rudimentary"
+      ],
+      "antonyms": [
+        "mature",
+        "fully formed"
+      ],
+      "collocations": [
+        "inchoate concept",
+        "inchoate stage"
+      ],
+      "wordFamily": [],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-inimical",
+      "word": "inimical",
+      "meaning": "zararlı; düşmanca",
+      "example": "Such practices are inimical to long-term cooperation.",
+      "translation": "Bu tür uygulamalar uzun vadeli iş birliğine zarar verir.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ɪˈnɪmɪkəl",
+      "synonyms": [
+        "hostile",
+        "adverse"
+      ],
+      "antonyms": [
+        "favourable",
+        "supportive"
+      ],
+      "collocations": [
+        "inimical to progress",
+        "inimical conditions"
+      ],
+      "wordFamily": [],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-inscrutable",
+      "word": "inscrutable",
+      "meaning": "anlaşılması veya yorumlanması zor",
+      "example": "His inscrutable expression revealed little about his reaction.",
+      "translation": "Anlaşılması güç yüz ifadesi tepkisi hakkında çok az şey ortaya koydu.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "ɪnˈskruːtəbəl",
+      "synonyms": [
+        "enigmatic",
+        "impenetrable"
+      ],
+      "antonyms": [
+        "transparent",
+        "obvious"
+      ],
+      "collocations": [
+        "inscrutable expression",
+        "inscrutable motives"
+      ],
+      "wordFamily": [
+        "inscrutability"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-juxtapose",
+      "word": "juxtapose",
+      "meaning": "yan yana koyarak karşılaştırmak",
+      "example": "The exhibition juxtaposes traditional paintings with digital art.",
+      "translation": "Sergi geleneksel tabloları dijital sanatla yan yana getirerek karşılaştırıyor.",
+      "partOfSpeech": "verb",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "ˌdʒʌkstəˈpəʊz",
+      "synonyms": [
+        "contrast",
+        "place side by side"
+      ],
+      "antonyms": [
+        "separate",
+        "isolate"
+      ],
+      "collocations": [
+        "juxtapose ideas",
+        "juxtapose two images"
+      ],
+      "wordFamily": [
+        "juxtaposition"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it.",
+      "verbForms": {
+        "thirdPersonSingular": "juxtaposes",
+        "pastSimple": "juxtaposed",
+        "pastParticiple": "juxtaposed"
+      }
+    },
+    {
+      "id": "en-c2-laconic",
+      "word": "laconic",
+      "meaning": "kısa ve öz konuşan",
+      "example": "Her laconic reply ended the discussion without explanation.",
+      "translation": "Kısa ve öz yanıtı tartışmayı açıklama yapmadan bitirdi.",
+      "partOfSpeech": "adjective",
+      "category": "communication",
+      "cefrLevel": "C2",
+      "ipa": "ləˈkɒnɪk",
+      "synonyms": [
+        "terse",
+        "concise"
+      ],
+      "antonyms": [
+        "verbose",
+        "long-winded"
+      ],
+      "collocations": [
+        "laconic response",
+        "laconic style"
+      ],
+      "wordFamily": [
+        "laconically"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-obdurate",
+      "word": "obdurate",
+      "meaning": "inatçı; fikrini değiştirmeyen",
+      "example": "Despite repeated appeals, the negotiator remained obdurate.",
+      "translation": "Tekrarlanan çağrılara rağmen müzakereci inatçı tavrını sürdürdü.",
+      "partOfSpeech": "adjective",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "ˈɒbdjʊrət",
+      "synonyms": [
+        "stubborn",
+        "obstinate"
+      ],
+      "antonyms": [
+        "flexible",
+        "yielding"
+      ],
+      "collocations": [
+        "obdurate refusal",
+        "remain obdurate"
+      ],
+      "wordFamily": [
+        "obduracy"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-perfunctory",
+      "word": "perfunctory",
+      "meaning": "üstünkörü; gereken özen gösterilmeden yapılan",
+      "example": "The application received only a perfunctory review.",
+      "translation": "Başvuru yalnızca üstünkörü incelendi.",
+      "partOfSpeech": "adjective",
+      "category": "work",
+      "cefrLevel": "C2",
+      "ipa": "pəˈfʌŋktəri",
+      "synonyms": [
+        "cursory",
+        "superficial"
+      ],
+      "antonyms": [
+        "thorough",
+        "conscientious"
+      ],
+      "collocations": [
+        "perfunctory inspection",
+        "perfunctory apology"
+      ],
+      "wordFamily": [
+        "perfunctorily"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-recalcitrant",
+      "word": "recalcitrant",
+      "meaning": "itaatsiz; kontrol edilmesi zor",
+      "example": "The recalcitrant device repeatedly ignored the programmed settings.",
+      "translation": "Kontrol edilmesi zor cihaz programlanmış ayarları tekrar tekrar dikkate almadı.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "rɪˈkælsɪtrənt",
+      "synonyms": [
+        "uncooperative",
+        "defiant"
+      ],
+      "antonyms": [
+        "compliant",
+        "obedient"
+      ],
+      "collocations": [
+        "recalcitrant behaviour",
+        "recalcitrant employee"
+      ],
+      "wordFamily": [
+        "recalcitrance"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-recondite",
+      "word": "recondite",
+      "meaning": "çok az kişinin bildiği; anlaşılması güç",
+      "example": "The lecture explored a recondite aspect of medieval philosophy.",
+      "translation": "Ders, Orta Çağ felsefesinin az bilinen ve anlaşılması güç bir yönünü ele aldı.",
+      "partOfSpeech": "adjective",
+      "category": "education",
+      "cefrLevel": "C2",
+      "ipa": "ˈrekəndaɪt",
+      "synonyms": [
+        "obscure",
+        "abstruse"
+      ],
+      "antonyms": [
+        "commonplace",
+        "accessible"
+      ],
+      "collocations": [
+        "recondite subject",
+        "recondite knowledge"
+      ],
+      "wordFamily": [],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-sagacious",
+      "word": "sagacious",
+      "meaning": "sağduyulu; bilgece karar veren",
+      "example": "The sagacious decision prevented a minor issue from escalating.",
+      "translation": "Bilgece alınan karar küçük bir sorunun büyümesini önledi.",
+      "partOfSpeech": "adjective",
+      "category": "descriptions",
+      "cefrLevel": "C2",
+      "ipa": "səˈɡeɪʃəs",
+      "synonyms": [
+        "wise",
+        "judicious"
+      ],
+      "antonyms": [
+        "foolish",
+        "imprudent"
+      ],
+      "collocations": [
+        "sagacious leader",
+        "sagacious advice"
+      ],
+      "wordFamily": [
+        "sagacity"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    },
+    {
+      "id": "en-c2-sanguine",
+      "word": "sanguine",
+      "meaning": "iyimser; olumlu beklenti içinde",
+      "example": "Despite the setbacks, the researchers remained sanguine about the outcome.",
+      "translation": "Aksiliklere rağmen araştırmacılar sonuç konusunda iyimser kaldı.",
+      "partOfSpeech": "adjective",
+      "category": "feelings",
+      "cefrLevel": "C2",
+      "ipa": "ˈsæŋɡwɪn",
+      "synonyms": [
+        "optimistic",
+        "hopeful"
+      ],
+      "antonyms": [
+        "pessimistic",
+        "despondent"
+      ],
+      "collocations": [
+        "sanguine outlook",
+        "remain sanguine"
+      ],
+      "wordFamily": [
+        "sanguinely"
+      ],
+      "usageNote": "C2 vocabulary: this item is relatively uncommon or formal. Check register and context before using it."
+    }
+  ]
+}
