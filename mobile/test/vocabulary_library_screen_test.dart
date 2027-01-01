@@ -192,7 +192,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final progressFilterList = find.byType(ListView).last;
+    final progressFilterList = find.descendant(
+      of: find.byType(ListView).last,
+      matching: find.byType(Scrollable),
+    );
     final masteredChip = find.widgetWithText(ChoiceChip, 'Öğrenildi');
     await tester.dragUntilVisible(
       masteredChip,
