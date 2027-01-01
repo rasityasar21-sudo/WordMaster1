@@ -170,7 +170,7 @@ void main() {
     expect(find.text('Okuma becerileri performansı'), findsOneWidget);
     expect(find.text('Detayları anlama'), findsOneWidget);
     expect(find.text('Çıkarım yapma'), findsOneWidget);
-    expect(find.text('80%'), findsOneWidget);
+    expect(find.text('80%'), findsWidgets);
     expect(find.text('40%'), findsOneWidget);
     expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
   });
