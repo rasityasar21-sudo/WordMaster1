@@ -82,4 +82,34 @@ void main() {
     expect(find.text('She ___ to school every day.'), findsOneWidget);
     expect(find.text('Doğru!'), findsOneWidget);
   });
+  testWidgets('saves the selected grammar answer when the app is paused',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarMixedPracticeScreen(
+        level: 'A1',
+        items: items,
+        repository: repository,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('go').first);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+
+    final preferences = await SharedPreferences.getInstance();
+    const key = 'wordmaster.grammar_mixed.v1.A1.'
+        'present-simple::She ___ to school every day.|'
+        'past-simple::Yesterday, they ___ football.';
+    final checkpoint = preferences.getString(key);
+    expect(checkpoint, isNotNull);
+    expect(checkpoint, contains('"selected":0'));
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+  });
+
 }
