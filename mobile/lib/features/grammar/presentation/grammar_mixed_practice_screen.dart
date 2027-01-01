@@ -25,7 +25,8 @@ class GrammarMixedPracticeScreen extends StatefulWidget {
       _GrammarMixedPracticeScreenState();
 }
 
-class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen> {
+class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
+    with WidgetsBindingObserver {
   int _index = 0;
   int _correct = 0;
   int _originalItemCount = 0;
@@ -52,10 +53,25 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _sessionItems = List.of(widget.items);
     _originalItemCount = widget.items.length;
     _sessionId = 'grammar-mixed-${DateTime.now().microsecondsSinceEpoch}';
     _restoreCheckpoint();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      _saveCheckpoint();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _saveCheckpoint();
+    super.dispose();
   }
 
   Future<void> _restoreCheckpoint() async {
