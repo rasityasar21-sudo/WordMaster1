@@ -445,7 +445,13 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
             ),
           ],
           const SizedBox(height: 12),
-          FilledButton(
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton(
             onPressed: !_answered || _isSaving ? null : _nextQuestion,
             child: Padding(
               padding: const EdgeInsets.all(13),
@@ -458,7 +464,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }

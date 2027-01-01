@@ -280,7 +280,13 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
             ),
           ],
           const SizedBox(height: 14),
-          FilledButton(
+        ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton(
             onPressed: !_session.hasAnswered || _saving ? null : _advance,
             child: Text(
               _saving
@@ -293,7 +299,7 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
                           : 'Sonraki soru',
             ),
           ),
-        ],
+        ),
       ),
     );
   }
