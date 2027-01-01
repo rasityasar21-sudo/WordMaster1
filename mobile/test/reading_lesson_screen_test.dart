@@ -15,6 +15,10 @@ Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('retries incorrect answers without inflating the first-pass score',
       (tester) async {
     final repository = InMemoryProgressRepository();
