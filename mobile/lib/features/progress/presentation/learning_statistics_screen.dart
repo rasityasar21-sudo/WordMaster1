@@ -71,6 +71,38 @@ class LearningStatisticsScreen extends StatelessWidget {
     return totals;
   }
 
+  Map<String, List<double?>> _weeklyAccuracyTrends() {
+    final end = now ?? summary.days.last.date;
+    final endDay = DateTime(end.year, end.month, end.day);
+    final totals = <String, List<int>>{
+      'Dil bilgisi': List<int>.filled(8, 0),
+      'Okuma': List<int>.filled(8, 0),
+      'Dinleme': List<int>.filled(8, 0),
+    };
+    for (final entry in dailyLearningStats.entries) {
+      final date = DateTime.tryParse(entry.key);
+      if (date == null) continue;
+      final age = endDay.difference(DateTime(date.year, date.month, date.day)).inDays;
+      if (age < 0 || age >= 28) continue;
+      final bucket = age ~/ 7;
+      final day = entry.value;
+      totals['Dil bilgisi']![bucket * 2] += day.grammarCorrectAnswers;
+      totals['Dil bilgisi']![bucket * 2 + 1] += day.grammarQuestionsAnswered;
+      totals['Okuma']![bucket * 2] += day.readingCorrectAnswers;
+      totals['Okuma']![bucket * 2 + 1] += day.readingQuestionsAnswered;
+      totals['Dinleme']![bucket * 2] += day.listeningCorrectAnswers;
+      totals['Dinleme']![bucket * 2 + 1] += day.listeningQuestionsAnswered;
+    }
+    return totals.map((module, values) => MapEntry(
+      module,
+      List<double?>.generate(4, (index) {
+        final correct = values[index * 2];
+        final attempts = values[index * 2 + 1];
+        return attempts == 0 ? null : correct / attempts;
+      }),
+    ));
+  }
+
   int _goalProgressPercent(WeeklyLearningSummary value) {
     if (weeklyGoalMinutes <= 0) return 0;
     return (value.totalStudySeconds / (weeklyGoalMinutes * 60) * 100).round();
@@ -382,6 +414,51 @@ class LearningStatisticsScreen extends StatelessWidget {
                   )).toList(),
                 );
               }),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Doğruluk eğilimi • Son 4 hafta',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Yalnızca cevaplanan soruların doğruluğu gösterilir.'),
+                  const SizedBox(height: 10),
+                  ..._weeklyAccuracyTrends().entries.map((entry) {
+                    final labels = ['Bu hafta', 'Geçen hafta', '2 hafta önce', '3 hafta önce'];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(entry.key, style: const TextStyle(fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 5),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: List<Widget>.generate(4, (index) {
+                              final accuracy = entry.value[index];
+                              return Chip(
+                                label: Text(
+                                  '${labels[index]}: ${accuracy == null ? 'Veri yok' : '${(accuracy * 100).round()}%'}',
+                                ),
+                                visualDensity: VisualDensity.compact,
+                              );
+                            }),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                ],
+              ),
             ),
           ),
           if (previousWeekSummary != null) ...[

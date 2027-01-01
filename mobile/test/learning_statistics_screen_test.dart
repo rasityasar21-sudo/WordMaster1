@@ -302,6 +302,41 @@ void main() {
     expect(find.text('7'), findsOneWidget);
   });
 
+  testWidgets('shows four-week accuracy trends without inventing missing data', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(),
+      endDate: DateTime(2027, 1, 28),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: LearningStatisticsScreen(
+        summary: summary,
+        level: 'B1',
+        now: DateTime(2027, 1, 28),
+        dailyLearningStats: const {
+          '2027-01-28': DailyLearningStats(
+            grammarQuestionsAnswered: 10,
+            grammarCorrectAnswers: 8,
+            readingQuestionsAnswered: 5,
+            readingCorrectAnswers: 3,
+          ),
+          '2027-01-21': DailyLearningStats(
+            grammarQuestionsAnswered: 4,
+            grammarCorrectAnswers: 2,
+            listeningQuestionsAnswered: 8,
+            listeningCorrectAnswers: 6,
+          ),
+        },
+      ),
+    ));
+
+    expect(find.text('Doğruluk eğilimi • Son 4 hafta'), findsOneWidget);
+    expect(find.text('Bu hafta: 80%'), findsOneWidget);
+    expect(find.text('Geçen hafta: 50%'), findsOneWidget);
+    expect(find.text('Bu hafta: 60%'), findsOneWidget);
+    expect(find.text('2 hafta önce: Veri yok'), findsNWidgets(3));
+  });
+
   testWidgets('shows streak and four-week learning history', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(
