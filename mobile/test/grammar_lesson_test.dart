@@ -189,6 +189,10 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Önce tamamla: Temel konu'), findsOneWidget);
+    // The prerequisite card is below the recommendation card; return to the
+    // top before tapping the now-unlocked lesson action.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 600));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Derse başla'));
     await tester.pumpAndSettle();
 
