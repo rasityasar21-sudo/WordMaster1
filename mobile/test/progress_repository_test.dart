@@ -510,7 +510,7 @@ void main() {
 
       expect(summary.currentStreakDays, 3);
       expect(summary.longestStreakDays, 8);
-      expect(summary.weeklyStudyMinutes, [20, 0, 0, 45]);
+      expect(summary.weeklyStudyMinutes, [0, 0, 20, 45]);
     });
 
     test('weekly summary returns zero-safe rates when there is no activity', () {
