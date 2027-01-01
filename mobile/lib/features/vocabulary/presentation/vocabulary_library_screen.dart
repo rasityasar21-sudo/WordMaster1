@@ -983,37 +983,57 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
           Expanded(
             child: results.isEmpty
                 ? const Center(child: Text('Eşleşen kelime bulunamadı.'))
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                    itemCount: results.length + 1,
-                    separatorBuilder: (_, __) => const SizedBox(height: 6),
-                    itemBuilder: (context, index) {
-                      if (index == results.length) return _buildLearningSummary();
-                      final word = results[index];
-                      final isFavorite = _favoriteIds.contains(word.id);
-                      return Card(
-                        elevation: 0,
-                        child: ListTile(
-                          onTap: () => _showDetails(word),
-                          title: Text(word.word,
-                              style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text('${word.senses.isEmpty ? word.meaning : '${word.senses.length} ayrı anlam • ${word.senses.map((sense) => sense.meaning).join(' / ')}'}\n${_historyLabel(word)}',
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                tooltip: isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
-                                onPressed: () => _toggleFavorite(word),
-                                icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
-                              ),
-                              const Icon(Icons.chevron_right),
-                            ],
+                : CustomScrollView(
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                        sliver: SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              final word = results[index];
+                              final isFavorite = _favoriteIds.contains(word.id);
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Card(
+                                  elevation: 0,
+                                  child: ListTile(
+                                    onTap: () => _showDetails(word),
+                                    title: Text(word.word,
+                                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                                    subtitle: Text(
+                                      '${word.senses.isEmpty ? word.meaning : '${word.senses.length} ayrı anlam • ${word.senses.map((sense) => sense.meaning).join(' / ')}'}\n${_historyLabel(word)}',
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    trailing: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          tooltip: isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle',
+                                          onPressed: () => _toggleFavorite(word),
+                                          icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+                                        ),
+                                        const Icon(Icons.chevron_right),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                            childCount: results.length,
                           ),
                         ),
-                      );
-                    },
+                      ),
+                      // SliverToBoxAdapter builds the summary eagerly, so its
+                      // metrics are available to accessibility and widget tests
+                      // even before the learner scrolls to the end of the list.
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 20),
+                          child: _buildLearningSummary(),
+                        ),
+                      ),
+                    ],
                   ),
           ),
         ],
