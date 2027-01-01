@@ -162,7 +162,9 @@ class GrammarQuestion {
       correctIndex: correctIndex,
       explanation: explanation,
       type: type,
-      expectedAnswer: isMcq ? null : expectedAnswer,
+      expectedAnswer: isMcq || type == GrammarExerciseType.matching
+          ? null
+          : expectedAnswer,
       acceptedAnswers: List.unmodifiable(acceptedAnswers),
       wordTokens: List.unmodifiable(wordTokens),
       matchingPairs: List.unmodifiable(matchingPairs),
