@@ -172,4 +172,77 @@ void main() {
       throwsFormatException,
     );
   });
+  test('parses and validates the complete speaking pack', () {
+    const source = '''
+      {
+        "prompts": [
+          {
+            "id": "a1-first", "title": "First", "level": "A1",
+            "instruction": "Speak clearly.",
+            "questions": ["What do you like?"],
+            "usefulPhrases": ["I like ..."]
+          },
+          {
+            "id": "a1-second", "title": "Second", "level": "A1",
+            "instruction": "Give details.",
+            "questions": ["What do you do?"],
+            "usefulPhrases": ["I usually ..."]
+          }
+        ]
+      }
+    ''';
+    final prompts = SpeakingContentRepository.parsePrompts(source, level: ' a1 ');
+    expect(prompts, hasLength(2));
+    expect(prompts.every((prompt) => prompt.level == 'A1'), isTrue);
+    expect(() => prompts.add(prompts.first), throwsUnsupportedError);
+  });
+
+  test('rejects speaking prompts with a mismatched CEFR level', () {
+    const source = '''
+      {
+        "prompts": [{
+          "id": "a2-in-a1-pack", "title": "Wrong level", "level": "A2",
+          "instruction": "Speak.",
+          "questions": ["Question?"],
+          "usefulPhrases": []
+        }]
+      }
+    ''';
+    expect(
+      () => SpeakingContentRepository.parsePrompts(source, level: 'A1'),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects duplicate IDs and malformed speaking pack structures', () {
+    const duplicate = '''
+      {
+        "prompts": [
+          {
+            "id": "same", "title": "First", "level": "A1",
+            "instruction": "Speak.",
+            "questions": ["Question?"], "usefulPhrases": []
+          },
+          {
+            "id": "same", "title": "Second", "level": "A1",
+            "instruction": "Speak.",
+            "questions": ["Question?"], "usefulPhrases": []
+          }
+        ]
+      }
+    ''';
+    expect(
+      () => SpeakingContentRepository.parsePrompts(duplicate, level: 'A1'),
+      throwsFormatException,
+    );
+    expect(
+      () => SpeakingContentRepository.parsePrompts('[]', level: 'A1'),
+      throwsFormatException,
+    );
+    expect(
+      () => SpeakingContentRepository.parsePrompts('{"prompts": {}}', level: 'A1'),
+      throwsFormatException,
+    );
+  });
+
 }
