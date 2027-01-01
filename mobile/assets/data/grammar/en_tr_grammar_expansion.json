@@ -5,7 +5,7 @@
     "level": "A1",
     "status": "prototype_draft",
     "reviewRequiredBeforePublication": true,
-    "explanation": "İngilizcede subject pronoun (özne zamiri) işi yapan kişiyi belirtir ve genellikle fiilden önce gelir: I, you, he, she, it, we, they. Object pronoun (nesne zamiri) ise fiilden veya edattan etkilenen kişiyi belirtir: me, you, him, her, it, us, them. Türkçedeki eklerden farklı olarak İngilizcede zamirin cümledeki görevi önemlidir. He = o (erkek, özne); him = onu/ona (nesne). Bir ismi tekrar etmek yerine doğru zamiri kullanırız.",
+    "explanation": "İngilizcede Subject pronoun (özne zamiri) işi yapan kişiyi belirtir ve genellikle fiilden önce gelir: I, you, he, she, it, we, they. Object pronoun (nesne zamiri) ise fiilden veya edattan etkilenen kişiyi belirtir: me, you, him, her, it, us, them. Türkçedeki eklerden farklı olarak İngilizcede zamirin cümledeki görevi önemlidir. He = o (erkek, özne); him = onu/ona (nesne). Bir ismi tekrar etmek yerine doğru zamiri kullanırız.",
     "examples": [
       "She knows me. — O beni tanıyor.",
       "They invited him. — Onu davet ettiler.",
@@ -1331,7 +1331,7 @@
     "level": "A2",
     "status": "prototype_draft",
     "reviewRequiredBeforePublication": true,
-    "explanation": "İngilizcede countable nouns (sayılabilen isimler) tekil ve çoğul olabilir: an apple, two apples. Uncountable nouns (sayılamayan isimler) normalde çoğul -s almaz ve doğrudan a/an ile kullanılmaz: water, information, advice, furniture. Many ve a few sayılabilen çoğul isimlerle; much ve a little sayılamayan isimlerle kullanılır. A lot of hem sayılabilen çoğul hem de sayılamayan isimlerle kullanılabilir. Few/little miktarın az ve yetersiz olduğunu, a few/a little ise az da olsa yeterli bir miktar bulunduğunu vurgular. How many + çoğul sayılabilen isim; how much + sayılamayan isim sorulur. Some genellikle olumlu cümlelerde, any ise soru ve olumsuz cümlelerde kullanılır; ancak teklif ve rica sorularında some da kullanılabilir. Sayılamayan isimleri ölçmek için a piece of advice, a glass of water, two pieces of information gibi ölçü ifadeleri kullanılır.",
+    "explanation": "İngilizcede countable nouns (sayılabilen isimler) tekil ve çoğul olabilir: an apple, two apples. Uncountable nouns (sayılamayan isimler) normalde çoğul -s almaz ve doğrudan a/an ile kullanılmaz: water, information, advice, furniture. Many ve a few sayılabilen çoğul isimlerle; much ve a little sayılamayan isimlerle kullanılır. A lot of hem sayılabilen çoğul hem de sayılamayan isimlerle kullanılabilir. Few/little miktarın az ve yetersiz olduğunu, a few/a little ise az da olsa yeterli bir miktar bulunduğunu vurgular. How many + çoğul sayılabilen isim; How much + sayılamayan isim sorulur. Örnek: How much information do we need? Some genellikle olumlu cümlelerde, any ise soru ve olumsuz cümlelerde kullanılır; ancak teklif ve rica sorularında some da kullanılabilir. Sayılamayan isimleri ölçmek için a piece of advice, a glass of water, two pieces of information gibi ölçü ifadeleri kullanılır.",
     "examples": [
       "There are many books on the shelf. — Rafta çok kitap var. (many + çoğul sayılabilen isim)",
       "We don't have much time. — Çok zamanımız yok. (much + sayılamayan isim)",
