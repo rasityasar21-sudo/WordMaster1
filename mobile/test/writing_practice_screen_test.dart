@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/writing/presentation/writing_practice_screen.dart';
 import 'package:wordmaster/models/writing_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
 
   testWidgets('prevents completion outside the required word-count range', (tester) async {
@@ -119,4 +122,46 @@ void main() {
     expect(stats.writingWordsWritten, 7);
     expect(stats.writingSelfReviewItemsCompleted, 1);
   });
+  testWidgets('restores writing text and self-review after reopening', (tester) async {
+    const task = WritingTask(
+      id: 'writing-draft-restore-test',
+      title: 'Draft restore test',
+      level: 'A1',
+      instruction: 'Write a paragraph.',
+      prompt: 'Describe your day.',
+      minimumWords: 5,
+      maximumWords: 30,
+      outline: ['Opening'],
+      usefulPhrases: [],
+      selfReview: ['I checked verbs.', 'I checked punctuation.'],
+    );
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(MaterialApp(
+      home: WritingPracticeScreen(task: task, repository: repository),
+    ));
+    await tester.pumpAndSettle();
+    final editor = find.byType(TextField);
+    await tester.scrollUntilVisible(editor, 240);
+    await tester.enterText(editor, 'I usually study English after school.');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.text('I checked verbs.'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.pumpWidget(MaterialApp(
+      home: WritingPracticeScreen(task: task, repository: repository),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('I usually study English after school.'), findsOneWidget);
+    final restoredCheckbox = tester.widget<CheckboxListTile>(
+      find.widgetWithText(CheckboxListTile, 'I checked verbs.'),
+    );
+    expect(restoredCheckbox.value, isTrue);
+  });
+
 }
