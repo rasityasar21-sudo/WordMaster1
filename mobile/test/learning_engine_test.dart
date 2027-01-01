@@ -1220,6 +1220,23 @@ void main() {
       expect(schedules.single.nextReviewAt, now);
     });
 
+    test('deduplicates repeated topic IDs before scheduling', () {
+      final schedules = GrammarTopicSchedulePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'articles', attempts: 8, correct: 7),
+          GrammarTopicPerformance(topicId: ' articles ', attempts: 8, correct: 4),
+          GrammarTopicPerformance(topicId: 'articles', attempts: 5, correct: 1),
+        ],
+        lastPracticedAt: {},
+        now: DateTime(2027, 1, 1),
+      );
+
+      expect(schedules, hasLength(1));
+      expect(schedules.single.topicId, 'articles');
+      expect(schedules.single.attempts, 8);
+      expect(schedules.single.accuracy, 0.5);
+    });
+
     test('uses deterministic ordering and respects limit', () {
       final schedules = GrammarTopicSchedulePlanner.build(
         topics: const [
@@ -1291,6 +1308,21 @@ void main() {
       expect(recommendations.map((item) => item.topicId),
           ['past-perfect', 'passive-voice', 'present-simple']);
       expect(recommendations.first.priority, 58);
+    });
+
+    test('deduplicates repeated topic IDs using strongest sample conservatively', () {
+      final recommendations = GrammarTopicPlanner.prioritize(
+        topics: const [
+          GrammarTopicPerformance(topicId: 'wish', attempts: 6, correct: 5),
+          GrammarTopicPerformance(topicId: ' wish ', attempts: 10, correct: 4),
+          GrammarTopicPerformance(topicId: 'wish', attempts: 10, correct: 8),
+        ],
+      );
+
+      expect(recommendations, hasLength(1));
+      expect(recommendations.single.topicId, 'wish');
+      expect(recommendations.single.attempts, 10);
+      expect(recommendations.single.accuracy, 0.4);
     });
 
     test('ignores low-sample, empty and invalid topic records', () {
