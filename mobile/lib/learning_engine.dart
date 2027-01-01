@@ -1034,6 +1034,29 @@ class GrammarTopicSchedule {
 
 /// A transparent heuristic schedule. It uses the last recorded practice date
 /// and measured accuracy; it is not a calibrated memory model.
+Map<String, GrammarTopicPerformance> _uniqueGrammarTopicPerformance(
+  Iterable<GrammarTopicPerformance> topics,
+) {
+  final result = <String, GrammarTopicPerformance>{};
+  for (final topic in topics) {
+    final id = topic.topicId.trim();
+    if (id.isEmpty) continue;
+    final normalized = GrammarTopicPerformance(
+      topicId: id,
+      attempts: topic.attempts,
+      correct: topic.correct,
+    );
+    final existing = result[id];
+    if (existing == null ||
+        normalized.attempts > existing.attempts ||
+        (normalized.attempts == existing.attempts &&
+            (normalized.accuracy ?? 0) < (existing.accuracy ?? 0))) {
+      result[id] = normalized;
+    }
+  }
+  return result;
+}
+
 class GrammarTopicSchedulePlanner {
   const GrammarTopicSchedulePlanner._();
 
@@ -1047,11 +1070,11 @@ class GrammarTopicSchedulePlanner {
   }) {
     if (limit <= 0) return const [];
     final minimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    final normalizedTopics = _uniqueGrammarTopicPerformance(topics);
     final schedules = <GrammarTopicSchedule>[];
-    for (final topic in topics) {
+    for (final topic in normalizedTopics.values) {
       final id = topic.topicId.trim();
-      if (id.isEmpty ||
-          topic.attempts < minimum ||
+      if (topic.attempts < minimum ||
           topic.attempts <= 0 ||
           topic.correct < 0 ||
           topic.correct > topic.attempts) {
@@ -1107,11 +1130,11 @@ class GrammarTopicPlanner {
   }) {
     if (limit <= 0) return const [];
     final minimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    final normalizedTopics = _uniqueGrammarTopicPerformance(topics);
     final candidates = <GrammarPracticeRecommendation>[];
-    for (final topic in topics) {
+    for (final topic in normalizedTopics.values) {
       final id = topic.topicId.trim();
-      if (id.isEmpty ||
-          topic.attempts < minimum ||
+      if (topic.attempts < minimum ||
           topic.attempts <= 0 ||
           topic.correct < 0 ||
           topic.correct > topic.attempts) {
