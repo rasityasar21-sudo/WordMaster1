@@ -693,20 +693,35 @@ class WordRecallAnalytics {
   static WordRecallAnalytics fromStates(
     Iterable<WordReviewState> states,
   ) {
+    final latestByWordId = <String, WordReviewState>{};
+    for (final state in states) {
+      final existing = latestByWordId[state.wordId];
+      final reviewedAt = state.lastReviewedAt;
+      final existingReviewedAt = existing?.lastReviewedAt;
+      if (existing == null ||
+          (reviewedAt != null &&
+              (existingReviewedAt == null ||
+                  reviewedAt.isAfter(existingReviewedAt)))) {
+        latestByWordId[state.wordId] = state;
+      }
+    }
+
     var wordsTracked = 0;
     var totalRatings = 0;
     var correctRatings = 0;
     var againRatings = 0;
     var wordsNeedingPractice = 0;
 
-    for (final state in states) {
-      final attempts = state.correctCount + state.againCount;
+    for (final state in latestByWordId.values) {
+      final correct = math.max(0, state.correctCount);
+      final again = math.max(0, state.againCount);
+      final attempts = correct + again;
       if (attempts == 0) continue;
       wordsTracked++;
       totalRatings += attempts;
-      correctRatings += state.correctCount;
-      againRatings += state.againCount;
-      if (attempts >= 3 && state.againCount >= 2) {
+      correctRatings += correct;
+      againRatings += again;
+      if (attempts >= 3 && again >= 2) {
         wordsNeedingPractice++;
       }
     }
