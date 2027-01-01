@@ -89,7 +89,21 @@ class SpeakingContentRepository {
     final assetPath = _assetPaths[normalizedLevel];
     if (assetPath == null) return const [];
     final source = await rootBundle.loadString(assetPath);
-    final decoded = jsonDecode(source) as Map<String, dynamic>;
+    return parsePrompts(source, level: normalizedLevel);
+  }
+
+  /// Parses and validates every prompt in the selected CEFR pack.
+  static List<SpeakingPrompt> parsePrompts(
+    String source, {
+    required String level,
+  }) {
+    final normalizedLevel = level.trim().toUpperCase();
+    if (!_assetPaths.containsKey(normalizedLevel)) return const [];
+
+    final decoded = jsonDecode(source);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Speaking content root must be an object.');
+    }
     final rawPrompts = decoded['prompts'];
     if (rawPrompts is! List) {
       throw const FormatException('Speaking prompts must be a list.');
