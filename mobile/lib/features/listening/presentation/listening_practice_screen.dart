@@ -75,35 +75,45 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
   String get _checkpointKey => '$_checkpointPrefix${widget.exercise.id}';
 
   Future<void> _restoreCheckpoint() async {
-    final preferences = await SharedPreferences.getInstance();
-    final raw = preferences.getString(_checkpointKey);
-    if (!mounted) return;
-    if (raw != null) {
-      try {
-        final decoded = jsonDecode(raw);
-        if (decoded is! Map) throw const FormatException('Invalid checkpoint envelope.');
-        final envelope = Map<String, dynamic>.from(decoded);
-        final sessionId = envelope['sessionId'];
-        final elapsedSeconds = envelope['elapsedSeconds'];
-        if (sessionId is! String || sessionId.isEmpty ||
-            elapsedSeconds is! int || elapsedSeconds < 0 || elapsedSeconds > 86400) {
-          throw const FormatException('Invalid checkpoint metadata.');
-        }
-        final restored = ListeningQuizSession.fromSnapshot(
-          widget.exercise,
-          envelope['session'],
-        );
-        if (restored.isComplete) {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final raw = preferences.getString(_checkpointKey);
+      if (!mounted) return;
+      if (raw != null) {
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is! Map) {
+            throw const FormatException('Invalid checkpoint envelope.');
+          }
+          final envelope = Map<String, dynamic>.from(decoded);
+          final sessionId = envelope['sessionId'];
+          final elapsedSeconds = envelope['elapsedSeconds'];
+          if (sessionId is! String || sessionId.isEmpty ||
+              elapsedSeconds is! int || elapsedSeconds < 0 || elapsedSeconds > 86400) {
+            throw const FormatException('Invalid checkpoint metadata.');
+          }
+          final restored = ListeningQuizSession.fromSnapshot(
+            widget.exercise,
+            envelope['session'],
+          );
+          if (restored.isComplete) {
+            await preferences.remove(_checkpointKey);
+          } else {
+            _session = restored;
+            _sessionId = sessionId;
+            _clock.pause();
+            _clock.restoreElapsed(Duration(seconds: elapsedSeconds));
+            _clock.resume();
+          }
+        } catch (_) {
           await preferences.remove(_checkpointKey);
-        } else {
-          _session = restored;
-          _sessionId = sessionId;
-          _clock.pause();
-          _clock.restoreElapsed(Duration(seconds: elapsedSeconds));
-          _clock.resume();
         }
-      } catch (_) {
-        await preferences.remove(_checkpointKey);
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Önceki dinleme ilerlemesi yüklenemedi. Yeni oturum başlatıldı.')),
+        );
       }
     }
     if (!mounted) return;
