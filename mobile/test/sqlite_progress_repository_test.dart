@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:wordmaster/data/sqlite_progress_repository.dart';
+import 'package:wordmaster/data/progress_sync_event.dart';
 import 'package:wordmaster/learning_engine.dart';
 
 void main() {
