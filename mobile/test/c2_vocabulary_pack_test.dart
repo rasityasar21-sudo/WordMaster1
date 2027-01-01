@@ -64,5 +64,10 @@ void main() {
       contains('Expert review must be completed before publication.'),
     );
     expect(audit.isPublishable, isFalse);
+
+    final anachronism = (pack['words'] as List<dynamic>)
+        .cast<Map<String, dynamic>>()
+        .singleWhere((word) => word['word'] == 'anachronism');
+    expect(anachronism['pluralForm'], 'anachronisms');
   });
 }
