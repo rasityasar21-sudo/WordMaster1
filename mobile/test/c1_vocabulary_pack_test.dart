@@ -31,6 +31,17 @@ void main() {
     expect(words.any((word) => word.partOfSpeech == 'verb'), isTrue);
     expect(words.any((word) => word.partOfSpeech == 'adjective'), isTrue);
     expect(words.any((word) => word.partOfSpeech == 'noun'), isTrue);
+
+    final notwithstanding =
+        words.singleWhere((word) => word.word == 'notwithstanding');
+    expect(
+      notwithstanding.collocations,
+      containsAll([
+        'notwithstanding the delay',
+        'notwithstanding these concerns',
+        'notwithstanding the fact that',
+      ]),
+    );
     expect(
       words.map((word) => word.usageNote).toSet(),
       hasLength(words.length),
