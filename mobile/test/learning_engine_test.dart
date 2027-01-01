@@ -1487,6 +1487,47 @@ void main() {
       expect(analytics.wordsNeedingPractice, 1);
     });
 
+    test('uses only the newest state for duplicate word IDs', () {
+      final analytics = WordRecallAnalytics.fromStates([
+        WordReviewState(
+          wordId: 'same',
+          correctCount: 1,
+          againCount: 4,
+          lastReviewedAt: DateTime.utc(2026, 12, 1),
+        ),
+        WordReviewState(
+          wordId: 'same',
+          correctCount: 4,
+          againCount: 1,
+          lastReviewedAt: DateTime.utc(2026, 12, 2),
+        ),
+      ]);
+
+      expect(analytics.wordsTracked, 1);
+      expect(analytics.totalRatings, 5);
+      expect(analytics.correctRatings, 4);
+      expect(analytics.againRatings, 1);
+      expect(analytics.recallRate, 0.8);
+      expect(analytics.wordsNeedingPractice, 0);
+    });
+
+    test('normalizes negative counters before calculating recall', () {
+      final analytics = WordRecallAnalytics.fromStates(const [
+        WordReviewState(
+          wordId: 'malformed',
+          correctCount: -3,
+          againCount: 4,
+        ),
+      ]);
+
+      expect(analytics.wordsTracked, 1);
+      expect(analytics.totalRatings, 4);
+      expect(analytics.correctRatings, 0);
+      expect(analytics.againRatings, 4);
+      expect(analytics.recallRate, 0);
+      expect(analytics.wordsNeedingPractice, 1);
+    });
+
     test('does not flag a word from fewer than three ratings', () {
       final analytics = WordRecallAnalytics.fromStates([
         const WordReviewState(
