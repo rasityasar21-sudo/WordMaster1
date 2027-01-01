@@ -564,6 +564,36 @@ void main() {
       expect(summary.weeklyStudyMinutes, [0, 0, 20, 45]);
     });
 
+    test('weekly summary recalculates streak against its end date', () {
+      const progress = LearnerProgress(
+        currentStreak: 4,
+        longestStreak: 6,
+        dailyStudySeconds: {
+          '2027-01-10': 600,
+          '2027-01-11': 600,
+          '2027-01-12': 600,
+        },
+      );
+
+      final today = WeeklyLearningSummary.fromProgress(
+        progress,
+        endDate: DateTime(2027, 1, 12),
+      );
+      final yesterday = WeeklyLearningSummary.fromProgress(
+        progress,
+        endDate: DateTime(2027, 1, 13),
+      );
+      final expired = WeeklyLearningSummary.fromProgress(
+        progress,
+        endDate: DateTime(2027, 1, 14),
+      );
+
+      expect(today.currentStreakDays, 3);
+      expect(yesterday.currentStreakDays, 3);
+      expect(expired.currentStreakDays, 0);
+      expect(expired.longestStreakDays, 6);
+    });
+
     test('weekly summary returns zero-safe rates when there is no activity', () {
       final summary = WeeklyLearningSummary.fromProgress(
         const LearnerProgress(),

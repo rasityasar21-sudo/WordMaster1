@@ -49,6 +49,21 @@ class DailyLearningStats {
   final Map<String, GrammarTopicPerformance> readingSkillStats;
   final Map<String, GrammarTopicPerformance> listeningSkillStats;
 
+  bool get hasActivity =>
+      vocabularyWordsReviewed > 0 ||
+      vocabularySessionsCompleted > 0 ||
+      grammarQuestionsAnswered > 0 ||
+      grammarLessonsCompleted > 0 ||
+      readingQuestionsAnswered > 0 ||
+      readingLessonsCompleted > 0 ||
+      speakingPromptsCompleted > 0 ||
+      speakingPracticesCompleted > 0 ||
+      listeningQuestionsAnswered > 0 ||
+      listeningLessonsCompleted > 0 ||
+      writingTasksCompleted > 0 ||
+      writingWordsWritten > 0 ||
+      writingSelfReviewItemsCompleted > 0;
+
   double get grammarAccuracy => grammarQuestionsAnswered == 0
       ? 0
       : grammarCorrectAnswers / grammarQuestionsAnswered;
@@ -344,6 +359,36 @@ class LearnerProgress {
     return dailyStudySeconds[key] ?? 0;
   }
 
+  /// Recomputes the visible streak against the report's calendar date.
+  /// A streak may end yesterday, but expires after one full missed day.
+  int currentStreakAt(DateTime endDate) {
+    final activeDays = <String>{
+      for (final entry in dailyStudySeconds.entries)
+        if (entry.value > 0) entry.key,
+      for (final entry in dailyLearningStats.entries)
+        if (entry.value.hasActivity) entry.key,
+    };
+    if (activeDays.isEmpty) {
+      final last = lastStudyDate;
+      if (last == null) return 0;
+      final distance = _calendarDayDistance(last, endDate);
+      return distance <= 1 ? currentStreak : 0;
+    }
+
+    var cursor = DateTime(endDate.year, endDate.month, endDate.day);
+    if (!activeDays.contains(_dateKey(cursor))) {
+      cursor = cursor.subtract(const Duration(days: 1));
+      if (!activeDays.contains(_dateKey(cursor))) return 0;
+    }
+
+    var streak = 0;
+    while (activeDays.contains(_dateKey(cursor))) {
+      streak++;
+      cursor = cursor.subtract(const Duration(days: 1));
+    }
+    return streak;
+  }
+
   int get dueReviewCount =>
       reviewStates.values.where((state) => state.isDueAt(DateTime.now())).length;
 
@@ -514,7 +559,7 @@ class WeeklyLearningSummary {
         day.speakingPracticesCompleted > 0 ||
         day.listeningLessonsCompleted > 0 ||
         day.writingTasksCompleted > 0).length,
-      currentStreakDays: progress.currentStreak,
+      currentStreakDays: progress.currentStreakAt(end),
       longestStreakDays: progress.longestStreak,
       weeklyStudyMinutes: List<int>.generate(4, (weekIndex) {
         final weekEnd = end.subtract(Duration(days: (3 - weekIndex) * 7));
