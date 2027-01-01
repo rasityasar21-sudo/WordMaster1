@@ -260,6 +260,48 @@ void main() {
     expect(find.textContaining('Hedefin bu hafta %32'), findsOneWidget);
   });
 
+  testWidgets('shows activity totals for all six modules over 28 days', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.recordLearningResult(
+      sessionId: 'module-vocabulary',
+      activity: LearningActivityType.vocabularyLesson,
+      itemsCompleted: 12,
+      correctAnswers: 9,
+      completedAt: DateTime(2027, 1, 12),
+    );
+    await repository.recordLearningResult(
+      sessionId: 'module-grammar',
+      activity: LearningActivityType.grammarLesson,
+      itemsCompleted: 7,
+      correctAnswers: 5,
+      completedAt: DateTime(2027, 1, 12),
+    );
+    final progress = await repository.load();
+    final summary = WeeklyLearningSummary.fromProgress(
+      progress,
+      endDate: DateTime(2027, 1, 14),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: LearningStatisticsScreen(
+        summary: summary,
+        level: 'A2',
+        now: DateTime(2027, 1, 14),
+        dailyLearningStats: progress.dailyLearningStats,
+      ),
+    ));
+
+    expect(find.text('Modül etkinliği • Son 28 gün'), findsOneWidget);
+    expect(find.text('Kelime'), findsOneWidget);
+    expect(find.text('Dil bilgisi'), findsOneWidget);
+    expect(find.text('Okuma'), findsOneWidget);
+    expect(find.text('Dinleme'), findsOneWidget);
+    expect(find.text('Konuşma'), findsOneWidget);
+    expect(find.text('Yazma'), findsOneWidget);
+    expect(find.text('12'), findsOneWidget);
+    expect(find.text('7'), findsOneWidget);
+  });
+
   testWidgets('shows streak and four-week learning history', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(

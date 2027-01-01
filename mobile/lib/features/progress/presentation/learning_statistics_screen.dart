@@ -46,6 +46,31 @@ class LearningStatisticsScreen extends StatelessWidget {
         ],
       );
 
+  Map<String, int> _moduleActivityTotals() {
+    final end = now ?? summary.days.last.date;
+    final start = DateTime(end.year, end.month, end.day).subtract(const Duration(days: 27));
+    final totals = <String, int>{
+      'Kelime': 0,
+      'Dil bilgisi': 0,
+      'Okuma': 0,
+      'Dinleme': 0,
+      'Konuşma': 0,
+      'Yazma': 0,
+    };
+    for (final entry in dailyLearningStats.entries) {
+      final date = DateTime.tryParse(entry.key);
+      if (date == null || date.isBefore(start) || date.isAfter(end)) continue;
+      final day = entry.value;
+      totals['Kelime'] = totals['Kelime']! + day.vocabularyWordsReviewed;
+      totals['Dil bilgisi'] = totals['Dil bilgisi']! + day.grammarQuestionsAnswered;
+      totals['Okuma'] = totals['Okuma']! + day.readingQuestionsAnswered + day.readingLessonsCompleted;
+      totals['Dinleme'] = totals['Dinleme']! + day.listeningQuestionsAnswered + day.listeningLessonsCompleted;
+      totals['Konuşma'] = totals['Konuşma']! + day.speakingPracticesCompleted;
+      totals['Yazma'] = totals['Yazma']! + day.writingTasksCompleted;
+    }
+    return totals;
+  }
+
   int _goalProgressPercent(WeeklyLearningSummary value) {
     if (weeklyGoalMinutes <= 0) return 0;
     return (value.totalStudySeconds / (weeklyGoalMinutes * 60) * 100).round();
@@ -321,6 +346,42 @@ class LearningStatisticsScreen extends StatelessWidget {
                   }),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Modül etkinliği • Son 28 gün',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Builder(builder: (context) {
+                final totals = _moduleActivityTotals();
+                final maximum = totals.values.fold<int>(
+                  1, (value, item) => item > value ? item : value,
+                );
+                return Column(
+                  children: totals.entries.map((entry) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 88, child: Text(entry.key, style: theme.textTheme.bodySmall)),
+                        Expanded(
+                          child: LinearProgressIndicator(
+                            value: (entry.value / maximum).clamp(0, 1).toDouble(),
+                            minHeight: 8,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        SizedBox(width: 38, child: Text('${entry.value}', textAlign: TextAlign.end, style: theme.textTheme.bodySmall)),
+                      ],
+                    ),
+                  )).toList(),
+                );
+              }),
             ),
           ),
           if (previousWeekSummary != null) ...[
