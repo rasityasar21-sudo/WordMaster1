@@ -1090,16 +1090,21 @@ class GrammarTopicSchedulePlanner {
     final schedules = <GrammarTopicSchedule>[];
     for (final topic in normalizedTopics.values) {
       final id = topic.topicId.trim();
-      if (topic.attempts < minimum ||
-          topic.attempts <= 0 ||
-          topic.correct < 0 ||
-          topic.correct > topic.attempts) {
+      final mastery = masteryByTopic[id];
+      // When aggregated mastery is available, use its lifetime sample size
+      // consistently with its effective accuracy. The topic record still
+      // supplies the candidate ID, but may represent only a shorter window.
+      final attempts = mastery?.lifetimeAttempts ?? topic.attempts;
+      if (attempts < minimum || attempts <= 0) continue;
+      final lifetimeAccuracy = topic.accuracy;
+      if (mastery == null &&
+          (topic.attempts <= 0 ||
+              topic.correct < 0 ||
+              topic.correct > topic.attempts ||
+              lifetimeAccuracy == null)) {
         continue;
       }
-      final lifetimeAccuracy = topic.accuracy;
-      if (lifetimeAccuracy == null) continue;
-      final mastery = masteryByTopic[id];
-      final accuracy = mastery?.effectiveAccuracy ?? lifetimeAccuracy;
+      final accuracy = mastery?.effectiveAccuracy ?? lifetimeAccuracy!;
       final intervalDays = accuracy < 0.5
           ? 1
           : accuracy < 0.7
@@ -1115,7 +1120,7 @@ class GrammarTopicSchedulePlanner {
       schedules.add(GrammarTopicSchedule(
         topicId: id,
         accuracy: accuracy,
-        attempts: topic.attempts,
+        attempts: attempts,
         nextReviewAt: dueAt,
         intervalDays: intervalDays,
         isDue: !dueAt.isAfter(now),
