@@ -587,9 +587,19 @@ class WordLearningHistoryPlanner {
     int limit = 10,
   }) {
     if (limit <= 0) return const [];
-    final reviewed = states
-        .where((state) => state.lastReviewedAt != null)
-        .toList()
+    final latestByWordId = <String, WordReviewState>{};
+    for (final state in states) {
+      final reviewedAt = state.lastReviewedAt;
+      if (reviewedAt == null) continue;
+
+      final existing = latestByWordId[state.wordId];
+      if (existing == null ||
+          reviewedAt.isAfter(existing.lastReviewedAt!)) {
+        latestByWordId[state.wordId] = state;
+      }
+    }
+
+    final reviewed = latestByWordId.values.toList()
       ..sort((a, b) {
         final timeOrder = b.lastReviewedAt!.compareTo(a.lastReviewedAt!);
         if (timeOrder != 0) return timeOrder;
