@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/listening/presentation/listening_practice_screen.dart';
 import 'package:wordmaster/models/listening_content.dart';
-import 'package:wordmaster/learning_session_clock.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
