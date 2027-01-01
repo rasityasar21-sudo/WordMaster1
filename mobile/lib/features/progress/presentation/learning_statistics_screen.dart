@@ -87,6 +87,9 @@ class LearningStatisticsScreen extends StatelessWidget {
       final date = DateTime.tryParse(entry.key);
       if (date == null) continue;
       final dateDay = DateTime(date.year, date.month, date.day);
+      // Exclude records after the report's end date, including later
+      // days in the same calendar week.
+      if (dateDay.isAfter(endDay)) continue;
       final daysBeforeCurrentWeek =
           currentWeekStart.difference(dateDay).inDays;
       if (daysBeforeCurrentWeek < 0) continue;

@@ -332,6 +332,11 @@ void main() {
             grammarQuestionsAnswered: 4,
             grammarCorrectAnswers: 3,
           ),
+          // A later day in the same week must not leak into this report.
+          '2027-01-29': DailyLearningStats(
+            grammarQuestionsAnswered: 10,
+            grammarCorrectAnswers: 10,
+          ),
         },
       ),
     ));
