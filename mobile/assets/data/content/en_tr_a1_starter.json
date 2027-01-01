@@ -1071,8 +1071,7 @@
       "translation": "Yağmur öğlen başlıyor.",
       "partOfSpeech": "noun",
       "category": "weather",
-      "countability": "countable",
-      "pluralForm": "rain"
+      "countability": "uncountable"
     },
     {
       "id": "en-a1-090",
@@ -1082,8 +1081,7 @@
       "translation": "Kar beyazdır.",
       "partOfSpeech": "noun",
       "category": "weather",
-      "countability": "countable",
-      "pluralForm": "snow"
+      "countability": "uncountable"
     },
     {
       "id": "en-a1-091",
@@ -1312,8 +1310,7 @@
       "translation": "Otobüs için biraz paraya ihtiyacım var.",
       "partOfSpeech": "noun",
       "category": "shopping",
-      "countability": "countable",
-      "pluralForm": "money"
+      "countability": "uncountable"
     },
     {
       "id": "en-a1-112",
@@ -1693,8 +1690,7 @@
       "translation": "Ders çalışmak için internet kullanırız.",
       "partOfSpeech": "noun",
       "category": "technology",
-      "countability": "countable",
-      "pluralForm": "internet"
+      "countability": "uncountable"
     },
     {
       "id": "en-a1-142",
