@@ -409,9 +409,18 @@ class AdaptiveVocabularyQuizPlanner {
     int limit = 10,
   }) {
     if (limit <= 0) return const [];
-    final stateById = <String, WordReviewState>{
-      for (final state in states) state.wordId: state,
-    };
+    final stateById = <String, WordReviewState>{};
+    for (final state in states) {
+      final existing = stateById[state.wordId];
+      final reviewedAt = state.lastReviewedAt;
+      final existingReviewedAt = existing?.lastReviewedAt;
+      if (existing == null ||
+          (reviewedAt != null &&
+              (existingReviewedAt == null ||
+                  reviewedAt.isAfter(existingReviewedAt)))) {
+        stateById[state.wordId] = state;
+      }
+    }
     final candidates = <({
       StudyWord word,
       int priority,
@@ -430,11 +439,13 @@ class AdaptiveVocabularyQuizPlanner {
           .toList(growable: false);
       final attempts = relatedStates.fold<int>(
         0,
-        (sum, state) => sum + state.correctCount + state.againCount,
+        (sum, state) =>
+            sum + math.max(0, state.correctCount) + math.max(0, state.againCount),
       );
       final repeatedLapses = relatedStates.any(
-        (state) => state.correctCount + state.againCount >= 3 &&
-            state.againCount >= 2,
+        (state) =>
+            math.max(0, state.correctCount) + math.max(0, state.againCount) >= 3 &&
+            math.max(0, state.againCount) >= 2,
       );
       final dueStates = relatedStates.where((state) => state.isDueAt(now));
       final dueAt = dueStates
