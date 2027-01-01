@@ -988,8 +988,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                     itemCount: results.length + 1,
                     separatorBuilder: (_, __) => const SizedBox(height: 6),
                     itemBuilder: (context, index) {
-                      if (index == 0) return _buildLearningSummary();
-                      final word = results[index - 1];
+                      if (index == results.length) return _buildLearningSummary();
+                      final word = results[index];
                       final isFavorite = _favoriteIds.contains(word.id);
                       return Card(
                         elevation: 0,
