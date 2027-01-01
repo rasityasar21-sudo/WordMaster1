@@ -56,6 +56,10 @@ class LearningStatisticsScreen extends StatelessWidget {
       dailyLearningStats: dailyLearningStats,
       now: now,
     );
+    final planProgress = LearningSkillRecommendationPlanner.summarizeWeeklyPlan(
+      plan: weeklyPlan,
+      actualStudySeconds: summary.totalStudySeconds,
+    );
     final moduleOverview = LearningSkillRecommendationPlanner.buildModuleOverview(
       dailyLearningStats: dailyLearningStats,
       now: now,
@@ -241,6 +245,37 @@ class LearningStatisticsScreen extends StatelessWidget {
           Text(
             'Tamamlanan: ${weeklyPlan.where((day) => day.completed).length}/7 gün',
             style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${planProgress.completedDays}/${planProgress.plannedDays} görev tamamlandı',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  LinearProgressIndicator(value: planProgress.completionRate),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Çalışma süresi: ${_durationLabel(summary.totalStudySeconds)} / ${planProgress.targetMinutes} dk hedef',
+                  ),
+                  const SizedBox(height: 6),
+                  LinearProgressIndicator(value: planProgress.timeProgress),
+                  const SizedBox(height: 4),
+                  Text(
+                    planProgress.remainingMinutes == 0
+                        ? 'Haftalık süre hedefi tamamlandı.'
+                        : 'Hedefe kalan: ${planProgress.remainingMinutes} dk',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 8),
           Card(

@@ -209,6 +209,8 @@ void main() {
 
     expect(find.text('Öğrenme profilin • Son 7 gün'), findsOneWidget);
     expect(find.text('Bu haftanın çalışma planı'), findsOneWidget);
+    expect(find.textContaining('görev tamamlandı'), findsOneWidget);
+    expect(find.textContaining('Çalışma süresi:'), findsOneWidget);
     expect(find.text('Tamamlanan: 1/7 gün'), findsOneWidget);
     expect(find.textContaining('Reading'), findsWidgets);
     await tester.ensureVisible(find.text('12 kelime tekrarlandı • 9 bilinen olarak işaretlendi'));

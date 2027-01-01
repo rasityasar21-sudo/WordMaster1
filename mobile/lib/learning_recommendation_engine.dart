@@ -89,6 +89,30 @@ class WeeklyLearningPlanDay {
       };
 }
 
+
+class WeeklyLearningPlanProgress {
+  const WeeklyLearningPlanProgress({
+    required this.plannedDays,
+    required this.completedDays,
+    required this.targetMinutes,
+    required this.actualMinutes,
+  });
+
+  final int plannedDays;
+  final int completedDays;
+  final int targetMinutes;
+  final int actualMinutes;
+
+  double get completionRate =>
+      plannedDays <= 0 ? 0 : (completedDays / plannedDays).clamp(0, 1).toDouble();
+
+  double get timeProgress =>
+      targetMinutes <= 0 ? 0 : (actualMinutes / targetMinutes).clamp(0, 1).toDouble();
+
+  int get remainingMinutes =>
+      (targetMinutes - actualMinutes).clamp(0, targetMinutes).toInt();
+}
+
 class _SkillWindow {
   const _SkillWindow(this.attempts, this.correct);
   final int attempts;
@@ -216,6 +240,23 @@ class LearningSkillRecommendationPlanner {
 
   /// Builds a balanced seven-day plan from recent activity and scored practice.
   /// Speaking and writing use practice coverage, not invented accuracy scores.
+
+  static WeeklyLearningPlanProgress summarizeWeeklyPlan({
+    required List<WeeklyLearningPlanDay> plan,
+    required int actualStudySeconds,
+  }) {
+    final targetMinutes = plan.fold<int>(
+      0,
+      (total, day) => total + day.durationMinutes,
+    );
+    return WeeklyLearningPlanProgress(
+      plannedDays: plan.length,
+      completedDays: plan.where((day) => day.completed).length,
+      targetMinutes: targetMinutes,
+      actualMinutes: actualStudySeconds <= 0 ? 0 : actualStudySeconds ~/ 60,
+    );
+  }
+
   static List<WeeklyLearningPlanDay> buildWeeklyPlan({
     required Map<String, DailyLearningStats> dailyLearningStats,
     DateTime? now,

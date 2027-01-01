@@ -160,6 +160,41 @@ void main() {
     expect(plan.where((day) => !day.completed), hasLength(4));
   });
 
+
+  test('summarizes weekly task completion and actual study time against plan target', () {
+    const plan = [
+      WeeklyLearningPlanDay(
+        date: DateTime(2027, 1, 1),
+        module: LearningModule.vocabulary,
+        focus: 'Review',
+        reason: 'Routine',
+        durationMinutes: 20,
+        completed: true,
+      ),
+      WeeklyLearningPlanDay(
+        date: DateTime(2027, 1, 2),
+        module: LearningModule.grammar,
+        focus: 'Practice',
+        reason: 'Need',
+        durationMinutes: 25,
+        completed: false,
+      ),
+    ];
+
+    final progress = LearningSkillRecommendationPlanner.summarizeWeeklyPlan(
+      plan: plan,
+      actualStudySeconds: 30 * 60,
+    );
+
+    expect(progress.plannedDays, 2);
+    expect(progress.completedDays, 1);
+    expect(progress.targetMinutes, 45);
+    expect(progress.actualMinutes, 30);
+    expect(progress.completionRate, 0.5);
+    expect(progress.timeProgress, closeTo(30 / 45, 0.0001));
+    expect(progress.remainingMinutes, 15);
+  });
+
   test('does not use future or out-of-window records in the weekly plan', () {
     final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
       dailyLearningStats: const {
