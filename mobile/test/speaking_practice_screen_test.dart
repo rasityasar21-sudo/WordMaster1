@@ -117,7 +117,7 @@ void main() {
   });
   testWidgets('restores speaking prompt and spoken self-check after reopening',
       (tester) async {
-    await SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({});
     final repository = InMemoryProgressRepository();
     final audioService = _FakeSpeakingAudioService();
 
