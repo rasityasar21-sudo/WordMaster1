@@ -256,6 +256,8 @@ void main() {
     expect(find.text('Geçen haftayla karşılaştırma'), findsOneWidget);
     expect(find.text('+15 dk'), findsOneWidget);
     expect(find.text('Değişmedi'), findsOneWidget);
+    expect(find.text('+11 puan'), findsOneWidget);
+    expect(find.textContaining('Hedefin bu hafta %32'), findsOneWidget);
   });
 
   testWidgets('uses the supplied weekly goal in the plan and progress summary', (tester) async {

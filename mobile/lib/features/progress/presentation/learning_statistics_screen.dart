@@ -37,6 +37,11 @@ class LearningStatisticsScreen extends StatelessWidget {
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
 
+  int _goalProgressPercent(WeeklyLearningSummary value) {
+    if (weeklyGoalMinutes <= 0) return 0;
+    return (value.totalStudySeconds / (weeklyGoalMinutes * 60) * 100).round();
+  }
+
   Widget _comparisonRow(
     String label,
     int difference,
@@ -291,8 +296,22 @@ class LearningStatisticsScreen extends StatelessWidget {
                             formatDelta: (value) => '${value > 0 ? '+' : ''}$value gün',
                           ),
                           const SizedBox(height: 8),
+                          _comparisonRow(
+                            'Haftalık hedef oranı',
+                            _goalProgressPercent(summary) -
+                                _goalProgressPercent(previousWeekSummary!),
+                            unit: 'puan',
+                            formatDelta: (value) =>
+                                '${value > 0 ? '+' : ''}$value puan',
+                          ),
+                          const SizedBox(height: 8),
                           Text(
-                            'Bu hafta: ${_durationLabel(summary.totalStudySeconds)} • Önceki hafta: ${_durationLabel(previousWeekSummary!.totalStudySeconds)}',
+                            'Hedefin bu hafta %${_goalProgressPercent(summary)}’i • Önceki hafta %${_goalProgressPercent(previousWeekSummary!)}',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Süre: ${_durationLabel(summary.totalStudySeconds)} • Önceki: ${_durationLabel(previousWeekSummary!.totalStudySeconds)}',
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
