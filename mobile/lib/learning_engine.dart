@@ -505,9 +505,23 @@ class WordPracticePlanner {
     int limit = 5,
   }) {
     if (limit <= 0) return const [];
-    final candidates = states.where((state) {
-      final attempts = state.correctCount + state.againCount;
-      return attempts >= 3 && state.againCount >= 2;
+    final latestByWordId = <String, WordReviewState>{};
+    for (final state in states) {
+      final existing = latestByWordId[state.wordId];
+      final reviewedAt = state.lastReviewedAt;
+      final existingReviewedAt = existing?.lastReviewedAt;
+      if (existing == null ||
+          (reviewedAt != null &&
+              (existingReviewedAt == null ||
+                  reviewedAt.isAfter(existingReviewedAt)))) {
+        latestByWordId[state.wordId] = state;
+      }
+    }
+
+    final candidates = latestByWordId.values.where((state) {
+      final correct = math.max(0, state.correctCount);
+      final again = math.max(0, state.againCount);
+      return correct + again >= 3 && again >= 2;
     }).toList()
       ..sort((a, b) {
         final scoreOrder = WordDifficultyAssessment.fromState(b)
