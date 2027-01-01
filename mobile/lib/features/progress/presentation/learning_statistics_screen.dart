@@ -418,7 +418,6 @@ class LearningStatisticsScreen extends StatelessWidget {
                         '${entry.value}',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w800,
-                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ],
