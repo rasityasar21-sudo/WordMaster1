@@ -440,7 +440,9 @@ class AdaptiveVocabularyQuizPlanner {
       final attempts = relatedStates.fold<int>(
         0,
         (sum, state) =>
-            sum + math.max(0, state.correctCount) + math.max(0, state.againCount),
+            sum +
+            math.max(0, state.correctCount).toInt() +
+            math.max(0, state.againCount).toInt(),
       );
       final repeatedLapses = relatedStates.any(
         (state) =>
