@@ -74,5 +74,10 @@ void main() {
       contains('Expert review must be completed before publication.'),
     );
     expect(audit.isPublishable, isFalse);
+
+    final compelling = (pack['words'] as List<dynamic>)
+        .cast<Map<String, dynamic>>()
+        .singleWhere((word) => word['word'] == 'compelling');
+    expect(compelling['wordFamily'], ['compel', 'compulsion']);
   });
 }
