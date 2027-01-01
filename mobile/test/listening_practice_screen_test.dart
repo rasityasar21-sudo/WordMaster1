@@ -15,6 +15,10 @@ Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   ListeningExercise exercise() => ListeningExercise(
         id: 'listening-screen-test',
         title: 'At the cafe',
