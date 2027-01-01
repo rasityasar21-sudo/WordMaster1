@@ -23,6 +23,19 @@ void main() {
     expect(words.map((word) => word.word.toLowerCase()).toSet(),
         hasLength(words.length));
 
+    final nounMetadata = (pack['words'] as List<dynamic>)
+        .cast<Map<String, dynamic>>()
+        .where((entry) => ['rain', 'snow', 'money', 'internet']
+            .contains(entry['word']))
+        .toList();
+    expect(nounMetadata, hasLength(4));
+    for (final entry in nounMetadata) {
+      expect(entry['countability'], 'uncountable',
+          reason: entry['word'] as String);
+      expect(entry.containsKey('pluralForm'), isFalse,
+          reason: entry['word'] as String);
+    }
+
     final source = await rootBundle.loadString(
       'assets/data/content/en_tr_a1_starter.json',
     );
