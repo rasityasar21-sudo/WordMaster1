@@ -1,8 +1,8 @@
 name: Flutter validation
 
 concurrency:
-  group: wordmaster-flutter-validation-${{ github.ref }}-${{ github.sha }}
-  cancel-in-progress: false
+  group: wordmaster-flutter-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 on:
   push:
