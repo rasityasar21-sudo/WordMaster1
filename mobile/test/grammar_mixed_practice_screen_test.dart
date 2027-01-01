@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wordmaster/features/grammar/presentation/grammar_mixed_practice_screen.dart';
+import 'package:wordmaster/models/grammar_lesson.dart';
+import 'package:wordmaster/progress_repository.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  const items = [
+    GrammarPracticeItem(
+      lessonId: 'present-simple',
+      lessonTitle: 'Present Simple',
+      level: 'A1',
+      question: GrammarQuestion(
+        prompt: 'She ___ to school every day.',
+        options: ['go', 'goes', 'going'],
+        correctIndex: 1,
+        explanation: 'Use -s with he, she and it.',
+      ),
+    ),
+    GrammarPracticeItem(
+      lessonId: 'past-simple',
+      lessonTitle: 'Past Simple',
+      level: 'A1',
+      question: GrammarQuestion(
+        prompt: 'Yesterday, they ___ football.',
+        options: ['play', 'played', 'plays'],
+        correctIndex: 1,
+        explanation: 'Use the past form for a finished past action.',
+      ),
+    ),
+  ];
+
+  testWidgets('restores the retry round and its selected answer after reopening',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarMixedPracticeScreen(
+        level: 'A1',
+        items: items,
+        repository: repository,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('go').first);
+    await tester.pump();
+    await tester.tap(find.text('Sonraki soru'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('played').first);
+    await tester.pump();
+    await tester.tap(find.text('Yanlışları tekrar et'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('HATA TEKRARI • İlk turda yanlış cevaplanan sorular'),
+        findsOneWidget);
+    expect(find.text('She ___ to school every day.'), findsOneWidget);
+
+    await tester.tap(find.text('goes').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarMixedPracticeScreen(
+        level: 'A1',
+        items: items,
+        repository: repository,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('HATA TEKRARI • İlk turda yanlış cevaplanan sorular'),
+        findsOneWidget);
+    expect(find.text('She ___ to school every day.'), findsOneWidget);
+    expect(find.text('Doğru!'), findsOneWidget);
+  });
+}
