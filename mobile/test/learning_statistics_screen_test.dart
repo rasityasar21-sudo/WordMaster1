@@ -326,13 +326,19 @@ void main() {
             listeningQuestionsAnswered: 8,
             listeningCorrectAnswers: 6,
           ),
+          // Sunday belongs to the previous calendar week even though it is
+          // only four days before the Thursday report date.
+          '2027-01-24': DailyLearningStats(
+            grammarQuestionsAnswered: 4,
+            grammarCorrectAnswers: 3,
+          ),
         },
       ),
     ));
 
     expect(find.text('Doğruluk eğilimi • Son 4 hafta'), findsOneWidget);
     expect(find.text('Bu hafta: 80%'), findsOneWidget);
-    expect(find.text('Geçen hafta: 50%'), findsOneWidget);
+    expect(find.text('Geçen hafta: 63%'), findsOneWidget);
     expect(find.text('Bu hafta: 60%'), findsOneWidget);
     expect(find.text('2 hafta önce: Veri yok'), findsNWidgets(3));
   });

@@ -74,6 +74,10 @@ class LearningStatisticsScreen extends StatelessWidget {
   Map<String, List<double?>> _weeklyAccuracyTrends() {
     final end = now ?? summary.days.last.date;
     final endDay = DateTime(end.year, end.month, end.day);
+    // The labels below describe calendar weeks (Monday through Sunday), not
+    // rolling seven-day windows ending on the report date.
+    final currentWeekStart =
+        endDay.subtract(Duration(days: endDay.weekday - DateTime.monday));
     final totals = <String, List<int>>{
       'Dil bilgisi': List<int>.filled(8, 0),
       'Okuma': List<int>.filled(8, 0),
@@ -82,9 +86,12 @@ class LearningStatisticsScreen extends StatelessWidget {
     for (final entry in dailyLearningStats.entries) {
       final date = DateTime.tryParse(entry.key);
       if (date == null) continue;
-      final age = endDay.difference(DateTime(date.year, date.month, date.day)).inDays;
-      if (age < 0 || age >= 28) continue;
-      final bucket = age ~/ 7;
+      final dateDay = DateTime(date.year, date.month, date.day);
+      final daysBeforeCurrentWeek =
+          currentWeekStart.difference(dateDay).inDays;
+      if (daysBeforeCurrentWeek < 0) continue;
+      final bucket = daysBeforeCurrentWeek ~/ 7;
+      if (bucket >= 4) continue;
       final day = entry.value;
       totals['Dil bilgisi']![bucket * 2] += day.grammarCorrectAnswers;
       totals['Dil bilgisi']![bucket * 2 + 1] += day.grammarQuestionsAnswered;
