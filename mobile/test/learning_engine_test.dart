@@ -1305,6 +1305,36 @@ void main() {
   });
 
   group('GrammarTopicSchedulePlanner recent evidence', () {
+    test('uses aggregated lifetime attempts with aggregated mastery accuracy', () {
+      final mastery = GrammarTopicMastery(
+        topicId: 'articles',
+        lifetimeAttempts: 20,
+        lifetimeCorrect: 12,
+        recentAttempts: 5,
+        recentCorrect: 5,
+        lastPracticedAt: DateTime(2027, 1, 1),
+      );
+      final schedules = GrammarTopicSchedulePlanner.build(
+        topics: const [
+          GrammarTopicPerformance(
+            topicId: 'articles',
+            attempts: 2,
+            correct: 1,
+          ),
+        ],
+        lastPracticedAt: {
+          'articles': DateTime(2027, 1, 1),
+        },
+        masteryByTopic: {'articles': mastery},
+        now: DateTime(2027, 1, 2),
+      );
+
+      expect(schedules, hasLength(1));
+      expect(schedules.single.attempts, 20);
+      expect(schedules.single.accuracy, closeTo(0.795, 0.0001));
+      expect(schedules.single.intervalDays, 7);
+    });
+
     test('uses recent improvement to extend the review interval', () {
       final mastery = GrammarTopicMastery(
         topicId: 'articles',
