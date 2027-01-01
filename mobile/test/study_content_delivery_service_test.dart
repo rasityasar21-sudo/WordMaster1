@@ -39,8 +39,11 @@ void main() {
     status: 'draft',
   );
 
-  test('persistent cache evicts least recently used packs at its limit', () async {
+
+  setUp(() {
     SharedPreferences.setMockInitialValues({});
+  });
+  test('persistent cache evicts least recently used packs at its limit', () async {
     final cache = SharedPreferencesStudyContentPackCache(maxEntries: 2);
     await cache.write('pack-a', {'value': 'A'});
     await cache.write('pack-b', {'value': 'B'});
