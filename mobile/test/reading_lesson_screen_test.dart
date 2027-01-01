@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/reading/presentation/reading_lesson_screen.dart';
 import 'package:wordmaster/models/reading_content.dart';
 import 'package:wordmaster/progress_repository.dart';
@@ -66,4 +67,59 @@ void main() {
     expect(stats.readingCorrectAnswers, 1);
     expect(stats.readingLessonsCompleted, 1);
   });
+
+  testWidgets('restores reading question, selected answer and retry progress after reopening',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = InMemoryProgressRepository();
+    final lesson = ReadingLesson.fromJson({
+      'id': 'reading-checkpoint-test',
+      'title': 'Reading checkpoint test',
+      'level': 'A1',
+      'passage': 'A short passage for checkpoint testing.',
+      'questions': [
+        {
+          'prompt': 'Question one?',
+          'options': ['Wrong', 'Correct'],
+          'correctIndex': 1,
+          'explanation': 'The answer is Correct.',
+          'skill': 'mainIdea',
+        },
+        {
+          'prompt': 'Question two?',
+          'options': ['Yes', 'No'],
+          'correctIndex': 0,
+          'explanation': 'The answer is Yes.',
+          'skill': 'detail',
+        },
+      ],
+    });
+
+    await tester.pumpWidget(MaterialApp(
+      home: ReadingLessonScreen(lesson: lesson, repository: repository),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Wrong'));
+    await tester.pump();
+    await tester.tap(find.text('Sonraki soru'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question two?'), findsOneWidget);
+
+    await tester.tap(find.text('Yes'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.pumpWidget(MaterialApp(
+      home: ReadingLessonScreen(lesson: lesson, repository: repository),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Question two?'), findsOneWidget);
+    expect(find.text('Doğru!'), findsOneWidget);
+    expect(find.text('1 doğru'), findsOneWidget);
+  });
+
 }
