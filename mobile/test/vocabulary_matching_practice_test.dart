@@ -142,4 +142,54 @@ void main() {
     expect(find.text('Tüm eşleştirmeler doğru!'), findsOneWidget);
   });
 
+  testWidgets('persists a reset matching round after reopening',
+      (tester) async {
+    final repository = InMemoryProgressRepository();
+
+    Widget screen() => MaterialApp(
+      home: VocabularyMatchingPracticeScreen(
+        words: words,
+        repository: repository,
+        activityId: 'matching-reset-restore-test',
+      ),
+    );
+
+    await tester.pumpWidget(screen());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('apple'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('elma'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Turu sıfırla'));
+    await tester.pumpAndSettle();
+
+    final preferences = await SharedPreferences.getInstance();
+    final checkpoint = preferences.getString(
+      'vocabulary_matching_v1:matching-reset-restore-test',
+    );
+    expect(checkpoint, isNotNull);
+    expect(checkpoint, contains('"matches":[]'));
+    expect(checkpoint, contains('"selectedLeft":-1'));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.pumpWidget(screen());
+    await tester.pumpAndSettle();
+
+    final appleButton = tester.widget<OutlinedButton>(
+      find.ancestor(
+        of: find.text('apple'),
+        matching: find.byType(OutlinedButton),
+      ).first,
+    );
+    final elmaButton = tester.widget<OutlinedButton>(
+      find.ancestor(
+        of: find.text('elma'),
+        matching: find.byType(OutlinedButton),
+      ).first,
+    );
+    expect(appleButton.onPressed, isNotNull);
+    expect(elmaButton.onPressed, isNotNull);
+  });
+
 }
