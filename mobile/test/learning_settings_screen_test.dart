@@ -37,7 +37,11 @@ void main() {
     await tester.tap(find.text('20 dakika').last);
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byType(DropdownButtonFormField<int>).last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('140 dakika').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButtonFormField<int>).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('70 dakika').last);
     await tester.pumpAndSettle();

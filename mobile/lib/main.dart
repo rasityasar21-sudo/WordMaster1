@@ -2463,7 +2463,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                   child: ListTile(
                     leading: const Icon(Icons.tune_rounded),
                     title: const Text('Öğrenme ayarları'),
-                    subtitle: const Text('Seviye ve günlük çalışma hedefi'),
+                    subtitle: const Text('Seviye, günlük ve haftalık çalışma hedefleri'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: _openLearningSettings,
                   ),
