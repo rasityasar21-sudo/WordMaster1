@@ -46,6 +46,27 @@ class LearningStatisticsScreen extends StatelessWidget {
         ],
       );
 
+  int _activeDaysInLast28Days() {
+    final end = now ?? summary.days.last.date;
+    final endDay = DateTime(end.year, end.month, end.day);
+    final start = endDay.subtract(const Duration(days: 27));
+    return dailyLearningStats.entries.where((entry) {
+      final date = DateTime.tryParse(entry.key);
+      if (date == null) return false;
+      final dayDate = DateTime(date.year, date.month, date.day);
+      if (dayDate.isBefore(start) || dayDate.isAfter(endDay)) return false;
+      final day = entry.value;
+      return day.vocabularyWordsReviewed > 0 ||
+          day.grammarQuestionsAnswered > 0 ||
+          day.readingQuestionsAnswered > 0 ||
+          day.readingLessonsCompleted > 0 ||
+          day.listeningQuestionsAnswered > 0 ||
+          day.listeningLessonsCompleted > 0 ||
+          day.speakingPracticesCompleted > 0 ||
+          day.writingTasksCompleted > 0;
+    }).length;
+  }
+
   Map<String, int> _moduleActivityTotals() {
     final end = now ?? summary.days.last.date;
     final start = DateTime(end.year, end.month, end.day).subtract(const Duration(days: 27));
@@ -396,6 +417,12 @@ class LearningStatisticsScreen extends StatelessWidget {
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
+          Text(
+            '${_activeDaysInLast28Days()}/28 gün etkinlik kaydedildi',
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
           Text(
             'Gösterilen sayılar her modülün kendi etkinlik adedidir; '
             'modüller arasında başarı karşılaştırması değildir.',

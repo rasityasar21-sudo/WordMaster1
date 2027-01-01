@@ -292,6 +292,7 @@ void main() {
     ));
 
     expect(find.text('Modül etkinliği • Son 28 gün'), findsOneWidget);
+    expect(find.text('1/28 gün etkinlik kaydedildi'), findsOneWidget);
     expect(find.text('Kelime'), findsOneWidget);
     expect(find.text('Dil bilgisi'), findsOneWidget);
     expect(find.text('Okuma'), findsOneWidget);
