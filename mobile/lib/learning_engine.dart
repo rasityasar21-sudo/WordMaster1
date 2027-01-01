@@ -292,7 +292,9 @@ class WordDifficultyAssessment {
   final int totalRatings;
 
   factory WordDifficultyAssessment.fromState(WordReviewState state) {
-    final total = state.correctCount + state.againCount;
+    final correct = state.correctCount < 0 ? 0 : state.correctCount;
+    final again = state.againCount < 0 ? 0 : state.againCount;
+    final total = correct + again;
     if (total == 0) {
       return const WordDifficultyAssessment(
         level: WordDifficultyLevel.newWord,
@@ -301,9 +303,12 @@ class WordDifficultyAssessment {
       );
     }
 
-    final lapseRate = state.againCount / total;
+    final lapseRate = again / total;
+    final safeEase = state.easeFactor.isFinite
+        ? state.easeFactor.clamp(1.3, 3.2).toDouble()
+        : 2.5;
     final easePenalty =
-        ((2.5 - state.easeFactor).clamp(0.0, 1.2) / 1.2);
+        ((2.5 - safeEase).clamp(0.0, 1.2) / 1.2);
     final score = ((lapseRate * 70) + (easePenalty * 30))
         .round()
         .clamp(0, 100)
