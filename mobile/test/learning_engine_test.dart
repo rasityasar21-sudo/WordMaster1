@@ -709,6 +709,18 @@ void main() {
       expect(report.averageSecondsPerActiveDay, 750);
     });
 
+    test('uses only the latest seven daily totals', () {
+      final report = WeeklyLearningReport.fromDailyTotals(
+        studySeconds: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+        wordsReviewed: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      );
+
+      expect(report.activeDays, 7);
+      expect(report.totalStudySeconds, 4200);
+      expect(report.totalWordsReviewed, 42);
+      expect(report.averageSecondsPerActiveDay, 600);
+    });
+
     test('handles empty and negative inputs safely', () {
       final report = WeeklyLearningReport.fromDailyTotals(
         studySeconds: [-10, 0],
