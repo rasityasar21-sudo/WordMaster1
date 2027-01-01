@@ -769,11 +769,20 @@ class GrammarTopicMastery {
   final int recentCorrect;
   final DateTime? lastPracticedAt;
 
-  double get lifetimeAccuracy =>
-      lifetimeAttempts <= 0 ? 0 : lifetimeCorrect / lifetimeAttempts;
+  int get _safeLifetimeAttempts => lifetimeAttempts < 0 ? 0 : lifetimeAttempts;
+  int get _safeRecentAttempts => recentAttempts < 0 ? 0 : recentAttempts;
 
-  double? get recentAccuracy =>
-      recentAttempts <= 0 ? null : recentCorrect / recentAttempts;
+  double get lifetimeAccuracy {
+    final attempts = _safeLifetimeAttempts;
+    if (attempts == 0) return 0;
+    return lifetimeCorrect.clamp(0, attempts) / attempts;
+  }
+
+  double? get recentAccuracy {
+    final attempts = _safeRecentAttempts;
+    if (attempts == 0) return null;
+    return recentCorrect.clamp(0, attempts) / attempts;
+  }
 
   /// Recent evidence is weighted more heavily only after three observations.
   double get effectiveAccuracy {
@@ -785,16 +794,16 @@ class GrammarTopicMastery {
   int get priority => ((1 - effectiveAccuracy) * 100).round();
 
   GrammarMasteryStage get stage {
-    if (lifetimeAttempts < 3) return GrammarMasteryStage.developing;
+    if (_safeLifetimeAttempts < 3) return GrammarMasteryStage.developing;
     final recent = recentAccuracy;
-    if (lifetimeAttempts >= 10 &&
+    if (_safeLifetimeAttempts >= 10 &&
         effectiveAccuracy >= 0.9 &&
-        recentAttempts >= 3 &&
+        _safeRecentAttempts >= 3 &&
         recent != null &&
         recent >= 0.85) {
       return GrammarMasteryStage.mastered;
     }
-    if (lifetimeAttempts >= 5 && effectiveAccuracy >= 0.75) {
+    if (_safeLifetimeAttempts >= 5 && effectiveAccuracy >= 0.75) {
       return GrammarMasteryStage.secure;
     }
     return GrammarMasteryStage.developing;
