@@ -179,4 +179,63 @@ void main() {
     expect(() => ReadingContentRepository.validateLessons([lesson, lesson]),
         throwsFormatException);
   });
+  test('parses and validates the full reading pack before returning lessons', () {
+    const source = '''
+      {
+        "lessons": [
+          {
+            "id": "a1-one", "title": "One", "level": "A1",
+            "passage": "A short passage.",
+            "questions": [{
+              "prompt": "Question?", "options": ["A", "B"],
+              "correctIndex": 0, "explanation": "The passage says A."
+            }]
+          },
+          {
+            "id": "a1-two", "title": "Two", "level": "A1",
+            "passage": "Another short passage.",
+            "questions": [{
+              "prompt": "Question?", "options": ["A", "B"],
+              "correctIndex": 1, "explanation": "The passage says B."
+            }]
+          }
+        ]
+      }
+    ''';
+    final lessons = ReadingContentRepository.parseLessons(source, level: ' a1 ');
+    expect(lessons, hasLength(2));
+    expect(lessons.every((lesson) => lesson.level == 'A1'), isTrue);
+    expect(() => lessons.add(lessons.first), throwsUnsupportedError);
+  });
+
+  test('rejects a lesson whose CEFR level does not match its pack', () {
+    const source = '''
+      {
+        "lessons": [{
+          "id": "a2-in-a1-pack", "title": "Wrong level", "level": "A2",
+          "passage": "A short passage.",
+          "questions": [{
+            "prompt": "Question?", "options": ["A", "B"],
+            "correctIndex": 0, "explanation": "Explanation."
+          }]
+        }]
+      }
+    ''';
+    expect(
+      () => ReadingContentRepository.parseLessons(source, level: 'A1'),
+      throwsFormatException,
+    );
+  });
+
+  test('rejects malformed reading pack roots and lesson collections', () {
+    expect(
+      () => ReadingContentRepository.parseLessons('[]', level: 'A1'),
+      throwsFormatException,
+    );
+    expect(
+      () => ReadingContentRepository.parseLessons('{"lessons": {}}', level: 'A1'),
+      throwsFormatException,
+    );
+  });
+
 }
