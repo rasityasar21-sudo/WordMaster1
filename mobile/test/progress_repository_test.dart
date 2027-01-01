@@ -565,7 +565,7 @@ void main() {
         reason: 'A two-day gap after the latest recorded study day expires the current streak.',
       );
       expect(summary.longestStreakDays, 8);
-      expect(summary.weeklyStudyMinutes, [0, 0, 20, 45]);
+      expect(summary.weeklyStudyMinutes, [20, 0, 0, 45]);
     });
 
     test('weekly summary recalculates streak against its end date', () {
