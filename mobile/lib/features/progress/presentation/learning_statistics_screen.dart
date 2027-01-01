@@ -395,35 +395,36 @@ class LearningStatisticsScreen extends StatelessWidget {
             'Modül etkinliği • Son 28 gün',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
+          const SizedBox(height: 4),
+          Text(
+            'Gösterilen sayılar her modülün kendi etkinlik adedidir; '
+            'modüller arasında başarı karşılaştırması değildir.',
+            style: theme.textTheme.bodySmall,
+          ),
           const SizedBox(height: 8),
           Card(
             elevation: 0,
             child: Padding(
               padding: const EdgeInsets.all(14),
-              child: Builder(builder: (context) {
-                final totals = _moduleActivityTotals();
-                final maximum = totals.values.fold<int>(
-                  1, (value, item) => item > value ? item : value,
-                );
-                return Column(
-                  children: totals.entries.map((entry) => Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Row(
-                      children: [
-                        SizedBox(width: 88, child: Text(entry.key, style: theme.textTheme.bodySmall)),
-                        Expanded(
-                          child: LinearProgressIndicator(
-                            value: (entry.value / maximum).clamp(0, 1).toDouble(),
-                            minHeight: 8,
-                          ),
+              child: Column(
+                children: _moduleActivityTotals().entries.map((entry) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(entry.key, style: theme.textTheme.bodyMedium),
+                      ),
+                      Text(
+                        '${entry.value}',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
-                        const SizedBox(width: 8),
-                        SizedBox(width: 38, child: Text('${entry.value}', textAlign: TextAlign.end, style: theme.textTheme.bodySmall)),
-                      ],
-                    ),
-                  )).toList(),
-                );
-              }),
+                      ),
+                    ],
+                  ),
+                )).toList(),
+              ),
             ),
           ),
           const SizedBox(height: 18),
