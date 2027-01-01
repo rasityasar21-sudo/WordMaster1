@@ -276,6 +276,7 @@ void main() {
       ],
       correctOptionId: 'a',
       explanation: 'The speaker says their name is Alex.',
+      skill: ListeningSkill.mainIdea,
     );
     final session = ListeningQuizSession(ListeningExercise(
       id: exercise.id,
@@ -307,8 +308,16 @@ void main() {
     expect(session.submitAnswer(), isTrue);
     expect(session.correctAnswers, 1,
         reason: 'Retry answers must not inflate first-pass score.');
-    expect(session.skillResults.single.correct, 0,
+    final firstPassSkill = session.skillResults.singleWhere(
+      (result) => result.skill == ListeningSkill.detail,
+    );
+    final secondFirstPassSkill = session.skillResults.singleWhere(
+      (result) => result.skill == ListeningSkill.mainIdea,
+    );
+    expect(firstPassSkill.correct, 0,
         reason: 'A retry must not change first-pass skill accuracy.');
+    expect(secondFirstPassSkill.correct, 1,
+        reason: 'The other question was answered correctly on the first pass.');
     expect(session.advance(), isFalse);
     expect(session.isComplete, isTrue);
     expect(session.accuracyPercent, 50);
