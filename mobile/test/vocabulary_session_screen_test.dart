@@ -66,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('bank'), findsOneWidget);
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
 
     expect(find.text('An organization that keeps money'), findsOneWidget);
@@ -95,7 +95,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hatırladım'));
     await tester.pumpAndSettle();
@@ -146,12 +146,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tekrar etmeliyim'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hatırladım'));
     await tester.pumpAndSettle();
@@ -165,7 +165,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('bank'), findsOneWidget);
 
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
     expect(find.text('An organization that keeps money'), findsOneWidget);
     expect(find.text('The land beside a river'), findsNothing);
@@ -211,7 +211,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Hatırladım'));
     await tester.pumpAndSettle();
