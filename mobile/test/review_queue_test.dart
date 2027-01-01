@@ -42,7 +42,14 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    // The home screen contains indeterminate loading indicators while its
+    // bundled content and progress futures resolve. Wait for the review action
+    // itself instead of requiring every animation on the screen to settle.
+    for (var attempt = 0;
+        attempt < 50 && find.text('Zamanı gelen tekrarlar (1)').evaluate().isEmpty;
+        attempt++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
     expect(find.text('Zamanı gelen tekrarlar (1)'), findsOneWidget);
 
