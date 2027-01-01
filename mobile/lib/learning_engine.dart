@@ -119,6 +119,11 @@ class WordReviewState {
   bool isDueAt(DateTime date) => dueAt == null || !dueAt!.isAfter(date);
 
   WordReviewState review(ReviewRating rating, DateTime now) {
+    // Normalize malformed persisted counters before using them in scheduling.
+    final safeRepetitions = math.max(0, repetitions);
+    final safeCorrectCount = math.max(0, correctCount);
+    final safeAgainCount = math.max(0, againCount);
+    final safeIntervalDays = intervalDays.clamp(0, 3650).toInt();
     final safeEase = easeFactor.isFinite
         ? easeFactor.clamp(1.3, 3.2).toDouble()
         : 2.5;
@@ -130,12 +135,12 @@ class WordReviewState {
     };
 
     final nextRepetitions =
-        rating == ReviewRating.again ? 0 : repetitions + 1;
+        rating == ReviewRating.again ? 0 : safeRepetitions + 1;
     final previousStability = stabilityDays.isFinite && stabilityDays > 0
         ? stabilityDays
-        : math.max(1, intervalDays).toDouble();
-    final attempts = correctCount + againCount;
-    final lapseRate = attempts <= 0 ? 0.0 : againCount / attempts;
+        : math.max(1, safeIntervalDays).toDouble();
+    final attempts = safeCorrectCount + safeAgainCount;
+    final lapseRate = attempts <= 0 ? 0.0 : safeAgainCount / attempts;
     // A history of lapses shortens future intervals conservatively.
     final retentionFactor = (1 - (lapseRate.clamp(0.0, 1.0) * 0.25))
         .clamp(0.75, 1.0)
@@ -143,17 +148,17 @@ class WordReviewState {
 
     final double nextStability = switch (rating) {
       ReviewRating.again => 0.5,
-      ReviewRating.hard => repetitions == 0
+      ReviewRating.hard => safeRepetitions == 0
           ? 1
           : (previousStability * 1.2 * retentionFactor)
               .clamp(1.0, 3650.0)
               .toDouble(),
-      ReviewRating.good => repetitions == 0
+      ReviewRating.good => safeRepetitions == 0
           ? 1
           : (previousStability * nextEase * retentionFactor)
               .clamp(1.0, 3650.0)
               .toDouble(),
-      ReviewRating.easy => repetitions == 0
+      ReviewRating.easy => safeRepetitions == 0
           ? 2
           : (previousStability * nextEase * 1.3 * retentionFactor)
               .clamp(2.0, 3650.0)
@@ -175,8 +180,8 @@ class WordReviewState {
             : Duration(days: nextInterval),
       ),
       lastReviewedAt: now,
-      correctCount: correctCount + (rating == ReviewRating.again ? 0 : 1),
-      againCount: againCount + (rating == ReviewRating.again ? 1 : 0),
+      correctCount: safeCorrectCount + (rating == ReviewRating.again ? 0 : 1),
+      againCount: safeAgainCount + (rating == ReviewRating.again ? 1 : 0),
     );
   }
 
