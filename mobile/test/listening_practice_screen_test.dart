@@ -5,6 +5,13 @@ import 'package:wordmaster/features/listening/presentation/listening_practice_sc
 import 'package:wordmaster/models/listening_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
+Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
+  for (var attempt = 0; attempt < 50 && finder.evaluate().isEmpty; attempt++) {
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  expect(finder, findsOneWidget);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -51,7 +58,7 @@ void main() {
         audioControlsBuilder: (_) => const Text('Audio player test'),
       ),
     ));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('What does the customer want?'));
     await tester.tap(find.text('Coffee'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
@@ -66,7 +73,7 @@ void main() {
         audioControlsBuilder: (_) => const Text('Audio player test'),
       ),
     ));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('What does the customer want?'));
 
     expect(find.text('What does the customer want?'), findsOneWidget);
     expect(find.text('Doğru cevap: Tea'), findsOneWidget);
@@ -84,6 +91,7 @@ void main() {
         audioControlsBuilder: (_) => const Text('Audio player test'),
       ),
     ));
+    await _pumpUntilVisible(tester, find.text('Audio player test'));
 
     expect(find.text('Audio player test'), findsOneWidget);
     await tester.tap(find.text('Coffee'));
