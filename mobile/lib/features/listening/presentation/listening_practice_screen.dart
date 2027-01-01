@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
@@ -26,10 +29,12 @@ class ListeningPracticeScreen extends StatefulWidget {
 
 class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
     with WidgetsBindingObserver {
-  late final ListeningQuizSession _session;
-  late final String _sessionId;
+  late ListeningQuizSession _session;
+  late String _sessionId;
+  static const String _checkpointPrefix = 'wordmaster.listening_checkpoint.v1.';
   final StudySessionClock _clock = StudySessionClock();
   bool _saving = false;
+  bool _loadingCheckpoint = true;
   bool _finished = false;
   int _xp = 0;
   int _totalXp = 0;
@@ -38,9 +43,10 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
   void initState() {
     super.initState();
     _session = ListeningQuizSession(widget.exercise);
-    _sessionId = 'listening:${widget.exercise.id}:${DateTime.now().microsecondsSinceEpoch}';
+    _sessionId = _newSessionId();
     WidgetsBinding.instance.addObserver(this);
     _clock.start();
+    _restoreCheckpoint();
   }
 
   @override
@@ -49,6 +55,7 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
       _clock.resume();
     } else {
       _clock.pause();
+      _saveCheckpoint();
     }
   }
 
@@ -56,7 +63,75 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _clock.pause();
+    _saveCheckpoint();
     super.dispose();
+  }
+
+  String _newSessionId() =>
+      'listening:${widget.exercise.id}:${DateTime.now().microsecondsSinceEpoch}';
+
+  String get _checkpointKey => '$_checkpointPrefix${widget.exercise.id}';
+
+  Future<void> _restoreCheckpoint() async {
+    final preferences = await SharedPreferences.getInstance();
+    final raw = preferences.getString(_checkpointKey);
+    if (!mounted) return;
+    if (raw != null) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is! Map) throw const FormatException('Invalid checkpoint envelope.');
+        final envelope = Map<String, dynamic>.from(decoded);
+        final sessionId = envelope['sessionId'];
+        final elapsedSeconds = envelope['elapsedSeconds'];
+        if (sessionId is! String || sessionId.isEmpty ||
+            elapsedSeconds is! int || elapsedSeconds < 0 || elapsedSeconds > 86400) {
+          throw const FormatException('Invalid checkpoint metadata.');
+        }
+        final restored = ListeningQuizSession.fromSnapshot(
+          widget.exercise,
+          envelope['session'],
+        );
+        if (restored.isComplete) {
+          await preferences.remove(_checkpointKey);
+        } else {
+          _session = restored;
+          _sessionId = sessionId;
+          _clock.pause();
+          _clock.restoreElapsed(Duration(seconds: elapsedSeconds));
+          _clock.resume();
+        }
+      } catch (_) {
+        await preferences.remove(_checkpointKey);
+      }
+    }
+    if (!mounted) return;
+    setState(() => _loadingCheckpoint = false);
+  }
+
+  Future<void> _saveCheckpoint() async {
+    if (_finished || _loadingCheckpoint || _session.isComplete) return;
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final saved = await preferences.setString(
+        _checkpointKey,
+        jsonEncode({
+          'sessionId': _sessionId,
+          'elapsedSeconds': _clock.elapsed.inSeconds.clamp(0, 86400),
+          'session': _session.toSnapshot(),
+        }),
+      );
+      if (!saved && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Dinleme ilerlemesi cihaza kaydedilemedi.')),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Dinleme ilerlemesi kaydedilemedi.')),
+        );
+      }
+    }
   }
 
   Future<void> _advance() async {
@@ -64,6 +139,7 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
     final advanced = _session.advance();
     if (advanced) {
       setState(() {});
+      await _saveCheckpoint();
       return;
     }
     await _finish();
@@ -94,6 +170,8 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
         activityId: widget.exercise.id,
         completedAt: now,
       );
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.remove(_checkpointKey);
       if (!mounted) return;
       setState(() {
         _xp = completion.xpAwarded;
@@ -112,6 +190,11 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (_loadingCheckpoint) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Dinleme tamamlandı')),
@@ -248,6 +331,7 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
                             _session.selectOption(option.id);
                             _session.submitAnswer();
                           });
+                          _saveCheckpoint();
                         },
                 ),
               ),
