@@ -117,6 +117,11 @@ void main() {
         contains('Exercise greetings-01 has an unsupported speech rate.'));
     expect(result.issues,
         contains('Exercise greetings-01 has duplicate speaker ids.'));
+    expect(
+      () => ListeningExercise.fromJson(exercise),
+      throwsFormatException,
+      reason: 'The model parser must reject unsupported voice metadata too.',
+    );
   });
 
   test('rejects content that has not passed editorial review', () {
