@@ -289,21 +289,28 @@ class SqliteProgressRepository implements ProgressRepository {
   }
 
   LearnerProgress _reconcileStreakFromCompletions(LearnerProgress progress) {
-    final days = progress.completedActivityKeys
-        .map((key) {
-          if (key.length < 10) return null;
-          final parsed = DateTime.tryParse(key.substring(key.length - 10));
-          return parsed == null
-              ? null
-              : DateTime.utc(parsed.year, parsed.month, parsed.day);
-        })
-        .whereType<DateTime>()
-        .map((date) => DateTime.utc(date.year, date.month, date.day))
-        .toSet()
-        .toList()
-      ..sort();
-    if (days.isEmpty) return progress;
+    final activeDays = <DateTime>{};
 
+    void addDay(DateTime date) {
+      activeDays.add(DateTime.utc(date.year, date.month, date.day));
+    }
+
+    for (final key in progress.completedActivityKeys) {
+      if (key.length < 10) continue;
+      final parsed = DateTime.tryParse(key.substring(key.length - 10));
+      if (parsed != null) addDay(parsed);
+    }
+    for (final entry in progress.dailyStudySeconds.entries) {
+      final parsed = DateTime.tryParse(entry.key);
+      if (parsed != null && entry.value > 0) addDay(parsed);
+    }
+    for (final entry in progress.dailyLearningStats.entries) {
+      final parsed = DateTime.tryParse(entry.key);
+      if (parsed != null && entry.value.hasActivity) addDay(parsed);
+    }
+
+    if (activeDays.isEmpty) return progress;
+    final days = activeDays.toList()..sort();
     var run = 1;
     var longest = 1;
     for (var index = 1; index < days.length; index++) {
@@ -311,6 +318,7 @@ class SqliteProgressRepository implements ProgressRepository {
       run = difference == 1 ? run + 1 : 1;
       if (run > longest) longest = run;
     }
+
     final latestDay = days.last;
     final existingLastDay = progress.lastStudyDate == null
         ? null
@@ -320,8 +328,7 @@ class SqliteProgressRepository implements ProgressRepository {
             progress.lastStudyDate!.day,
           );
     final latestIsNewer = existingLastDay == null ||
-        latestDay.isAfter(existingLastDay) ||
-        latestDay.isAtSameMomentAs(existingLastDay);
+        !latestDay.isBefore(existingLastDay);
 
     return LearnerProgress(
       totalXp: progress.totalXp,

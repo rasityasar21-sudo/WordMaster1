@@ -45,6 +45,36 @@ void main() {
     await reopened.close();
   });
 
+  test('reconciles streak from merged study-time-only events', () async {
+    final repository = await SqliteProgressRepository.open(
+      databasePath: p.join(tempDirectory.path, 'progress.db'),
+    );
+    ProgressSyncEvent studyEvent(String id, String date) => ProgressSyncEvent(
+      id: id,
+      deviceId: 'remote-device',
+      type: 'study_duration_recorded',
+      occurredAt: DateTime.parse('${date}T12:00:00Z'),
+      payload: {
+        'sessionId': 'session-$id',
+        'seconds': 900,
+        'completedAt': '${date}T12:00:00Z',
+        'localDateKey': date,
+      },
+    );
+
+    await repository.mergeRemoteEvents([
+      studyEvent('remote-day-1', '2027-01-10'),
+      studyEvent('remote-day-2', '2027-01-11'),
+      studyEvent('remote-day-3', '2027-01-12'),
+    ]);
+
+    final progress = await repository.load();
+    expect(progress.currentStreak, 3);
+    expect(progress.longestStreak, 3);
+    expect(progress.dailyStudySeconds['2027-01-10'], 900);
+    await repository.close();
+  });
+
   test('marks uploaded events without deleting their audit records', () async {
     final repository = await SqliteProgressRepository.open(
       databasePath: p.join(tempDirectory.path, 'progress.db'),
