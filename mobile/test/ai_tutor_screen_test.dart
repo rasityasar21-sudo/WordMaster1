@@ -26,13 +26,14 @@ void main() {
     expect(find.text('Örnek cümleler oluştur'), findsOneWidget);
     expect(find.text('Mini alıştırma hazırla'), findsOneWidget);
     await tester.tap(find.text('Örnek cümleler oluştur'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.enterText(
       find.byType(TextField),
       'although',
     );
     await tester.tap(find.text('AI ile çalış'));
-    await tester.pumpAndSettle();
+    await tester.pump();
 
     expect(
       find.text('AI koçunu kullanmak için hesabına giriş yapmalısın.'),
