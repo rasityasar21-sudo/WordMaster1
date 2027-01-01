@@ -206,7 +206,7 @@ class _VocabularyMatchingPracticeScreenState
   }
 
   void _saveCheckpoint() {
-    if (_sessionFinished || _pairs.length < 2) return;
+    if (_isLoading || _sessionFinished || _pairs.length < 2) return;
     final revision = ++_checkpointRevision;
     final snapshot = jsonEncode({
       'version': 1,
