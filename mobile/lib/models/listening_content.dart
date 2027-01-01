@@ -228,7 +228,8 @@ class ListeningExercise {
       speechRate: (rawSpeechRate as String?)?.trim() ?? 'normal',
       speakers: List.unmodifiable(speakers),
     );
-  }}
+  }
+}
 
 class ListeningContentAudit {
   const ListeningContentAudit(this.issues);
