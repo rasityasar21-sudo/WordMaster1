@@ -939,9 +939,26 @@ class GrammarTopicMasteryPlanner {
     final totals = <String, _GrammarTopicMasteryTotals>{};
 
     for (final dayEntry in dailyTopicStats.entries) {
-      // Daily aggregates must use one canonical calendar-date key. Accepting
-      // timestamps or loosely parsed dates can count the same day twice.
-      if (!RegExp(r'^\\d{4}-\\d{2}-\\d{2}
+      // Daily aggregates must use one canonical YYYY-MM-DD key.
+      // This prevents timestamp variants from counting the same day twice.
+      final key = dayEntry.key;
+      if (key.length != 10 ||
+          key[4] != '-' ||
+          key[7] != '-' ||
+          int.tryParse(key.substring(0, 4)) == null ||
+          int.tryParse(key.substring(5, 7)) == null ||
+          int.tryParse(key.substring(8, 10)) == null) {
+        continue;
+      }
+      final parsed = DateTime.tryParse(key);
+      if (parsed == null ||
+          parsed.year.toString().padLeft(4, '0') != key.substring(0, 4) ||
+          parsed.month.toString().padLeft(2, '0') != key.substring(5, 7) ||
+          parsed.day.toString().padLeft(2, '0') != key.substring(8, 10)) {
+        continue;
+      }
+      final day = DateTime(parsed.year, parsed.month, parsed.day);
+      if (day.isAfter(today)) continue;
       for (final topicEntry in dayEntry.value.entries) {
         final id = topicEntry.key.trim();
         final value = topicEntry.value;
