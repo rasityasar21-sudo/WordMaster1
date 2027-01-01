@@ -149,6 +149,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.text('Ustalık dağılımı'),
+      280,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Ustalık dağılımı'), findsOneWidget);
     expect(find.text('Öğrenildi'), findsNWidgets(2));
     expect(find.text('Pratik gerekli'), findsOneWidget);
@@ -185,7 +190,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Öğrenildi'));
+    final masteredChip = find.widgetWithText(ChoiceChip, 'Öğrenildi');
+    await tester.ensureVisible(masteredChip);
+    await tester.tap(masteredChip);
     await tester.pumpAndSettle();
     expect(find.text('apple'), findsOneWidget);
     expect(find.text('house'), findsNothing);
@@ -193,7 +200,9 @@ void main() {
 
     await tester.tap(find.text('Filtreleri temizle'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Ek pratik gerekli'));
+    final practiceChip = find.widgetWithText(ChoiceChip, 'Ek pratik gerekli');
+    await tester.ensureVisible(practiceChip);
+    await tester.tap(practiceChip);
     await tester.pumpAndSettle();
     expect(find.text('house'), findsOneWidget);
     expect(find.text('apple'), findsNothing);
@@ -337,6 +346,11 @@ void main() {
     expect(find.textContaining('4 değerlendirme'), findsOneWidget);
     expect(find.textContaining('1 tekrar yanıtı'), findsOneWidget);
     expect(find.textContaining('1 anlam tekrar bekliyor'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Henüz çalışılmadı'),
+      280,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Henüz çalışılmadı'), findsOneWidget);
   });
 
@@ -397,6 +411,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.text('Öğrenme özeti'),
+      280,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Öğrenme özeti'), findsOneWidget);
     expect(find.text('Bugünkü önerilen rota'), findsOneWidget);
     expect(find.textContaining('Yeni kelimeler'), findsOneWidget);
