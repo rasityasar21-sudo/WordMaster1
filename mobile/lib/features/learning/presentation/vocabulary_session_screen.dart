@@ -1,6 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
@@ -60,8 +63,11 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
   final Map<String, WordReviewState> _reviewStates = {};
   final List<_VocabularySessionItem> _againItems = [];
   final StudySessionClock _studyClock = StudySessionClock();
-  late final String _studySessionId;
+  late String _studySessionId;
   late final List<_VocabularySessionItem> _sessionItems;
+  late final String _checkpointKey;
+  Future<void> _checkpointQueue = Future<void>.value();
+  int _checkpointRevision = 0;
 
   List<_VocabularySessionItem> _buildSessionItems() {
     final items = <_VocabularySessionItem>[];
@@ -89,6 +95,8 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
     super.initState();
     _studySessionId = '${widget.activityId}:${DateTime.now().microsecondsSinceEpoch}';
     _sessionItems = _buildSessionItems();
+    final ids = widget.reviewIds == null ? 'all' : (widget.reviewIds!.toList()..sort()).join(',');
+    _checkpointKey = 'vocabulary_session_v1:${widget.activityId}:${widget.activityType.name}:$ids';
     WidgetsBinding.instance.addObserver(this);
     _studyClock.start();
     _loadProgress();
@@ -100,6 +108,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
       _studyClock.resume();
     } else {
       _studyClock.pause();
+      _saveCheckpoint();
     }
   }
 
@@ -107,18 +116,93 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _studyClock.pause();
+    _saveCheckpoint();
     super.dispose();
   }
 
   Future<void> _loadProgress() async {
     final progress = await widget.repository.load();
+    final preferences = await SharedPreferences.getInstance();
+    final raw = preferences.getString(_checkpointKey);
+    var restoredElapsed = Duration.zero;
+    if (raw != null) {
+      try {
+        final data = jsonDecode(raw);
+        final expectedIds = _sessionItems.map((item) => item.reviewId).toList();
+        if (data is! Map<String, dynamic> || data['version'] != 1 ||
+            data['activityId'] != widget.activityId ||
+            jsonEncode(data['itemIds']) != jsonEncode(expectedIds)) {
+          throw const FormatException('Invalid vocabulary checkpoint.');
+        }
+        final index = data['index'];
+        final known = data['knownCount'];
+        final again = data['againCount'];
+        final elapsed = data['elapsedSeconds'];
+        final againIds = data['againIds'];
+        if (index is! int || index < 0 || index >= _sessionItems.length ||
+            known is! int || known < 0 || known > _sessionItems.length ||
+            again is! int || again < 0 || again > _sessionItems.length ||
+            elapsed is! int || elapsed < 0 || againIds is! List ||
+            !againIds.every((id) => id is String && expectedIds.contains(id))) {
+          throw const FormatException('Invalid vocabulary checkpoint values.');
+        }
+        _index = index;
+        _knownCount = known;
+        _againCount = again;
+        _showMeaning = data['showMeaning'] == true;
+        _currentReviewSaved = data['currentReviewSaved'] == true;
+        if (data['sessionId'] is String) _studySessionId = data['sessionId'] as String;
+        for (final id in againIds.cast<String>()) {
+          _againItems.add(_sessionItems.firstWhere((item) => item.reviewId == id));
+        }
+        restoredElapsed = Duration(seconds: elapsed);
+      } catch (_) {
+        await preferences.remove(_checkpointKey);
+      }
+    }
     if (!mounted) return;
+    _studyClock.pause();
+    _studyClock.restoreElapsed(restoredElapsed);
+    _studyClock.resume();
     setState(() {
       _reviewStates.addAll(progress.reviewStates);
       _totalXp = progress.totalXp;
       _currentStreak = progress.currentStreak;
       _isLoading = false;
     });
+  }
+
+  Future<void> _saveCheckpoint() async {
+    if (_finished || _sessionItems.isEmpty) return;
+    final revision = ++_checkpointRevision;
+    final snapshot = jsonEncode({
+      'version': 1,
+      'activityId': widget.activityId,
+      'itemIds': _sessionItems.map((item) => item.reviewId).toList(),
+      'index': _index,
+      'knownCount': _knownCount,
+      'againCount': _againCount,
+      'againIds': _againItems.map((item) => item.reviewId).toList(),
+      'showMeaning': _showMeaning,
+      'currentReviewSaved': _currentReviewSaved,
+      'sessionId': _studySessionId,
+      'elapsedSeconds': _studyClock.elapsed.inSeconds,
+    });
+    _checkpointQueue = _checkpointQueue.then((_) async {
+      if (revision != _checkpointRevision || _finished) return;
+      final preferences = await SharedPreferences.getInstance();
+      if (revision == _checkpointRevision && !_finished) {
+        await preferences.setString(_checkpointKey, snapshot);
+      }
+    });
+    await _checkpointQueue;
+  }
+
+  Future<void> _clearCheckpoint() async {
+    ++_checkpointRevision;
+    await _checkpointQueue;
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.remove(_checkpointKey);
   }
 
   Future<void> _answer(ReviewRating rating) async {
@@ -147,6 +231,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
         }
       }
 
+      await _saveCheckpoint();
       if (_index == _sessionItems.length - 1) {
         await widget.repository.recordLearningResult(
           sessionId: _studySessionId,
@@ -174,6 +259,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
           _finished = true;
           _isSaving = false;
         });
+        await _clearCheckpoint();
       } else {
         if (!mounted) return;
         setState(() {
@@ -182,6 +268,7 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
           _currentReviewSaved = false;
           _isSaving = false;
         });
+        await _saveCheckpoint();
       }
     } catch (_) {
       if (!mounted) return;
@@ -533,7 +620,10 @@ class _VocabularySessionScreenState extends State<VocabularySessionScreen>
             const SizedBox(height: 24),
             if (!_showMeaning)
               FilledButton(
-                onPressed: () => setState(() => _showMeaning = true),
+                onPressed: () {
+                  setState(() => _showMeaning = true);
+                  _saveCheckpoint();
+                },
                 child: const Padding(
                   padding: EdgeInsets.all(14),
                   child: Text('Anlamını göster'),
