@@ -32,6 +32,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   bool _isRetryRound = false;
   late List<GrammarPracticeItem> _sessionItems;
   final List<GrammarPracticeItem> _incorrectItems = [];
+  final List<String> _retryQuestionIds = [];
   int? _selected;
   bool _finished = false;
   bool _saving = false;
@@ -93,9 +94,13 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
               restoredTotal.entries.any((entry) => entry.value < 0 || !widget.items.any((item) => item.lessonId == entry.key))) {
             throw const FormatException('Invalid topic statistics.');
           }
+          final retryIds = data['retryQuestionIds'];
+          if (retryIds is! List || retryIds.any((id) => id is! String || !expectedIds.contains(id))) {
+            throw const FormatException('Invalid retry question IDs.');
+          }
           final incorrect = List<String>.from(incorrectIds);
           final byId = {for (final item in widget.items) item.question.id: item};
-          final retryItems = incorrect.map((id) => byId[id]!).toList();
+          final retryItems = List<String>.from(retryIds).map((id) => byId[id]!).toList();
           if (retry && retryItems.isEmpty || index >= (retry ? retryItems.length : widget.items.length)) {
             throw const FormatException('Invalid retry checkpoint.');
           }
@@ -106,8 +111,13 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
           _correct = correct;
           _topicCorrect.addAll(restoredCorrect);
           _topicTotal.addAll(restoredTotal);
-          _incorrectItems.addAll(retry ? <GrammarPracticeItem>[] : retryItems);
+          _incorrectItems.addAll(retry ? <GrammarPracticeItem>[] : incorrect.map((id) => byId[id]!));
+          _retryQuestionIds.addAll(retryIds.cast<String>());
           if (retry) _sessionItems = retryItems;
+          final currentQuestion = _sessionItems[index].question;
+          if (_selected != null && _selected! >= currentQuestion.options.length) {
+            throw const FormatException('Selected answer is outside current question options.');
+          }
         } catch (_) {
           await preferences.remove(_checkpointKey);
         }
@@ -135,6 +145,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
       'sessionId': _sessionId,
       'correct': _correct,
       'incorrectQuestionIds': _incorrectItems.map((item) => item.question.id).toList(),
+      'retryQuestionIds': _retryQuestionIds,
       'topicCorrect': _topicCorrect,
       'topicTotal': _topicTotal,
     });
@@ -204,6 +215,9 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
     if (!_isRetryRound && _incorrectItems.isNotEmpty) {
       setState(() {
         _sessionItems = List.of(_incorrectItems);
+        _retryQuestionIds
+          ..clear()
+          ..addAll(_sessionItems.map((item) => item.question.id));
         _incorrectItems.clear();
         _index = 0;
         _selected = null;
