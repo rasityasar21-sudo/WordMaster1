@@ -23,6 +23,10 @@ void main() {
     expect(words.map((word) => word.word.toLowerCase()).toSet(),
         hasLength(words.length));
 
+    final source = await rootBundle.loadString(
+      'assets/data/content/en_tr_a1_starter.json',
+    );
+    final pack = jsonDecode(source) as Map<String, dynamic>;
     final nounMetadata = (pack['words'] as List<dynamic>)
         .cast<Map<String, dynamic>>()
         .where((entry) => ['rain', 'snow', 'money', 'internet']
@@ -36,10 +40,6 @@ void main() {
           reason: entry['word'] as String);
     }
 
-    final source = await rootBundle.loadString(
-      'assets/data/content/en_tr_a1_starter.json',
-    );
-    final pack = jsonDecode(source) as Map<String, dynamic>;
     final entries = (pack['words'] as List<dynamic>)
         .cast<Map<String, dynamic>>();
     final sensesByWord = <String, List<Map<String, dynamic>>>{};
