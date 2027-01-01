@@ -5,6 +5,13 @@ import 'package:wordmaster/features/reading/presentation/reading_lesson_screen.d
 import 'package:wordmaster/models/reading_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
+Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
+  for (var attempt = 0; attempt < 50 && finder.evaluate().isEmpty; attempt++) {
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  expect(finder, findsOneWidget);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -37,6 +44,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: ReadingLessonScreen(lesson: lesson, repository: repository),
     ));
+    await _pumpUntilVisible(tester, find.text('Question one?'));
 
     await tester.tap(find.text('Wrong'));
     await tester.pump();
@@ -98,7 +106,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: ReadingLessonScreen(lesson: lesson, repository: repository),
     ));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('Question one?'));
 
     await tester.tap(find.text('Wrong'));
     await tester.pump();
@@ -115,7 +123,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: ReadingLessonScreen(lesson: lesson, repository: repository),
     ));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('Question two?'));
 
     expect(find.text('Question two?'), findsOneWidget);
     expect(find.text('Doğru!'), findsOneWidget);
