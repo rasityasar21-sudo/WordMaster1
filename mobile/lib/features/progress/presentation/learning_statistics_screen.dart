@@ -273,9 +273,11 @@ class LearningStatisticsScreen extends StatelessWidget {
       });
     return Scaffold(
       appBar: AppBar(title: const Text('Öğrenme raporun')),
-      body: ListView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
-        children: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           Text(
             '$level seviyesi • Son 7 gün',
             style: theme.textTheme.titleMedium?.copyWith(
@@ -1132,7 +1134,8 @@ class LearningStatisticsScreen extends StatelessWidget {
             'Boş günler sıfır etkinlik olarak listelenir.',
             style: theme.textTheme.bodySmall,
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
