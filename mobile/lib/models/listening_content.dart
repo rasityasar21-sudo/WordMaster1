@@ -495,6 +495,8 @@ class ListeningQuizSession {
     }
   }
 
+  static const int snapshotVersion = 1;
+
   final ListeningExercise exercise;
   final List<ListeningQuestion> _originalQuestions;
   List<ListeningQuestion> _questions;
@@ -526,6 +528,120 @@ class ListeningQuizSession {
   bool get isCurrentAnswerCorrect =>
       _answered && _selectedOptionId == currentQuestion.correctOptionId;
   String get currentExplanation => _answered ? currentQuestion.explanation : '';
+
+  /// A versioned, content-ID-based checkpoint. It deliberately stores no
+  /// lesson text, so a checkpoint cannot overwrite updated lesson content.
+  Map<String, Object?> toSnapshot() => {
+        'version': snapshotVersion,
+        'exerciseId': exercise.id,
+        'questionIds': _questions.map((question) => question.id).toList(),
+        'incorrectQuestionIds': _incorrectQuestionIds.toList()..sort(),
+        'index': _index,
+        'selectedOptionId': _selectedOptionId,
+        'answered': _answered,
+        'retryRound': _retryRound,
+        'complete': _complete,
+        'firstPassCorrect': _firstPassCorrect,
+        'correctBySkill': {
+          for (final entry in _correctBySkill.entries)
+            entry.key.name: entry.value,
+        },
+      };
+
+  factory ListeningQuizSession.fromSnapshot(
+    ListeningExercise exercise,
+    Object? rawSnapshot,
+  ) {
+    if (rawSnapshot is! Map) {
+      throw const FormatException('Listening checkpoint must be an object.');
+    }
+    final snapshot = Map<String, dynamic>.from(rawSnapshot);
+    if (snapshot['version'] != snapshotVersion ||
+        snapshot['exerciseId'] != exercise.id) {
+      throw const FormatException('Listening checkpoint does not match this lesson.');
+    }
+
+    List<String> readIds(String key) {
+      final raw = snapshot[key];
+      if (raw is! List || raw.any((item) => item is! String || item.isEmpty)) {
+        throw FormatException('Invalid listening checkpoint field: $key.');
+      }
+      final ids = raw.cast<String>();
+      if (ids.toSet().length != ids.length) {
+        throw FormatException('Duplicate IDs in listening checkpoint: $key.');
+      }
+      return List<String>.unmodifiable(ids);
+    }
+
+    final originalById = {
+      for (final question in exercise.questions) question.id: question,
+    };
+    final questionIds = readIds('questionIds');
+    final incorrectIds = readIds('incorrectQuestionIds');
+    if (questionIds.isEmpty ||
+        questionIds.any((id) => !originalById.containsKey(id)) ||
+        incorrectIds.any((id) => !originalById.containsKey(id))) {
+      throw const FormatException('Listening checkpoint contains unknown questions.');
+    }
+    final index = snapshot['index'];
+    final firstPassCorrect = snapshot['firstPassCorrect'];
+    final answered = snapshot['answered'];
+    final retryRound = snapshot['retryRound'];
+    final complete = snapshot['complete'];
+    if (index is! int || index < 0 || index >= questionIds.length ||
+        firstPassCorrect is! int ||
+        firstPassCorrect < 0 ||
+        firstPassCorrect > exercise.questions.length ||
+        answered is! bool || retryRound is! bool || complete is! bool) {
+      throw const FormatException('Invalid listening checkpoint progress.');
+    }
+    final selected = snapshot['selectedOptionId'];
+    if (selected != null && selected is! String) {
+      throw const FormatException('Invalid selected listening option.');
+    }
+    final current = originalById[questionIds[index]]!;
+    if ((answered && (selected == null ||
+            !current.options.any((option) => option.id == selected))) ||
+        (!answered && selected != null) ||
+        (retryRound && questionIds.any((id) => !incorrectIds.contains(id)))) {
+      throw const FormatException('Inconsistent listening checkpoint answer state.');
+    }
+
+    final rawSkillCounts = snapshot['correctBySkill'];
+    if (rawSkillCounts is! Map) {
+      throw const FormatException('Invalid listening skill checkpoint.');
+    }
+    final session = ListeningQuizSession(exercise)
+      .._questions = List.unmodifiable(
+        questionIds.map((id) => originalById[id]!),
+      )
+      .._index = index
+      .._selectedOptionId = selected as String?
+      .._answered = answered
+      .._retryRound = retryRound
+      .._complete = complete
+      .._firstPassCorrect = firstPassCorrect
+      .._incorrectQuestionIds.addAll(incorrectIds);
+    if (!retryRound) {
+      session._incorrectQuestions.addAll(
+        incorrectIds.map((id) => originalById[id]!),
+      );
+    }
+    for (final entry in rawSkillCounts.entries) {
+      if (entry.key is! String || entry.value is! int || (entry.value as int) < 0) {
+        throw const FormatException('Invalid listening skill result.');
+      }
+      final skill = ListeningSkill.parse(entry.key);
+      final maxForSkill = exercise.questions
+          .where((question) => question.skill == skill)
+          .length;
+      if ((entry.value as int) > maxForSkill) {
+        throw const FormatException('Listening skill result exceeds question count.');
+      }
+      session._correctBySkill[skill] = entry.value as int;
+    }
+    return session;
+  }
 
   bool selectOption(String optionId) {
     if (_complete ||
