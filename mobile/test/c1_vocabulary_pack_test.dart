@@ -31,6 +31,16 @@ void main() {
     expect(words.any((word) => word.partOfSpeech == 'verb'), isTrue);
     expect(words.any((word) => word.partOfSpeech == 'adjective'), isTrue);
     expect(words.any((word) => word.partOfSpeech == 'noun'), isTrue);
+    expect(
+      words.map((word) => word.usageNote).toSet(),
+      hasLength(words.length),
+      reason: 'C1 usage notes must provide word-specific guidance.',
+    );
+    expect(
+      words.any((word) => word.usageNote!.startsWith('C1 vocabulary:')),
+      isFalse,
+      reason: 'Generic level-only notes do not teach word usage.',
+    );
 
     final lowerHeadwords = <String>{};
     for (final level in ['A1', 'A2', 'B1', 'B2']) {
