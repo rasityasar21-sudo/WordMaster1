@@ -41,11 +41,12 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   bool _loadingCheckpoint = true;
   Future<void> _checkpointWriteQueue = Future<void>.value();
   int _checkpointRevision = 0;
-  String get _checkpointKey => 'wordmaster.grammar_mixed.v1.${widget.level}.${widget.items.map((item) => item.question.id).join('|')}';
+  String get _checkpointKey => 'wordmaster.grammar_mixed.v1.${widget.level}.${widget.items.map(_questionKey).join('|')}';
   final Map<String, int> _topicCorrect = {};
   final Map<String, int> _topicTotal = {};
 
   GrammarPracticeItem get _item => _sessionItems[_index];
+  String _questionKey(GrammarPracticeItem item) => '${item.lessonId}::${item.question.prompt}';
   bool get _answered => _selected != null;
 
   @override
@@ -99,7 +100,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
             throw const FormatException('Invalid retry question IDs.');
           }
           final incorrect = List<String>.from(incorrectIds);
-          final byId = {for (final item in widget.items) item.question.id: item};
+          final byId = {for (final item in widget.items) _questionKey(item): item};
           final retryItems = List<String>.from(retryIds).map((id) => byId[id]!).toList();
           if (retry && retryItems.isEmpty || index >= (retry ? retryItems.length : widget.items.length)) {
             throw const FormatException('Invalid retry checkpoint.');
@@ -144,7 +145,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
       'isRetryRound': _isRetryRound,
       'sessionId': _sessionId,
       'correct': _correct,
-      'incorrectQuestionIds': _incorrectItems.map((item) => item.question.id).toList(),
+      'incorrectQuestionIds': _incorrectItems.map(_questionKey).toList(),
       'retryQuestionIds': _retryQuestionIds,
       'topicCorrect': _topicCorrect,
       'topicTotal': _topicTotal,
@@ -217,7 +218,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
         _sessionItems = List.of(_incorrectItems);
         _retryQuestionIds
           ..clear()
-          ..addAll(_sessionItems.map((item) => item.question.id));
+          ..addAll(_sessionItems.map(_questionKey));
         _incorrectItems.clear();
         _index = 0;
         _selected = null;
