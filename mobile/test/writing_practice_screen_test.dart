@@ -5,6 +5,13 @@ import 'package:wordmaster/features/writing/presentation/writing_practice_screen
 import 'package:wordmaster/models/writing_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
+Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
+  for (var attempt = 0; attempt < 50 && finder.evaluate().isEmpty; attempt++) {
+    await tester.pump(const Duration(milliseconds: 20));
+  }
+  expect(finder, findsOneWidget);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -29,6 +36,8 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: WritingPracticeScreen(task: task, repository: repository),
     ));
+    final completeButtonFinder = find.widgetWithText(FilledButton, 'Metni tamamla');
+    await _pumpUntilVisible(tester, completeButtonFinder);
     final completeButton = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Metni tamamla'),
     );
@@ -69,13 +78,14 @@ void main() {
       home: WritingPracticeScreen(task: task, repository: repository),
     ));
     final editor = find.byType(TextField);
-    await tester.scrollUntilVisible(editor, 240);
+    await _pumpUntilVisible(tester, editor);
+    await tester.ensureVisible(editor);
     await tester.enterText(editor, '!!! one two three four five.');
     await tester.pump();
 
     expect(find.text('Kelime: 5 / 5–5'), findsOneWidget);
     final uniqueWordCount = find.text('Farklı kelime: 5');
-    await tester.scrollUntilVisible(uniqueWordCount, 220);
+    await tester.ensureVisible(uniqueWordCount);
     expect(uniqueWordCount, findsOneWidget);
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Metni tamamla'),
@@ -102,7 +112,8 @@ void main() {
       home: WritingPracticeScreen(task: task, repository: repository),
     ));
     final editor = find.byType(TextField);
-    await tester.scrollUntilVisible(editor, 240);
+    await _pumpUntilVisible(tester, editor);
+    await tester.ensureVisible(editor);
     await tester.enterText(editor, 'I usually get up early every day.');
     await tester.pump();
     expect(find.text('Kelime: 7 / 5–12'), findsOneWidget);
@@ -142,7 +153,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
     final editor = find.byType(TextField);
-    await tester.scrollUntilVisible(editor, 240);
+    await _pumpUntilVisible(tester, editor);
+    await tester.ensureVisible(editor);
     await tester.enterText(editor, 'I usually study English after school.');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 50));
