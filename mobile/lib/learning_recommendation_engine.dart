@@ -294,7 +294,11 @@ class LearningSkillRecommendationPlanner {
   static List<WeeklyLearningPlanDay> buildWeeklyPlan({
     required Map<String, DailyLearningStats> dailyLearningStats,
     DateTime? now,
+    int weeklyGoalMinutes = 140,
   }) {
+    final safeGoalMinutes = weeklyGoalMinutes.clamp(7, 1260).toInt();
+    final baseDailyMinutes = safeGoalMinutes ~/ 7;
+    final extraDailyMinutes = safeGoalMinutes % 7;
     final reference = now ?? DateTime.now();
     final today = DateTime(reference.year, reference.month, reference.day);
     final attempts = <LearningModule, int>{};
@@ -392,7 +396,7 @@ class LearningSkillRecommendationPlanner {
         module: module,
         focus: focus[module]!,
         reason: reasonFor(module),
-        durationMinutes: 20,
+        durationMinutes: baseDailyMinutes + (index < extraDailyMinutes ? 1 : 0),
         completed: completedOn(module, today.add(Duration(days: index))),
       );
     }));

@@ -244,6 +244,34 @@ void main() {
     expect(result[1].reason, contains('aktarıldı'));
   });
 
+  test('distributes a custom weekly goal across seven days without losing minutes', () {
+    final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: const {},
+      now: DateTime(2027, 1, 14),
+      weeklyGoalMinutes: 211,
+    );
+
+    expect(plan, hasLength(7));
+    expect(plan.fold<int>(0, (total, day) => total + day.durationMinutes), 211);
+    expect(plan.map((day) => day.durationMinutes).toList(), [31, 30, 30, 30, 30, 30, 30]);
+  });
+
+  test('bounds weekly goals to a safe supported range', () {
+    final shortPlan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: const {},
+      now: DateTime(2027, 1, 14),
+      weeklyGoalMinutes: 1,
+    );
+    final longPlan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: const {},
+      now: DateTime(2027, 1, 14),
+      weeklyGoalMinutes: 9999,
+    );
+
+    expect(shortPlan.fold<int>(0, (total, day) => total + day.durationMinutes), 7);
+    expect(longPlan.fold<int>(0, (total, day) => total + day.durationMinutes), 1260);
+  });
+
   test('does not use future or out-of-window records in the weekly plan', () {
     final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
       dailyLearningStats: const {

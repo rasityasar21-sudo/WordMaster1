@@ -222,6 +222,27 @@ void main() {
     expect(find.text('2 görev • 120 kelime yazıldı'), findsOneWidget);
   });
 
+  testWidgets('uses the supplied weekly goal in the plan and progress summary', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(),
+      endDate: DateTime(2027, 1, 14),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearningStatisticsScreen(
+          summary: summary,
+          level: 'A2',
+          now: DateTime(2027, 1, 14),
+          weeklyGoalMinutes: 210,
+        ),
+      ),
+    );
+
+    expect(find.textContaining('/ 210 dk haftalık hedef'), findsOneWidget);
+    expect(find.text('30 dk'), findsWidgets);
+  });
+
   testWidgets('shows an honest empty state when no data exists', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),

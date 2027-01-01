@@ -16,6 +16,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     this.grammarMasteries = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
+    this.weeklyGoalMinutes = 140,
     this.onOpenGrammarTopic,
   });
 
@@ -28,6 +29,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final List<GrammarTopicMastery> grammarMasteries;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
+  final int weeklyGoalMinutes;
   final ValueChanged<String>? onOpenGrammarTopic;
 
   String _dateLabel(DateTime date) =>
@@ -56,6 +58,7 @@ class LearningStatisticsScreen extends StatelessWidget {
       plan: LearningSkillRecommendationPlanner.buildWeeklyPlan(
         dailyLearningStats: dailyLearningStats,
         now: now,
+        weeklyGoalMinutes: weeklyGoalMinutes,
       ),
       now: now,
     );
@@ -265,7 +268,7 @@ class LearningStatisticsScreen extends StatelessWidget {
                   LinearProgressIndicator(value: planProgress.completionRate),
                   const SizedBox(height: 12),
                   Text(
-                    'Çalışma süresi: ${_durationLabel(summary.totalStudySeconds)} / ${planProgress.targetMinutes} dk hedef',
+                    'Çalışma süresi: ${_durationLabel(summary.totalStudySeconds)} / ${planProgress.targetMinutes} dk haftalık hedef',
                   ),
                   const SizedBox(height: 6),
                   LinearProgressIndicator(value: planProgress.timeProgress),
