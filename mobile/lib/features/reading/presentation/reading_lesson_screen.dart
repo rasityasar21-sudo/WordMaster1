@@ -285,19 +285,22 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
             ),
           ],
           const SizedBox(height: 14),
-          FilledButton(
-            onPressed: _selected == null || _saving ? null : _next,
-            child: Text(_saving
-                ? 'Kaydediliyor...'
-                : !_isRetryRound &&
-                        _index + 1 == _sessionQuestions.length &&
-                        _incorrectQuestions.isNotEmpty
-                    ? 'Yanlışları tekrar et'
-                    : _index + 1 == _sessionQuestions.length
-                        ? 'Okumayı tamamla'
-                        : 'Sonraki soru'),
-          ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+        child: FilledButton(
+          onPressed: _selected == null || _saving ? null : _next,
+          child: Text(_saving
+              ? 'Kaydediliyor...'
+              : !_isRetryRound &&
+                      _index + 1 == _sessionQuestions.length &&
+                      _incorrectQuestions.isNotEmpty
+                  ? 'Yanlışları tekrar et'
+                  : _index + 1 == _sessionQuestions.length
+                      ? 'Okumayı tamamla'
+                      : 'Sonraki soru'),
+        ),
       ),
     );
   }
