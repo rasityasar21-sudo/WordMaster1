@@ -1980,6 +1980,9 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
       progress,
       endDate: reportDate.subtract(const Duration(days: 7)),
     );
+    final savedSettings = await widget.settingsRepository?.load();
+    final weeklyGoalMinutes =
+        savedSettings?.weeklyGoalMinutes ?? widget.dailyGoal * 7;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => LearningStatisticsScreen(
@@ -1991,8 +1994,7 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           listeningSkills: progress.listeningSkillPerformance.values
               .toList(growable: false),
           dailyLearningStats: progress.dailyLearningStats,
-          weeklyGoalMinutes: (await widget.settingsRepository?.load())?.weeklyGoalMinutes ??
-              widget.dailyGoal * 7,
+          weeklyGoalMinutes: weeklyGoalMinutes,
           grammarTopics: progress.grammarTopicPerformance.values
               .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
               .toList(growable: false),
