@@ -69,5 +69,10 @@ void main() {
         .cast<Map<String, dynamic>>()
         .singleWhere((word) => word['word'] == 'anachronism');
     expect(anachronism['pluralForm'], 'anachronisms');
+
+    final equivocal = (pack['words'] as List<dynamic>)
+        .cast<Map<String, dynamic>>()
+        .singleWhere((word) => word['word'] == 'equivocal');
+    expect(equivocal['wordFamily'], ['equivocate', 'equivocation']);
   });
 }
