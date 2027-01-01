@@ -521,9 +521,12 @@ class WordPracticePlanner {
     }
 
     final candidates = latestByWordId.values.where((state) {
-      final correct = math.max(0, state.correctCount);
-      final again = math.max(0, state.againCount);
-      return correct + again >= 3 && again >= 2;
+      // Negative persisted counters are malformed data, not valid review
+      // history. Exclude the whole record instead of treating its remaining
+      // positive counter as evidence that the learner needs extra practice.
+      if (state.correctCount < 0 || state.againCount < 0) return false;
+      return state.correctCount + state.againCount >= 3 &&
+          state.againCount >= 2;
     }).toList()
       ..sort((a, b) {
         final scoreOrder = WordDifficultyAssessment.fromState(b)
