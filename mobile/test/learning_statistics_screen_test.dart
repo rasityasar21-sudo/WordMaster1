@@ -208,7 +208,7 @@ void main() {
     );
 
     expect(find.text('Öğrenme profilin • Son 7 gün'), findsOneWidget);
-    expect(find.text('Bu haftanın çalışma planı'), findsOneWidget);
+    expect(find.text('Çalışma planın'), findsOneWidget);
     expect(find.textContaining('görev tamamlandı'), findsOneWidget);
     expect(find.textContaining('Çalışma süresi:'), findsOneWidget);
     expect(find.text('Tamamlanan: 1/7 gün'), findsOneWidget);

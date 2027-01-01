@@ -195,6 +195,55 @@ void main() {
     expect(progress.remainingMinutes, 15);
   });
 
+  test('moves missed incomplete plan days after the current plan and preserves completed days', () {
+    final plan = [
+      WeeklyLearningPlanDay(
+        date: DateTime(2027, 1, 10),
+        module: LearningModule.vocabulary,
+        focus: 'Review words',
+        reason: 'Routine',
+        durationMinutes: 20,
+      ),
+      WeeklyLearningPlanDay(
+        date: DateTime(2027, 1, 11),
+        module: LearningModule.grammar,
+        focus: 'Practice grammar',
+        reason: 'Focus',
+        durationMinutes: 20,
+        completed: true,
+      ),
+      WeeklyLearningPlanDay(
+        date: DateTime(2027, 1, 12),
+        module: LearningModule.reading,
+        focus: 'Read',
+        reason: 'Focus',
+        durationMinutes: 20,
+      ),
+      WeeklyLearningPlanDay(
+        date: DateTime(2027, 1, 14),
+        module: LearningModule.listening,
+        focus: 'Listen',
+        reason: 'Focus',
+        durationMinutes: 20,
+      ),
+    ];
+
+    final result = LearningSkillRecommendationPlanner.rescheduleMissedDays(
+      plan: plan,
+      now: DateTime(2027, 1, 13),
+    );
+
+    expect(result, hasLength(4));
+    expect(result.first.module, LearningModule.grammar);
+    expect(result.first.date, DateTime(2027, 1, 11));
+    expect(result[1].module, LearningModule.reading);
+    expect(result[1].date, DateTime(2027, 1, 15));
+    expect(result.last.module, LearningModule.listening);
+    expect(result.last.date, DateTime(2027, 1, 14));
+    expect(result.first.completed, isTrue);
+    expect(result[1].reason, contains('aktarıldı'));
+  });
+
   test('does not use future or out-of-window records in the weekly plan', () {
     final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
       dailyLearningStats: const {

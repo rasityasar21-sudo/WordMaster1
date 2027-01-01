@@ -52,8 +52,11 @@ class LearningStatisticsScreen extends StatelessWidget {
         .where((skill) => skill.topicId.trim().isNotEmpty && skill.attempts > 0 && skill.correct >= 0 && skill.correct <= skill.attempts)
         .toList()
       ..sort((a, b) => a.accuracy!.compareTo(b.accuracy!));
-    final weeklyPlan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
-      dailyLearningStats: dailyLearningStats,
+    final weeklyPlan = LearningSkillRecommendationPlanner.rescheduleMissedDays(
+      plan: LearningSkillRecommendationPlanner.buildWeeklyPlan(
+        dailyLearningStats: dailyLearningStats,
+        now: now,
+      ),
       now: now,
     );
     final planProgress = LearningSkillRecommendationPlanner.summarizeWeeklyPlan(
@@ -238,7 +241,7 @@ class LearningStatisticsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
-            'Bu haftanın çalışma planı',
+            'Çalışma planın',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),

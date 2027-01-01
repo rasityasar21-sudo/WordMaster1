@@ -241,6 +241,40 @@ class LearningSkillRecommendationPlanner {
   /// Builds a balanced seven-day plan from recent activity and scored practice.
   /// Speaking and writing use practice coverage, not invented accuracy scores.
 
+  /// Moves overdue, incomplete plan items to consecutive dates after the
+  /// current plan without changing completed or not-yet-due items.
+  static List<WeeklyLearningPlanDay> rescheduleMissedDays({
+    required List<WeeklyLearningPlanDay> plan,
+    DateTime? now,
+  }) {
+    if (plan.isEmpty) return const [];
+    final reference = now ?? DateTime.now();
+    final today = DateTime(reference.year, reference.month, reference.day);
+    final ordered = [...plan]..sort((a, b) => a.date.compareTo(b.date));
+    var nextDate = ordered.last.date.isBefore(today)
+        ? today
+        : ordered.last.date.add(const Duration(days: 1));
+    final result = <WeeklyLearningPlanDay>[];
+    for (final day in ordered) {
+      final date = DateTime(day.date.year, day.date.month, day.date.day);
+      if (!day.completed && date.isBefore(today)) {
+        result.add(WeeklyLearningPlanDay(
+          date: nextDate,
+          module: day.module,
+          focus: day.focus,
+          reason: 'Önceki gün tamamlanmadığı için sonraki uygun güne aktarıldı.',
+          durationMinutes: day.durationMinutes,
+          completed: false,
+        ));
+        nextDate = nextDate.add(const Duration(days: 1));
+      } else {
+        result.add(day);
+      }
+    }
+    result.sort((a, b) => a.date.compareTo(b.date));
+    return List.unmodifiable(result);
+  }
+
   static WeeklyLearningPlanProgress summarizeWeeklyPlan({
     required List<WeeklyLearningPlanDay> plan,
     required int actualStudySeconds,
