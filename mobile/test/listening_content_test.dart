@@ -435,4 +435,21 @@ void main() {
     expect(parsed.speakers.single.id, 'narrator');
   });
 
+  test('rejects non-string and unsupported listening skill metadata', () {
+    final raw = Map<String, dynamic>.from(
+      ((validPack()['exercises'][0] as Map)['questions'] as List).first as Map,
+    );
+    raw['skill'] = 42;
+    expect(() => ListeningQuestion.fromJson(raw), throwsFormatException);
+
+    final pack = validPack();
+    final exercise = pack['exercises'][0] as Map<String, dynamic>;
+    (exercise['questions'] as List).first['skill'] = 'unknown-skill';
+    final audit = validator.audit(pack);
+    expect(
+      audit.issues,
+      contains('Question q1 has an unsupported skill.'),
+    );
+  });
+
 }
