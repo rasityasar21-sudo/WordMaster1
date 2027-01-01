@@ -40,6 +40,16 @@ void main() {
       reason: 'Headwords must be unique across CEFR packs.',
     );
 
+    final emphasize = words.singleWhere((word) => word.word == 'emphasize');
+    expect(
+      emphasize.usageNote,
+      contains('American English'),
+    );
+    expect(
+      emphasize.usageNote,
+      contains('British English variant'),
+    );
+
     for (final word in words) {
       expect(word.cefrLevel, 'B2', reason: word.word);
       expect(word.ipa, isNotEmpty, reason: word.word);
