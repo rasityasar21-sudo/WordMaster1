@@ -73,7 +73,7 @@ class VocabularyMatchingPracticeScreen extends StatefulWidget {
 }
 
 class _VocabularyMatchingPracticeScreenState
-    extends State<VocabularyMatchingPracticeScreen> {
+    extends State<VocabularyMatchingPracticeScreen> with WidgetsBindingObserver {
   late final List<VocabularyMatchingPair> _pairs;
   late final List<List<int>> _rounds;
   late final List<List<int>> _rightOrder;
