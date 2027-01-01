@@ -933,7 +933,6 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
               ],
             ),
           ),
-          _buildLearningSummary(),
           if (_favoriteIds.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -986,10 +985,11 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                 ? const Center(child: Text('Eşleşen kelime bulunamadı.'))
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                    itemCount: results.length,
+                    itemCount: results.length + 1,
                     separatorBuilder: (_, __) => const SizedBox(height: 6),
                     itemBuilder: (context, index) {
-                      final word = results[index];
+                      if (index == 0) return _buildLearningSummary();
+                      final word = results[index - 1];
                       final isFavorite = _favoriteIds.contains(word.id);
                       return Card(
                         elevation: 0,
