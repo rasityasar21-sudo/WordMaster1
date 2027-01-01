@@ -623,6 +623,51 @@ void main() {
       expect(selected.map((state) => state.wordId), ['hard', 'medium']);
     });
 
+    test('keeps only the latest state for duplicate word ids', () {
+      final selected = WordPracticePlanner.select(
+        states: [
+          WordReviewState(
+            wordId: 'same',
+            correctCount: 1,
+            againCount: 4,
+            lastReviewedAt: DateTime.utc(2026, 1, 1),
+          ),
+          WordReviewState(
+            wordId: 'same',
+            correctCount: 5,
+            againCount: 0,
+            lastReviewedAt: DateTime.utc(2026, 1, 2),
+          ),
+          const WordReviewState(
+            wordId: 'other',
+            correctCount: 1,
+            againCount: 3,
+          ),
+        ],
+      );
+
+      expect(selected.map((state) => state.wordId), ['other']);
+    });
+
+    test('ignores negative counters when finding difficult words', () {
+      final selected = WordPracticePlanner.select(
+        states: const [
+          WordReviewState(
+            wordId: 'negative',
+            correctCount: -5,
+            againCount: 5,
+          ),
+          WordReviewState(
+            wordId: 'difficult',
+            correctCount: 1,
+            againCount: 3,
+          ),
+        ],
+      );
+
+      expect(selected.map((state) => state.wordId), ['difficult']);
+    });
+
     test('respects limit and returns immutable results', () {
       final selected = WordPracticePlanner.select(
         states: const [
