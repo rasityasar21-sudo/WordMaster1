@@ -79,6 +79,7 @@ void main() {
         speakingAudioService: audioService,
       ),
     ));
+    await tester.pumpAndSettle();
 
     expect(find.text('Introduce yourself'), findsOneWidget);
     var nextButton = tester.widget<FilledButton>(
