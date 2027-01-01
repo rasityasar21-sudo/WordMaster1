@@ -116,4 +116,20 @@ void main() {
     expect(tasks, hasLength(2));
     expect(unsupported, isEmpty);
   });
+  test('rejects non-string required writing task fields cleanly', () {
+    for (final field in [
+      'id',
+      'title',
+      'level',
+      'instruction',
+      'prompt',
+    ]) {
+      expect(
+        () => WritingTask.fromJson({...validTaskJson(), field: 42}),
+        throwsFormatException,
+        reason: 'Field $field must be a string.',
+      );
+    }
+  });
+
 }
