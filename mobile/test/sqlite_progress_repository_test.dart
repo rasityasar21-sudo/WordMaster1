@@ -112,6 +112,37 @@ void main() {
     await repository.close();
   });
 
+  test('merges identical session payloads from different devices once', () async {
+    final repository = await SqliteProgressRepository.open(
+      databasePath: p.join(tempDirectory.path, 'progress.db'),
+    );
+    ProgressSyncEvent studyEvent(String id, String deviceId) =>
+        ProgressSyncEvent(
+      id: id,
+      deviceId: deviceId,
+      type: 'study_duration_recorded',
+      occurredAt: DateTime.utc(2027, 1, 2, 12),
+      payload: {
+        'sessionId': 'shared-identical-session',
+        'seconds': 900,
+        'completedAt': '2027-01-02T12:00:00Z',
+        'localDateKey': '2027-01-02',
+      },
+    );
+
+    final imported = await repository.mergeRemoteEvents([
+      studyEvent('device-a-event', 'device-a'),
+      studyEvent('device-b-event', 'device-b'),
+    ]);
+
+    final progress = await repository.load();
+    expect(imported, 2);
+    expect(progress.dailyStudySeconds['2027-01-02'], 900);
+    expect(progress.recordedStudySessionIds, contains('shared-identical-session'));
+    expect((await repository.loadAllEvents()).length, 2);
+    await repository.close();
+  });
+
   test('marks uploaded events without deleting their audit records', () async {
     final repository = await SqliteProgressRepository.open(
       databasePath: p.join(tempDirectory.path, 'progress.db'),
