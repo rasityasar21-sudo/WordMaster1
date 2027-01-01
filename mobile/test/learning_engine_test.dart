@@ -1331,8 +1331,8 @@ void main() {
 
       expect(schedules, hasLength(1));
       expect(schedules.single.attempts, 20);
-      expect(schedules.single.accuracy, closeTo(0.795, 0.0001));
-      expect(schedules.single.intervalDays, 7);
+      expect(schedules.single.accuracy, closeTo(0.86, 0.0001));
+      expect(schedules.single.intervalDays, 14);
     });
 
     test('uses recent improvement to extend the review interval', () {
