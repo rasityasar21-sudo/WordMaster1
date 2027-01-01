@@ -656,12 +656,40 @@ class InMemoryProgressRepository implements ProgressRepository {
     if (_progress.recordedStudySessionIds.contains(sessionId)) return _progress;
     final seconds = duration.inSeconds.clamp(0, 24 * 60 * 60).toInt();
     if (seconds <= 0) return _progress;
-    final dayKey = '${completedAt.year.toString().padLeft(4, '0')}-${completedAt.month.toString().padLeft(2, '0')}-${completedAt.day.toString().padLeft(2, '0')}';
+    final day = DateTime(
+      completedAt.year,
+      completedAt.month,
+      completedAt.day,
+    );
+    final dayKey = _dateKey(day);
+    final previousDay = _progress.lastStudyDate == null
+        ? null
+        : DateTime(
+            _progress.lastStudyDate!.year,
+            _progress.lastStudyDate!.month,
+            _progress.lastStudyDate!.day,
+          );
+    var nextStreak = _progress.currentStreak;
+    if (previousDay == null) {
+      nextStreak = 1;
+    } else if (day.isAtSameMomentAs(previousDay)) {
+      nextStreak = _progress.currentStreak;
+    } else if (_calendarDayDistance(previousDay, day) == 1) {
+      nextStreak = _progress.currentStreak + 1;
+    } else if (day.isAfter(previousDay)) {
+      nextStreak = 1;
+    }
+    final nextLastStudyDate = day.isAfter(previousDay ?? DateTime(1))
+        ? day
+        : _progress.lastStudyDate;
+    final nextLongestStreak = nextStreak > _progress.longestStreak
+        ? nextStreak
+        : _progress.longestStreak;
     _progress = LearnerProgress(
       totalXp: _progress.totalXp,
-      currentStreak: _progress.currentStreak,
-      longestStreak: _progress.longestStreak,
-      lastStudyDate: _progress.lastStudyDate,
+      currentStreak: nextStreak,
+      longestStreak: nextLongestStreak,
+      lastStudyDate: nextLastStudyDate,
       reviewStates: _progress.reviewStates,
       completedActivityKeys: _progress.completedActivityKeys,
       dailyStudySeconds: {

@@ -107,6 +107,57 @@ void main() {
       expect(progress.studySecondsFor(DateTime(2026, 12, 31)), 0);
     });
 
+    test('study-only sessions update the streak once per active day', () async {
+      final repository = InMemoryProgressRepository();
+      final firstDay = await repository.recordStudyDuration(
+        sessionId: 'study-day-one',
+        duration: const Duration(minutes: 10),
+        completedAt: DateTime(2027, 1, 10, 20),
+      );
+      expect(firstDay.currentStreak, 1);
+      expect(firstDay.longestStreak, 1);
+      expect(firstDay.lastStudyDate, DateTime(2027, 1, 10));
+
+      final sameDay = await repository.recordStudyDuration(
+        sessionId: 'study-day-one-extra',
+        duration: const Duration(minutes: 5),
+        completedAt: DateTime(2027, 1, 10, 21),
+      );
+      expect(sameDay.currentStreak, 1);
+
+      final nextDay = await repository.recordStudyDuration(
+        sessionId: 'study-day-two',
+        duration: const Duration(minutes: 8),
+        completedAt: DateTime(2027, 1, 11, 8),
+      );
+      expect(nextDay.currentStreak, 2);
+      expect(nextDay.longestStreak, 2);
+    });
+
+    test('backdated study-only sessions do not reduce the current streak', () async {
+      final repository = InMemoryProgressRepository();
+      await repository.recordStudyDuration(
+        sessionId: 'study-later-day-one',
+        duration: const Duration(minutes: 10),
+        completedAt: DateTime(2027, 1, 10, 20),
+      );
+      final latest = await repository.recordStudyDuration(
+        sessionId: 'study-later-day-two',
+        duration: const Duration(minutes: 10),
+        completedAt: DateTime(2027, 1, 11, 20),
+      );
+      final backdated = await repository.recordStudyDuration(
+        sessionId: 'study-backdated',
+        duration: const Duration(minutes: 5),
+        completedAt: DateTime(2027, 1, 9, 20),
+      );
+
+      expect(latest.currentStreak, 2);
+      expect(backdated.currentStreak, 2);
+      expect(backdated.longestStreak, 2);
+      expect(backdated.lastStudyDate, DateTime(2027, 1, 11));
+    });
+
     test('does not count the same study session twice', () async {
       final repository = InMemoryProgressRepository();
       await repository.recordStudyDuration(
