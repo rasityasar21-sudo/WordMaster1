@@ -330,6 +330,87 @@ void main() {
   });
 
 
+  test('listening quiz snapshot restores answered question and retry state', () {
+    final base = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+    final secondQuestion = ListeningQuestion(
+      id: 'q2',
+      prompt: 'What is the speaker name?',
+      options: const [
+        ListeningOption(id: 'a', text: 'Alex'),
+        ListeningOption(id: 'b', text: 'Sam'),
+      ],
+      correctOptionId: 'a',
+      explanation: 'The speaker says their name is Alex.',
+      skill: ListeningSkill.mainIdea,
+    );
+    final exercise = ListeningExercise(
+      id: base.id,
+      title: base.title,
+      level: base.level,
+      audioAsset: base.audioAsset,
+      durationSeconds: base.durationSeconds,
+      transcript: base.transcript,
+      questions: [base.questions.single, secondQuestion],
+    );
+    final original = ListeningQuizSession(exercise);
+    original.selectOption('a');
+    original.submitAnswer();
+    original.advance();
+    original.selectOption('a');
+    original.submitAnswer();
+
+    final restored = ListeningQuizSession.fromSnapshot(
+      exercise,
+      original.toSnapshot(),
+    );
+    expect(restored.currentQuestion.id, 'q2');
+    expect(restored.currentIndex, 1);
+    expect(restored.selectedOptionId, 'a');
+    expect(restored.hasAnswered, isTrue);
+    expect(restored.isCurrentAnswerCorrect, isTrue);
+    expect(restored.correctAnswers, 1);
+
+    expect(restored.advance(), isTrue);
+    expect(restored.isRetryRound, isTrue);
+    expect(restored.currentQuestion.id, 'q1');
+    restored.selectOption('b');
+    restored.submitAnswer();
+    expect(restored.correctAnswers, 1,
+        reason: 'Restored retry answers must not inflate first-pass score.');
+    expect(restored.advance(), isFalse);
+    expect(restored.isComplete, isTrue);
+  });
+
+  test('rejects a checkpoint for a different lesson or unknown question', () {
+    final exercise = ListeningExercise.fromJson(
+      validPack()['exercises'][0] as Map<String, dynamic>,
+    );
+    final snapshot = ListeningQuizSession(exercise).toSnapshot();
+    expect(
+      () => ListeningQuizSession.fromSnapshot(
+        ListeningExercise(
+          id: 'different-lesson',
+          title: exercise.title,
+          level: exercise.level,
+          audioAsset: exercise.audioAsset,
+          durationSeconds: exercise.durationSeconds,
+          transcript: exercise.transcript,
+          questions: exercise.questions,
+        ),
+        snapshot,
+      ),
+      throwsFormatException,
+    );
+    final invalid = Map<String, Object?>.from(snapshot)
+      ..['questionIds'] = ['missing-question'];
+    expect(
+      () => ListeningQuizSession.fromSnapshot(exercise, invalid),
+      throwsFormatException,
+    );
+  });
+
   test('all-correct first pass completes without starting a retry round', () {
     final exercise = ListeningExercise.fromJson(
       validPack()['exercises'][0] as Map<String, dynamic>,
