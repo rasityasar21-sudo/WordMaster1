@@ -83,9 +83,24 @@ class LearningStatisticsScreen extends StatelessWidget {
     return activeDates.length;
   }
 
+  int _studySecondsInLast28Days() {
+    final end = now ?? summary.days.last.date;
+    final endDay = DateTime(end.year, end.month, end.day);
+    final start = endDay.subtract(const Duration(days: 27));
+    return dailyStudySeconds.entries.fold<int>(0, (total, entry) {
+      if (entry.value <= 0) return total;
+      final date = DateTime.tryParse(entry.key);
+      if (date == null) return total;
+      final dayDate = DateTime(date.year, date.month, date.day);
+      if (dayDate.isBefore(start) || dayDate.isAfter(endDay)) return total;
+      return total + entry.value;
+    });
+  }
+
   Map<String, int> _moduleActivityTotals() {
     final end = now ?? summary.days.last.date;
-    final start = DateTime(end.year, end.month, end.day).subtract(const Duration(days: 27));
+    final endDay = DateTime(end.year, end.month, end.day);
+    final start = endDay.subtract(const Duration(days: 27));
     final totals = <String, int>{
       'Kelime': 0,
       'Dil bilgisi': 0,
@@ -96,7 +111,9 @@ class LearningStatisticsScreen extends StatelessWidget {
     };
     for (final entry in dailyLearningStats.entries) {
       final date = DateTime.tryParse(entry.key);
-      if (date == null || date.isBefore(start) || date.isAfter(end)) continue;
+      if (date == null) continue;
+      final dayDate = DateTime(date.year, date.month, date.day);
+      if (dayDate.isBefore(start) || dayDate.isAfter(endDay)) continue;
       final day = entry.value;
       totals['Kelime'] = totals['Kelime']! + day.vocabularyWordsReviewed;
       totals['Dil bilgisi'] = totals['Dil bilgisi']! + day.grammarQuestionsAnswered;
@@ -440,8 +457,17 @@ class LearningStatisticsScreen extends StatelessWidget {
             ),
           ),
           Text(
+            'Toplam çalışma süresi: ${_durationLabel(_studySecondsInLast28Days())}',
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
             'Gösterilen sayılar her modülün kendi etkinlik adedidir; '
-            'modüller arasında başarı karşılaştırması değildir.',
+            'modüller arasında başarı karşılaştırması değildir. '
+            'Kelime = tekrar edilen kelime; gramer = yanıtlanan soru; '
+            'okuma/dinleme = tamamlanan ders ve yanıtlanan soru; '
+            'konuşma = pratik; yazma = tamamlanan görev.',
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 8),

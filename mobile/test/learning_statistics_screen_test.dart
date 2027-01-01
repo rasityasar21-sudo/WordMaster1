@@ -303,6 +303,29 @@ void main() {
     expect(find.text('7'), findsOneWidget);
   });
 
+  testWidgets('shows total study time across the 28-day activity window', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(),
+      endDate: DateTime(2027, 1, 14),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: LearningStatisticsScreen(
+        summary: summary,
+        level: 'A2',
+        now: DateTime(2027, 1, 14, 18),
+        dailyStudySeconds: const {
+          '2027-01-13': 900,
+          '2027-01-12': 1200,
+          '2026-12-17': 600,
+          '2027-01-15': 300,
+        },
+      ),
+    ));
+
+    expect(find.text('Toplam çalışma süresi: 45 dk'), findsOneWidget);
+  });
+
   testWidgets('counts study-time-only days in 28-day activity without double counting', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),
