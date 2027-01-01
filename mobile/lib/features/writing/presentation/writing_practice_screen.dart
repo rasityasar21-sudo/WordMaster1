@@ -232,13 +232,6 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
             ),
           ),
           const SizedBox(height: 8),
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Kelime: $_wordCount / ${widget.task.minimumWords}–${widget.task.maximumWords}',
-              style: TextStyle(color: countColor, fontWeight: FontWeight.w700)),
-            if (_wordCount > widget.task.maximumWords)
-              const Text('Hedefi aştın', style: TextStyle(color: Colors.orange)),
-          ]),
-          const SizedBox(height: 18),
           const Text('Kendi metnini kontrol et', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
           const Text('Her maddeyi metnini gözden geçirdikten sonra işaretle. Bu liste otomatik not vermez.'),
@@ -257,17 +250,45 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
             }),
           )),
           const SizedBox(height: 12),
-          if (!_meetsTarget)
-            Text(_wordCount < widget.task.minimumWords
-                ? 'Tamamlamak için en az ${widget.task.minimumWords} kelime yazmalısın.'
-                : 'En fazla ${widget.task.maximumWords} kelime yazmalısın.',
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-          FilledButton.icon(
-            onPressed: _saving || !_meetsTarget ? null : _complete,
-            icon: const Icon(Icons.check_circle_outline),
-            label: Text(_saving ? 'Kaydediliyor...' : 'Metni tamamla'),
-          ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Kelime: $_wordCount / ${widget.task.minimumWords}–${widget.task.maximumWords}',
+                  style: TextStyle(color: countColor, fontWeight: FontWeight.w700),
+                ),
+                if (_wordCount > widget.task.maximumWords)
+                  const Text('Hedefi aştın', style: TextStyle(color: Colors.orange)),
+              ],
+            ),
+            if (!_meetsTarget)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  _wordCount < widget.task.minimumWords
+                      ? 'Tamamlamak için en az ${widget.task.minimumWords} kelime yazmalısın.'
+                      : 'En fazla ${widget.task.maximumWords} kelime yazmalısın.',
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                ),
+              ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _saving || !_meetsTarget ? null : _complete,
+                icon: const Icon(Icons.check_circle_outline),
+                label: Text(_saving ? 'Kaydediliyor...' : 'Metni tamamla'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
