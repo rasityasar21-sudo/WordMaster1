@@ -418,9 +418,15 @@ class WeeklyLearningSummary {
     required this.writingWordsWritten,
     required this.writingSelfReviewItemsCompleted,
     required this.activeDays,
+    this.currentStreakDays = 0,
+    this.longestStreakDays = 0,
+    this.weeklyStudyMinutes = const [],
   });
 
   final List<DailyLearningPoint> days;
+  final int currentStreakDays;
+  final int longestStreakDays;
+  final List<int> weeklyStudyMinutes;
   final int totalStudySeconds;
   final int vocabularyWordsReviewed;
   final int vocabularyKnown;
@@ -508,6 +514,17 @@ class WeeklyLearningSummary {
         day.speakingPracticesCompleted > 0 ||
         day.listeningLessonsCompleted > 0 ||
         day.writingTasksCompleted > 0).length,
+      currentStreakDays: progress.currentStreak,
+      longestStreakDays: progress.longestStreak,
+      weeklyStudyMinutes: List<int>.generate(4, (weekIndex) {
+        final weekEnd = end.subtract(Duration(days: (3 - weekIndex) * 7));
+        var seconds = 0;
+        for (var dayIndex = 0; dayIndex < 7; dayIndex++) {
+          final date = weekEnd.subtract(Duration(days: 6 - dayIndex));
+          seconds += progress.studySecondsFor(date);
+        }
+        return (seconds / 60).round();
+      }, growable: false),
     );
   }
 }

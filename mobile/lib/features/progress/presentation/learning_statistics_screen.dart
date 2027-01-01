@@ -37,6 +37,15 @@ class LearningStatisticsScreen extends StatelessWidget {
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
 
+  Widget _streakMetric(String label, String value) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(fontSize: 12)),
+          const SizedBox(height: 3),
+          Text(value, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        ],
+      );
+
   int _goalProgressPercent(WeeklyLearningSummary value) {
     if (weeklyGoalMinutes <= 0) return 0;
     return (value.totalStudySeconds / (weeklyGoalMinutes * 60) * 100).round();
@@ -264,6 +273,54 @@ class LearningStatisticsScreen extends StatelessWidget {
                   ),
                 ],
               ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Çalışma serisi ve geçmiş',
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            elevation: 0,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: _streakMetric('Mevcut seri', '${summary.currentStreakDays} gün')),
+                      Expanded(child: _streakMetric('En uzun seri', '${summary.longestStreakDays} gün')),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Text('Son 4 hafta • çalışma süresi'),
+                  const SizedBox(height: 10),
+                  ...summary.weeklyStudyMinutes.asMap().entries.map((entry) {
+                    final maximum = summary.weeklyStudyMinutes.fold<int>(
+                      1, (value, item) => item > value ? item : value,
+                    );
+                    final labels = ['3 hafta önce', '2 hafta önce', 'Geçen hafta', 'Bu hafta'];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          SizedBox(width: 92, child: Text(labels[entry.key], style: theme.textTheme.bodySmall)),
+                          Expanded(
+                            child: LinearProgressIndicator(
+                              value: (entry.value / maximum).clamp(0, 1).toDouble(),
+                              minHeight: 8,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          SizedBox(width: 48, child: Text('${entry.value} dk', textAlign: TextAlign.end, style: theme.textTheme.bodySmall)),
+                        ],
+                      ),
+                    );
+                  }),
+                ],
+              ),
             ),
           ),
           if (previousWeekSummary != null) ...[

@@ -489,6 +489,30 @@ void main() {
       expect(summary.listeningAccuracy, 0.75);
     });
 
+    test('weekly summary exposes streaks and four weekly study totals', () async {
+      final repository = InMemoryProgressRepository(
+        initial: const LearnerProgress(currentStreak: 3, longestStreak: 8),
+      );
+      await repository.recordStudyDuration(
+        sessionId: 'history-week-one',
+        duration: const Duration(minutes: 20),
+        completedAt: DateTime(2026, 12, 22),
+      );
+      await repository.recordStudyDuration(
+        sessionId: 'history-current-week',
+        duration: const Duration(minutes: 45),
+        completedAt: DateTime(2027, 1, 12),
+      );
+      final summary = WeeklyLearningSummary.fromProgress(
+        await repository.load(),
+        endDate: DateTime(2027, 1, 14),
+      );
+
+      expect(summary.currentStreakDays, 3);
+      expect(summary.longestStreakDays, 8);
+      expect(summary.weeklyStudyMinutes, [20, 0, 0, 45]);
+    });
+
     test('weekly summary returns zero-safe rates when there is no activity', () {
       final summary = WeeklyLearningSummary.fromProgress(
         const LearnerProgress(),

@@ -260,6 +260,33 @@ void main() {
     expect(find.textContaining('Hedefin bu hafta %32'), findsOneWidget);
   });
 
+  testWidgets('shows streak and four-week learning history', (tester) async {
+    final summary = WeeklyLearningSummary.fromProgress(
+      const LearnerProgress(
+        currentStreak: 4,
+        longestStreak: 9,
+        dailyStudySeconds: {
+          '2027-01-01': 1200,
+          '2027-01-12': 2400,
+        },
+      ),
+      endDate: DateTime(2027, 1, 14),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: LearningStatisticsScreen(
+        summary: summary,
+        level: 'A2',
+        now: DateTime(2027, 1, 14),
+      ),
+    ));
+
+    expect(find.text('Çalışma serisi ve geçmiş'), findsOneWidget);
+    expect(find.text('4 gün'), findsOneWidget);
+    expect(find.text('9 gün'), findsOneWidget);
+    expect(find.text('Son 4 hafta • çalışma süresi'), findsOneWidget);
+  });
+
   testWidgets('uses the supplied weekly goal in the plan and progress summary', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),
