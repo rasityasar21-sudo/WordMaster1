@@ -16,14 +16,23 @@ class ListeningAudioControls extends StatefulWidget {
       _ListeningAudioControlsState();
 }
 
-class _ListeningAudioControlsState extends State<ListeningAudioControls> {
+class _ListeningAudioControlsState extends State<ListeningAudioControls>
+    with WidgetsBindingObserver {
   late final ListeningAudioController _controller;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _controller = ListeningAudioController();
     _controller.load(widget.exercise.audioAsset, level: widget.exercise.level);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      _controller.pausePlayback();
+    }
   }
 
   @override
@@ -40,6 +49,7 @@ class _ListeningAudioControlsState extends State<ListeningAudioControls> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
     super.dispose();
   }
