@@ -6,7 +6,9 @@ class UserLearningSettings {
     this.interfaceLocale = 'tr',
     this.explanationLanguageCode = 'tr',
     String? contentLocale,
-  }) : contentLocale = contentLocale ?? learningLanguageCode;
+    int? weeklyGoalMinutes,
+  })  : contentLocale = contentLocale ?? learningLanguageCode,
+        weeklyGoalMinutes = weeklyGoalMinutes ?? dailyGoalMinutes * 7;
 
   /// Locale used by navigation, buttons, and system messages.
   final String interfaceLocale;
@@ -22,6 +24,8 @@ class UserLearningSettings {
 
   final String level;
   final int dailyGoalMinutes;
+  /// Weekly target in minutes. Defaults to seven times the daily target.
+  final int weeklyGoalMinutes;
 
   Map<String, Object?> toJson() => {
         'schemaVersion': 2,
@@ -31,6 +35,7 @@ class UserLearningSettings {
         'contentLocale': contentLocale,
         'level': level,
         'dailyGoalMinutes': dailyGoalMinutes,
+        'weeklyGoalMinutes': weeklyGoalMinutes,
       };
 
   factory UserLearningSettings.fromJson(Map<String, dynamic> json) {
@@ -42,6 +47,7 @@ class UserLearningSettings {
         json['contentLocale'] as String? ?? learningLanguage;
     final level = json['level'] as String?;
     final goal = json['dailyGoalMinutes'] as int?;
+    final weeklyGoal = json['weeklyGoalMinutes'] as int? ?? (goal == null ? null : goal * 7);
     const validLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
     const validGoals = {5, 10, 15, 20, 30};
 
@@ -63,7 +69,11 @@ class UserLearningSettings {
         level == null ||
         !validLevels.contains(level) ||
         goal == null ||
-        !validGoals.contains(goal)) {
+        !validGoals.contains(goal) ||
+        weeklyGoal == null ||
+        weeklyGoal < 35 ||
+        weeklyGoal > 2100 ||
+        weeklyGoal % 5 != 0) {
       throw const FormatException('Invalid learner settings');
     }
 
@@ -74,6 +84,7 @@ class UserLearningSettings {
       contentLocale: contentLocale!,
       level: level,
       dailyGoalMinutes: goal,
+      weeklyGoalMinutes: weeklyGoal,
     );
   }
 }

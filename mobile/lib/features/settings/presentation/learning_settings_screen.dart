@@ -21,9 +21,11 @@ class LearningSettingsScreen extends StatefulWidget {
 class _LearningSettingsScreenState extends State<LearningSettingsScreen> {
   static const _contentRepository = StudyContentRepository();
   static const _dailyGoals = [5, 10, 15, 20, 30];
+  static const _weeklyGoals = [35, 70, 105, 140, 175, 210, 280, 350];
 
   late String _level = widget.currentSettings.level;
   late int _dailyGoal = widget.currentSettings.dailyGoalMinutes;
+  late int _weeklyGoal = widget.currentSettings.weeklyGoalMinutes;
   late Future<List<String>> _levels;
   bool _saving = false;
 
@@ -46,6 +48,7 @@ class _LearningSettingsScreenState extends State<LearningSettingsScreen> {
       contentLocale: widget.currentSettings.contentLocale,
       level: _level,
       dailyGoalMinutes: _dailyGoal,
+      weeklyGoalMinutes: _weeklyGoal,
     );
     try {
       await widget.repository.save(updated);
@@ -125,6 +128,20 @@ class _LearningSettingsScreenState extends State<LearningSettingsScreen> {
                   value: goal, child: Text('$goal dakika'))).toList(growable: false),
                 onChanged: _saving ? null : (value) {
                   if (value != null) setState(() => _dailyGoal = value);
+                },
+              ),
+              const SizedBox(height: 18),
+              const Text('Haftalık çalışma hedefi',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<int>(
+                value: _weeklyGoal,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(), labelText: 'Dakika / hafta'),
+                items: _weeklyGoals.map((goal) => DropdownMenuItem(
+                  value: goal, child: Text('$goal dakika'))).toList(growable: false),
+                onChanged: _saving ? null : (value) {
+                  if (value != null) setState(() => _weeklyGoal = value);
                 },
               ),
               const SizedBox(height: 12),

@@ -37,12 +37,18 @@ void main() {
     await tester.tap(find.text('20 dakika').last);
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('140 dakika').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('70 dakika').last);
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Ayarları kaydet'));
     await tester.pumpAndSettle();
 
     final saved = await repository.load();
     expect(saved?.level, 'B1');
     expect(saved?.dailyGoalMinutes, 20);
+    expect(saved?.weeklyGoalMinutes, 70);
     expect(saved?.learningLanguageCode, 'en');
     expect(saved?.explanationLanguageCode, 'tr');
   });

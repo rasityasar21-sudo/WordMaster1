@@ -1985,6 +1985,8 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
           listeningSkills: progress.listeningSkillPerformance.values
               .toList(growable: false),
           dailyLearningStats: progress.dailyLearningStats,
+          weeklyGoalMinutes: (await widget.settingsRepository?.load())?.weeklyGoalMinutes ??
+              widget.dailyGoal * 7,
           grammarTopics: progress.grammarTopicPerformance.values
               .where((topic) => availableGrammarTopicIds.contains(topic.topicId))
               .toList(growable: false),

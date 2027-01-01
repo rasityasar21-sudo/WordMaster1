@@ -34,6 +34,28 @@ void main() {
       expect(restored?.contentLocale, 'en-GB');
       expect(restored?.level, 'B1');
       expect(restored?.dailyGoalMinutes, 20);
+      expect(restored?.weeklyGoalMinutes, 140);
+    });
+
+    test('restores weekly goal from daily goal for older saved settings', () {
+      final restored = UserLearningSettings.fromJson({
+        'learningLanguageCode': 'en',
+        'level': 'B1',
+        'dailyGoalMinutes': 15,
+      });
+      expect(restored.weeklyGoalMinutes, 105);
+    });
+
+    test('rejects invalid weekly goals', () {
+      expect(
+        () => UserLearningSettings.fromJson({
+          'learningLanguageCode': 'en',
+          'level': 'A1',
+          'dailyGoalMinutes': 10,
+          'weeklyGoalMinutes': 33,
+        }),
+        throwsFormatException,
+      );
     });
 
     test('migrates legacy v1 settings and preserves learner choices', () async {
