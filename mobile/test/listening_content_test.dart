@@ -387,4 +387,52 @@ void main() {
     expect(session.isComplete, isFalse);
   });
 
+  test('rejects wrongly typed listening model fields with FormatException', () {
+    final option = {'id': 'a', 'text': 'Answer'};
+    expect(
+      () => ListeningOption.fromJson({'id': 7, 'text': 'Answer'}),
+      throwsFormatException,
+    );
+    expect(
+      () => ListeningQuestion.fromJson({
+        'id': 'q1',
+        'prompt': 'Question?',
+        'options': [option, 42],
+        'correctOptionId': 'a',
+        'explanation': 'Because.',
+      }),
+      throwsFormatException,
+    );
+    final exercise = Map<String, dynamic>.from(
+      validPack()['exercises'][0] as Map,
+    );
+    exercise['voice'] = 'not-an-object';
+    expect(() => ListeningExercise.fromJson(exercise), throwsFormatException);
+
+    exercise['voice'] = null;
+    exercise['durationSeconds'] = 42.5;
+    expect(() => ListeningExercise.fromJson(exercise), throwsFormatException);
+    exercise['durationSeconds'] = 42;
+    exercise['transcript'] = 123;
+    expect(() => ListeningExercise.fromJson(exercise), throwsFormatException);
+  });
+
+  test('rejects invalid voice speaker entries and non-string voice settings', () {
+    final exercise = Map<String, dynamic>.from(
+      validPack()['exercises'][0] as Map,
+    );
+    exercise['voice'] = {
+      'accent': 123,
+      'speakers': [null],
+    };
+    expect(() => ListeningExercise.fromJson(exercise), throwsFormatException);
+    exercise['voice'] = {
+      'speakers': [
+        {'id': 'narrator', 'label': 'Narrator', 'voiceId': 'voice-1'},
+      ],
+    };
+    final parsed = ListeningExercise.fromJson(exercise);
+    expect(parsed.speakers.single.id, 'narrator');
+  });
+
 }
