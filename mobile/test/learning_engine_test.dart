@@ -1148,6 +1148,47 @@ void main() {
       expect(mastery.single.lastPracticedAt, DateTime(2026, 12, 17));
     });
 
+    test('accepts only canonical valid calendar-date keys', () {
+      final mastery = GrammarTopicMasteryPlanner.build(
+        now: DateTime(2026, 12, 31),
+        dailyTopicStats: {
+          '2026-12-30': {
+            'articles': const GrammarTopicPerformance(
+              topicId: 'articles',
+              attempts: 3,
+              correct: 2,
+            ),
+          },
+          '2026-12-30T12:00:00Z': {
+            'articles': const GrammarTopicPerformance(
+              topicId: 'articles',
+              attempts: 7,
+              correct: 0,
+            ),
+          },
+          '2026-02-30': {
+            'articles': const GrammarTopicPerformance(
+              topicId: 'articles',
+              attempts: 5,
+              correct: 0,
+            ),
+          },
+          '2026-2-3': {
+            'articles': const GrammarTopicPerformance(
+              topicId: 'articles',
+              attempts: 9,
+              correct: 0,
+            ),
+          },
+        },
+      );
+
+      expect(mastery, hasLength(1));
+      expect(mastery.single.lifetimeAttempts, 3);
+      expect(mastery.single.lifetimeCorrect, 2);
+      expect(mastery.single.lastPracticedAt, DateTime(2026, 12, 30));
+    });
+
     test('uses stable priority ordering and respects limits', () {
       final mastery = GrammarTopicMasteryPlanner.build(
         now: DateTime(2026, 12, 31),
