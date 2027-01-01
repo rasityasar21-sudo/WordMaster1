@@ -46,7 +46,7 @@ void main() {
     await tester.tap(find.text('70 dakika').last);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Ayarları kaydet'));
+    await tester.scrollUntilVisible(find.text('Ayarları kaydet'), 240);
     await tester.tap(find.text('Ayarları kaydet'));
     await tester.pumpAndSettle();
 
