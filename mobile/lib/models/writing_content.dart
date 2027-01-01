@@ -28,11 +28,19 @@ class WritingTask {
   final List<String> selfReview;
 
   factory WritingTask.fromJson(Map<String, dynamic> json) {
-    final id = (json['id'] as String? ?? '').trim();
-    final title = (json['title'] as String? ?? '').trim();
-    final level = (json['level'] as String? ?? '').trim().toUpperCase();
-    final instruction = (json['instruction'] as String? ?? '').trim();
-    final prompt = (json['prompt'] as String? ?? '').trim();
+    String readRequiredString(String field) {
+      final value = json[field];
+      if (value is! String) {
+        throw FormatException('Writing task has an invalid $field value.');
+      }
+      return value.trim();
+    }
+
+    final id = readRequiredString('id');
+    final title = readRequiredString('title');
+    final level = readRequiredString('level').toUpperCase();
+    final instruction = readRequiredString('instruction');
+    final prompt = readRequiredString('prompt');
     final rawMinimumWords = json['minimumWords'];
     final rawMaximumWords = json['maximumWords'];
 
