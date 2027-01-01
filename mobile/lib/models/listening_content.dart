@@ -42,6 +42,9 @@ class ListeningOption {
 enum ListeningSkill {
   detail, mainIdea, inference, vocabularyInContext, speakerIntentAndTone;
   static ListeningSkill parse(Object? value) {
+    if (value != null && value is! String) {
+      throw const FormatException('Listening skill must be a string.');
+    }
     switch ((value as String? ?? 'detail').trim()) {
       case 'detail': return ListeningSkill.detail;
       case 'mainIdea': return ListeningSkill.mainIdea;
@@ -357,6 +360,18 @@ class ListeningContentValidator {
           issues.add('Question $q in exercise ${id ?? i} needs an id.');
         } else if (!questionIds.add(questionId.trim())) {
           issues.add('Duplicate question id: ${questionId.trim()}.');
+        }
+        final skill = question['skill'];
+        if (skill != null &&
+            (skill is! String ||
+                !const {
+                  'detail',
+                  'mainIdea',
+                  'inference',
+                  'vocabularyInContext',
+                  'speakerIntentAndTone',
+                }.contains(skill))) {
+          issues.add('Question ${questionId ?? q} has an unsupported skill.');
         }
         for (final field in ['prompt', 'explanation', 'correctOptionId']) {
           final value = question[field];
