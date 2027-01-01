@@ -4,6 +4,18 @@ import 'package:flutter/services.dart';
 
 /// Curated listening content models and validation.
 
+String _requiredListeningString(
+  Map<String, dynamic> json,
+  String field,
+  String context,
+) {
+  final value = json[field];
+  if (value is! String || value.trim().isEmpty) {
+    throw FormatException('$context requires a non-empty $field string.');
+  }
+  return value.trim();
+}
+
 const supportedListeningLevels = <String>{
   'A1',
   'A2',
@@ -21,8 +33,8 @@ class ListeningOption {
 
   factory ListeningOption.fromJson(Map<String, dynamic> json) {
     return ListeningOption(
-      id: json['id'] as String,
-      text: json['text'] as String,
+      id: _requiredListeningString(json, 'id', 'Listening option'),
+      text: _requiredListeningString(json, 'text', 'Listening option'),
     );
   }
 }
@@ -70,14 +82,22 @@ class ListeningQuestion {
     if (rawOptions is! List) {
       throw const FormatException('Question options must be a list.');
     }
+    final options = rawOptions.map((item) {
+      if (item is! Map) {
+        throw const FormatException('Every listening option must be an object.');
+      }
+      return ListeningOption.fromJson(Map<String, dynamic>.from(item));
+    }).toList(growable: false);
     return ListeningQuestion(
-      id: json['id'] as String,
-      prompt: json['prompt'] as String,
-      options: List.unmodifiable(rawOptions.map((item) => ListeningOption.fromJson(
-                Map<String, dynamic>.from(item as Map),
-              ))),
-      correctOptionId: json['correctOptionId'] as String,
-      explanation: json['explanation'] as String,
+      id: _requiredListeningString(json, 'id', 'Listening question'),
+      prompt: _requiredListeningString(json, 'prompt', 'Listening question'),
+      options: List.unmodifiable(options),
+      correctOptionId: _requiredListeningString(
+        json, 'correctOptionId', 'Listening question',
+      ),
+      explanation: _requiredListeningString(
+        json, 'explanation', 'Listening question',
+      ),
       skill: ListeningSkill.parse(json['skill']),
     );
   }
@@ -118,9 +138,9 @@ class ListeningVoiceProfile {
 
   factory ListeningVoiceProfile.fromJson(Map<String, dynamic> json) {
     return ListeningVoiceProfile(
-      id: json['id'] as String,
-      label: json['label'] as String,
-      voiceId: json['voiceId'] as String,
+      id: _requiredListeningString(json, 'id', 'Voice profile'),
+      label: _requiredListeningString(json, 'label', 'Voice profile'),
+      voiceId: _requiredListeningString(json, 'voiceId', 'Voice profile'),
     );
   }
 }
@@ -155,32 +175,60 @@ class ListeningExercise {
     if (rawQuestions is! List) {
       throw const FormatException('Exercise questions must be a list.');
     }
-    final voice = json['voice'] is Map
-        ? Map<String, dynamic>.from(json['voice'] as Map)
-        : const <String, dynamic>{};
+    final rawVoice = json['voice'];
+    if (rawVoice != null && rawVoice is! Map) {
+      throw const FormatException('Exercise voice metadata must be an object.');
+    }
+    final voice = rawVoice == null
+        ? const <String, dynamic>{}
+        : Map<String, dynamic>.from(rawVoice as Map);
     final rawSpeakers = voice['speakers'];
     if (rawSpeakers != null && rawSpeakers is! List) {
       throw const FormatException('Voice speakers must be a list.');
     }
+    final rawDuration = json['durationSeconds'];
+    if (rawDuration is! num ||
+        !rawDuration.isFinite ||
+        rawDuration <= 0 ||
+        rawDuration != rawDuration.toInt() ||
+        rawDuration > 600) {
+      throw const FormatException(
+        'Exercise durationSeconds must be an integer from 1 to 600.',
+      );
+    }
+    final questions = rawQuestions.map((item) {
+      if (item is! Map) {
+        throw const FormatException('Every listening question must be an object.');
+      }
+      return ListeningQuestion.fromJson(Map<String, dynamic>.from(item));
+    }).toList(growable: false);
+    final speakers = (rawSpeakers as List? ?? const []).map((item) {
+      if (item is! Map) {
+        throw const FormatException('Every voice speaker must be an object.');
+      }
+      return ListeningVoiceProfile.fromJson(Map<String, dynamic>.from(item));
+    }).toList(growable: false);
+    final rawAccent = voice['accent'];
+    final rawSpeechRate = voice['speechRate'];
+    if (rawAccent != null && rawAccent is! String) {
+      throw const FormatException('Voice accent must be a string.');
+    }
+    if (rawSpeechRate != null && rawSpeechRate is! String) {
+      throw const FormatException('Voice speechRate must be a string.');
+    }
     return ListeningExercise(
-      id: json['id'] as String,
-      title: json['title'] as String,
-      level: json['level'] as String,
-      audioAsset: json['audioAsset'] as String,
-      durationSeconds: (json['durationSeconds'] as num).toInt(),
-      transcript: json['transcript'] as String,
-      questions: List.unmodifiable(rawQuestions.map((item) => ListeningQuestion.fromJson(
-                Map<String, dynamic>.from(item as Map),
-              ))),
-      accent: voice['accent'] as String? ?? 'en-US',
-      speechRate: voice['speechRate'] as String? ?? 'normal',
-      speakers: List.unmodifiable((rawSpeakers as List? ?? const [])
-          .map((item) => ListeningVoiceProfile.fromJson(
-                Map<String, dynamic>.from(item as Map),
-              ))),
+      id: _requiredListeningString(json, 'id', 'Listening exercise'),
+      title: _requiredListeningString(json, 'title', 'Listening exercise'),
+      level: _requiredListeningString(json, 'level', 'Listening exercise'),
+      audioAsset: _requiredListeningString(json, 'audioAsset', 'Listening exercise'),
+      durationSeconds: rawDuration.toInt(),
+      transcript: _requiredListeningString(json, 'transcript', 'Listening exercise'),
+      questions: List.unmodifiable(questions),
+      accent: (rawAccent as String?)?.trim() ?? 'en-US',
+      speechRate: (rawSpeechRate as String?)?.trim() ?? 'normal',
+      speakers: List.unmodifiable(speakers),
     );
-  }
-}
+  }}
 
 class ListeningContentAudit {
   const ListeningContentAudit(this.issues);
