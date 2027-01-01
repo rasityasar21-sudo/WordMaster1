@@ -142,6 +142,18 @@ class ListeningAudioController extends ChangeNotifier {
     unawaited(_startPlayback());
   }
 
+  /// Stops playback when the app is no longer in the foreground.
+  Future<void> pausePlayback() async {
+    if (_disposed || !_player.playing) return;
+    try {
+      await _player.pause();
+    } catch (_) {
+      if (_disposed) return;
+      _errorMessage = 'Ses duraklatılamadı.';
+      notifyListeners();
+    }
+  }
+
   Future<void> replay() async {
     if (!_isLoaded || _isLoading) return;
     if (_playCount > 0) _replayCount++;
