@@ -961,6 +961,38 @@ void main() {
       expect(GrammarMasteryStage.newlyLearned.label, 'Yeni öğrenildi');
     });
 
+    test('bounds invalid lifetime and recent accuracy counters', () {
+      final mastery = GrammarTopicMastery(
+        topicId: 'invalid-counters',
+        lifetimeAttempts: 5,
+        lifetimeCorrect: 9,
+        recentAttempts: 3,
+        recentCorrect: -2,
+        lastPracticedAt: DateTime(2026, 12, 31),
+      );
+
+      expect(mastery.lifetimeAccuracy, 1);
+      expect(mastery.recentAccuracy, 0);
+      expect(mastery.effectiveAccuracy, closeTo(0.35, 0.0001));
+      expect(mastery.priority, 65);
+    });
+
+    test('treats negative attempt counts as no evidence', () {
+      final mastery = GrammarTopicMastery(
+        topicId: 'negative-attempts',
+        lifetimeAttempts: -4,
+        lifetimeCorrect: 3,
+        recentAttempts: -2,
+        recentCorrect: 1,
+        lastPracticedAt: null,
+      );
+
+      expect(mastery.lifetimeAccuracy, 0);
+      expect(mastery.recentAccuracy, isNull);
+      expect(mastery.effectiveAccuracy, 0);
+      expect(mastery.stage, GrammarMasteryStage.developing);
+    });
+
     test('orders developing topics before secure and mastered topics', () {
       final route = GrammarMasteryRoutePlanner.build(
         topics: const [
