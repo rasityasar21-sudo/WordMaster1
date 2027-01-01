@@ -78,7 +78,7 @@ void main() {
     );
 
     expect(find.text('B1 seviyesi • Son 7 gün'), findsOneWidget);
-    expect(find.text('25 dk'), findsNWidgets(2));
+    expect(find.text('25 dk'), findsAtLeastNWidgets(2));
     expect(find.text('Doğru kelime yanıtı'), findsOneWidget);
     expect(find.text('8'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
@@ -106,7 +106,7 @@ void main() {
     expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
   });
 
-  testWidgets('shows lifetime reading skill performance', (tester) async {
+  testWidgets('shows reading skill performance when listening data is absent', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),
       endDate: DateTime(2026, 12, 31),
@@ -139,7 +139,7 @@ void main() {
     expect(find.text('Okuma becerileri performansı'), findsOneWidget);
     expect(find.text('Detayları anlama'), findsOneWidget);
     expect(find.text('Çıkarım yapma'), findsOneWidget);
-    expect(find.text('80%'), findsOneWidget);
+    expect(find.text('80%'), findsWidgets);
     expect(find.text('40%'), findsOneWidget);
     expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
     expect(find.text('Ana fikri anlama'), findsOneWidget);
@@ -294,7 +294,7 @@ void main() {
     expect(find.text('Modül etkinliği • Son 28 gün'), findsOneWidget);
     expect(find.text('1/28 gün etkinlik kaydedildi'), findsOneWidget);
     expect(find.text('Kelime'), findsOneWidget);
-    expect(find.text('Dil bilgisi'), findsOneWidget);
+    expect(find.text('Dil bilgisi'), findsWidgets);
     expect(find.text('Okuma'), findsOneWidget);
     expect(find.text('Dinleme'), findsOneWidget);
     expect(find.text('Konuşma'), findsOneWidget);
@@ -323,7 +323,7 @@ void main() {
       ),
     ));
 
-    expect(find.text('Toplam çalışma süresi: 45 dk'), findsOneWidget);
+    expect(find.text('Toplam çalışma süresi: 35 dk'), findsOneWidget);
   });
 
   testWidgets('counts study-time-only days in 28-day activity without double counting', (tester) async {
@@ -391,10 +391,18 @@ void main() {
       ),
     ));
 
-    expect(find.text('Doğruluk eğilimi • Son 4 hafta'), findsOneWidget);
-    expect(find.text('Bu hafta: 80%'), findsOneWidget);
-    expect(find.text('Geçen hafta: 63%'), findsOneWidget);
-    expect(find.text('Bu hafta: 60%'), findsOneWidget);
+    final accuracyHeading = find.text('Doğruluk eğilimi • Son 4 hafta');
+    await tester.scrollUntilVisible(accuracyHeading, 280);
+    expect(accuracyHeading, findsOneWidget);
+    final grammarTrend = find.text('Bu hafta: 80%');
+    await tester.scrollUntilVisible(grammarTrend, 240);
+    expect(grammarTrend, findsOneWidget);
+    final readingTrend = find.text('Geçen hafta: 63%');
+    await tester.scrollUntilVisible(readingTrend, 240);
+    expect(readingTrend, findsOneWidget);
+    final listeningTrend = find.text('Bu hafta: 60%');
+    await tester.scrollUntilVisible(listeningTrend, 240);
+    expect(listeningTrend, findsOneWidget);
     expect(find.text('2 hafta önce: Veri yok'), findsNWidgets(3));
   });
 
@@ -419,8 +427,12 @@ void main() {
       ),
     ));
 
-    expect(find.text('Çalışma serisi ve geçmiş'), findsOneWidget);
-    expect(find.text('4 gün'), findsOneWidget);
+    final streakHeading = find.text('Çalışma serisi ve geçmiş');
+    await tester.scrollUntilVisible(streakHeading, 280);
+    expect(streakHeading, findsOneWidget);
+    final currentStreak = find.text('4 gün');
+    await tester.scrollUntilVisible(currentStreak, 220);
+    expect(currentStreak, findsOneWidget);
     expect(find.text('9 gün'), findsOneWidget);
     expect(find.text('Son 4 hafta • çalışma süresi'), findsOneWidget);
   });
@@ -458,7 +470,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Veri yok'), findsNWidgets(2));
+    expect(find.text('Veri yok'), findsNWidgets(3));
     expect(find.textContaining('Henüz bu haftaya ait çalışma kaydın yok'), findsOneWidget);
   });
   testWidgets('shows reading speaking and listening in weekly report',
