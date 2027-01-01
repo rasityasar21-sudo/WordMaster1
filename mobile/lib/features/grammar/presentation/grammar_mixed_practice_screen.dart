@@ -99,6 +99,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
               jsonEncode(questionIds) != jsonEncode(expectedIds) ||
               index is! int || index < 0 ||
               selected != null && selected is! int ||
+              selected is int && selected < 0 ||
               retry is! bool || sessionId is! String || sessionId.isEmpty ||
               correct is! int || correct < 0 || correct > widget.items.length ||
               incorrectIds is! List || incorrectIds.any((id) => id is! String || !expectedIds.contains(id)) ||
