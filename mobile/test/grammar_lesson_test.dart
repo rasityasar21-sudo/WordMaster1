@@ -183,6 +183,11 @@ void main() {
 
     expect(find.text('Kişisel tekrar planın'), findsOneWidget);
     expect(find.text('Tekrar zamanı geldi • 5 soru'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Önce tamamla: Temel konu'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Önce tamamla: Temel konu'), findsOneWidget);
     await tester.tap(find.text('Derse başla'));
     await tester.pumpAndSettle();
