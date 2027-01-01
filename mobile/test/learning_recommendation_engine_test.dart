@@ -142,9 +142,11 @@ void main() {
   test('marks weekly plan days complete only when the planned module was practiced that day', () {
     final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
       dailyLearningStats: const {
-        '2027-01-16': DailyLearningStats(readingLessonsCompleted: 1),
-        '2027-01-18': DailyLearningStats(vocabularyWordsReviewed: 6),
-        '2027-01-19': DailyLearningStats(speakingPracticesCompleted: 1),
+        // With no prior evidence, the deterministic plan order is:
+        // vocabulary, speaking, writing, grammar, reading, listening, vocabulary.
+        '2027-01-17': DailyLearningStats(grammarQuestionsAnswered: 1),
+        '2027-01-18': DailyLearningStats(readingLessonsCompleted: 1),
+        '2027-01-19': DailyLearningStats(listeningLessonsCompleted: 1),
       },
       now: DateTime(2027, 1, 14),
     );
@@ -153,7 +155,7 @@ void main() {
     final completed = plan.where((day) => day.completed).toList();
     expect(completed, hasLength(3));
     expect(completed.map((day) => day.date), [
-      DateTime(2027, 1, 16),
+      DateTime(2027, 1, 17),
       DateTime(2027, 1, 18),
       DateTime(2027, 1, 19),
     ]);
@@ -238,10 +240,13 @@ void main() {
     expect(result.first.date, DateTime(2027, 1, 11));
     expect(result[1].module, LearningModule.listening);
     expect(result[1].date, DateTime(2027, 1, 14));
+    expect(result[2].module, LearningModule.vocabulary);
+    expect(result[2].date, DateTime(2027, 1, 15));
     expect(result.last.module, LearningModule.reading);
-    expect(result.last.date, DateTime(2027, 1, 15));
+    expect(result.last.date, DateTime(2027, 1, 16));
     expect(result.first.completed, isTrue);
-    expect(result[1].reason, contains('aktarıldı'));
+    expect(result[2].reason, contains('aktarıldı'));
+    expect(result.last.reason, contains('aktarıldı'));
   });
 
   test('distributes a custom weekly goal across seven days without losing minutes', () {
