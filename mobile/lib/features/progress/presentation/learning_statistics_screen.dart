@@ -17,6 +17,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     this.grammarLastPracticedAt = const {},
     this.now,
     this.weeklyGoalMinutes = 140,
+    this.previousWeekSummary,
     this.onOpenGrammarTopic,
   });
 
@@ -30,10 +31,28 @@ class LearningStatisticsScreen extends StatelessWidget {
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
   final int weeklyGoalMinutes;
+  final WeeklyLearningSummary? previousWeekSummary;
   final ValueChanged<String>? onOpenGrammarTopic;
 
   String _dateLabel(DateTime date) =>
       '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}';
+
+  Widget _comparisonRow(
+    String label,
+    int difference,
+    {required String unit, required String Function(int) formatDelta}
+  ) {
+    final delta = difference == 0 ? 'Değişmedi' : formatDelta(
+      unit == 'dk' ? (difference / 60).round() : difference,
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label),
+        Text(delta, style: const TextStyle(fontWeight: FontWeight.w700)),
+      ],
+    );
+  }
 
   String _durationLabel(int seconds) {
     if (seconds < 60) return '${seconds} sn';
@@ -242,6 +261,45 @@ class LearningStatisticsScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (previousWeekSummary != null) ...[
+            const SizedBox(height: 18),
+            Text(
+              'Geçen haftayla karşılaştırma',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              elevation: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: previousWeekSummary!.activeDays == 0
+                    ? const Text('Önceki haftada kayıt bulunmuyor. Karşılaştırma için biraz daha çalışma geçmişi biriktir.')
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _comparisonRow(
+                            'Çalışma süresi',
+                            summary.totalStudySeconds - previousWeekSummary!.totalStudySeconds,
+                            unit: 'dk',
+                            formatDelta: (value) => '${value > 0 ? '+' : ''}$value dk',
+                          ),
+                          const SizedBox(height: 8),
+                          _comparisonRow(
+                            'Aktif gün',
+                            summary.activeDays - previousWeekSummary!.activeDays,
+                            unit: 'gün',
+                            formatDelta: (value) => '${value > 0 ? '+' : ''}$value gün',
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Bu hafta: ${_durationLabel(summary.totalStudySeconds)} • Önceki hafta: ${_durationLabel(previousWeekSummary!.totalStudySeconds)}',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+          ],
           const SizedBox(height: 18),
           Text(
             'Çalışma planın',

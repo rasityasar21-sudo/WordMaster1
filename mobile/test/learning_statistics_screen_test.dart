@@ -222,6 +222,42 @@ void main() {
     expect(find.text('2 görev • 120 kelime yazıldı'), findsOneWidget);
   });
 
+  testWidgets('compares this week with the previous seven-day period', (tester) async {
+    final repository = InMemoryProgressRepository();
+    await repository.recordStudyDuration(
+      sessionId: 'previous-week-study',
+      duration: const Duration(minutes: 30),
+      completedAt: DateTime(2027, 1, 5, 12),
+    );
+    await repository.recordStudyDuration(
+      sessionId: 'current-week-study',
+      duration: const Duration(minutes: 45),
+      completedAt: DateTime(2027, 1, 12, 12),
+    );
+    final progress = await repository.load();
+    final current = WeeklyLearningSummary.fromProgress(
+      progress,
+      endDate: DateTime(2027, 1, 12),
+    );
+    final previous = WeeklyLearningSummary.fromProgress(
+      progress,
+      endDate: DateTime(2027, 1, 5),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: LearningStatisticsScreen(
+        summary: current,
+        previousWeekSummary: previous,
+        level: 'A2',
+        now: DateTime(2027, 1, 12),
+      ),
+    ));
+
+    expect(find.text('Geçen haftayla karşılaştırma'), findsOneWidget);
+    expect(find.text('+15 dk'), findsOneWidget);
+    expect(find.text('Değişmedi'), findsOneWidget);
+  });
+
   testWidgets('uses the supplied weekly goal in the plan and progress summary', (tester) async {
     final summary = WeeklyLearningSummary.fromProgress(
       const LearnerProgress(),

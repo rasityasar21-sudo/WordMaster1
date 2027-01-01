@@ -1971,14 +1971,20 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
     final availableGrammarTopicIds =
         availableGrammarLessons.map((lesson) => lesson.id).toSet();
     final grammarMasteries = progress.grammarTopicMasteryAt(DateTime.now());
+    final reportDate = DateTime.now();
     final summary = WeeklyLearningSummary.fromProgress(
       progress,
-      endDate: DateTime.now(),
+      endDate: reportDate,
+    );
+    final previousWeekSummary = WeeklyLearningSummary.fromProgress(
+      progress,
+      endDate: reportDate.subtract(const Duration(days: 7)),
     );
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => LearningStatisticsScreen(
           summary: summary,
+          previousWeekSummary: previousWeekSummary,
           level: widget.level,
           readingSkills: progress.readingSkillPerformance.values
               .toList(growable: false),
