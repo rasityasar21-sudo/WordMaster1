@@ -197,7 +197,7 @@ class _VocabularyMatchingPracticeScreenState
           _rightOrder[i]
             ..clear()
             ..addAll(_rounds[i]);
-          _rightOrder[i]!.shuffle(Random());
+          _rightOrder[i].shuffle(Random());
         }
       }
     }
@@ -431,10 +431,13 @@ class _VocabularyMatchingPracticeScreenState
                   : Text(_roundIndex == _rounds.length - 1
                       ? 'Çalışmayı bitir' : 'Sonraki tur')),
           TextButton(
-            onPressed: _roundChecked ? null : () => setState(() {
-              _matches.clear();
-              _selectedLeft = -1;
-            }),
+            onPressed: _roundChecked ? null : () {
+              setState(() {
+                _matches.clear();
+                _selectedLeft = -1;
+              });
+              _saveCheckpoint();
+            },
             child: const Text('Turu sıfırla')),
         ]),
       )),
