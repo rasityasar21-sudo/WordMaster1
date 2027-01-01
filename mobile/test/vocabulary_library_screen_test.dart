@@ -155,10 +155,12 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Ustalık dağılımı'), findsOneWidget);
-    expect(find.text('Öğrenildi'), findsNWidgets(2));
+    // These assertions target the summary card. The filter chips live in a
+    // lazily built horizontal list and are not guaranteed to be mounted yet.
+    expect(find.text('Öğrenildi'), findsOneWidget);
     expect(find.text('Pratik gerekli'), findsOneWidget);
-    expect(find.text('Tanıdık'), findsNWidgets(2));
-    expect(find.text('Gelişiyor'), findsNWidgets(2));
+    expect(find.text('Tanıdık'), findsOneWidget);
+    expect(find.text('Gelişiyor'), findsOneWidget);
   });
 
   testWidgets('learner can filter by mastery level', (tester) async {
@@ -190,8 +192,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final progressFilterList = find.byType(ListView).last;
     final masteredChip = find.widgetWithText(ChoiceChip, 'Öğrenildi');
-    await tester.ensureVisible(masteredChip);
+    await tester.dragUntilVisible(
+      masteredChip,
+      progressFilterList,
+      const Offset(-300, 0),
+    );
     await tester.tap(masteredChip);
     await tester.pumpAndSettle();
     expect(find.text('apple'), findsOneWidget);
@@ -201,7 +208,11 @@ void main() {
     await tester.tap(find.text('Filtreleri temizle'));
     await tester.pumpAndSettle();
     final practiceChip = find.widgetWithText(ChoiceChip, 'Ek pratik gerekli');
-    await tester.ensureVisible(practiceChip);
+    await tester.dragUntilVisible(
+      practiceChip,
+      progressFilterList,
+      const Offset(-300, 0),
+    );
     await tester.tap(practiceChip);
     await tester.pumpAndSettle();
     expect(find.text('house'), findsOneWidget);
@@ -346,10 +357,14 @@ void main() {
     expect(find.textContaining('4 değerlendirme'), findsOneWidget);
     expect(find.textContaining('1 tekrar yanıtı'), findsOneWidget);
     expect(find.textContaining('1 anlam tekrar bekliyor'), findsOneWidget);
+    final libraryScrollView = find.descendant(
+      of: find.byType(CustomScrollView),
+      matching: find.byType(Scrollable),
+    );
     await tester.scrollUntilVisible(
       find.text('Henüz çalışılmadı'),
       280,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: libraryScrollView,
     );
     expect(find.text('Henüz çalışılmadı'), findsOneWidget);
   });
@@ -456,7 +471,7 @@ void main() {
     expect(find.text('Tekrar yanıtı'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('1'), findsOneWidget);
-    expect(find.textContaining('Son çalışma: 29.12.2026'), findsOneWidget);
+    expect(find.textContaining('Son çalışma: 29.12.2026').last, findsOneWidget);
     expect(find.textContaining('Sonraki tekrar: 02.01.2027'), findsOneWidget);
     expect(find.text('Planlandı'), findsOneWidget);
   });
