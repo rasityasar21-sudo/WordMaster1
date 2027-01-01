@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../learning_engine.dart';
 import '../../../learning_session_clock.dart';
@@ -25,7 +28,12 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
   final TextEditingController _controller = TextEditingController();
   final Set<int> _checkedReviewItems = <int>{};
   final StudySessionClock _clock = StudySessionClock();
-  late final String _sessionId;
+  late String _sessionId;
+  bool _loadingDraft = true;
+  Future<void> _draftWriteQueue = Future<void>.value();
+  int _draftRevision = 0;
+
+  String get _draftKey => 'wordmaster.writing_draft.v1.${widget.task.id}';
   bool _saving = false;
   bool _finished = false;
   int _xp = 0;
@@ -46,9 +54,76 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
     _controller.addListener(_onTextChanged);
     WidgetsBinding.instance.addObserver(this);
     _clock.start();
+    _restoreDraft();
   }
 
-  void _onTextChanged() => setState(() {});
+  Future<void> _restoreDraft() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final raw = preferences.getString(_draftKey);
+      if (!mounted) return;
+      if (raw != null) {
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is! Map) throw const FormatException('Invalid draft.');
+          final draft = Map<String, dynamic>.from(decoded);
+          final text = draft['text'];
+          final sessionId = draft['sessionId'];
+          final elapsedSeconds = draft['elapsedSeconds'];
+          final checked = draft['checkedReviewItems'];
+          if (text is! String || sessionId is! String || sessionId.isEmpty ||
+              elapsedSeconds is! int || elapsedSeconds < 0 || elapsedSeconds > 86400 ||
+              checked is! List || checked.any((value) => value is! int || value < 0 || value >= widget.task.selfReview.length)) {
+            throw const FormatException('Invalid draft fields.');
+          }
+          _sessionId = sessionId;
+          _controller.value = TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          );
+          _checkedReviewItems.addAll(checked.cast<int>());
+          _clock.pause();
+          _clock.restoreElapsed(Duration(seconds: elapsedSeconds));
+          _clock.resume();
+        } catch (_) {
+          await preferences.remove(_draftKey);
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Önceki taslak yüklenemedi. Yeni taslak başlatıldı.')),
+        );
+      }
+    }
+    if (!mounted) return;
+    setState(() => _loadingDraft = false);
+  }
+
+  void _onTextChanged() {
+    if (!mounted) return;
+    setState(() {});
+    if (!_loadingDraft && !_finished) _saveDraft();
+  }
+
+  Future<void> _saveDraft() {
+    if (_loadingDraft || _finished || !mounted) return Future<void>.value();
+    final revision = ++_draftRevision;
+    final encoded = jsonEncode({
+      'sessionId': _sessionId,
+      'text': _controller.text,
+      'checkedReviewItems': _checkedReviewItems.toList()..sort(),
+      'elapsedSeconds': _clock.elapsed.inSeconds.clamp(0, 86400),
+    });
+    final write = _draftWriteQueue.then((_) async {
+      if (revision != _draftRevision) return;
+      final preferences = await SharedPreferences.getInstance();
+      if (revision != _draftRevision) return;
+      await preferences.setString(_draftKey, encoded);
+    });
+    _draftWriteQueue = write.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return write.catchError((Object _) {});
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -56,6 +131,7 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
       _clock.resume();
     } else {
       _clock.pause();
+      _saveDraft();
     }
   }
 
@@ -63,6 +139,7 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _clock.pause();
+    _saveDraft();
     _controller.removeListener(_onTextChanged);
     _controller.dispose();
     super.dispose();
@@ -90,6 +167,9 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
         activityId: widget.task.id,
         completedAt: now,
       );
+      await _draftWriteQueue;
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.remove(_draftKey);
       if (!mounted) return;
       setState(() {
         _xp = completion.xpAwarded;
@@ -108,6 +188,9 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (_loadingDraft) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Yazma çalışması tamamlandı')),
@@ -241,13 +324,16 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
             value: _checkedReviewItems.contains(entry.key),
             controlAffinity: ListTileControlAffinity.leading,
             title: Text(entry.value),
-            onChanged: (checked) => setState(() {
-              if (checked == true) {
-                _checkedReviewItems.add(entry.key);
-              } else {
-                _checkedReviewItems.remove(entry.key);
-              }
-            }),
+            onChanged: (checked) {
+              setState(() {
+                if (checked == true) {
+                  _checkedReviewItems.add(entry.key);
+                } else {
+                  _checkedReviewItems.remove(entry.key);
+                }
+              });
+              _saveDraft();
+            },
           )),
           const SizedBox(height: 12),
         ],
