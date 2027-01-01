@@ -175,6 +175,34 @@ void main() {
       expect(result.score, 100);
       expect(result.level, WordDifficultyLevel.hard);
     });
+
+    test('treats negative review counters and non-finite ease as invalid input', () {
+      final result = WordDifficultyAssessment.fromState(
+        const WordReviewState(
+          wordId: 'malformed',
+          correctCount: -5,
+          againCount: 3,
+          easeFactor: double.nan,
+        ),
+      );
+
+      expect(result.totalRatings, 3);
+      expect(result.score, 70);
+      expect(result.level, WordDifficultyLevel.hard);
+    });
+
+    test('treats negative-only history as unseen', () {
+      final result = WordDifficultyAssessment.fromState(
+        const WordReviewState(
+          wordId: 'negative',
+          correctCount: -2,
+          againCount: -1,
+        ),
+      );
+
+      expect(result.totalRatings, 0);
+      expect(result.level, WordDifficultyLevel.newWord);
+    });
   });
 
 
