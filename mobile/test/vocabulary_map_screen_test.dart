@@ -85,6 +85,19 @@ void main() {
     expect(find.text('bright'), findsNothing);
   });
 
+  testWidgets('searches Turkish translations and example sentences',
+      (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: VocabularyMapScreen(words: words),
+    ));
+
+    await tester.enterText(find.byType(TextField), 'Şimdi');
+    await tester.pumpAndSettle();
+
+    expect(find.text('decide'), findsOneWidget);
+    expect(find.text('bright'), findsNothing);
+  });
+
   testWidgets('shows an honest empty state when no relations match',
       (tester) async {
     await tester.pumpWidget(const MaterialApp(
