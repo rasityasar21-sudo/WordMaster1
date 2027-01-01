@@ -107,7 +107,7 @@ class _WritingPracticeScreenState extends State<WritingPracticeScreen>
   }
 
   Future<void> _saveDraft() {
-    if (_loadingDraft || _finished) return Future<void>.value();
+    if (_loadingDraft || _saving || _finished) return Future<void>.value();
     final revision = ++_draftRevision;
     final encoded = jsonEncode({
       'sessionId': _sessionId,
