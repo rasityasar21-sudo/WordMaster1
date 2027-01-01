@@ -22,7 +22,7 @@ void main() {
     expect(find.text('Çalışma türü'), findsOneWidget);
     expect(find.text('Anlam ve kullanımını açıkla'), findsOneWidget);
     await tester.tap(find.text('Anlam ve kullanımını açıkla'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text('Örnek cümleler oluştur'), findsOneWidget);
     expect(find.text('Mini alıştırma hazırla'), findsOneWidget);
     await tester.tap(find.text('Örnek cümleler oluştur'));
