@@ -162,7 +162,7 @@ void main() {
 
 
   test('summarizes weekly task completion and actual study time against plan target', () {
-    const plan = [
+    final plan = [
       WeeklyLearningPlanDay(
         date: DateTime(2027, 1, 1),
         module: LearningModule.vocabulary,
@@ -236,10 +236,10 @@ void main() {
     expect(result, hasLength(4));
     expect(result.first.module, LearningModule.grammar);
     expect(result.first.date, DateTime(2027, 1, 11));
-    expect(result[1].module, LearningModule.reading);
-    expect(result[1].date, DateTime(2027, 1, 15));
-    expect(result.last.module, LearningModule.listening);
-    expect(result.last.date, DateTime(2027, 1, 14));
+    expect(result[1].module, LearningModule.listening);
+    expect(result[1].date, DateTime(2027, 1, 14));
+    expect(result.last.module, LearningModule.reading);
+    expect(result.last.date, DateTime(2027, 1, 15));
     expect(result.first.completed, isTrue);
     expect(result[1].reason, contains('aktarıldı'));
   });
