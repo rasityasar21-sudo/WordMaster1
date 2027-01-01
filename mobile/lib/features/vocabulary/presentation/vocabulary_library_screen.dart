@@ -478,6 +478,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
         child: Text('Bu kelime için henüz tekrar kaydı bulunmuyor. İlk çalışmandan sonra ilerleme bilgileri burada görünecek.'),
       );
     }
+    final correctAnswers =
+        states.fold<int>(0, (sum, state) => sum + state.correctCount);
     final attempts = states.fold<int>(
       0,
       (sum, state) => sum + state.correctCount + state.againCount,
@@ -507,6 +509,7 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
             runSpacing: 10,
             children: [
               _SummaryMetric(label: 'Değerlendirme', value: '$attempts'),
+              _SummaryMetric(label: 'Doğru yanıt', value: '$correctAnswers'),
               _SummaryMetric(label: 'Tekrar yanıtı', value: '$again'),
               _SummaryMetric(label: 'Bekleyen anlam', value: '$dueStates'),
             ],
