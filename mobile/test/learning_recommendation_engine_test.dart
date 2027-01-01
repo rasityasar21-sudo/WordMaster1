@@ -142,9 +142,9 @@ void main() {
   test('marks weekly plan days complete only when the planned module was practiced that day', () {
     final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
       dailyLearningStats: const {
-        '2027-01-14': DailyLearningStats(vocabularyWordsReviewed: 6),
-        '2027-01-15': DailyLearningStats(readingLessonsCompleted: 1),
-        '2027-01-16': DailyLearningStats(speakingPracticesCompleted: 1),
+        '2027-01-16': DailyLearningStats(readingLessonsCompleted: 1),
+        '2027-01-18': DailyLearningStats(vocabularyWordsReviewed: 6),
+        '2027-01-19': DailyLearningStats(speakingPracticesCompleted: 1),
       },
       now: DateTime(2027, 1, 14),
     );
@@ -153,9 +153,9 @@ void main() {
     final completed = plan.where((day) => day.completed).toList();
     expect(completed, hasLength(3));
     expect(completed.map((day) => day.date), [
-      DateTime(2027, 1, 14),
-      DateTime(2027, 1, 15),
       DateTime(2027, 1, 16),
+      DateTime(2027, 1, 18),
+      DateTime(2027, 1, 19),
     ]);
     expect(plan.where((day) => !day.completed), hasLength(4));
   });
