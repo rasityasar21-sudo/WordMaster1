@@ -13,6 +13,7 @@ class LearningStatisticsScreen extends StatelessWidget {
     this.readingSkills = const [],
     this.listeningSkills = const [],
     this.dailyLearningStats = const {},
+    this.dailyStudySeconds = const {},
     this.grammarMasteries = const [],
     this.grammarLastPracticedAt = const {},
     this.now,
@@ -27,6 +28,7 @@ class LearningStatisticsScreen extends StatelessWidget {
   final List<GrammarTopicPerformance> readingSkills;
   final List<GrammarTopicPerformance> listeningSkills;
   final Map<String, DailyLearningStats> dailyLearningStats;
+  final Map<String, int> dailyStudySeconds;
   final List<GrammarTopicMastery> grammarMasteries;
   final Map<String, DateTime> grammarLastPracticedAt;
   final DateTime? now;
@@ -50,13 +52,23 @@ class LearningStatisticsScreen extends StatelessWidget {
     final end = now ?? summary.days.last.date;
     final endDay = DateTime(end.year, end.month, end.day);
     final start = endDay.subtract(const Duration(days: 27));
-    return dailyLearningStats.entries.where((entry) {
+    final activeDates = <String>{};
+    for (final entry in dailyStudySeconds.entries) {
+      if (entry.value <= 0) continue;
       final date = DateTime.tryParse(entry.key);
-      if (date == null) return false;
+      if (date == null) continue;
       final dayDate = DateTime(date.year, date.month, date.day);
-      if (dayDate.isBefore(start) || dayDate.isAfter(endDay)) return false;
+      if (!dayDate.isBefore(start) && !dayDate.isAfter(endDay)) {
+        activeDates.add('${dayDate.year}-${dayDate.month}-${dayDate.day}');
+      }
+    }
+    for (final entry in dailyLearningStats.entries) {
+      final date = DateTime.tryParse(entry.key);
+      if (date == null) continue;
+      final dayDate = DateTime(date.year, date.month, date.day);
+      if (dayDate.isBefore(start) || dayDate.isAfter(endDay)) continue;
       final day = entry.value;
-      return day.vocabularyWordsReviewed > 0 ||
+      final hasLearningActivity = day.vocabularyWordsReviewed > 0 ||
           day.grammarQuestionsAnswered > 0 ||
           day.readingQuestionsAnswered > 0 ||
           day.readingLessonsCompleted > 0 ||
@@ -64,7 +76,11 @@ class LearningStatisticsScreen extends StatelessWidget {
           day.listeningLessonsCompleted > 0 ||
           day.speakingPracticesCompleted > 0 ||
           day.writingTasksCompleted > 0;
-    }).length;
+      if (hasLearningActivity) {
+        activeDates.add('${dayDate.year}-${dayDate.month}-${dayDate.day}');
+      }
+    }
+    return activeDates.length;
   }
 
   Map<String, int> _moduleActivityTotals() {
