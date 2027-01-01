@@ -346,7 +346,26 @@ class ReviewQueuePlanner {
     int limit = 20,
   }) {
     if (limit <= 0) return const [];
-    final due = states.where((state) => state.isDueAt(now)).toList()
+
+    // A word can be present more than once after legacy imports or merges.
+    // Keep its most recently reviewed state so it cannot occupy multiple
+    // positions in a single daily queue.
+    final latestByWordId = <String, WordReviewState>{};
+    for (final state in states) {
+      final existing = latestByWordId[state.wordId];
+      final currentReviewedAt = state.lastReviewedAt;
+      final existingReviewedAt = existing?.lastReviewedAt;
+      if (existing == null ||
+          (currentReviewedAt != null &&
+              (existingReviewedAt == null ||
+                  currentReviewedAt.isAfter(existingReviewedAt)))) {
+        latestByWordId[state.wordId] = state;
+      }
+    }
+
+    final due = latestByWordId.values
+        .where((state) => state.isDueAt(now))
+        .toList()
       ..sort((a, b) {
         final aDue = a.dueAt;
         final bDue = b.dueAt;
