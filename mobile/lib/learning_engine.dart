@@ -558,10 +558,11 @@ class WeeklyLearningReport {
     final seconds = studySeconds.map((value) => value < 0 ? 0 : value).toList();
     final words = wordsReviewed.map((value) => value < 0 ? 0 : value).toList();
     final days = seconds.length > words.length ? seconds.length : words.length;
+    final firstDay = math.max(0, days - 7);
     var activeDays = 0;
     var totalSeconds = 0;
     var totalWords = 0;
-    for (var index = 0; index < days; index++) {
+    for (var index = firstDay; index < days; index++) {
       final daySeconds = index < seconds.length ? seconds[index] : 0;
       final dayWords = index < words.length ? words[index] : 0;
       if (daySeconds > 0 || dayWords > 0) activeDays++;
