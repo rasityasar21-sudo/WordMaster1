@@ -755,6 +755,33 @@ void main() {
       expect(history.map((state) => state.wordId), ['newest', 'older']);
     });
 
+    test('keeps only the newest record for each word', () {
+      final history = WordLearningHistoryPlanner.latest(
+        states: [
+          WordReviewState(
+            wordId: 'repeat',
+            correctCount: 1,
+            againCount: 3,
+            lastReviewedAt: now.subtract(const Duration(days: 3)),
+          ),
+          WordReviewState(
+            wordId: 'other',
+            lastReviewedAt: now.subtract(const Duration(days: 1)),
+          ),
+          WordReviewState(
+            wordId: 'repeat',
+            correctCount: 4,
+            againCount: 1,
+            lastReviewedAt: now,
+          ),
+        ],
+      );
+
+      expect(history.map((state) => state.wordId), ['repeat', 'other']);
+      expect(history.first.correctCount, 4);
+      expect(history.first.againCount, 1);
+    });
+
     test('uses stable IDs for equal timestamps and respects limit', () {
       final history = WordLearningHistoryPlanner.latest(
         states: [
