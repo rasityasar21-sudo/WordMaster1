@@ -35,6 +35,8 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
   final StudySessionClock _clock = StudySessionClock();
   bool _saving = false;
   bool _loadingCheckpoint = true;
+  Future<void> _checkpointWriteQueue = Future<void>.value();
+  int _checkpointRevision = 0;
   bool _finished = false;
   int _xp = 0;
   int _totalXp = 0;
@@ -108,30 +110,43 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
     setState(() => _loadingCheckpoint = false);
   }
 
-  Future<void> _saveCheckpoint() async {
-    if (_finished || _loadingCheckpoint || _session.isComplete) return;
-    try {
+  Future<void> _saveCheckpoint() {
+    if (_finished || _saving || _loadingCheckpoint || _session.isComplete) {
+      return Future<void>.value();
+    }
+
+    // Capture the complete state before waiting for disk access. Serializing
+    // writes prevents a slower, older save from replacing a newer checkpoint.
+    final revision = ++_checkpointRevision;
+    final encoded = jsonEncode({
+      'sessionId': _sessionId,
+      'elapsedSeconds': _clock.elapsed.inSeconds.clamp(0, 86400),
+      'session': _session.toSnapshot(),
+    });
+
+    final write = _checkpointWriteQueue.then((_) async {
+      if (revision != _checkpointRevision) return;
       final preferences = await SharedPreferences.getInstance();
-      final saved = await preferences.setString(
-        _checkpointKey,
-        jsonEncode({
-          'sessionId': _sessionId,
-          'elapsedSeconds': _clock.elapsed.inSeconds.clamp(0, 86400),
-          'session': _session.toSnapshot(),
-        }),
-      );
+      if (revision != _checkpointRevision) return;
+      final saved = await preferences.setString(_checkpointKey, encoded);
       if (!saved && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Dinleme ilerlemesi cihaza kaydedilemedi.')),
         );
       }
-    } catch (_) {
+    });
+
+    _checkpointWriteQueue = write.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace __) {},
+    );
+    return write.catchError((Object _) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Dinleme ilerlemesi kaydedilemedi.')),
         );
       }
-    }
+    });
   }
 
   Future<void> _advance() async {
@@ -170,6 +185,7 @@ class _ListeningPracticeScreenState extends State<ListeningPracticeScreen>
         activityId: widget.exercise.id,
         completedAt: now,
       );
+      await _checkpointWriteQueue;
       final preferences = await SharedPreferences.getInstance();
       await preferences.remove(_checkpointKey);
       if (!mounted) return;
