@@ -69,6 +69,7 @@ class WeeklyLearningPlanDay {
     required this.focus,
     required this.reason,
     required this.durationMinutes,
+    this.completed = false,
   });
 
   final DateTime date;
@@ -76,6 +77,7 @@ class WeeklyLearningPlanDay {
   final String focus;
   final String reason;
   final int durationMinutes;
+  final bool completed;
 
   String get moduleLabel => switch (module) {
         LearningModule.vocabulary => 'Vocabulary',
@@ -287,6 +289,22 @@ class LearningSkillRecommendationPlanner {
       return 'Son 7 günde yapılan çalışmayı düzenli sürdürmek için plana eklendi.';
     }
 
+    bool completedOn(LearningModule module, DateTime date) {
+      final key = '${date.year.toString().padLeft(4, '0')}-'
+          '${date.month.toString().padLeft(2, '0')}-'
+          '${date.day.toString().padLeft(2, '0')}';
+      final day = dailyLearningStats[key];
+      if (day == null) return false;
+      return switch (module) {
+        LearningModule.vocabulary => day.vocabularySessionsCompleted > 0 || day.vocabularyWordsReviewed > 0,
+        LearningModule.grammar => day.grammarQuestionsAnswered > 0,
+        LearningModule.reading => day.readingLessonsCompleted > 0 || day.readingQuestionsAnswered > 0,
+        LearningModule.listening => day.listeningLessonsCompleted > 0 || day.listeningQuestionsAnswered > 0,
+        LearningModule.speaking => day.speakingPracticesCompleted > 0,
+        LearningModule.writing => day.writingTasksCompleted > 0,
+      };
+    }
+
     final ordered = LearningModule.values.toList()
       ..sort((a, b) {
         final priority = (priorities[b] ?? 0).compareTo(priorities[a] ?? 0);
@@ -300,6 +318,7 @@ class LearningSkillRecommendationPlanner {
         focus: focus[module]!,
         reason: reasonFor(module),
         durationMinutes: 20,
+        completed: completedOn(module, today.add(Duration(days: index))),
       );
     }));
   }

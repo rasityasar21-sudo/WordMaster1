@@ -237,6 +237,11 @@ class LearningStatisticsScreen extends StatelessWidget {
             'Bu haftanın çalışma planı',
             style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
+          const SizedBox(height: 4),
+          Text(
+            'Tamamlanan: ${weeklyPlan.where((day) => day.completed).length}/7 gün',
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
           const SizedBox(height: 8),
           Card(
             elevation: 0,
@@ -256,7 +261,9 @@ class LearningStatisticsScreen extends StatelessWidget {
                     ),
                     subtitle: Text('${weeklyPlan[index].focus}\n${weeklyPlan[index].reason}'),
                     isThreeLine: true,
-                    trailing: Text('${weeklyPlan[index].durationMinutes} dk'),
+                    trailing: weeklyPlan[index].completed
+                        ? const Icon(Icons.check_circle, color: Colors.green)
+                        : Text('${weeklyPlan[index].durationMinutes} dk'),
                   ),
                 ],
               ],

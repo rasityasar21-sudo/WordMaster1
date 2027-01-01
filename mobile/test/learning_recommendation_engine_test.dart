@@ -138,6 +138,28 @@ void main() {
     expect(plan.last.date, DateTime(2027, 1, 20));
   });
 
+
+  test('marks weekly plan days complete only when the planned module was practiced that day', () {
+    final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
+      dailyLearningStats: const {
+        '2027-01-14': DailyLearningStats(vocabularyWordsReviewed: 6),
+        '2027-01-15': DailyLearningStats(readingLessonsCompleted: 1),
+        '2027-01-16': DailyLearningStats(speakingPracticesCompleted: 1),
+      },
+      now: DateTime(2027, 1, 14),
+    );
+
+    expect(plan, hasLength(7));
+    final completed = plan.where((day) => day.completed).toList();
+    expect(completed, hasLength(3));
+    expect(completed.map((day) => day.date), [
+      DateTime(2027, 1, 14),
+      DateTime(2027, 1, 15),
+      DateTime(2027, 1, 16),
+    ]);
+    expect(plan.where((day) => !day.completed), hasLength(4));
+  });
+
   test('does not use future or out-of-window records in the weekly plan', () {
     final plan = LearningSkillRecommendationPlanner.buildWeeklyPlan(
       dailyLearningStats: const {
