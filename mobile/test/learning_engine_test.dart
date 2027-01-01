@@ -538,6 +538,47 @@ void main() {
       expect(selected.first.id, 'break');
     });
 
+    test('uses latest duplicate review state for adaptive priority', () {
+      final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+        words: [words.first, words.last],
+        states: [
+          WordReviewState(
+            wordId: 'steady',
+            correctCount: 1,
+            againCount: 3,
+            dueAt: now.subtract(const Duration(days: 2)),
+            lastReviewedAt: now.subtract(const Duration(days: 5)),
+          ),
+          WordReviewState(
+            wordId: 'steady',
+            correctCount: 5,
+            againCount: 0,
+            dueAt: now.add(const Duration(days: 2)),
+            lastReviewedAt: now.subtract(const Duration(days: 1)),
+          ),
+        ],
+        now: now,
+      );
+
+      expect(selected.map((word) => word.id).toList(), ['due', 'steady']);
+    });
+
+    test('ignores negative counters when prioritizing adaptive words', () {
+      final selected = AdaptiveVocabularyQuizPlanner.selectWords(
+        words: [words.first, words[1]],
+        states: [
+          const WordReviewState(
+            wordId: 'steady',
+            correctCount: -4,
+            againCount: 5,
+          ),
+        ],
+        now: now,
+      );
+
+      expect(selected.first.id, 'steady');
+    });
+
     test('treats missing history as unseen rather than low performance', () {
       final selected = AdaptiveVocabularyQuizPlanner.selectWords(
         words: words,
