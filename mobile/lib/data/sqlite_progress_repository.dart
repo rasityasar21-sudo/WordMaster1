@@ -575,7 +575,10 @@ class SqliteProgressRepository implements ProgressRepository {
         );
       }
     });
-    _delegate = nextDelegate;
+    // Keep the in-memory snapshot identical to the reconciled snapshot
+    // committed to SQLite; otherwise the current process reads stale streaks
+    // until the repository is reopened.
+    _delegate = InMemoryProgressRepository(initial: merged);
     return incoming.length;
   
     });
