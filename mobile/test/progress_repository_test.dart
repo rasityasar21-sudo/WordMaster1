@@ -559,7 +559,11 @@ void main() {
         endDate: DateTime(2027, 1, 14),
       );
 
-      expect(summary.currentStreakDays, 3);
+      expect(
+        summary.currentStreakDays,
+        0,
+        reason: 'A two-day gap after the latest recorded study day expires the current streak.',
+      );
       expect(summary.longestStreakDays, 8);
       expect(summary.weeklyStudyMinutes, [0, 0, 20, 45]);
     });
