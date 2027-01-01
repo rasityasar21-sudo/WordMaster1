@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/speaking_audio_service.dart';
 import 'speaking_audio_controls.dart';
@@ -32,8 +35,13 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
   bool _spokeCurrentPrompt = false;
   int _xp = 0;
   int _totalXp = 0;
-  late final String _sessionId;
+  late String _sessionId;
+  bool _loadingCheckpoint = true;
+  Future<void> _checkpointWriteQueue = Future<void>.value();
+  int _checkpointRevision = 0;
   final StudySessionClock _clock = StudySessionClock();
+
+  String get _checkpointKey => 'wordmaster.speaking_checkpoint.v1.${widget.prompts.map((prompt) => prompt.id).join('|')}';
 
   SpeakingPrompt get _prompt => widget.prompts[_index];
 
@@ -43,6 +51,73 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
     _sessionId = 'speaking:${DateTime.now().microsecondsSinceEpoch}';
     WidgetsBinding.instance.addObserver(this);
     _clock.start();
+    _restoreCheckpoint();
+  }
+
+  Future<void> _restoreCheckpoint() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final raw = preferences.getString(_checkpointKey);
+      if (!mounted) return;
+      if (raw != null) {
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is! Map) throw const FormatException('Invalid checkpoint.');
+          final data = Map<String, dynamic>.from(decoded);
+          final promptIds = data['promptIds'];
+          final index = data['index'];
+          final spoke = data['spokeCurrentPrompt'];
+          final sessionId = data['sessionId'];
+          final elapsedSeconds = data['elapsedSeconds'];
+          final expectedIds = widget.prompts.map((prompt) => prompt.id).toList();
+          if (data['version'] != 1 || promptIds is! List ||
+              promptIds.length != expectedIds.length ||
+              !List<String>.from(promptIds).every((id) => expectedIds.contains(id)) ||
+              index is! int || index < 0 || index >= widget.prompts.length ||
+              spoke is! bool || sessionId is! String || sessionId.isEmpty ||
+              elapsedSeconds is! int || elapsedSeconds < 0 || elapsedSeconds > 86400) {
+            throw const FormatException('Checkpoint fields are inconsistent.');
+          }
+          _sessionId = sessionId;
+          _index = index;
+          _spokeCurrentPrompt = spoke;
+          _clock.pause();
+          _clock.restoreElapsed(Duration(seconds: elapsedSeconds));
+          _clock.resume();
+        } catch (_) {
+          await preferences.remove(_checkpointKey);
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Önceki konuşma oturumu yüklenemedi. Yeni oturum başlatıldı.')),
+        );
+      }
+    }
+    if (!mounted) return;
+    setState(() => _loadingCheckpoint = false);
+  }
+
+  Future<void> _saveCheckpoint() {
+    if (_loadingCheckpoint || _finished) return Future<void>.value();
+    final revision = ++_checkpointRevision;
+    final encoded = jsonEncode({
+      'version': 1,
+      'promptIds': widget.prompts.map((prompt) => prompt.id).toList(),
+      'index': _index,
+      'spokeCurrentPrompt': _spokeCurrentPrompt,
+      'sessionId': _sessionId,
+      'elapsedSeconds': _clock.elapsed.inSeconds.clamp(0, 86400),
+    });
+    final write = _checkpointWriteQueue.then((_) async {
+      if (revision != _checkpointRevision) return;
+      final preferences = await SharedPreferences.getInstance();
+      if (revision != _checkpointRevision) return;
+      await preferences.setString(_checkpointKey, encoded);
+    });
+    _checkpointWriteQueue = write.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return write.catchError((Object _) {});
   }
 
   @override
@@ -51,6 +126,7 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
       _clock.resume();
     } else {
       _clock.pause();
+      _saveCheckpoint();
     }
   }
 
@@ -58,6 +134,7 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _clock.pause();
+    _saveCheckpoint();
     super.dispose();
   }
 
@@ -68,6 +145,7 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
         _index++;
         _spokeCurrentPrompt = false;
       });
+      _saveCheckpoint();
       return;
     }
     setState(() => _saving = true);
@@ -90,6 +168,9 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
         activityId: _sessionId,
         completedAt: now,
       );
+      await _checkpointWriteQueue;
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.remove(_checkpointKey);
       if (!mounted) return;
       setState(() {
         _xp = completion.xpAwarded;
@@ -110,6 +191,9 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (_loadingCheckpoint) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Konuşma çalışması tamamlandı')),
@@ -271,9 +355,10 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
               value: _spokeCurrentPrompt,
               onChanged: _saving
                   ? null
-                  : (value) => setState(
-                        () => _spokeCurrentPrompt = value ?? false,
-                      ),
+                  : (value) {
+                      setState(() => _spokeCurrentPrompt = value ?? false);
+                      _saveCheckpoint();
+                    },
               title: const Text('Bu konuyu sesli olarak cevapladım'),
               controlAffinity: ListTileControlAffinity.leading,
             ),
