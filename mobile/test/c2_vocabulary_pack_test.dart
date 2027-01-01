@@ -32,6 +32,10 @@ void main() {
     expect(words.any((word) => word.partOfSpeech == 'adjective'), isTrue);
     expect(words.any((word) => word.partOfSpeech == 'noun'), isTrue);
 
+    final apocryphal = words.singleWhere((word) => word.word == 'apocryphal');
+    expect(apocryphal.example, contains('attribution'));
+    expect(apocryphal.translation, contains('atfedilmesi'));
+
     final lowerHeadwords = <String>{};
     for (final level in ['A1', 'A2', 'B1', 'B2', 'C1']) {
       final lowerPack = (await repository.loadContentPacks(
