@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/learning/presentation/vocabulary_session_screen.dart';
 import 'package:wordmaster/models/study_content.dart';
 import 'package:wordmaster/progress_repository.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('shows a safe empty state when no words are supplied',
       (tester) async {
     await tester.pumpWidget(
@@ -174,6 +177,59 @@ void main() {
       findsOneWidget,
     );
     expect((await repository.load()).totalXp, 20);
+  });
+
+
+  testWidgets('restores the next word after reopening a session',
+      (tester) async {
+    const words = [
+      StudyWord(
+        id: 'first',
+        word: 'first',
+        meaning: 'number one',
+        example: 'The first day.',
+        translation: 'birinci',
+        partOfSpeech: 'adjective',
+      ),
+      StudyWord(
+        id: 'second',
+        word: 'second',
+        meaning: 'number two',
+        example: 'The second day.',
+        translation: 'ikinci',
+        partOfSpeech: 'adjective',
+      ),
+    ];
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(MaterialApp(
+      home: VocabularySessionScreen(
+        words: words,
+        repository: repository,
+        activityId: 'restore-vocabulary-session',
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Anlamı göster'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hatırladım'));
+    await tester.pumpAndSettle();
+    expect(find.text('second'), findsOneWidget);
+
+    await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(MaterialApp(
+      home: VocabularySessionScreen(
+        words: words,
+        repository: repository,
+        activityId: 'restore-vocabulary-session',
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('İÇERİK 2 / 2'), findsOneWidget);
+    expect(find.text('second'), findsOneWidget);
   });
 
 }
