@@ -595,6 +595,19 @@ class ListeningQuizSession {
         answered is! bool || retryRound is! bool || complete is! bool) {
       throw const FormatException('Invalid listening checkpoint progress.');
     }
+    final originalIds = exercise.questions.map((question) => question.id).toList();
+    if ((!retryRound &&
+            (questionIds.length != originalIds.length ||
+                List.generate(originalIds.length, (i) => questionIds[i])
+                    .asMap()
+                    .entries
+                    .any((entry) => entry.value != originalIds[entry.key]))) ||
+        (retryRound &&
+            (questionIds.length != incorrectIds.length ||
+                questionIds.toSet().difference(incorrectIds.toSet()).isNotEmpty ||
+                incorrectIds.toSet().difference(questionIds.toSet()).isNotEmpty))) {
+      throw const FormatException('Listening checkpoint question order is inconsistent.');
+    }
     final selected = snapshot['selectedOptionId'];
     if (selected != null && selected is! String) {
       throw const FormatException('Invalid selected listening option.');
@@ -627,6 +640,7 @@ class ListeningQuizSession {
         incorrectIds.map((id) => originalById[id]!),
       );
     }
+    var restoredSkillCorrect = 0;
     for (final entry in rawSkillCounts.entries) {
       if (entry.key is! String || entry.value is! int || (entry.value as int) < 0) {
         throw const FormatException('Invalid listening skill result.');
@@ -638,7 +652,11 @@ class ListeningQuizSession {
       if ((entry.value as int) > maxForSkill) {
         throw const FormatException('Listening skill result exceeds question count.');
       }
+      restoredSkillCorrect += entry.value as int;
       session._correctBySkill[skill] = entry.value as int;
+    }
+    if (restoredSkillCorrect != firstPassCorrect) {
+      throw const FormatException('Listening skill totals do not match the first-pass score.');
     }
     return session;
   }
