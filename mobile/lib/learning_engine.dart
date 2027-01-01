@@ -939,8 +939,811 @@ class GrammarTopicMasteryPlanner {
     final totals = <String, _GrammarTopicMasteryTotals>{};
 
     for (final dayEntry in dailyTopicStats.entries) {
+      // Daily aggregates must use one canonical calendar-date key. Accepting
+      // timestamps or loosely parsed dates can count the same day twice.
+      if (!RegExp(r'^\\d{4}-\\d{2}-\\d{2}
+      for (final topicEntry in dayEntry.value.entries) {
+        final id = topicEntry.key.trim();
+        final value = topicEntry.value;
+        if (id.isEmpty ||
+            value.attempts <= 0 ||
+            value.correct < 0 ||
+            value.correct > value.attempts) {
+          continue;
+        }
+        final total = totals.putIfAbsent(id, () => _GrammarTopicMasteryTotals());
+        total.lifetimeAttempts += value.attempts;
+        total.lifetimeCorrect += value.correct;
+        if (!day.isBefore(cutoff) && !day.isAfter(today)) {
+          total.recentAttempts += value.attempts;
+          total.recentCorrect += value.correct;
+        }
+        if (total.lastPracticedAt == null ||
+            day.isAfter(total.lastPracticedAt!)) {
+          total.lastPracticedAt = day;
+        }
+      }
+    }
+
+    final result = <GrammarTopicMastery>[];
+    for (final entry in totals.entries) {
+      final value = entry.value;
+      if (value.lifetimeAttempts < minimum) continue;
+      result.add(GrammarTopicMastery(
+        topicId: entry.key,
+        lifetimeAttempts: value.lifetimeAttempts,
+        lifetimeCorrect: value.lifetimeCorrect,
+        recentAttempts: value.recentAttempts,
+        recentCorrect: value.recentCorrect,
+        lastPracticedAt: value.lastPracticedAt,
+      ));
+    }
+    result.sort((a, b) {
+      final priorityOrder = b.priority.compareTo(a.priority);
+      if (priorityOrder != 0) return priorityOrder;
+      final sampleOrder = b.lifetimeAttempts.compareTo(a.lifetimeAttempts);
+      if (sampleOrder != 0) return sampleOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(result.take(limit));
+  }
+}
+
+class _GrammarTopicMasteryTotals {
+  int lifetimeAttempts = 0;
+  int lifetimeCorrect = 0;
+  int recentAttempts = 0;
+  int recentCorrect = 0;
+  DateTime? lastPracticedAt;
+}
+
+class GrammarPracticeRecommendation {
+  const GrammarPracticeRecommendation({
+    required this.topicId,
+    required this.accuracy,
+    required this.attempts,
+    required this.priority,
+  });
+
+  final String topicId;
+  final double accuracy;
+  final int attempts;
+  final int priority;
+}
+
+class GrammarTopicSchedule {
+  const GrammarTopicSchedule({
+    required this.topicId,
+    required this.accuracy,
+    required this.attempts,
+    required this.nextReviewAt,
+    required this.intervalDays,
+    required this.isDue,
+    this.recentAccuracy,
+  });
+
+  final String topicId;
+  final double accuracy;
+  final int attempts;
+  final DateTime nextReviewAt;
+  final int intervalDays;
+  final bool isDue;
+  final double? recentAccuracy;
+}
+
+/// A transparent heuristic schedule. It uses the last recorded practice date
+/// and measured accuracy; it is not a calibrated memory model.
+Map<String, GrammarTopicPerformance> _uniqueGrammarTopicPerformance(
+  Iterable<GrammarTopicPerformance> topics,
+) {
+  final result = <String, GrammarTopicPerformance>{};
+  for (final topic in topics) {
+    final id = topic.topicId.trim();
+    if (id.isEmpty) continue;
+    final normalized = GrammarTopicPerformance(
+      topicId: id,
+      attempts: topic.attempts,
+      correct: topic.correct,
+    );
+    final existing = result[id];
+    if (existing == null ||
+        normalized.attempts > existing.attempts ||
+        (normalized.attempts == existing.attempts &&
+            (normalized.accuracy ?? 0) < (existing.accuracy ?? 0))) {
+      result[id] = normalized;
+    }
+  }
+  return result;
+}
+
+class GrammarTopicSchedulePlanner {
+  const GrammarTopicSchedulePlanner._();
+
+  static List<GrammarTopicSchedule> build({
+    required Iterable<GrammarTopicPerformance> topics,
+    required Map<String, DateTime> lastPracticedAt,
+    required DateTime now,
+    Map<String, GrammarTopicMastery> masteryByTopic = const {},
+    int minimumAttempts = 5,
+    int limit = 5,
+  }) {
+    if (limit <= 0) return const [];
+    final minimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    final normalizedTopics = _uniqueGrammarTopicPerformance(topics);
+    final schedules = <GrammarTopicSchedule>[];
+    for (final topic in normalizedTopics.values) {
+      final id = topic.topicId.trim();
+      if (topic.attempts < minimum ||
+          topic.attempts <= 0 ||
+          topic.correct < 0 ||
+          topic.correct > topic.attempts) {
+        continue;
+      }
+      final lifetimeAccuracy = topic.accuracy;
+      if (lifetimeAccuracy == null) continue;
+      final mastery = masteryByTopic[id];
+      final accuracy = mastery?.effectiveAccuracy ?? lifetimeAccuracy;
+      final intervalDays = accuracy < 0.5
+          ? 1
+          : accuracy < 0.7
+              ? 3
+              : accuracy < 0.85
+                  ? 7
+                  : 14;
+      final last = lastPracticedAt[id];
+      final dueAt = last == null
+          ? now
+          : DateTime(last.year, last.month, last.day)
+              .add(Duration(days: intervalDays));
+      schedules.add(GrammarTopicSchedule(
+        topicId: id,
+        accuracy: accuracy,
+        attempts: topic.attempts,
+        nextReviewAt: dueAt,
+        intervalDays: intervalDays,
+        isDue: !dueAt.isAfter(now),
+        recentAccuracy: mastery?.recentAccuracy,
+      ));
+    }
+    schedules.sort((a, b) {
+      if (a.isDue != b.isDue) return a.isDue ? -1 : 1;
+      final dueOrder = a.nextReviewAt.compareTo(b.nextReviewAt);
+      if (dueOrder != 0) return dueOrder;
+      final accuracyOrder = a.accuracy.compareTo(b.accuracy);
+      if (accuracyOrder != 0) return accuracyOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(schedules.take(limit));
+  }
+}
+
+/// Orders grammar topics by observed difficulty, ignoring topics with too
+/// little evidence. This is a practice aid, not a grade or ability diagnosis.
+class GrammarTopicPlanner {
+  const GrammarTopicPlanner._();
+
+  static List<GrammarPracticeRecommendation> prioritize({
+    required Iterable<GrammarTopicPerformance> topics,
+    int minimumAttempts = 5,
+    int limit = 5,
+  }) {
+    if (limit <= 0) return const [];
+    final minimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    final normalizedTopics = _uniqueGrammarTopicPerformance(topics);
+    final candidates = <GrammarPracticeRecommendation>[];
+    for (final topic in normalizedTopics.values) {
+      final id = topic.topicId.trim();
+      if (topic.attempts < minimum ||
+          topic.attempts <= 0 ||
+          topic.correct < 0 ||
+          topic.correct > topic.attempts) {
+        continue;
+      }
+      final accuracy = topic.accuracy;
+      if (accuracy == null) continue;
+      candidates.add(GrammarPracticeRecommendation(
+        topicId: id,
+        accuracy: accuracy,
+        attempts: topic.attempts,
+        priority: ((1 - accuracy) * 100).round(),
+      ));
+    }
+    candidates.sort((a, b) {
+      final priorityOrder = b.priority.compareTo(a.priority);
+      if (priorityOrder != 0) return priorityOrder;
+      final sampleOrder = b.attempts.compareTo(a.attempts);
+      if (sampleOrder != 0) return sampleOrder;
+      return a.topicId.compareTo(b.topicId);
+    });
+    return List.unmodifiable(candidates.take(limit));
+  }
+}
+
+
+enum StudyRouteActivity { vocabularyReview, vocabularyNew, grammarPractice }
+
+class StudyRouteStep {
+  const StudyRouteStep({
+    required this.activity,
+    required this.title,
+    required this.targetCount,
+    required this.minutes,
+    required this.reason,
+  });
+
+  final StudyRouteActivity activity;
+  final String title;
+  final int targetCount;
+  final int minutes;
+  final String reason;
+}
+
+class AdaptiveStudyRoute {
+  const AdaptiveStudyRoute({
+    required this.steps,
+    required this.totalMinutes,
+    required this.focus,
+  });
+
+  final List<StudyRouteStep> steps;
+  final int totalMinutes;
+  final String focus;
+}
+
+/// Builds a practical daily route from available work and recorded weaknesses.
+/// It never invents listening/speaking scores when those domains lack data.
+class AdaptiveStudyRoutePlanner {
+  const AdaptiveStudyRoutePlanner._();
+
+  static AdaptiveStudyRoute build({
+    required int remainingMinutes,
+    required int dueReviewCount,
+    required int unseenWordCount,
+    Iterable<GrammarPracticeRecommendation> grammarRecommendations = const [],
+  }) {
+    final budget = remainingMinutes.clamp(0, 180).toInt();
+    if (budget == 0) {
+      return const AdaptiveStudyRoute(
+        steps: [],
+        totalMinutes: 0,
+        focus: 'Bugünkü çalışma hedefin tamamlandı.',
+      );
+    }
+
+    final steps = <StudyRouteStep>[];
+    var remaining = budget;
+    final due = dueReviewCount.clamp(0, 10000);
+    final unseen = unseenWordCount.clamp(0, 10000);
+    final grammar = grammarRecommendations.toList(growable: false)
+      ..sort((a, b) {
+        final priorityOrder = b.priority.compareTo(a.priority);
+        if (priorityOrder != 0) return priorityOrder;
+        return a.topicId.compareTo(b.topicId);
+      });
+
+    if (due > 0 && remaining >= 2) {
+      final minutes = remaining >= 8
+          ? (remaining * 0.4).round().clamp(2, 12).toInt()
+          : remaining;
+      final count = due.clamp(1, minutes * 3).toInt();
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.vocabularyReview,
+        title: 'Kelime tekrarı',
+        targetCount: count,
+        minutes: minutes,
+        reason: 'Tekrar zamanı gelen $due kelime var.',
+      ));
+      remaining -= minutes;
+    }
+
+    if (grammar.isNotEmpty && remaining >= 3) {
+      final recommendation = grammar.first;
+      final minutes = remaining >= 8
+            ? (remaining * 0.35).round().clamp(3, 10).toInt()
+            : remaining;
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.grammarPractice,
+        title: 'Gramer pratiği',
+        targetCount: recommendation.attempts.clamp(1, 10).toInt(),
+        minutes: minutes,
+        reason: 'Öncelikli konu: ${recommendation.topicId} (%${(recommendation.accuracy * 100).round()} başarı).',
+      ));
+      remaining -= minutes;
+    }
+
+    if (unseen > 0 && remaining >= 2) {
+      final minutes = remaining;
+      final count = unseen.clamp(1, (minutes * 1.5).ceil()).toInt();
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.vocabularyNew,
+        title: 'Yeni kelimeler',
+        targetCount: count,
+        minutes: minutes,
+        reason: 'Yeni kelime öğrenmek için kalan süreni kullan.',
+      ));
+      remaining = 0;
+    }
+
+    if (steps.isEmpty && remaining > 0) {
+      steps.add(StudyRouteStep(
+        activity: StudyRouteActivity.vocabularyNew,
+        title: 'Serbest kelime çalışması',
+        targetCount: 0,
+        minutes: remaining,
+        reason: 'Hazır tekrar veya gramer görevi bulunamadı.',
+      ));
+    }
+
+    final total = steps.fold<int>(0, (sum, step) => sum + step.minutes);
+    final focus = grammar.isNotEmpty && due > 0
+        ? 'Kelime tekrarını ve zayıf gramer konunu birlikte güçlendir.'
+        : due > 0
+            ? 'Öncelik: zamanında tekrar.'
+            : grammar.isNotEmpty
+                ? 'Öncelik: gelişime açık gramer konusu.'
+                : 'Yeni kelimelerle kelime dağarcığını geliştir.';
+    return AdaptiveStudyRoute(
+      steps: List.unmodifiable(steps),
+      totalMinutes: total,
+      focus: focus,
+    );
+  }
+}
+
+enum LearningDomain { vocabulary, grammar, listening, speaking, reading }
+
+class LearningDomainMetric {
+  const LearningDomainMetric({
+    required this.domain,
+    required this.attempts,
+    required this.correct,
+  });
+
+  final LearningDomain domain;
+  final int attempts;
+  final int correct;
+
+  double? get accuracy =>
+      attempts <= 0 ? null : correct.clamp(0, attempts) / attempts;
+}
+
+/// Compares only domains with enough recorded answers; missing data is not
+/// treated as poor performance and never receives a fabricated score.
+class LearningProfileReport {
+  const LearningProfileReport({
+    required this.metrics,
+    required this.minimumAttempts,
+  });
+
+  final List<LearningDomainMetric> metrics;
+  final int minimumAttempts;
+
+  LearningDomainMetric? get recommendedFocus {
+    final measured = metrics
+        .where((metric) =>
+            metric.attempts >= minimumAttempts && metric.accuracy != null)
+        .toList()
+      ..sort((a, b) {
+        final accuracyOrder = a.accuracy!.compareTo(b.accuracy!);
+        if (accuracyOrder != 0) return accuracyOrder;
+        return a.domain.index.compareTo(b.domain.index);
+      });
+    return measured.isEmpty ? null : measured.first;
+  }
+
+  static LearningProfileReport build({
+    required int vocabularyAttempts,
+    required int vocabularyCorrect,
+    required int grammarAttempts,
+    required int grammarCorrect,
+    int minimumAttempts = 5,
+  }) {
+    final safeMinimum = minimumAttempts < 1 ? 1 : minimumAttempts;
+    return LearningProfileReport(
+      minimumAttempts: safeMinimum,
+      metrics: List.unmodifiable([
+        LearningDomainMetric(
+          domain: LearningDomain.vocabulary,
+          attempts: vocabularyAttempts < 0 ? 0 : vocabularyAttempts,
+          correct: vocabularyCorrect < 0 ? 0 : vocabularyCorrect,
+        ),
+        LearningDomainMetric(
+          domain: LearningDomain.grammar,
+          attempts: grammarAttempts < 0 ? 0 : grammarAttempts,
+          correct: grammarCorrect < 0 ? 0 : grammarCorrect,
+        ),
+        const LearningDomainMetric(
+          domain: LearningDomain.listening,
+          attempts: 0,
+          correct: 0,
+        ),
+        const LearningDomainMetric(
+          domain: LearningDomain.speaking,
+          attempts: 0,
+          correct: 0,
+        ),
+        const LearningDomainMetric(
+          domain: LearningDomain.reading,
+          attempts: 0,
+          correct: 0,
+        ),
+      ]),
+    );
+  }
+}
+
+class StudySessionResult {
+  const StudySessionResult({
+    required this.reviewedWords,
+    required this.knownWords,
+    required this.reviewAgainWords,
+  });
+
+  final int reviewedWords;
+  final int knownWords;
+  final int reviewAgainWords;
+
+  /// A learning-quality metric, not an XP multiplier.
+  double get selfReportedRecallRate =>
+      reviewedWords == 0 ? 0 : knownWords / reviewedWords;
+}
+
+/// XP-based motivation level. This is a progress marker, not a CEFR level.
+class LearnerLevel {
+  const LearnerLevel({
+    required this.level,
+    required this.xpIntoLevel,
+    required this.xpForNextLevel,
+    required this.totalXp,
+  });
+
+  static const List<int> _thresholds = [
+    0,
+    100,
+    250,
+    500,
+    900,
+    1400,
+    2100,
+    3000,
+  ];
+
+  final int level;
+  final int xpIntoLevel;
+  final int xpForNextLevel;
+  final int totalXp;
+
+  double get progress => xpForNextLevel <= 0
+      ? 1
+      : (xpIntoLevel / xpForNextLevel).clamp(0, 1).toDouble();
+
+  static LearnerLevel fromTotalXp(int totalXp) {
+    final safeXp = totalXp < 0 ? 0 : totalXp;
+    var levelIndex = 0;
+    for (var i = 1; i < _thresholds.length; i++) {
+      if (safeXp < _thresholds[i]) break;
+      levelIndex = i;
+    }
+
+    final start = _thresholds[levelIndex];
+    final next = levelIndex + 1 < _thresholds.length
+        ? _thresholds[levelIndex + 1]
+        : _thresholds.last + 1000;
+
+    return LearnerLevel(
+      level: levelIndex + 1,
+      xpIntoLevel: safeXp - start,
+      xpForNextLevel: next - start,
+      totalXp: safeXp,
+    );
+  }
+}
+
+
+enum LexicalRelationType { synonym, antonym, wordFamily, collocation }
+
+class LexicalRelation {
+  const LexicalRelation({required this.term, required this.type});
+  final String term;
+  final LexicalRelationType type;
+}
+
+/// Builds a stable, de-duplicated relationship map for a vocabulary entry.
+/// The result is a learning aid, not a claim that related terms are
+/// interchangeable in every context.
+class WordRelationshipEngine {
+  const WordRelationshipEngine._();
+
+  static List<LexicalRelation> build({
+    Iterable<String> synonyms = const [],
+    Iterable<String> antonyms = const [],
+    Iterable<String> wordFamily = const [],
+    Iterable<String> collocations = const [],
+    int limit = 24,
+  }) {
+    if (limit <= 0) return const [];
+    final result = <LexicalRelation>[];
+    final seen = <String>{};
+
+    void add(Iterable<String> terms, LexicalRelationType type) {
+      for (final raw in terms) {
+        final term = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+        if (term.isEmpty) continue;
+        final key = term.toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+        if (seen.add(key)) {
+          result.add(LexicalRelation(term: term, type: type));
+          if (result.length >= limit) return;
+        }
+      }
+    }
+
+    add(synonyms, LexicalRelationType.synonym);
+    if (result.length < limit) add(antonyms, LexicalRelationType.antonym);
+    if (result.length < limit) add(wordFamily, LexicalRelationType.wordFamily);
+    if (result.length < limit) add(collocations, LexicalRelationType.collocation);
+    return List.unmodifiable(result.take(limit));
+  }
+}
+
+
+
+class CollocationExercise {
+  const CollocationExercise({
+    required this.wordId,
+    required this.headword,
+    required this.answer,
+    required this.choices,
+  });
+
+  final String wordId;
+  final String headword;
+  final String answer;
+  final List<String> choices;
+}
+
+/// Builds deterministic collocation-retrieval questions from curated phrases.
+/// Distractors come from other supplied entries; no phrases are fabricated.
+class CollocationExercisePlanner {
+  const CollocationExercisePlanner._();
+
+  static List<CollocationExercise> build({
+    required Iterable<StudyWord> words,
+    int limit = 20,
+    int distractorCount = 3,
+  }) {
+    if (limit <= 0 || distractorCount < 1) return const [];
+    final wordList = words.toList(growable: false);
+    final entries = <({String wordId, String headword, String phrase})>[];
+    final seenPhrases = <String>{};
+
+    for (final word in wordList) {
+      final localSeen = <String>{};
+      for (final raw in word.collocations) {
+        final phrase = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+        final key = phrase.toLowerCase();
+        if (phrase.isEmpty || !localSeen.add(key) || !seenPhrases.add(key)) continue;
+        entries.add((wordId: word.id, headword: word.word, phrase: phrase));
+      }
+    }
+    if (entries.length <= 1) return const [];
+
+    final exercises = <CollocationExercise>[];
+    for (var index = 0; index < entries.length && exercises.length < limit; index++) {
+      final target = entries[index];
+      final distractors = <String>[];
+      for (var offset = 1;
+          offset < entries.length && distractors.length < distractorCount;
+          offset++) {
+        final candidate = entries[(index + offset) % entries.length];
+        if (candidate.wordId == target.wordId ||
+            candidate.phrase.toLowerCase() == target.phrase.toLowerCase() ||
+            distractors.any((item) => item.toLowerCase() == candidate.phrase.toLowerCase())) {
+          continue;
+        }
+        distractors.add(candidate.phrase);
+      }
+      if (distractors.isEmpty) continue;
+      final choices = <String>[target.phrase, ...distractors];
+      // Rotate the correct answer position so it is not always the first option.
+      final answerIndex = index % choices.length;
+      final ordered = <String>[
+        ...choices.skip(answerIndex),
+        ...choices.take(answerIndex),
+      ];
+      exercises.add(CollocationExercise(
+        wordId: target.wordId,
+        headword: target.headword,
+        answer: target.phrase,
+        choices: List.unmodifiable(ordered),
+      ));
+    }
+    return List.unmodifiable(exercises.take(limit));
+  }
+}
+
+
+class WordFamilyExercise {
+  const WordFamilyExercise({
+    required this.wordId,
+    required this.headword,
+    required this.answer,
+    required this.choices,
+  });
+
+  final String wordId;
+  final String headword;
+  final String answer;
+  final List<String> choices;
+}
+
+/// Builds word-formation retrieval questions only from curated word-family data.
+class WordFamilyExercisePlanner {
+  const WordFamilyExercisePlanner._();
+
+  static List<WordFamilyExercise> build({
+    required Iterable<StudyWord> words,
+    int limit = 20,
+    int distractorCount = 3,
+  }) {
+    if (limit <= 0 || distractorCount < 1) return const [];
+    final wordList = words.toList(growable: false);
+    final entries = <({String wordId, String headword, String term})>[];
+    final seenTerms = <String>{};
+
+    for (final word in wordList) {
+      for (final raw in word.wordFamily) {
+        final term = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+        final key = term.toLowerCase();
+        if (term.isEmpty || key == word.word.trim().toLowerCase() ||
+            !seenTerms.add(key)) {
+          continue;
+        }
+        entries.add((wordId: word.id, headword: word.word, term: term));
+      }
+    }
+    if (entries.length <= 1) return const [];
+
+    final exercises = <WordFamilyExercise>[];
+    for (var index = 0; index < entries.length && exercises.length < limit; index++) {
+      final target = entries[index];
+      final distractors = <String>[];
+      for (var offset = 1;
+          offset < entries.length && distractors.length < distractorCount;
+          offset++) {
+        final candidate = entries[(index + offset) % entries.length];
+        if (candidate.wordId == target.wordId ||
+            candidate.term.toLowerCase() == target.term.toLowerCase() ||
+            distractors.any((item) => item.toLowerCase() == candidate.term.toLowerCase())) {
+          continue;
+        }
+        distractors.add(candidate.term);
+      }
+      if (distractors.isEmpty) continue;
+      final choices = <String>[target.term, ...distractors];
+      final answerIndex = index % choices.length;
+      final ordered = <String>[
+        ...choices.skip(answerIndex),
+        ...choices.take(answerIndex),
+      ];
+      exercises.add(WordFamilyExercise(
+        wordId: target.wordId,
+        headword: target.headword,
+        answer: target.term,
+        choices: List.unmodifiable(ordered),
+      ));
+    }
+    return List.unmodifiable(exercises.take(limit));
+  }
+}
+
+class ContextualVocabularyExercise {
+  const ContextualVocabularyExercise({
+    required this.wordId,
+    required this.prompt,
+    required this.answer,
+    required this.translation,
+    required this.choices,
+    this.senseId,
+  });
+
+  final String wordId;
+  final String? senseId;
+  /// Sentence with the target headword replaced by a blank.
+  final String prompt;
+  final String answer;
+  final String translation;
+  final List<String> choices;
+}
+
+/// Creates sentence-based retrieval practice from curated examples.
+/// Distractors are drawn only from the supplied vocabulary and matched by
+/// part of speech; no invented translations or AI-generated claims are used.
+class ContextualVocabularyExercisePlanner {
+  const ContextualVocabularyExercisePlanner._();
+
+  static List<ContextualVocabularyExercise> build({
+    required Iterable<StudyWord> words,
+    int limit = 20,
+    int distractorCount = 3,
+  }) {
+    if (limit <= 0) return const [];
+    final wordList = words.toList(growable: false);
+    final exercises = <ContextualVocabularyExercise>[];
+
+    for (var index = 0; index < wordList.length; index++) {
+      final word = wordList[index];
+      void addExercise({
+        required String example,
+        required String translation,
+        required String partOfSpeech,
+        String? senseId,
+      }) {
+        if (example.trim().isEmpty || translation.trim().isEmpty) return;
+        final pattern = RegExp(
+          '\\b${RegExp.escape(word.word)}\\b',
+          caseSensitive: false,
+        );
+        if (!pattern.hasMatch(example)) return;
+        final prompt = example.replaceFirst(pattern, '_____');
+        final distractors = <String>[];
+        final seen = <String>{word.word.toLowerCase()};
+        for (var offset = 0;
+            offset < wordList.length && distractors.length < distractorCount;
+            offset++) {
+          final candidate = wordList[(index + offset) % wordList.length];
+          if (candidate.id == word.id) continue;
+          final matchesPartOfSpeech = candidate.partOfSpeech == partOfSpeech ||
+              candidate.senses.any((sense) => sense.partOfSpeech == partOfSpeech);
+          final key = candidate.word.trim().toLowerCase();
+          if (!matchesPartOfSpeech || key.isEmpty || !seen.add(key)) continue;
+          distractors.add(candidate.word);
+        }
+        final choices = List<String>.unmodifiable([word.word, ...distractors]);
+        exercises.add(ContextualVocabularyExercise(
+          wordId: word.id,
+          senseId: senseId,
+          prompt: prompt,
+          answer: word.word,
+          translation: translation,
+          choices: choices,
+        ));
+      }
+
+      if (word.senses.isEmpty) {
+        addExercise(
+          example: word.example,
+          translation: word.translation,
+          partOfSpeech: word.partOfSpeech,
+        );
+      } else {
+        for (final sense in word.senses) {
+          addExercise(
+            example: sense.example,
+            translation: sense.translation,
+            partOfSpeech: sense.partOfSpeech,
+            senseId: sense.id,
+          );
+        }
+      }
+      if (exercises.length >= limit) break;
+    }
+
+    return List.unmodifiable(exercises.take(limit));
+  }
+}
+).hasMatch(dayEntry.key)) {
+        continue;
+      }
       final parsed = DateTime.tryParse(dayEntry.key);
-      if (parsed == null) continue;
+      if (parsed == null ||
+          parsed.year.toString().padLeft(4, '0') !=
+              dayEntry.key.substring(0, 4) ||
+          parsed.month.toString().padLeft(2, '0') !=
+              dayEntry.key.substring(5, 7) ||
+          parsed.day.toString().padLeft(2, '0') !=
+              dayEntry.key.substring(8, 10)) {
+        continue;
+      }
       final day = DateTime(parsed.year, parsed.month, parsed.day);
       if (day.isAfter(today)) continue;
       for (final topicEntry in dayEntry.value.entries) {
