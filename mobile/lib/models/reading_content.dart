@@ -170,17 +170,42 @@ class ReadingContentRepository {
     final assetPath = _assetPaths[normalizedLevel];
     if (assetPath == null) return const [];
     final source = await rootBundle.loadString(assetPath);
-    final decoded = jsonDecode(source) as Map<String, dynamic>;
+    return parseLessons(source, level: normalizedLevel);
+  }
+
+  /// Parses and validates the entire selected level pack before returning it.
+  ///
+  /// Duplicate IDs and mismatched CEFR labels must not be hidden by filtering.
+  static List<ReadingLesson> parseLessons(
+    String source, {
+    required String level,
+  }) {
+    final normalizedLevel = level.trim().toUpperCase();
+    if (!_assetPaths.containsKey(normalizedLevel)) return const [];
+
+    final decoded = jsonDecode(source);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Reading content root must be an object.');
+    }
     final rawLessons = decoded['lessons'];
     if (rawLessons is! List) {
       throw const FormatException('Reading lessons must be a list.');
     }
+
     final lessons = rawLessons.map((item) {
       if (item is! Map<String, dynamic>) {
         throw const FormatException('Reading lesson entries must be objects.');
       }
-      return ReadingLesson.fromJson(item);
-    }).where((lesson) => lesson.level == normalizedLevel).toList(growable: false);
+      final lesson = ReadingLesson.fromJson(item);
+      if (lesson.level != normalizedLevel) {
+        throw FormatException(
+          'Reading lesson ${lesson.id} has level ${lesson.level}; '
+          'expected $normalizedLevel.',
+        );
+      }
+      return lesson;
+    }).toList(growable: false);
+
     validateLessons(lessons);
     return List.unmodifiable(lessons);
   }
