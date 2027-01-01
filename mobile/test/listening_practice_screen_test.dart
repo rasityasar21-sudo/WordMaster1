@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/listening/presentation/listening_practice_screen.dart';
 import 'package:wordmaster/models/listening_content.dart';
 import 'package:wordmaster/learning_session_clock.dart';
@@ -38,6 +39,41 @@ void main() {
           ),
         ],
       );
+
+  testWidgets('restores an unfinished listening lesson after the screen is reopened',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = InMemoryProgressRepository();
+
+    await tester.pumpWidget(MaterialApp(
+      home: ListeningPracticeScreen(
+        exercise: exercise(),
+        repository: repository,
+        audioControlsBuilder: (_) => const Text('Audio player test'),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Coffee'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(MaterialApp(
+      home: ListeningPracticeScreen(
+        exercise: exercise(),
+        repository: repository,
+        audioControlsBuilder: (_) => const Text('Audio player test'),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('What does the customer want?'), findsOneWidget);
+    expect(find.text('Doğru cevap: Tea'), findsOneWidget);
+    expect(find.text('Coffee'), findsOneWidget);
+    expect(find.text('Sonraki soru'), findsOneWidget);
+  });
 
   testWidgets('listening lesson retries mistakes and records first-pass result once',
       (tester) async {
