@@ -38,10 +38,19 @@ class _VocabularyMapScreenState extends State<VocabularyMapScreen> {
         collocations: word.collocations,
       ).where((relation) => _filter == null || relation.type == _filter).toList();
       if (relations.isEmpty) continue;
-      final matches = query.isEmpty ||
-          word.word.toLowerCase().contains(query) ||
-          word.meaning.toLowerCase().contains(query) ||
-          relations.any((relation) => relation.term.toLowerCase().contains(query));
+      final searchableText = <String>[
+        word.word,
+        word.meaning,
+        word.translation,
+        word.example,
+        word.partOfSpeech,
+        word.category,
+        ...word.synonyms,
+        ...word.antonyms,
+        ...word.wordFamily,
+        ...word.collocations,
+      ].join(' ').toLowerCase();
+      final matches = query.isEmpty || searchableText.contains(query);
       if (matches) {
         result.add((word: word, relations: relations));
       }
