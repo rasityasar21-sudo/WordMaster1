@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/speaking/presentation/speaking_practice_screen.dart';
 import 'package:wordmaster/features/speaking/data/speaking_audio_service.dart';
 import 'package:wordmaster/models/speaking_content.dart';
@@ -43,6 +44,8 @@ class _FakeSpeakingAudioService implements SpeakingAudioService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   const prompts = [
     SpeakingPrompt(
@@ -111,4 +114,47 @@ void main() {
     expect(stats.speakingPromptsCompleted, 2);
     expect(stats.speakingPracticesCompleted, 1);
   });
+  testWidgets('restores speaking prompt and spoken self-check after reopening',
+      (tester) async {
+    await SharedPreferences.setMockInitialValues({});
+    final repository = InMemoryProgressRepository();
+    final audioService = _FakeSpeakingAudioService();
+
+    await tester.pumpWidget(MaterialApp(
+      home: SpeakingPracticeScreen(
+        prompts: prompts,
+        repository: repository,
+        speakingAudioService: audioService,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Bu konuyu sesli olarak cevapladım'));
+    await tester.pump();
+    await tester.tap(find.text('Sonraki konu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Daily routine'), findsOneWidget);
+
+    await tester.tap(find.text('Bu konuyu sesli olarak cevapladım'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    await tester.pumpWidget(MaterialApp(
+      home: SpeakingPracticeScreen(
+        prompts: prompts,
+        repository: repository,
+        speakingAudioService: audioService,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daily routine'), findsOneWidget);
+    final restoredCheckbox = tester.widget<CheckboxListTile>(
+      find.widgetWithText(CheckboxListTile, 'Bu konuyu sesli olarak cevapladım'),
+    );
+    expect(restoredCheckbox.value, isTrue);
+  });
+
 }
