@@ -77,12 +77,11 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
           final incorrectIds = data['incorrectQuestionIds'];
           final topicCorrect = data['topicCorrect'];
           final topicTotal = data['topicTotal'];
-          final expectedIds = widget.items.map((item) => item.question.id).toList();
+          final expectedIds = widget.items.map(_questionKey).toList();
           if (data['version'] != 1 || questionIds is! List ||
               questionIds.any((id) => id is! String) ||
               jsonEncode(questionIds) != jsonEncode(expectedIds) ||
               index is! int || index < 0 ||
-              selected != null && (selected is! int || selected < 0 || selected >= _item.question.options.length) ||
               retry is! bool || sessionId is! String || sessionId.isEmpty ||
               correct is! int || correct < 0 || correct > widget.items.length ||
               incorrectIds is! List || incorrectIds.any((id) => id is! String || !expectedIds.contains(id)) ||
