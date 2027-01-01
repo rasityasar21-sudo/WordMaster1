@@ -75,6 +75,42 @@ void main() {
     await repository.close();
   });
 
+  test('rejects different payloads for the same synced session id', () async {
+    final repository = await SqliteProgressRepository.open(
+      databasePath: p.join(tempDirectory.path, 'progress.db'),
+    );
+    ProgressSyncEvent studyEvent({
+      required String id,
+      required int seconds,
+    }) => ProgressSyncEvent(
+      id: id,
+      deviceId: 'remote-device',
+      type: 'study_duration_recorded',
+      occurredAt: DateTime.utc(2027, 1, 1, 12),
+      payload: {
+        'sessionId': 'shared-session-id',
+        'seconds': seconds,
+        'completedAt': '2027-01-01T12:00:00Z',
+        'localDateKey': '2027-01-01',
+      },
+    );
+
+    await repository.mergeRemoteEvents([
+      studyEvent(id: 'remote-event-1', seconds: 900),
+    ]);
+    await expectLater(
+      repository.mergeRemoteEvents([
+        studyEvent(id: 'remote-event-2', seconds: 1200),
+      ]),
+      throwsA(isA<ProgressSessionIdConflictException>()),
+    );
+
+    final progress = await repository.load();
+    expect(progress.dailyStudySeconds['2027-01-01'], 900);
+    expect(await repository.pendingEventCount, 0);
+    await repository.close();
+  });
+
   test('marks uploaded events without deleting their audit records', () async {
     final repository = await SqliteProgressRepository.open(
       databasePath: p.join(tempDirectory.path, 'progress.db'),

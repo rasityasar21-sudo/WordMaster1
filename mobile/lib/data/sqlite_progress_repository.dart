@@ -17,6 +17,17 @@ class ProgressEventIdConflictException implements Exception {
   String toString() => 'Conflicting payload for progress event: $eventId';
 }
 
+class ProgressSessionIdConflictException implements Exception {
+  const ProgressSessionIdConflictException(this.sessionId, this.eventType);
+
+  final String sessionId;
+  final String eventType;
+
+  @override
+  String toString() =>
+      'Conflicting payloads for $eventType session: $sessionId';
+}
+
 class ProgressAccountMismatchException implements Exception {
   const ProgressAccountMismatchException();
 
@@ -362,6 +373,25 @@ class SqliteProgressRepository implements ProgressRepository {
   Future<Set<String>> loadKnownEventIds() async =>
       (await loadKnownEvents()).keys.toSet();
 
+  Object? _normalizePayload(Object? value) {
+    if (value is Map) {
+      final keys = value.keys.map((key) => key.toString()).toList()..sort();
+      return {for (final key in keys) key: _normalizePayload(value[key])};
+    }
+    if (value is List) return value.map(_normalizePayload).toList();
+    return value;
+  }
+
+  String? _sessionKey(ProgressSyncEvent event) {
+    if (event.type != 'study_duration_recorded' &&
+        event.type != 'learning_result_recorded') {
+      return null;
+    }
+    final sessionId = event.payload['sessionId'];
+    if (sessionId is! String || sessionId.isEmpty) return null;
+    return '${event.type}:$sessionId';
+  }
+
   /// Applies previously unseen events from other devices without creating
   /// duplicate outbound events. Snapshot and imported event IDs commit together.
   Future<int> mergeRemoteEvents(
@@ -371,13 +401,33 @@ class SqliteProgressRepository implements ProgressRepository {
     return _serializeWrite(() async {
     final knownEvents = await loadKnownEvents();
     final incoming = <ProgressSyncEvent>[];
+    final sessionPayloads = <String, String>{};
+    for (final event in knownEvents.values) {
+      final key = _sessionKey(event);
+      if (key != null) {
+        sessionPayloads[key] =
+            jsonEncode(_normalizePayload(event.payload));
+      }
+    }
     for (final event in remoteEvents) {
       final existing = knownEvents[event.id];
-      if (existing == null) {
-        incoming.add(event);
-      } else if (existing.canonicalJson != event.canonicalJson) {
-        throw ProgressEventIdConflictException(event.id);
+      if (existing != null) {
+        if (existing.canonicalJson != event.canonicalJson) {
+          throw ProgressEventIdConflictException(event.id);
+        }
+        continue;
       }
+      final key = _sessionKey(event);
+      if (key != null) {
+        final payloadJson = jsonEncode(_normalizePayload(event.payload));
+        final previousPayload = sessionPayloads[key];
+        if (previousPayload != null && previousPayload != payloadJson) {
+          final sessionId = event.payload['sessionId'] as String;
+          throw ProgressSessionIdConflictException(sessionId, event.type);
+        }
+        sessionPayloads[key] = payloadJson;
+      }
+      incoming.add(event);
     }
     incoming.sort((a, b) {
         final timeOrder = a.occurredAt.compareTo(b.occurredAt);
