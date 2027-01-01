@@ -72,7 +72,8 @@ class _SpeakingPracticeScreenState extends State<SpeakingPracticeScreen>
           final expectedIds = widget.prompts.map((prompt) => prompt.id).toList();
           if (data['version'] != 1 || promptIds is! List ||
               promptIds.length != expectedIds.length ||
-              !List<String>.from(promptIds).every((id) => expectedIds.contains(id)) ||
+              promptIds.any((id) => id is! String) ||
+              jsonEncode(promptIds) != jsonEncode(expectedIds) ||
               index is! int || index < 0 || index >= widget.prompts.length ||
               spoke is! bool || sessionId is! String || sessionId.isEmpty ||
               elapsedSeconds is! int || elapsedSeconds < 0 || elapsedSeconds > 86400) {
