@@ -38,21 +38,22 @@ class _VocabularyMapScreenState extends State<VocabularyMapScreen> {
         collocations: word.collocations,
       ).where((relation) => _filter == null || relation.type == _filter).toList();
       if (relations.isEmpty) continue;
-      final searchableText = <String>[
+      final searchableWordText = <String>[
         word.word,
         word.meaning,
         word.translation,
         word.example,
         word.partOfSpeech,
         word.category,
-        ...word.synonyms,
-        ...word.antonyms,
-        ...word.wordFamily,
-        ...word.collocations,
       ].join(' ').toLowerCase();
-      final matches = query.isEmpty || searchableText.contains(query);
-      if (matches) {
-        result.add((word: word, relations: relations));
+      final matchesWord = query.isEmpty || searchableWordText.contains(query);
+      final visibleRelations = query.isEmpty || matchesWord
+          ? relations
+          : relations.where(
+              (relation) => relation.term.toLowerCase().contains(query),
+            ).toList(growable: false);
+      if (visibleRelations.isNotEmpty) {
+        result.add((word: word, relations: visibleRelations));
       }
     }
     return result;
