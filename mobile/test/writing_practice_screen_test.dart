@@ -65,11 +65,15 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: WritingPracticeScreen(task: task, repository: repository),
     ));
-    await tester.enterText(find.byType(TextField), '!!! one two three four five.');
+    final editor = find.byType(TextField);
+    await tester.scrollUntilVisible(editor, 240);
+    await tester.enterText(editor, '!!! one two three four five.');
     await tester.pump();
 
     expect(find.text('Kelime: 5 / 5–5'), findsOneWidget);
-    expect(find.text('Farklı kelime: 5'), findsOneWidget);
+    final uniqueWordCount = find.text('Farklı kelime: 5');
+    await tester.scrollUntilVisible(uniqueWordCount, 220);
+    expect(uniqueWordCount, findsOneWidget);
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Metni tamamla'),
     );
@@ -94,7 +98,9 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: WritingPracticeScreen(task: task, repository: repository),
     ));
-    await tester.enterText(find.byType(TextField), 'I usually get up early every day.');
+    final editor = find.byType(TextField);
+    await tester.scrollUntilVisible(editor, 240);
+    await tester.enterText(editor, 'I usually get up early every day.');
     await tester.pump();
     expect(find.text('Kelime: 7 / 5–12'), findsOneWidget);
 
