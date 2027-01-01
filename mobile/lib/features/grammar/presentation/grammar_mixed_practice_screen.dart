@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../models/grammar_lesson.dart';
 import '../../../learning_engine.dart';
@@ -33,7 +36,11 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
   bool _finished = false;
   bool _saving = false;
   String? _saveError;
-  late final String _sessionId = 'grammar-mixed-${DateTime.now().microsecondsSinceEpoch}';
+  late String _sessionId;
+  bool _loadingCheckpoint = true;
+  Future<void> _checkpointWriteQueue = Future<void>.value();
+  int _checkpointRevision = 0;
+  String get _checkpointKey => 'wordmaster.grammar_mixed.v1.${widget.level}.${widget.items.map((item) => item.question.id).join('|')}';
   final Map<String, int> _topicCorrect = {};
   final Map<String, int> _topicTotal = {};
 
@@ -45,6 +52,100 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
     super.initState();
     _sessionItems = List.of(widget.items);
     _originalItemCount = widget.items.length;
+    _sessionId = 'grammar-mixed-${DateTime.now().microsecondsSinceEpoch}';
+    _restoreCheckpoint();
+  }
+
+  Future<void> _restoreCheckpoint() async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final raw = preferences.getString(_checkpointKey);
+      if (!mounted) return;
+      if (raw != null) {
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is! Map) throw const FormatException('Invalid checkpoint.');
+          final data = Map<String, dynamic>.from(decoded);
+          final questionIds = data['questionIds'];
+          final index = data['index'];
+          final selected = data['selected'];
+          final retry = data['isRetryRound'];
+          final sessionId = data['sessionId'];
+          final correct = data['correct'];
+          final incorrectIds = data['incorrectQuestionIds'];
+          final topicCorrect = data['topicCorrect'];
+          final topicTotal = data['topicTotal'];
+          final expectedIds = widget.items.map((item) => item.question.id).toList();
+          if (data['version'] != 1 || questionIds is! List ||
+              questionIds.any((id) => id is! String) ||
+              jsonEncode(questionIds) != jsonEncode(expectedIds) ||
+              index is! int || index < 0 ||
+              selected != null && (selected is! int || selected < 0 || selected >= _item.question.options.length) ||
+              retry is! bool || sessionId is! String || sessionId.isEmpty ||
+              correct is! int || correct < 0 || correct > widget.items.length ||
+              incorrectIds is! List || incorrectIds.any((id) => id is! String || !expectedIds.contains(id)) ||
+              topicCorrect is! Map || topicTotal is! Map) {
+            throw const FormatException('Checkpoint fields are inconsistent.');
+          }
+          final restoredCorrect = Map<String, int>.from(topicCorrect);
+          final restoredTotal = Map<String, int>.from(topicTotal);
+          if (restoredCorrect.entries.any((entry) => entry.value < 0 || entry.value > (restoredTotal[entry.key] ?? 0)) ||
+              restoredTotal.entries.any((entry) => entry.value < 0 || !widget.items.any((item) => item.lessonId == entry.key))) {
+            throw const FormatException('Invalid topic statistics.');
+          }
+          final incorrect = List<String>.from(incorrectIds);
+          final byId = {for (final item in widget.items) item.question.id: item};
+          final retryItems = incorrect.map((id) => byId[id]!).toList();
+          if (retry && retryItems.isEmpty || index >= (retry ? retryItems.length : widget.items.length)) {
+            throw const FormatException('Invalid retry checkpoint.');
+          }
+          _sessionId = sessionId;
+          _index = index;
+          _selected = selected as int?;
+          _isRetryRound = retry;
+          _correct = correct;
+          _topicCorrect.addAll(restoredCorrect);
+          _topicTotal.addAll(restoredTotal);
+          _incorrectItems.addAll(retry ? <GrammarPracticeItem>[] : retryItems);
+          if (retry) _sessionItems = retryItems;
+        } catch (_) {
+          await preferences.remove(_checkpointKey);
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Önceki gramer sınavı yüklenemedi. Yeni sınav başlatıldı.')),
+        );
+      }
+    }
+    if (!mounted) return;
+    setState(() => _loadingCheckpoint = false);
+  }
+
+  Future<void> _saveCheckpoint() {
+    if (_loadingCheckpoint || _finished) return Future<void>.value();
+    final revision = ++_checkpointRevision;
+    final encoded = jsonEncode({
+      'version': 1,
+      'questionIds': widget.items.map((item) => item.question.id).toList(),
+      'index': _index,
+      'selected': _selected,
+      'isRetryRound': _isRetryRound,
+      'sessionId': _sessionId,
+      'correct': _correct,
+      'incorrectQuestionIds': _incorrectItems.map((item) => item.question.id).toList(),
+      'topicCorrect': _topicCorrect,
+      'topicTotal': _topicTotal,
+    });
+    final write = _checkpointWriteQueue.then((_) async {
+      if (revision != _checkpointRevision) return;
+      final preferences = await SharedPreferences.getInstance();
+      if (revision != _checkpointRevision) return;
+      await preferences.setString(_checkpointKey, encoded);
+    });
+    _checkpointWriteQueue = write.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return write.catchError((Object _) {});
   }
 
   void _answer(int index) {
@@ -62,12 +163,14 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
         }
       }
     });
+    _saveCheckpoint();
   }
 
   Future<void> _finish() async {
     if (_saving || _finished) return;
     setState(() { _saving = true; _saveError = null; });
     try {
+      await _checkpointWriteQueue;
       for (final entry in _topicTotal.entries) {
         await widget.repository.recordLearningResult(
           sessionId: '$_sessionId-${entry.key}',
@@ -78,6 +181,8 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
           grammarTopicId: entry.key,
         );
       }
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.remove(_checkpointKey);
       if (!mounted) return;
       setState(() { _finished = true; _saving = false; });
     } catch (_) {
@@ -93,6 +198,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
         _index++;
         _selected = null;
       });
+      _saveCheckpoint();
       return;
     }
     if (!_isRetryRound && _incorrectItems.isNotEmpty) {
@@ -103,6 +209,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
         _selected = null;
         _isRetryRound = true;
       });
+      _saveCheckpoint();
       return;
     }
     _finish();
@@ -110,6 +217,9 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (_loadingCheckpoint) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     if (widget.items.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(_isRetryRound ? 'Hata tekrarı' : 'Karma gramer sınavı')),
