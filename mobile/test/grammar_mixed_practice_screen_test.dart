@@ -112,4 +112,41 @@ void main() {
     await tester.pump();
   });
 
+  testWidgets('discards a checkpoint with a negative selected answer index',
+      (tester) async {
+    const key = 'wordmaster.grammar_mixed.v1.A1.'
+        'present-simple::She ___ to school every day.|'
+        'past-simple::Yesterday, they ___ football.';
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setString(key, '''
+      {"version":1,
+       "questionIds":[
+         "present-simple::She ___ to school every day.",
+         "past-simple::Yesterday, they ___ football."
+       ],
+       "index":0,
+       "selected":-1,
+       "isRetryRound":false,
+       "sessionId":"invalid-test",
+       "correct":0,
+       "incorrectQuestionIds":[],
+       "retryQuestionIds":[],
+       "topicCorrect":{},
+       "topicTotal":{}}
+    ''');
+
+    await tester.pumpWidget(MaterialApp(
+      home: GrammarMixedPracticeScreen(
+        level: 'A1',
+        items: items,
+        repository: InMemoryProgressRepository(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('She ___ to school every day.'), findsOneWidget);
+    expect(find.text('Doğru!'), findsNothing);
+    expect(preferences.getString(key), isNull);
+  });
+
 }
