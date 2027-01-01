@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'dart:math';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:flutter/material.dart';
 
@@ -82,6 +85,10 @@ class _VocabularyMatchingPracticeScreenState
   bool _roundChecked = false;
   bool _sessionFinished = false;
   bool _isSaving = false;
+  bool _isLoading = true;
+  late final String _checkpointKey;
+  Future<void> _checkpointQueue = Future<void>.value();
+  int _checkpointRevision = 0;
   int _earnedXp = 0;
   int _totalXp = 0;
 
@@ -101,6 +108,132 @@ class _VocabularyMatchingPracticeScreenState
     _rightOrder = _rounds.map((round) {
       return List<int>.of(round)..shuffle(random);
     }).toList(growable: false);
+    _checkpointKey = 'vocabulary_matching_v1:${widget.activityId}';
+    WidgetsBinding.instance.addObserver(this);
+    _restoreCheckpoint();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _saveCheckpoint();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    if (!_sessionFinished) _saveCheckpoint();
+    super.dispose();
+  }
+
+  Future<void> _restoreCheckpoint() async {
+    final preferences = await SharedPreferences.getInstance();
+    final raw = preferences.getString(_checkpointKey);
+    if (raw != null) {
+      try {
+        final data = jsonDecode(raw);
+        final ids = _pairs.map((pair) => pair.id).toList();
+        final roundIndex = data['roundIndex'];
+        final rightOrder = data['rightOrder'];
+        final matches = data['matches'];
+        final selectedLeft = data['selectedLeft'];
+        final correctRounds = data['correctRounds'];
+        final correctPairs = data['correctPairs'];
+        if (data is! Map<String, dynamic> ||
+            data['version'] != 1 ||
+            data['activityId'] != widget.activityId ||
+            jsonEncode(data['pairIds']) != jsonEncode(ids) ||
+            roundIndex is! int || roundIndex < 0 || roundIndex >= _rounds.length ||
+            rightOrder is! List || rightOrder.length != _rounds.length ||
+            matches is! List || selectedLeft is! int ||
+            correctRounds is! int || correctPairs is! int ||
+            correctRounds < 0 || correctRounds > _rounds.length ||
+            correctPairs < 0 || correctPairs > _pairs.length) {
+          throw const FormatException('Invalid matching checkpoint.');
+        }
+        for (var i = 0; i < _rounds.length; i++) {
+          final order = rightOrder[i];
+          if (order is! List ||
+              order.length != _rounds[i].length ||
+              order.any((value) => value is! int || !_rounds[i].contains(value)) ||
+              order.toSet().length != _rounds[i].length) {
+            throw const FormatException('Invalid matching order.');
+          }
+          _rightOrder[i]
+            ..clear()
+            ..addAll(order.cast<int>());
+        }
+        _roundIndex = roundIndex;
+        _selectedLeft = selectedLeft == -1 ||
+                _currentRound.contains(selectedLeft)
+            ? selectedLeft
+            : -1;
+        _correctRounds = correctRounds;
+        _correctPairs = correctPairs;
+        _roundChecked = data['roundChecked'] == true;
+        _matches.clear();
+        for (final entry in matches) {
+          if (entry is! List || entry.length != 2 ||
+              entry[0] is! int || entry[1] is! int ||
+              !_currentRound.contains(entry[0]) ||
+              !_currentRound.contains(entry[1]) ||
+              _matches.containsKey(entry[0]) ||
+              _matches.containsValue(entry[1])) {
+            throw const FormatException('Invalid matching pairs.');
+          }
+          _matches[entry[0] as int] = entry[1] as int;
+        }
+        if (_roundChecked && !_complete) {
+          throw const FormatException('Incomplete checked round.');
+        }
+      } catch (_) {
+        await preferences.remove(_checkpointKey);
+        _roundIndex = 0;
+        _selectedLeft = -1;
+        _matches.clear();
+        _correctRounds = 0;
+        _correctPairs = 0;
+        _roundChecked = false;
+        for (var i = 0; i < _rounds.length; i++) {
+          _rightOrder[i]
+            ..clear()
+            ..addAll(_rounds[i]);
+          _rightOrder[i]!.shuffle(Random());
+        }
+      }
+    }
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+  }
+
+  void _saveCheckpoint() {
+    if (_sessionFinished || _pairs.length < 2) return;
+    final revision = ++_checkpointRevision;
+    final snapshot = jsonEncode({
+      'version': 1,
+      'activityId': widget.activityId,
+      'pairIds': _pairs.map((pair) => pair.id).toList(),
+      'roundIndex': _roundIndex,
+      'rightOrder': _rightOrder,
+      'selectedLeft': _selectedLeft,
+      'matches': _matches.entries.map((entry) => [entry.key, entry.value]).toList(),
+      'roundChecked': _roundChecked,
+      'correctRounds': _correctRounds,
+      'correctPairs': _correctPairs,
+    });
+    _checkpointQueue = _checkpointQueue.then((_) async {
+      if (revision != _checkpointRevision || _sessionFinished) return;
+      final preferences = await SharedPreferences.getInstance();
+      if (revision == _checkpointRevision && !_sessionFinished) {
+        await preferences.setString(_checkpointKey, snapshot);
+      }
+    });
+  }
+
+  Future<void> _clearCheckpoint() async {
+    _checkpointRevision++;
+    await _checkpointQueue;
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.remove(_checkpointKey);
   }
 
   List<int> get _currentRound => _rounds[_roundIndex];
@@ -112,6 +245,7 @@ class _VocabularyMatchingPracticeScreenState
   void _chooseLeft(int index) {
     if (_roundChecked) return;
     setState(() => _selectedLeft = index);
+    _saveCheckpoint();
   }
 
   void _chooseRight(int pairIndex) {
@@ -122,6 +256,7 @@ class _VocabularyMatchingPracticeScreenState
       _matches[_selectedLeft] = pairIndex;
       _selectedLeft = -1;
     });
+    _saveCheckpoint();
   }
 
   void _checkRound() {
@@ -133,6 +268,7 @@ class _VocabularyMatchingPracticeScreenState
           .where((index) => _matches[index] == index)
           .length;
     });
+    _saveCheckpoint();
   }
 
   Future<void> _nextRound() async {
@@ -144,6 +280,7 @@ class _VocabularyMatchingPracticeScreenState
         _matches.clear();
         _roundChecked = false;
       });
+      _saveCheckpoint();
       return;
     }
     setState(() => _isSaving = true);
@@ -160,6 +297,8 @@ class _VocabularyMatchingPracticeScreenState
         activityId: widget.activityId,
         completedAt: DateTime.now(),
       );
+      if (!mounted) return;
+      await _clearCheckpoint();
       if (!mounted) return;
       setState(() {
         _earnedXp = completion.xpAwarded;
@@ -181,6 +320,9 @@ class _VocabularyMatchingPracticeScreenState
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    if (_isLoading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     final finished = _sessionFinished;
     final sessionResult = PracticeSessionResult(
       totalItems: _pairs.length,
