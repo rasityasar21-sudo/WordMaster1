@@ -82,6 +82,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
               questionIds.any((id) => id is! String) ||
               jsonEncode(questionIds) != jsonEncode(expectedIds) ||
               index is! int || index < 0 ||
+              selected != null && selected is! int ||
               retry is! bool || sessionId is! String || sessionId.isEmpty ||
               correct is! int || correct < 0 || correct > widget.items.length ||
               incorrectIds is! List || incorrectIds.any((id) => id is! String || !expectedIds.contains(id)) ||
@@ -101,7 +102,9 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
           final incorrect = List<String>.from(incorrectIds);
           final byId = {for (final item in widget.items) _questionKey(item): item};
           final retryItems = List<String>.from(retryIds).map((id) => byId[id]!).toList();
-          if (retry && retryItems.isEmpty || index >= (retry ? retryItems.length : widget.items.length)) {
+          final activeItems = retry ? retryItems : widget.items;
+          if (retry && retryItems.isEmpty || index >= activeItems.length ||
+              selected is int && selected >= activeItems[index].question.options.length) {
             throw const FormatException('Invalid retry checkpoint.');
           }
           _sessionId = sessionId;
@@ -138,7 +141,7 @@ class _GrammarMixedPracticeScreenState extends State<GrammarMixedPracticeScreen>
     final revision = ++_checkpointRevision;
     final encoded = jsonEncode({
       'version': 1,
-      'questionIds': widget.items.map((item) => item.question.id).toList(),
+      'questionIds': widget.items.map(_questionKey).toList(),
       'index': _index,
       'selected': _selected,
       'isRetryRound': _isRetryRound,
