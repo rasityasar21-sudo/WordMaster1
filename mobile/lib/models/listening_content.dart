@@ -219,6 +219,20 @@ class ListeningExercise {
     if (rawSpeechRate != null && rawSpeechRate is! String) {
       throw const FormatException('Voice speechRate must be a string.');
     }
+    final accent = (rawAccent as String?)?.trim() ?? 'en-US';
+    if (!const {'en-US', 'en-GB', 'en-INTL'}.contains(accent)) {
+      throw FormatException('Unsupported listening voice accent: $accent');
+    }
+    final speechRate = (rawSpeechRate as String?)?.trim() ?? 'normal';
+    if (!const {'slow', 'normal', 'fast'}.contains(speechRate)) {
+      throw FormatException('Unsupported listening speech rate: $speechRate');
+    }
+    final speakerIds = <String>{};
+    for (final speaker in speakers) {
+      if (!speakerIds.add(speaker.id)) {
+        throw FormatException('Duplicate listening speaker id: ${speaker.id}');
+      }
+    }
     return ListeningExercise(
       id: _requiredListeningString(json, 'id', 'Listening exercise'),
       title: _requiredListeningString(json, 'title', 'Listening exercise'),
@@ -227,8 +241,8 @@ class ListeningExercise {
       durationSeconds: rawDuration.toInt(),
       transcript: _requiredListeningString(json, 'transcript', 'Listening exercise'),
       questions: List.unmodifiable(questions),
-      accent: (rawAccent as String?)?.trim() ?? 'en-US',
-      speechRate: (rawSpeechRate as String?)?.trim() ?? 'normal',
+      accent: accent,
+      speechRate: speechRate,
       speakers: List.unmodifiable(speakers),
     );
   }
