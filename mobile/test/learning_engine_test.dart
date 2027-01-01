@@ -370,6 +370,26 @@ void main() {
       );
     });
 
+    test('keeps only the latest state when a word appears more than once', () {
+      final older = WordReviewState(
+        wordId: 'duplicate',
+        dueAt: now.subtract(const Duration(days: 5)),
+        lastReviewedAt: now.subtract(const Duration(days: 10)),
+        againCount: 4,
+      );
+      final latest = WordReviewState(
+        wordId: 'duplicate',
+        dueAt: now.add(const Duration(days: 2)),
+        lastReviewedAt: now.subtract(const Duration(days: 1)),
+      );
+      final queue = ReviewQueuePlanner.selectDue(
+        states: [older, latest],
+        now: now,
+      );
+
+      expect(queue, isEmpty);
+    });
+
     test('uses stable word ID ordering for exact ties', () {
       final dueAt = now.subtract(const Duration(days: 1));
       final states = [
