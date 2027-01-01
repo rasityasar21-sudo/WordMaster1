@@ -57,6 +57,22 @@ void main() {
       expect(next.intervalDays, 8);
     });
 
+    test('normalizes malformed counters before scheduling the next review', () {
+      final next = const WordReviewState(
+        wordId: 'malformed-review',
+        repetitions: -4,
+        intervalDays: -8,
+        correctCount: -3,
+        againCount: 2,
+      ).review(ReviewRating.good, now);
+
+      expect(next.repetitions, 1);
+      expect(next.intervalDays, 1);
+      expect(next.correctCount, 1);
+      expect(next.againCount, 2);
+      expect(next.dueAt, now.add(const Duration(days: 1)));
+    });
+
     test('persists adaptive stability and restores legacy states', () {
       final reviewed = const WordReviewState(wordId: 'legacy')
           .review(ReviewRating.good, now);
