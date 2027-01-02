@@ -445,6 +445,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
           const SizedBox(height: 12),
         ],
       );
+    debugPrint('GRAMMAR_DIAG: list constructed');
     final bottomBar = SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
         child: SizedBox(
@@ -464,6 +465,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
           ),
         ),
       );
+    debugPrint('GRAMMAR_DIAG: scaffold returning');
     return Scaffold(appBar: appBar, body: body, bottomNavigationBar: bottomBar);
   }
 }
