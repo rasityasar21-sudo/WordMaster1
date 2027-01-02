@@ -463,6 +463,8 @@ void main() {
     );
     final repository = InMemoryProgressRepository();
 
+    // Narrowly identify which widget-test operation stalls in CI.
+    debugPrint('GRAMMAR_TEST: before pumpWidget');
     await tester.pumpWidget(
       MaterialApp(
         home: GrammarLessonScreen(
@@ -471,12 +473,17 @@ void main() {
         ),
       ),
     );
+    debugPrint('GRAMMAR_TEST: after pumpWidget');
     await tester.pump();
+    debugPrint('GRAMMAR_TEST: after first pump');
 
     expect(find.text('Present Simple'), findsOneWidget);
     expect(find.text('goes'), findsOneWidget);
+    debugPrint('GRAMMAR_TEST: before answer tap');
     await tester.tap(find.text('goes'));
+    debugPrint('GRAMMAR_TEST: after answer tap');
     await tester.pump();
+    debugPrint('GRAMMAR_TEST: after feedback pump');
 
     expect(find.textContaining('Doğru!'), findsOneWidget);
     expect(find.textContaining('She üçüncü tekil şahıstır.'), findsOneWidget);
