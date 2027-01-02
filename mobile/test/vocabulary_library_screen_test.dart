@@ -191,16 +191,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final progressFilterList = find.descendant(
-      of: find.byType(ListView).last,
-      matching: find.byType(Scrollable),
-    );
     final masteredChip = find.widgetWithText(ChoiceChip, 'Öğrenildi');
-    await tester.dragUntilVisible(
-      masteredChip,
-      progressFilterList,
-      const Offset(-300, 0),
-    );
+    // ensureVisible handles the nested horizontal filter list and avoids
+    // tapping a chip whose center is still outside the test viewport.
+    await tester.ensureVisible(masteredChip);
+    await tester.pump();
     await tester.tap(masteredChip);
     await tester.pumpAndSettle();
     expect(find.text('apple'), findsOneWidget);
@@ -210,11 +205,8 @@ void main() {
     await tester.tap(find.text('Filtreleri temizle'));
     await tester.pumpAndSettle();
     final practiceChip = find.widgetWithText(ChoiceChip, 'Ek pratik gerekli');
-    await tester.dragUntilVisible(
-      practiceChip,
-      progressFilterList,
-      const Offset(-300, 0),
-    );
+    await tester.ensureVisible(practiceChip);
+    await tester.pump();
     await tester.tap(practiceChip);
     await tester.pumpAndSettle();
     expect(find.text('house'), findsOneWidget);
