@@ -11,6 +11,7 @@ import 'vocabulary_matching_practice_screen.dart';
 import 'collocation_practice_screen.dart';
 import 'vocabulary_map_screen.dart';
 import 'word_family_practice_screen.dart';
+import 'typed_recall_practice_screen.dart';
 
 /// Searchable catalogue for the vocabulary content currently bundled in the app.
 class VocabularyLibraryScreen extends StatefulWidget {
@@ -97,6 +98,18 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _startTypedRecall(List<StudyWord> words) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TypedRecallPracticeScreen(
+          words: words,
+          repository: widget.repository,
+        ),
+      ),
+    );
+    await _loadReviewHistory();
   }
 
   Future<void> _startCollocationPractice(List<StudyWord> words) async {
@@ -776,6 +789,8 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                   _startWordFamilyPractice(results);
                 case 'collocations':
                   _startCollocationPractice(results);
+                case 'typed':
+                  _startTypedRecall(results);
               }
             },
             itemBuilder: (context) => [
@@ -830,6 +845,15 @@ class _VocabularyLibraryScreenState extends State<VocabularyLibraryScreen> {
                   dense: true,
                   leading: Icon(Icons.link_rounded),
                   title: Text('Kelime birlikteliği alıştırması'),
+                ),
+              ),
+              PopupMenuItem(
+                value: 'typed',
+                enabled: results.isNotEmpty,
+                child: const ListTile(
+                  dense: true,
+                  leading: Icon(Icons.keyboard_outlined),
+                  title: Text('Yazarak hatırlama'),
                 ),
               ),
             ],

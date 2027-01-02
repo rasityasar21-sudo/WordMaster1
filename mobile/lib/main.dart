@@ -43,6 +43,8 @@ import 'features/learning/presentation/vocabulary_session_screen.dart';
 import 'features/vocabulary/presentation/vocabulary_library_screen.dart';
 import 'features/ai/presentation/ai_tutor_screen.dart';
 import 'features/progress/presentation/learning_statistics_screen.dart';
+import 'features/achievements/achievements_screen.dart';
+import 'features/assessment/placement_test_screen.dart';
 
 export 'models/study_content.dart';
 export 'features/learning/presentation/vocabulary_session_screen.dart';
@@ -105,6 +107,13 @@ class WordMasterApp extends StatelessWidget {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: seed),
         scaffoldBackgroundColor: const Color(0xFFF5F7FC),
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: seed,
+          brightness: Brightness.dark,
+        ),
       ),
       home: OnboardingScreen(
         repository: progressRepository ?? InMemoryProgressRepository(),
@@ -218,6 +227,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _takePlacementTest() async {
+    final level = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => const PlacementTestScreen()),
+    );
+    if (!mounted || level == null || !_levels.contains(level)) return;
+    setState(() => _selectedLevel = level);
   }
 
   Future<void> _continue(List<LearningLanguage> languages) async {
@@ -418,6 +435,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           );
                         }),
+                      if (_step == 1)
+                        TextButton.icon(
+                          onPressed: _takePlacementTest,
+                          icon: const Icon(Icons.quiz_outlined),
+                          label: const Text('Seviyemi belirle'),
+                        ),
                       if (_step == 2)
                         ..._dailyGoals.map((goal) {
                           return ChoiceCard(
@@ -2046,7 +2069,21 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('WordMaster')),
+      appBar: AppBar(
+        title: const Text('WordMaster'),
+        actions: [
+          IconButton(
+            tooltip: 'Başarılar',
+            icon: const Icon(Icons.emoji_events_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    AchievementsScreen(repository: _activeRepository),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: FutureBuilder<List<StudyWord>>(
         future: _wordsFuture,
         builder: (context, snapshot) {
