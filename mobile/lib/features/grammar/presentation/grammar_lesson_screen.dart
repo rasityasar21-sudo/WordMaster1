@@ -43,7 +43,9 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   @override
   void initState() {
+    debugPrint('GRAMMAR_DIAG: initState entered');
     super.initState();
+    debugPrint('GRAMMAR_DIAG: initState super completed');
     _studySessionId = '${widget.lesson.id}:${DateTime.now().microsecondsSinceEpoch}';
     _mistakeQuestions = <GrammarQuestion>[];
     WidgetsBinding.instance.addObserver(this);
@@ -182,6 +184,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('GRAMMAR_DIAG: build entered');
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Gramer dersi tamamlandı')),
@@ -219,6 +222,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
       );
     }
 
+    debugPrint('GRAMMAR_DIAG: build preparing question');
     final activeCount = _activeQuestions.length;
     final questionProgress =
         (_questionIndex + (_answered ? 1 : 0)) / activeCount;
