@@ -183,7 +183,7 @@ void main() {
     expect(find.text('Bugünkü öğrenme istatistikleri'), findsOneWidget);
     // Shown by both today's statistics and the weekly report.
     expect(find.text('12'), findsNWidgets(2));
-    expect(find.text('75%'), findsOneWidget);
+    expect(find.text('75%'), findsNWidgets(2));
     expect(find.text('Son 7 gün'), findsOneWidget);
   });
 
@@ -210,7 +210,7 @@ void main() {
     await _pumpOnboardingFrames(tester);
 
     expect(find.text('apple'), findsOneWidget);
-    await tester.tap(find.text('Anlamı göster'));
+    await tester.tap(find.text('Anlamını göster'));
     await _pumpOnboardingFrames(tester);
 
     expect(find.text('elma'), findsOneWidget);

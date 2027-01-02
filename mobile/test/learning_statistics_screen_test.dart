@@ -110,7 +110,7 @@ void main() {
     expect(openedTopic, 'passive-voice');
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);
     expect(find.textContaining('Perşembe • 31.12'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsNWidgets(9));
+    expect(find.byType(LinearProgressIndicator), findsNWidgets(15));
   });
 
   testWidgets('shows reading skill performance when listening data is absent', (tester) async {
