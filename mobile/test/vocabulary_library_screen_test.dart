@@ -155,9 +155,8 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Ustalık dağılımı'), findsOneWidget);
-    // These assertions target the summary card. The filter chips live in a
-    // lazily built horizontal list and are not guaranteed to be mounted yet.
-    expect(find.text('Öğrenildi'), findsOneWidget);
+    // The mastery label is also present in the progress filter chip.
+    expect(find.text('Öğrenildi'), findsNWidgets(2));
     expect(find.text('Pratik gerekli'), findsOneWidget);
     expect(find.text('Tanıdık'), findsOneWidget);
     expect(find.text('Gelişiyor'), findsOneWidget);
