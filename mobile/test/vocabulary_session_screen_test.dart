@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/learning/presentation/vocabulary_session_screen.dart';
 import 'package:wordmaster/models/study_content.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -75,6 +76,7 @@ void main() {
 
   testWidgets('completion summary reports reviewed items and answer rate',
       (tester) async {
+    useTallView(tester);
     const word = StudyWord(
       id: 'hello',
       word: 'hello',
@@ -109,6 +111,7 @@ void main() {
 
   testWidgets('can retry only meanings marked for another review',
       (tester) async {
+    useTallView(tester);
     const word = StudyWord(
       id: 'bank',
       word: 'bank',
@@ -182,6 +185,7 @@ void main() {
 
   testWidgets('restores the next word after reopening a session',
       (tester) async {
+    useTallView(tester);
     const words = [
       StudyWord(
         id: 'first',

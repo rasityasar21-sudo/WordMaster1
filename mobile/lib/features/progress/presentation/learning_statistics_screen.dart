@@ -130,8 +130,10 @@ class LearningStatisticsScreen extends StatelessWidget {
     final endDay = DateTime(end.year, end.month, end.day);
     // The labels below describe calendar weeks (Monday through Sunday), not
     // rolling seven-day windows ending on the report date.
-    final currentWeekStart =
-        endDay.subtract(Duration(days: endDay.weekday - DateTime.monday));
+    // UTC calendar dates keep week arithmetic independent of DST shifts.
+    DateTime weekStartOf(DateTime date) => DateTime.utc(
+        date.year, date.month, date.day - (date.weekday - DateTime.monday));
+    final currentWeekStart = weekStartOf(endDay);
     final totals = <String, List<int>>{
       'Dil bilgisi': List<int>.filled(8, 0),
       'Okuma': List<int>.filled(8, 0),
@@ -144,10 +146,8 @@ class LearningStatisticsScreen extends StatelessWidget {
       // Exclude records after the report's end date, including later
       // days in the same calendar week.
       if (dateDay.isAfter(endDay)) continue;
-      final daysBeforeCurrentWeek =
-          currentWeekStart.difference(dateDay).inDays;
-      if (daysBeforeCurrentWeek < 0) continue;
-      final bucket = daysBeforeCurrentWeek ~/ 7;
+      final bucket =
+          currentWeekStart.difference(weekStartOf(dateDay)).inDays ~/ 7;
       if (bucket >= 4) continue;
       final day = entry.value;
       totals['Dil bilgisi']![bucket * 2] += day.grammarCorrectAnswers;

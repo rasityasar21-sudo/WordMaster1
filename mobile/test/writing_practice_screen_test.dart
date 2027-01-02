@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/writing/presentation/writing_practice_screen.dart';
 import 'package:wordmaster/models/writing_content.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
 
 Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
   for (var attempt = 0; attempt < 50 && finder.evaluate().isEmpty; attempt++) {
@@ -94,6 +95,7 @@ void main() {
   });
 
   testWidgets('writing practice tracks words, self-review and completion XP', (tester) async {
+    useTallView(tester);
     final repository = InMemoryProgressRepository();
     const task = WritingTask(
       id: 'writing-widget-test',
@@ -134,6 +136,7 @@ void main() {
     expect(stats.writingSelfReviewItemsCompleted, 1);
   });
   testWidgets('restores writing text and self-review after reopening', (tester) async {
+    useTallView(tester);
     const task = WritingTask(
       id: 'writing-draft-restore-test',
       title: 'Draft restore test',

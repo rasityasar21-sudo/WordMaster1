@@ -159,10 +159,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _restoreSettings() async {
+    UserLearningSettings? restored;
     try {
       final settings = await widget.settingsRepository.load();
       if (!mounted) return;
       if (settings != null) {
+        restored = settings;
         setState(() {
           _selectedCode = settings.learningLanguageCode;
           _selectedLevel = settings.level;
@@ -177,7 +179,45 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       );
     }
-    if (mounted) setState(() => _settingsReady = true);
+    if (!mounted) return;
+    setState(() => _settingsReady = true);
+    if (restored != null) await _openSavedCourse(restored);
+  }
+
+  /// Returning learners go straight to their course. Onboarding stays below it
+  /// so that the saved choices can still be changed.
+  Future<void> _openSavedCourse(UserLearningSettings settings) async {
+    try {
+      final languages = await _languages;
+      final packs = await _contentRepository.loadContentPacks(
+        learningLanguage: settings.learningLanguageCode,
+        explanationLanguage: _explanationLanguageCode,
+        level: settings.level,
+      );
+      final matches = languages
+          .where((item) => item.code == settings.learningLanguageCode);
+      if (!mounted || packs.isEmpty || matches.isEmpty) return;
+      _openHome(matches.first);
+    } catch (_) {
+      // The onboarding screen reports catalogue errors itself.
+    }
+  }
+
+  void _openHome(LearningLanguage language) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LearningHomeScreen(
+          language: language,
+          explanationLanguageCode: _explanationLanguageCode,
+          level: _selectedLevel!,
+          dailyGoal: _dailyGoal,
+          repository: widget.repository,
+          settingsRepository: widget.settingsRepository,
+          authRepository: widget.authRepository,
+          profileSession: widget.profileSession,
+        ),
+      ),
+    );
   }
 
   Future<void> _continue(List<LearningLanguage> languages) async {
@@ -244,20 +284,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       }
       if (!mounted) return;
       setState(() => _isSavingSettings = false);
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => LearningHomeScreen(
-            language: language,
-            explanationLanguageCode: _explanationLanguageCode,
-            level: _selectedLevel!,
-            dailyGoal: _dailyGoal,
-            repository: widget.repository,
-            settingsRepository: widget.settingsRepository,
-            authRepository: widget.authRepository,
-            profileSession: widget.profileSession,
-          ),
-        ),
-      );
+      _openHome(language);
     }
   }
 

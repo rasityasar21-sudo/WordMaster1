@@ -3,6 +3,7 @@ import 'package:wordmaster/main.dart';
 import 'package:wordmaster/data/user_settings_repository.dart';
 import 'package:wordmaster/models/user_learning_settings.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
 
 Future<void> _pumpOnboardingFrames(WidgetTester tester) async {
   // Onboarding may coexist with an indeterminate progress animation while
@@ -28,10 +29,12 @@ void main() {
 
   testWidgets('user can move from language selection to level selection',
       (tester) async {
+    useTallView(tester);
     await tester.pumpWidget(const WordMasterApp());
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('English'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
@@ -42,6 +45,7 @@ void main() {
 
   testWidgets('onboarding saves the selected learner preferences',
       (tester) async {
+    useTallView(tester);
     final settingsRepository = InMemoryUserSettingsRepository();
 
     await tester.pumpWidget(
@@ -50,14 +54,17 @@ void main() {
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('English'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('A1'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('20 dakika'));
+    await tester.pump();
     await tester.tap(find.text('Öğrenmeye başla'));
     await _pumpOnboardingFrames(tester);
 
@@ -72,6 +79,7 @@ void main() {
 
   testWidgets('learner can select B1 and load the B1 vocabulary pack',
       (tester) async {
+    useTallView(tester);
     final settingsRepository = InMemoryUserSettingsRepository();
 
     await tester.pumpWidget(
@@ -80,10 +88,12 @@ void main() {
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('English'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('B1'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
@@ -103,6 +113,7 @@ void main() {
 
   testWidgets('learner can select C2 from the manifest and open its vocabulary pack',
       (tester) async {
+    useTallView(tester);
     final settingsRepository = InMemoryUserSettingsRepository();
 
     await tester.pumpWidget(
@@ -111,10 +122,12 @@ void main() {
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('English'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('C2'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
@@ -128,6 +141,7 @@ void main() {
 
   testWidgets('home shows progress toward the saved daily study goal',
       (tester) async {
+    useTallView(tester);
     final today = DateTime.now();
     final todayKey = '${today.year.toString().padLeft(4, '0')}-'
         '${today.month.toString().padLeft(2, '0')}-'
@@ -171,14 +185,17 @@ void main() {
 
   testWidgets('learner can reveal a word meaning and continue',
       (tester) async {
+    useTallView(tester);
     await tester.pumpWidget(const WordMasterApp());
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('English'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 
     await tester.tap(find.text('A1'));
+    await tester.pump();
     await tester.tap(find.text('Devam et'));
     await _pumpOnboardingFrames(tester);
 

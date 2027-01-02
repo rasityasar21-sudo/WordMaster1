@@ -80,7 +80,7 @@ void main() {
     expect(find.text('HATA TEKRARI • İlk turda yanlış cevaplanan sorular'),
         findsOneWidget);
     expect(find.text('She ___ to school every day.'), findsOneWidget);
-    expect(find.text('Doğru!'), findsOneWidget);
+    expect(find.textContaining('Doğru!'), findsOneWidget);
   });
   testWidgets('saves the selected grammar answer when the app is paused',
       (tester) async {
@@ -145,7 +145,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('She ___ to school every day.'), findsOneWidget);
-    expect(find.text('Doğru!'), findsNothing);
+    expect(find.textContaining('Doğru!'), findsNothing);
     expect(preferences.getString(key), isNull);
   });
 

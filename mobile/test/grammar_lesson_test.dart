@@ -9,10 +9,13 @@ import 'package:wordmaster/features/grammar/presentation/grammar_mixed_practice_
 import 'package:wordmaster/learning_engine.dart';
 import 'package:wordmaster/models/grammar_lesson.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('grammar lesson parser rejects duplicate or blank answer options', () {
     expect(
@@ -456,6 +459,7 @@ void main() {
 
   testWidgets('learner can answer a grammar question and see feedback',
       (tester) async {
+    useTallView(tester);
     final lessons = await const GrammarContentRepository().loadLessons();
 
     final lesson = lessons.singleWhere(
@@ -492,6 +496,7 @@ void main() {
 
   testWidgets('completing all grammar questions awards activity XP',
       (tester) async {
+    useTallView(tester);
     final lessons = await const GrammarContentRepository().loadLessons();
     final repository = InMemoryProgressRepository();
     final studyDay = DateTime.now();
@@ -526,6 +531,7 @@ void main() {
   });
   testWidgets('repeats only incorrect grammar questions without awarding XP twice',
       (tester) async {
+    useTallView(tester);
     final lessons = await const GrammarContentRepository().loadLessons();
     final repository = InMemoryProgressRepository();
 

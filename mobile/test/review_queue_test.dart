@@ -5,8 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/learning_engine.dart';
 import 'package:wordmaster/main.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('review queue shows only due words from available content',
       (tester) async {
     final repository = InMemoryProgressRepository();

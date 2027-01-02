@@ -5,6 +5,7 @@ import 'package:wordmaster/features/vocabulary/presentation/vocabulary_library_s
 import 'package:wordmaster/learning_engine.dart';
 import 'package:wordmaster/models/study_content.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -327,6 +328,7 @@ void main() {
   });
 
   testWidgets('library shows saved review history for a word', (tester) async {
+    useTallView(tester);
     final repository = InMemoryProgressRepository();
     await repository.saveWordReview(
       WordReviewState(
@@ -351,10 +353,8 @@ void main() {
     expect(find.textContaining('4 değerlendirme'), findsOneWidget);
     expect(find.textContaining('1 tekrar yanıtı'), findsOneWidget);
     expect(find.textContaining('1 anlam tekrar bekliyor'), findsOneWidget);
-    final notStudiedLabel = find.text('Henüz çalışılmadı');
-    await tester.ensureVisible(notStudiedLabel);
-    await tester.pump();
-    expect(notStudiedLabel, findsOneWidget);
+    // "house" and "run" have no review history yet.
+    expect(find.textContaining('Henüz çalışılmadı'), findsNWidgets(2));
   });
 
 
@@ -457,8 +457,10 @@ void main() {
     expect(find.text('Öğrenme performansı'), findsOneWidget);
     expect(find.text('Değerlendirme'), findsOneWidget);
     expect(find.text('Tekrar yanıtı'), findsOneWidget);
-    expect(find.text('4'), findsOneWidget);
-    expect(find.text('1'), findsOneWidget);
+    Finder inDetails(String text) => find.descendant(
+        of: find.byType(BottomSheet), matching: find.text(text));
+    expect(inDetails('4'), findsOneWidget);
+    expect(inDetails('1'), findsOneWidget);
     expect(find.textContaining('Son çalışma: 29.12.2026').last, findsOneWidget);
     // The next-review date appears in both the compact word row and details.
     expect(find.textContaining('Sonraki tekrar: 02.01.2027'), findsNWidgets(2));

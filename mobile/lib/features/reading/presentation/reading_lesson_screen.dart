@@ -41,7 +41,7 @@ class _ReadingLessonScreenState extends State<ReadingLessonScreen>
   int _xp = 0;
   int _totalXp = 0;
   late PracticeSessionResult _result;
-  late final String _sessionId;
+  late String _sessionId;
   final StudySessionClock _clock = StudySessionClock();
   String get _checkpointKey => 'wordmaster.reading.v1.${widget.lesson.id}';
   String _questionKey(ReadingQuestion question) => '${question.skill.name}::${question.prompt}';

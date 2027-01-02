@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/features/vocabulary/presentation/vocabulary_matching_practice_screen.dart';
 import 'package:wordmaster/models/study_content.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -58,6 +59,7 @@ void main() {
     expect(VocabularyMatchingPlanner.build(duplicate), hasLength(1));
   });
   testWidgets('learner can complete a full matching round', (tester) async {
+    useTallView(tester);
     final repository = InMemoryProgressRepository();
     await tester.pumpWidget(MaterialApp(
       home: VocabularyMatchingPracticeScreen(
@@ -66,6 +68,7 @@ void main() {
         activityId: 'matching-widget-test',
       ),
     ));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('apple'));
     await tester.pump();

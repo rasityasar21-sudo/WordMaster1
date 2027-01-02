@@ -130,7 +130,7 @@ void main() {
     await _pumpUntilVisible(tester, find.text('Question two?'));
 
     expect(find.text('Question two?'), findsOneWidget);
-    expect(find.text('Doğru!'), findsOneWidget);
+    expect(find.textContaining('Doğru!'), findsOneWidget);
     expect(find.text('1 doğru'), findsOneWidget);
   });
 

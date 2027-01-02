@@ -84,7 +84,7 @@ void main() {
     expect(find.text('75%'), findsOneWidget);
     expect(find.text('Konu bazında gramer performansı'), findsOneWidget);
     expect(find.text('passive voice'), findsWidgets);
-    expect(find.text('present perfect'), findsOneWidget);
+    expect(find.text('present perfect'), findsNWidgets(3));
     expect(find.text('65%'), findsOneWidget);
     expect(find.text('83%'), findsOneWidget);
     expect(find.text('Son 14 gün: 4/5 doğru • 80%'), findsOneWidget);
@@ -171,7 +171,7 @@ void main() {
     expect(find.text('Detayları anlama'), findsOneWidget);
     expect(find.text('Çıkarım yapma'), findsOneWidget);
     expect(find.text('80%'), findsWidgets);
-    expect(find.text('40%'), findsOneWidget);
+    expect(find.text('40%'), findsNWidgets(2));
     expect(find.text('8/10 toplam doğru yanıt'), findsOneWidget);
   });
 
@@ -296,7 +296,7 @@ void main() {
     expect(find.text('Kelime'), findsOneWidget);
     expect(find.text('Dil bilgisi'), findsWidgets);
     expect(find.text('Okuma'), findsWidgets);
-    expect(find.text('Dinleme'), findsOneWidget);
+    expect(find.text('Dinleme'), findsNWidgets(2));
     expect(find.text('Konuşma'), findsOneWidget);
     expect(find.text('Yazma'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
@@ -413,7 +413,10 @@ void main() {
         longestStreak: 9,
         dailyStudySeconds: {
           '2027-01-01': 1200,
+          '2027-01-11': 600,
           '2027-01-12': 2400,
+          '2027-01-13': 600,
+          '2027-01-14': 600,
         },
       ),
       endDate: DateTime(2027, 1, 14),

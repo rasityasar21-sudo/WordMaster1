@@ -80,7 +80,7 @@ void main() {
     await _pumpUntilVisible(tester, find.text('What does the customer want?'));
 
     expect(find.text('What does the customer want?'), findsOneWidget);
-    expect(find.text('Doğru cevap: Tea'), findsOneWidget);
+    expect(find.textContaining('Doğru cevap: Tea'), findsOneWidget);
     expect(find.text('Coffee'), findsOneWidget);
     expect(find.text('Sonraki soru'), findsOneWidget);
   });
