@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wordmaster/main.dart';
 import 'package:wordmaster/data/user_settings_repository.dart';
 import 'package:wordmaster/models/user_learning_settings.dart';
@@ -15,6 +16,8 @@ Future<void> _pumpOnboardingFrames(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
   testWidgets('onboarding starts with learning language selection',
       (tester) async {
     await tester.pumpWidget(const WordMasterApp());
@@ -178,7 +181,8 @@ void main() {
     expect(find.text('10 / 20 dk'), findsOneWidget);
     expect(find.text('Hedefe ulaşmak için 10 dakika daha çalış.'), findsOneWidget);
     expect(find.text('Bugünkü öğrenme istatistikleri'), findsOneWidget);
-    expect(find.text('12'), findsOneWidget);
+    // Shown by both today's statistics and the weekly report.
+    expect(find.text('12'), findsNWidgets(2));
     expect(find.text('75%'), findsOneWidget);
     expect(find.text('Son 7 gün'), findsOneWidget);
   });

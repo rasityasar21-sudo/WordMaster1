@@ -96,11 +96,16 @@ void main() {
     expect(find.text('Kişisel gramer öğrenme rotan'), findsOneWidget);
     expect(find.text('Akıllı gramer tekrar planı'), findsOneWidget);
     final routeLaunch = find.widgetWithText(TextButton, 'Konuyu çalış').first;
+    await tester.ensureVisible(routeLaunch);
+    await tester.pump();
     await tester.tap(routeLaunch);
     expect(openedTopic, 'passive-voice');
     expect(find.text('1 konu tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar zamanı geldi'), findsOneWidget);
     expect(find.text('Tekrar: 06.01.2027'), findsOneWidget);
+    openedTopic = null;
+    await tester.ensureVisible(find.byTooltip('Konuyu çalış'));
+    await tester.pump();
     await tester.tap(find.byTooltip('Konuyu çalış'));
     expect(openedTopic, 'passive-voice');
     expect(find.text('Günlük çalışma dökümü'), findsOneWidget);

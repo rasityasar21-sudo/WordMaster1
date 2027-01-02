@@ -680,8 +680,10 @@ void main() {
       limit: 10,
     );
 
-    expect(items.map((item) => item.lessonId), ['mixed-a1-first', 'mixed-a1-second']);
-    expect(items.map((item) => item.question.prompt).toSet(), hasLength(2));
+    // One question per topic per round; the shared prompt appears only once.
+    expect(items.map((item) => item.lessonId),
+        ['mixed-a1-first', 'mixed-a1-second', 'mixed-a1-first']);
+    expect(items.map((item) => item.question.prompt).toSet(), hasLength(3));
     expect(GrammarMixedPracticePlanner.build(
       lessons: [first, second],
       completedLessonIds: const {},
