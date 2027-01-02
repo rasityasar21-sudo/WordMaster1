@@ -43,9 +43,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   @override
   void initState() {
-    debugPrint('GRAMMAR_DIAG: initState entered');
     super.initState();
-    debugPrint('GRAMMAR_DIAG: initState super completed');
     _studySessionId = '${widget.lesson.id}:${DateTime.now().microsecondsSinceEpoch}';
     _mistakeQuestions = <GrammarQuestion>[];
     WidgetsBinding.instance.addObserver(this);
@@ -184,7 +182,6 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
 
   @override
   Widget build(BuildContext context) {
-    debugPrint('GRAMMAR_DIAG: build entered');
     if (_finished) {
       return Scaffold(
         appBar: AppBar(title: const Text('Gramer dersi tamamlandı')),
@@ -221,14 +218,10 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
         ),
       );
     }
-
-    debugPrint('GRAMMAR_DIAG: build preparing question');
     final activeCount = _activeQuestions.length;
     final questionProgress =
         (_questionIndex + (_answered ? 1 : 0)) / activeCount;
-    debugPrint('GRAMMAR_DIAG: before app bar');
     final appBar = AppBar(title: Text(widget.lesson.title));
-    debugPrint('GRAMMAR_DIAG: app bar constructed');
     final body = ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -451,9 +444,7 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
           ],
           const SizedBox(height: 12),
         ],
-      ),
-    );
-    debugPrint('GRAMMAR_DIAG: list body constructed');
+      );
     final bottomBar = SafeArea(
         minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
         child: SizedBox(
@@ -473,7 +464,6 @@ class _GrammarLessonScreenState extends State<GrammarLessonScreen>
           ),
         ),
       );
-    debugPrint('GRAMMAR_DIAG: bottom bar constructed');
     return Scaffold(appBar: appBar, body: body, bottomNavigationBar: bottomBar);
   }
 }
