@@ -458,6 +458,7 @@ void main() {
       (tester) async {
     final lessons = await const GrammarContentRepository().loadLessons();
 
+    debugPrint('GRAMMAR_DIAG: before pumpWidget');
     await tester.pumpWidget(
       MaterialApp(
         home: GrammarLessonScreen(
@@ -466,7 +467,9 @@ void main() {
         ),
       ),
     );
+    debugPrint('GRAMMAR_DIAG: after pumpWidget');
     await tester.pump(const Duration(milliseconds: 100));
+    debugPrint('GRAMMAR_DIAG: after first pump');
 
     expect(find.text('Present Simple'), findsOneWidget);
     await tester.tap(find.text('goes'));
