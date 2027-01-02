@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import '../data/asset_text.dart';
 
 /// Curated listening content models and validation.
 
@@ -447,7 +448,7 @@ class ListeningContentRepository {
     final path = _assetPaths[normalizedLevel];
     if (path == null) return const [];
 
-    final source = await _bundle.loadString(path);
+    final source = await loadAssetText(path, bundle: _bundle);
     final decoded = jsonDecode(source);
     if (decoded is! Map<String, dynamic>) {
       throw const FormatException('Listening pack must be a JSON object.');

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
+import '../data/asset_text.dart';
 
 const _supportedSpeakingLevels = {'A1', 'A2', 'B1', 'B2', 'C1', 'C2'};
 
@@ -88,7 +88,7 @@ class SpeakingContentRepository {
     final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
     final assetPath = _assetPaths[normalizedLevel];
     if (assetPath == null) return const [];
-    final source = await rootBundle.loadString(assetPath);
+    final source = await loadAssetText(assetPath);
     return parsePrompts(source, level: normalizedLevel);
   }
 

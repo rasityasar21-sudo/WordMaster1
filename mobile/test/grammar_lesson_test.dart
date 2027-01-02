@@ -520,8 +520,8 @@ void main() {
     expect(find.text('12 / 12 doğru cevap'), findsOneWidget);
     expect(find.text('+25 XP  •  Toplam 25 XP'), findsOneWidget);
     final stats = (await repository.load()).statsFor(studyDay);
-    expect(stats.grammarQuestionsAnswered, 4);
-    expect(stats.grammarCorrectAnswers, 4);
+    expect(stats.grammarQuestionsAnswered, 12);
+    expect(stats.grammarCorrectAnswers, 12);
     expect(stats.grammarAccuracy, 1.0);
   });
   testWidgets('repeats only incorrect grammar questions without awarding XP twice',
@@ -569,7 +569,7 @@ void main() {
     expect(find.text('+25 XP  •  Toplam 25 XP'), findsOneWidget);
     final progress = await repository.load();
     expect(progress.totalXp, 25);
-    expect(progress.statsFor(DateTime.now()).grammarQuestionsAnswered, 4);
+    expect(progress.statsFor(DateTime.now()).grammarQuestionsAnswered, 12);
   });
 
 

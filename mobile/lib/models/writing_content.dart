@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
+import '../data/asset_text.dart';
 
 class WritingTask {
   const WritingTask({
@@ -99,13 +99,13 @@ class WritingContentRepository {
 
   Future<List<WritingTask>> loadTasks({String? level}) async {
     const assetPath = 'assets/data/writing/en_tr_writing.json';
-    final source = await rootBundle.loadString(assetPath);
+    final source = await loadAssetText(assetPath);
     return parseTasks(source, level: level);
   }
 
   /// Parses and validates the complete content pack before filtering by level.
   ///
-  /// Keeping validation independent from [rootBundle] makes malformed-pack
+  /// Keeping validation independent from the asset bundle makes malformed-pack
   /// and duplicate-ID behaviour straightforward to test.
   static List<WritingTask> parseTasks(String source, {String? level}) {
     final normalizedLevel = (level ?? 'A1').trim().toUpperCase();

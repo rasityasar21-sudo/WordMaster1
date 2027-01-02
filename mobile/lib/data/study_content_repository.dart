@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 
 import '../models/study_content.dart';
+import 'asset_text.dart';
 
 
 /// Quality gate for draft learning packs before they can be published.
@@ -358,7 +358,7 @@ class StudyContentRepository {
     String? explanationLanguage,
     String? level,
   }) async {
-    final source = await rootBundle.loadString(
+    final source = await loadAssetText(
       'assets/data/content_manifest.json',
     );
     final decoded = jsonDecode(source) as Map<String, dynamic>;
@@ -379,7 +379,7 @@ class StudyContentRepository {
   }
 
   Future<List<LearningLanguage>> loadLanguages() async {
-    final source = await rootBundle.loadString('assets/data/languages.json');
+    final source = await loadAssetText('assets/data/languages.json');
     final decoded = jsonDecode(source) as List<dynamic>;
     return decoded
         .map((item) => LearningLanguage.fromJson(item as Map<String, dynamic>))
@@ -421,7 +421,7 @@ class StudyContentRepository {
   Future<List<StudyWord>> loadWordsForPack(
     StudyContentPackDescriptor pack,
   ) async {
-    final source = await rootBundle.loadString(pack.assetPath);
+    final source = await loadAssetText(pack.assetPath);
     final decoded = jsonDecode(source) as Map<String, dynamic>;
     if (decoded['contentId'] != pack.contentId || decoded['level'] != pack.level) {
       throw FormatException('Content pack metadata does not match its manifest entry.');

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 
 import 'grammar_lesson.dart';
+import '../data/asset_text.dart';
 
 enum ReadingSkill {
   detail,
@@ -169,7 +169,7 @@ class ReadingContentRepository {
     final normalizedLevel = (level ?? 'A1').trim().toUpperCase();
     final assetPath = _assetPaths[normalizedLevel];
     if (assetPath == null) return const [];
-    final source = await rootBundle.loadString(assetPath);
+    final source = await loadAssetText(assetPath);
     return parseLessons(source, level: normalizedLevel);
   }
 

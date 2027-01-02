@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/study_content.dart';
 import 'study_content_repository.dart';
+import 'asset_text.dart';
 
 /// Retrieves a published content pack by its stable content ID.
 abstract interface class RemoteStudyContentSource {
@@ -197,7 +197,7 @@ class StudyContentDeliveryService {
       // A corrupt or unavailable cache must not block bundled content.
     }
 
-    final source = await rootBundle.loadString(descriptor.assetPath);
+    final source = await loadAssetText(descriptor.assetPath);
     final payload = Map<String, dynamic>.from(jsonDecode(source) as Map);
     final words = _decodeWords(payload);
     return DeliveredStudyContentPack(

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 
 import '../models/grammar_lesson.dart';
+import 'asset_text.dart';
 
 class GrammarContentRepository {
   const GrammarContentRepository();
@@ -18,7 +18,7 @@ class GrammarContentRepository {
     ];
     final lessons = <GrammarLesson>[];
     for (final path in paths) {
-      final source = await rootBundle.loadString(path);
+      final source = await loadAssetText(path);
       final decoded = jsonDecode(source) as List<dynamic>;
       lessons.addAll(decoded.map(
         (item) => GrammarLesson.fromJson(item as Map<String, dynamic>),
