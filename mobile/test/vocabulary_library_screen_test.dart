@@ -359,10 +359,6 @@ void main() {
     expect(find.textContaining('4 değerlendirme'), findsOneWidget);
     expect(find.textContaining('1 tekrar yanıtı'), findsOneWidget);
     expect(find.textContaining('1 anlam tekrar bekliyor'), findsOneWidget);
-    final libraryScrollView = find.descendant(
-      of: find.byType(CustomScrollView),
-      matching: find.byType(Scrollable),
-    );
     final notStudiedLabel = find.text('Henüz çalışılmadı');
     await tester.ensureVisible(notStudiedLabel);
     await tester.pump();
