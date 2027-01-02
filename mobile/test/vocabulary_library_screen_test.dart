@@ -363,12 +363,10 @@ void main() {
       of: find.byType(CustomScrollView),
       matching: find.byType(Scrollable),
     );
-    await tester.scrollUntilVisible(
-      find.text('Henüz çalışılmadı'),
-      280,
-      scrollable: libraryScrollView,
-    );
-    expect(find.text('Henüz çalışılmadı'), findsOneWidget);
+    final notStudiedLabel = find.text('Henüz çalışılmadı');
+    await tester.ensureVisible(notStudiedLabel);
+    await tester.pump();
+    expect(notStudiedLabel, findsOneWidget);
   });
 
 
@@ -474,7 +472,8 @@ void main() {
     expect(find.text('4'), findsOneWidget);
     expect(find.text('1'), findsOneWidget);
     expect(find.textContaining('Son çalışma: 29.12.2026').last, findsOneWidget);
-    expect(find.textContaining('Sonraki tekrar: 02.01.2027'), findsOneWidget);
+    // The next-review date appears in both the compact word row and details.
+    expect(find.textContaining('Sonraki tekrar: 02.01.2027'), findsNWidgets(2));
     expect(find.text('Planlandı'), findsOneWidget);
   });
 
