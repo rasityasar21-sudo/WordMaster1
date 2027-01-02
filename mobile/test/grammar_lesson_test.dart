@@ -466,11 +466,11 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('Present Simple'), findsOneWidget);
     await tester.tap(find.text('goes'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.textContaining('Doğru!'), findsOneWidget);
     expect(find.textContaining('She üçüncü tekil şahıstır.'), findsOneWidget);
@@ -491,16 +491,16 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     for (final answer in ['goes', 'Do', 'drink', 'boils', 'watches', "don't", 'Does', 'leaves', 'have', "doesn't", 'She doesn\'t like tea.', 'do']) {
       await tester.tap(find.text(answer));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
       final button = find.text(
         answer == 'do' ? 'Dersi tamamla' : 'Sonraki soru',
       );
       await tester.tap(button);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
     }
 
     expect(find.text('Dersi tamamladın!'), findsOneWidget);
@@ -526,30 +526,30 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     // First question is deliberately answered incorrectly.
     await tester.tap(find.text('go'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('Sonraki soru'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     for (final answer in ['Do', 'drink', 'boils', 'watches', "don't", 'Does', 'leaves', 'have', "doesn't", 'She doesn\'t like tea.', 'do']) {
       await tester.tap(find.text(answer));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.text(
         answer == 'do' ? 'Dersi tamamla' : 'Sonraki soru',
       ));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
     }
 
     expect(find.textContaining('HATA TEKRARI'), findsOneWidget);
     expect(find.text('She ___ to school every morning.'), findsOneWidget);
 
     await tester.tap(find.text('goes'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('Tekrarı bitir'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('Dersi tamamladın!'), findsOneWidget);
     expect(find.text('1 yanlış soru tekrar edildi.'), findsOneWidget);
