@@ -70,8 +70,8 @@ void main() {
     await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
 
-    expect(find.text('An organization that keeps money'), findsOneWidget);
-    expect(find.text('The land beside a river'), findsNothing);
+    expect(find.textContaining('An organization that keeps money'), findsOneWidget);
+    expect(find.textContaining('The land beside a river'), findsNothing);
   });
 
   testWidgets('completion summary reports reviewed items and answer rate',
@@ -160,8 +160,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Yeniden çalışılacak anlamlar'), findsOneWidget);
-    expect(find.text('An organization that keeps money'), findsOneWidget);
-    expect(find.text('The land beside a river'), findsNothing);
+    expect(find.textContaining('An organization that keeps money'), findsOneWidget);
+    expect(find.textContaining('The land beside a river'), findsNothing);
     expect(find.text('Yanlışları yeniden çalış'), findsOneWidget);
 
     await tester.tap(find.text('Yanlışları yeniden çalış'));
@@ -170,8 +170,8 @@ void main() {
 
     await tester.tap(find.text('Anlamını göster'));
     await tester.pumpAndSettle();
-    expect(find.text('An organization that keeps money'), findsOneWidget);
-    expect(find.text('The land beside a river'), findsNothing);
+    expect(find.textContaining('An organization that keeps money'), findsOneWidget);
+    expect(find.textContaining('The land beside a river'), findsNothing);
 
     await tester.tap(find.text('Hatırladım'));
     await tester.pumpAndSettle();

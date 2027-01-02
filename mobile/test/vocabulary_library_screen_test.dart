@@ -437,7 +437,7 @@ void main() {
         correctCount: 4,
         againCount: 1,
         lastReviewedAt: DateTime(2026, 12, 29),
-        dueAt: DateTime(2027, 1, 2),
+        dueAt: DateTime(2099, 1, 2),
       ),
     );
 
@@ -463,7 +463,7 @@ void main() {
     expect(inDetails('1'), findsOneWidget);
     expect(find.textContaining('Son çalışma: 29.12.2026').last, findsOneWidget);
     // The next-review date appears in both the compact word row and details.
-    expect(find.textContaining('Sonraki tekrar: 02.01.2027'), findsNWidgets(2));
+    expect(find.textContaining('Sonraki tekrar: 02.01.2099'), findsNWidgets(2));
     expect(find.text('Planlandı'), findsOneWidget);
   });
 

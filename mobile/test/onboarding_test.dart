@@ -74,7 +74,7 @@ void main() {
     expect(saved?.interfaceLocale, 'tr');
     expect(saved?.level, 'A1');
     expect(saved?.dailyGoalMinutes, 20);
-    expect(find.text('Kelime çalışmasına başla'), findsOneWidget);
+    expect(find.text('Günlük plana göre yeni kelimeleri öğren'), findsOneWidget);
   });
 
   testWidgets('learner can select B1 and load the B1 vocabulary pack',
@@ -103,7 +103,7 @@ void main() {
     expect(find.text('B1 kelime havuzu'), findsOneWidget);
     expect(find.text('English • B1 • Günde 10 dakika'), findsOneWidget);
 
-    await tester.tap(find.text('Kelime çalışmasına başla'));
+    await tester.tap(find.text('Günlük plana göre yeni kelimeleri öğren'));
     await _pumpOnboardingFrames(tester);
 
     expect(find.text('achieve'), findsOneWidget);
@@ -202,7 +202,7 @@ void main() {
     await tester.tap(find.text('Öğrenmeye başla'));
     await _pumpOnboardingFrames(tester);
 
-    await tester.tap(find.text('Kelime çalışmasına başla'));
+    await tester.tap(find.text('Günlük plana göre yeni kelimeleri öğren'));
     await _pumpOnboardingFrames(tester);
 
     expect(find.text('apple'), findsOneWidget);

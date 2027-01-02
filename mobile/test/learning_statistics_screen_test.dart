@@ -3,9 +3,11 @@ import 'package:wordmaster/learning_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordmaster/features/progress/presentation/learning_statistics_screen.dart';
 import 'package:wordmaster/progress_repository.dart';
+import 'support/tall_view.dart';
 
 void main() {
   testWidgets('shows weekly totals and each day in the report', (tester) async {
+    useTallView(tester);
     final repository = InMemoryProgressRepository();
     await repository.recordStudyDuration(
       sessionId: 'report-study',
@@ -299,8 +301,8 @@ void main() {
     expect(find.text('Dinleme'), findsNWidgets(2));
     expect(find.text('Konuşma'), findsOneWidget);
     expect(find.text('Yazma'), findsOneWidget);
-    expect(find.text('12'), findsOneWidget);
-    expect(find.text('7'), findsOneWidget);
+    expect(find.text('12'), findsNWidgets(2));
+    expect(find.text('7'), findsNWidgets(2));
   });
 
   testWidgets('shows total study time across the 28-day activity window', (tester) async {

@@ -1920,12 +1920,15 @@ class _LearningHomeScreenState extends State<LearningHomeScreen>
                           style: Theme.of(context).textTheme.labelSmall,
                         ),
                         const SizedBox(height: 4),
-                        Container(
-                          height: barHeight,
-                          width: 17,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary,
-                            borderRadius: BorderRadius.circular(5),
+                        // Shrinks when large text leaves less room.
+                        Flexible(
+                          child: Container(
+                            height: barHeight,
+                            width: 17,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.primary,
+                              borderRadius: BorderRadius.circular(5),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 5),

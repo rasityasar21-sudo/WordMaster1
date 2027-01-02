@@ -71,6 +71,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
 
+    // Finish the route transition so the home screen is no longer on stage.
+    await tester.pump(const Duration(milliseconds: 500));
     expect(reviewTitle, findsOneWidget);
     expect(find.text('apple'), findsOneWidget);
   });
