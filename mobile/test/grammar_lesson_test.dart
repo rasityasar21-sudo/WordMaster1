@@ -458,22 +458,25 @@ void main() {
       (tester) async {
     final lessons = await const GrammarContentRepository().loadLessons();
 
-    debugPrint('GRAMMAR_DIAG: before pumpWidget');
+    final lesson = lessons.singleWhere(
+      (item) => item.id == 'en-tr-a1-present-simple-v1',
+    );
+    final repository = InMemoryProgressRepository();
+
     await tester.pumpWidget(
       MaterialApp(
         home: GrammarLessonScreen(
-          lesson: lessons.singleWhere((item) => item.id == 'en-tr-a1-present-simple-v1'),
-          repository: InMemoryProgressRepository(),
+          lesson: lesson,
+          repository: repository,
         ),
       ),
     );
-    debugPrint('GRAMMAR_DIAG: after pumpWidget');
-    await tester.pump(const Duration(milliseconds: 100));
-    debugPrint('GRAMMAR_DIAG: after first pump');
+    await tester.pump();
 
     expect(find.text('Present Simple'), findsOneWidget);
+    expect(find.text('goes'), findsOneWidget);
     await tester.tap(find.text('goes'));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
 
     expect(find.textContaining('Doğru!'), findsOneWidget);
     expect(find.textContaining('She üçüncü tekil şahıstır.'), findsOneWidget);
