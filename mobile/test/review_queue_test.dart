@@ -55,11 +55,20 @@ void main() {
 
     final reviewAction = find.text('Zamanı gelen tekrarlar (1)');
     await tester.ensureVisible(reviewAction);
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(reviewAction);
-    await tester.pumpAndSettle();
 
-    expect(find.text('Kelime tekrarı'), findsOneWidget);
+    // The destination can also contain an indeterminate progress indicator.
+    // Advance the route transition in bounded increments instead of waiting
+    // for every animation in the widget tree to settle.
+    final reviewTitle = find.text('Kelime tekrarı');
+    for (var attempt = 0;
+        attempt < 10 && reviewTitle.evaluate().isEmpty;
+        attempt++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(reviewTitle, findsOneWidget);
     expect(find.text('apple'), findsOneWidget);
   });
 }
